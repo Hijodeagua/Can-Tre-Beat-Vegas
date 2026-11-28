@@ -158,7 +158,8 @@ def write_season(season: int, rows_by_league: dict[str, list[dict]],
     return len(rows)
 
 
-def write_index(out_dir: Path = OUT_DIR, now: datetime | None = None) -> dict:
+def write_index(out_dir: Path = OUT_DIR, now: datetime | None = None,
+                source: str = "Understat") -> dict:
     """Rebuild index.json from the season files on disk, newest first."""
     seasons = []
     for path in sorted(out_dir.glob("[0-9][0-9][0-9][0-9].json"), reverse=True):
@@ -176,7 +177,7 @@ def write_index(out_dir: Path = OUT_DIR, now: datetime | None = None) -> dict:
         })
     index = {
         "generated_at": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "Understat",
+        "source": source,
         "leagues": LEAGUE_NAMES,
         "seasons": seasons,
     }
@@ -231,11 +232,11 @@ def main() -> int:
                 total = write_season(season, by_league, args.out_dir)
                 print(f"  = {u.season_label(season)}: {total} player rows")
                 wrote += 1
-    index = write_index(args.out_dir)
-    print(f"index: {len(index['seasons'])} season file(s) in {args.out_dir}")
     if not wrote:
         print("Nothing fetched; committed player files untouched.")
         return 1
+    index = write_index(args.out_dir)
+    print(f"index: {len(index['seasons'])} season file(s) in {args.out_dir}")
     return 0
 
 
