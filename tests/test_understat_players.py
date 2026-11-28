@@ -98,3 +98,15 @@ class TestWrite:
         up.write_season(2023, {"epl": rows}, tmp_path)
         up.write_season(2025, {"epl": rows}, tmp_path)
         assert [s["key"] for s in up.write_index(tmp_path)["seasons"]] == [2025, 2023]
+
+
+class TestCarriedColumns:
+    def test_refetch_keeps_columns_the_fetcher_does_not_know(self, tmp_path):
+        """Understat has no tackles: re-fetching a league must not blank the
+        defensive numbers another source wrote for the same player."""
+        base = {"id": "1", "name": "A", "team": "T", "league": "epl", "min": 900}
+        up.write_season(2025, {"epl": [dict(base, tackles=40, saves=None)]}, tmp_path)
+        up.write_season(2025, {"epl": [dict(base, min=990)]}, tmp_path)
+        body = json.loads((tmp_path / "2025.json").read_text(encoding="utf-8"))
+        row = dict(zip(body["columns"], body["rows"][0]))
+        assert row["min"] == 990 and row["tackles"] == 40

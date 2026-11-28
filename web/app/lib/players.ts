@@ -45,6 +45,19 @@ export interface PlayerSeason {
   xgbuildup: number | null;
   yellow: number | null;
   red: number | null;
+  /* Defending, pressing and goalkeeping come from other sources and are
+     blank wherever those sources have nothing (see the page footnote). */
+  tackles?: number | null;
+  interceptions?: number | null;
+  clearances?: number | null;
+  blocks?: number | null;
+  recoveries?: number | null;
+  pressures?: number | null;
+  pressures_won?: number | null;
+  pressures_att3?: number | null;
+  saves?: number | null;
+  ga?: number | null;
+  goals_prevented?: number | null;
 }
 
 export interface SeasonEntry {
@@ -115,7 +128,9 @@ export interface StatDef {
   short?: string;
   /** Longer explanation, shown as the row's tooltip. */
   hint?: string;
-  section: 'Playing time' | 'Shooting' | 'Creation' | 'Possession chains' | 'Discipline';
+  section:
+    | 'Playing time' | 'Shooting' | 'Creation' | 'Possession chains'
+    | 'Defending' | 'Pressing' | 'Goalkeeping' | 'Discipline';
   /**
    * `count` divides by 90s in per-90 mode; `raw` is shown as-is in both
    * (minutes, appearances, and ratios that are already rates).
@@ -131,10 +146,14 @@ export interface StatDef {
   noRank?: boolean;
 }
 
-const sum = (a: number | null, b: number | null) => (a === null || b === null ? null : a + b);
-const sub = (a: number | null, b: number | null) => (a === null || b === null ? null : a - b);
-const ratio = (a: number | null, b: number | null) =>
-  a === null || b === null || b <= 0 ? null : a / b;
+type Num = number | null | undefined;
+const sum = (a: Num, b: Num) => (a == null || b == null ? null : a + b);
+const sub = (a: Num, b: Num) => (a == null || b == null ? null : a - b);
+const ratio = (a: Num, b: Num) => (a == null || b == null || b <= 0 ? null : a / b);
+const pctOf = (a: Num, b: Num) => {
+  const r = ratio(a, b);
+  return r === null ? null : r * 100;
+};
 
 export const STATS: StatDef[] = [
   { key: 'games', label: 'Appearances', section: 'Playing time', kind: 'raw',
@@ -179,6 +198,50 @@ export const STATS: StatDef[] = [
     section: 'Possession chains', kind: 'count', value: (p) => p.xgbuildup,
     digits: { p90: 2, total: 1 } },
 
+  { key: 'tackles', label: 'Tackles', section: 'Defending', kind: 'count',
+    value: (p) => p.tackles ?? null, digits: { p90: 2, total: 0 } },
+  { key: 'interceptions', short: 'Int', label: 'Interceptions', section: 'Defending',
+    kind: 'count', value: (p) => p.interceptions ?? null, digits: { p90: 2, total: 0 } },
+  { key: 'tkl_int', label: 'Tackles + interceptions', section: 'Defending', kind: 'count',
+    value: (p) => sum(p.tackles, p.interceptions), digits: { p90: 2, total: 0 },
+    noSimilarity: true },
+  { key: 'clearances', short: 'Clr', label: 'Clearances', section: 'Defending', kind: 'count',
+    value: (p) => p.clearances ?? null, digits: { p90: 2, total: 0 } },
+  { key: 'blocks', label: 'Blocks', hint: 'Shots blocked', section: 'Defending', kind: 'count',
+    value: (p) => p.blocks ?? null, digits: { p90: 2, total: 0 } },
+  { key: 'recoveries', short: 'Rec', label: 'Recoveries', hint: 'Loose balls won',
+    section: 'Defending', kind: 'count', value: (p) => p.recoveries ?? null,
+    digits: { p90: 2, total: 0 } },
+
+  { key: 'pressures', short: 'Press', label: 'Pressures',
+    hint: 'Times the player closed down an opponent on the ball (StatsBomb, 2017-18 to 2021-22)',
+    section: 'Pressing', kind: 'count', value: (p) => p.pressures ?? null,
+    digits: { p90: 1, total: 0 } },
+  { key: 'pressures_won', label: 'Successful pressures',
+    hint: 'Pressures where the team won the ball back within five seconds',
+    section: 'Pressing', kind: 'count', value: (p) => p.pressures_won ?? null,
+    digits: { p90: 1, total: 0 }, noSimilarity: true },
+  { key: 'press_pct', short: 'Press%', label: 'Pressure success %', section: 'Pressing',
+    kind: 'raw', value: (p) => pctOf(p.pressures_won, p.pressures),
+    digits: { p90: 1, total: 1 } },
+  { key: 'pressures_att3', short: 'Press A3', label: 'Final-third pressures',
+    hint: 'Pressures in the attacking third: the high press', section: 'Pressing',
+    kind: 'count', value: (p) => p.pressures_att3 ?? null, digits: { p90: 1, total: 0 } },
+
+  { key: 'saves', label: 'Saves', section: 'Goalkeeping', kind: 'count',
+    value: (p) => p.saves ?? null, digits: { p90: 2, total: 0 } },
+  { key: 'save_pct', short: 'Save%', label: 'Save %',
+    hint: 'Saves as a share of saves plus goals conceded', section: 'Goalkeeping',
+    kind: 'raw', value: (p) => pctOf(p.saves, sum(p.saves, p.ga)),
+    digits: { p90: 1, total: 1 } },
+  { key: 'ga', short: 'GA', label: 'Goals conceded', section: 'Goalkeeping', kind: 'count',
+    value: (p) => p.ga ?? null, digits: { p90: 2, total: 0 }, lowerBetter: true,
+    noSimilarity: true },
+  { key: 'goals_prevented', short: 'GPrev', label: 'Goals prevented',
+    hint: 'Expected goals from the shots on target faced, minus goals conceded',
+    section: 'Goalkeeping', kind: 'count', value: (p) => p.goals_prevented ?? null,
+    digits: { p90: 2, total: 1 } },
+
   { key: 'yellow', label: 'Yellow cards', section: 'Discipline', kind: 'count',
     value: (p) => p.yellow, digits: { p90: 2, total: 0 }, lowerBetter: true, noSimilarity: true },
   { key: 'red', label: 'Red cards', section: 'Discipline', kind: 'count',
@@ -199,7 +262,7 @@ export function fmtStat(stat: StatDef, value: number | null, mode: Mode): string
   const s = value.toFixed(digits);
   // "-0.00" is a zero; and a signed stat reads better with its plus.
   const clean = Number(s) === 0 ? (0).toFixed(digits) : s;
-  return stat.key === 'g_minus_xg' && Number(clean) > 0 ? `+${clean}` : clean;
+  return (stat.key === 'g_minus_xg' || stat.key === 'goals_prevented') && Number(clean) > 0 ? `+${clean}` : clean;
 }
 
 /* ------------------------------------------------------------------ */

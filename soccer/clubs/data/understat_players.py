@@ -58,6 +58,11 @@ COLUMNS = [
     "id", "name", "team", "league", "pos", "group",
     "games", "min", "goals", "assists", "shots", "key_passes",
     "xg", "xa", "npg", "npxg", "xgchain", "xgbuildup", "yellow", "red",
+    # Not from Understat (it has no defensive or keeper data): filled by
+    # players_from_mirrors.py and carried over by write_season below.
+    "tackles", "interceptions", "clearances", "blocks", "recoveries",
+    "pressures", "pressures_won", "pressures_att3",
+    "saves", "ga", "goals_prevented",
 ]
 
 # our column -> Understat field
@@ -140,6 +145,7 @@ def write_season(season: int, rows_by_league: dict[str, list[dict]],
     rather than vanishing from the page."""
     path = out_dir / season_file(season)
     kept: list[dict] = []
+    replaced: dict[tuple, dict] = {}
     if path.exists():
         old = json.loads(path.read_text(encoding="utf-8"))
         cols = old.get("columns", [])
@@ -147,7 +153,17 @@ def write_season(season: int, rows_by_league: dict[str, list[dict]],
             row = dict(zip(cols, values))
             if row.get("league") not in rows_by_league:
                 kept.append(row)
+            else:
+                replaced[(row.get("league"), row.get("id"))] = row
     rows = kept + [r for league_rows in rows_by_league.values() for r in league_rows]
+    # A fetcher that does not know a column (Understat has no tackles)
+    # must not blank what another source wrote for the same player.
+    for r in rows:
+        before = replaced.get((r.get("league"), r.get("id")))
+        if before:
+            for c in COLUMNS:
+                if c not in r:
+                    r[c] = before.get(c)
     rows.sort(key=lambda r: (-(r.get("min") or 0), r.get("name") or ""))
     out_dir.mkdir(parents=True, exist_ok=True)
     body = {

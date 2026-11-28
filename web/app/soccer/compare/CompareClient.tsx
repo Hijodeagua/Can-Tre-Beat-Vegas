@@ -369,6 +369,10 @@ export default function CompareClient() {
   const taken = new Set(keys);
   const leagueName = (k: string) => index.leagues[k] ?? k;
   const sections = Array.from(new Set(STATS.map((s) => s.section)));
+  // The similar-players table only shows the profile stats the subject has.
+  const profileCols = similar
+    ? PROFILE_STATS.map((_, i) => i).filter((i) => similar.subject[i] !== null)
+    : [];
   const cellBorder = { borderColor: 'var(--th-border)' };
 
   return (
@@ -516,9 +520,11 @@ export default function CompareClient() {
         <p className="mt-3 text-[12px] leading-normal" style={{ color: 'var(--th-muted)' }}>
           Each player is ranked inside their own season and position group, so a bar is a rank
           among peers, not a share of the leader’s number. The best raw figure in a row is bold.
-          Card percentiles are flipped: a long bar means fewer cards. There is no goalkeeping
-          or defensive-action data, so keepers and centre-backs are only described by what they do
-          on the ball. Position is the player’s most-used role for the season. MLS players are
+          Card percentiles are flipped: a long bar means fewer cards. Defending and goalkeeping
+          numbers come from FotMob for the top 5 leagues from 2016-17 and cover the players with
+          the most minutes; pressures are StatsBomb’s, for 2017-18 to 2021-22 only. MLS has
+          keeper numbers but no defending. Rows nobody on screen has a number for are hidden.
+          Position is the player’s most-used role for the season. MLS players are
           always ranked against MLS (regular season, primary assists only), and a “—” means the
           source does not publish that number. xG comes from a different model in each source,
           so compare it inside a league and season rather than across them.
@@ -545,7 +551,7 @@ export default function CompareClient() {
                 <tr style={{ background: 'var(--th-head-bg)', color: 'var(--th-head-ink)' }}>
                   <th scope="col" className="px-3 py-2 text-left text-[12px] font-medium">Player</th>
                   <th scope="col" className="px-2 py-2 text-right text-[12px] font-medium">Match</th>
-                  {PROFILE_STATS.map((stat) => (
+                  {profileCols.map((i) => PROFILE_STATS[i]).map((stat) => (
                     <th
                       key={stat.key}
                       scope="col"
@@ -562,7 +568,7 @@ export default function CompareClient() {
                 <ProfileRow
                   name={subject.player.name}
                   sub={`${subject.player.team} · ${leagueName(subject.player.league)}`}
-                  profile={similar.subject}
+                  profile={profileCols.map((i) => similar.subject[i])}
                   color={subject.color}
                   highlight
                 />
@@ -574,7 +580,7 @@ export default function CompareClient() {
                       key={player.key}
                       name={player.name}
                       sub={`${player.team} · ${leagueName(player.league)} · ${player.min.toLocaleString()}′`}
-                      profile={profile}
+                      profile={profileCols.map((i) => profile[i])}
                       score={score}
                       color={subject.color}
                       action={
@@ -619,8 +625,14 @@ interface Column {
 }
 
 function SectionRows({ section, columns, mode }: { section: string; columns: Column[]; mode: Mode }) {
-  const stats = STATS.filter((s) => s.section === section);
+  // A stat nobody on screen has a number for (keeper stats for outfield
+  // players, pressures outside 2017-22) is left out, and so is a section
+  // with nothing left in it.
+  const rows = STATS.filter((s) => s.section === section)
+    .map((stat) => ({ stat, values: columns.map((c) => statValue(stat, c.player, mode)) }))
+    .filter((r) => r.values.some((v) => v !== null));
   const cellBorder = { borderColor: 'var(--th-border)' };
+  if (rows.length === 0) return null;
   return (
     <>
       <tr style={{ background: 'var(--th-head-bg)' }}>
@@ -633,8 +645,7 @@ function SectionRows({ section, columns, mode }: { section: string; columns: Col
           {section.toUpperCase()}
         </th>
       </tr>
-      {stats.map((stat) => {
-        const values = columns.map((c) => statValue(stat, c.player, mode));
+      {rows.map(({ stat, values }) => {
         const known = values.filter((v): v is number => v !== null);
         const best = known.length > 1
           ? (stat.lowerBetter ? Math.min(...known) : Math.max(...known))

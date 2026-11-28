@@ -26,6 +26,26 @@ of three public repos instead, through the same `write_season` /
   no appearances, npxG, chains or cards. A traded player's clubs are
   listed most minutes first, not in date order.
 
+Defending, pressing and goalkeeping (Understat has none of it):
+
+* Top 5, 2016-17 .. 2025-26 - tackles, interceptions, clearances, blocks,
+  recoveries, saves, goals conceded and goals prevented from the same
+  footyseasons database (`fotmob_player_stats`, FotMob's Opta numbers).
+  It only carries the players that project matched to FotMob - roughly
+  the 300-350 with the most minutes per league - so squad players are
+  blank. Goals prevented starts in 2019-20.
+* Top 5, 2017-18 .. 2021-22 - pressures (all, successful, final third)
+  from `--worldfootballr` (JaseZiv/worldfootballR_data,
+  `data/fb_big5_advanced_statsbomb/big5_player_defense.rds`): FBref's
+  StatsBomb-era tables. Nobody has published player pressures since
+  FBref moved to Opta in October 2022. FBref has no Understat ids, so
+  players are matched by name inside the league-season (then by minutes
+  for the leftovers); the few that match nothing stay blank. Needs
+  `pip install pyreadr`.
+* Premier League, current season - the same Opta columns from pl-catalogue.
+* MLS - keepers only: saves, goals conceded, and goals prevented as ASA's
+  xG faced minus goals conceded.
+
 MLS runs on the calendar year. Year Y is stored in the file for season Y
 (next to the European Y-(Y+1) season) under league "mls"; the page keeps
 MLS out of the "top 5 leagues" pool and labels it by its year.
@@ -37,15 +57,18 @@ it in (same file, other leagues' rows kept) once Understat answers.
     python -m soccer.clubs.data.players_from_mirrors \\
         --footyseasons /path/footyseasons \\
         --pl-catalogue /path/pl-catalogue \\
-        --asa /path/Hughes-Soccer-Analytics-Engine
+        --asa /path/Hughes-Soccer-Analytics-Engine \\
+        --worldfootballr /path/worldfootballR_data
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sqlite3
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -53,7 +76,8 @@ from soccer.clubs.data import understat_players as up
 
 SOURCE = ("Understat via ade-olu/footyseasons (top 5 leagues to 2025-26), "
           "Opta via oladeeayo/pl-catalogue (Premier League 2026-27), "
-          "American Soccer Analysis (MLS)")
+          "American Soccer Analysis (MLS); defending and keeping from FotMob, "
+          "pressures from FBref/StatsBomb (2017-22)")
 
 # football-data.org competition code -> our league key
 _FD_LEAGUE = {"PL": "epl", "PD": "la_liga", "BL1": "bundesliga", "SA": "serie_a", "FL1": "ligue_1"}
@@ -99,6 +123,8 @@ def understat_seasons(root: Path) -> dict[int, dict[str, list[dict]]]:
             "       COALESCE(c.display_name, c.short_name, c.name) AS club "
             "FROM understat_player_clubs pc JOIN clubs c USING (club_id)"):
         clubs[r["sid"]].append((r["d"] or "", r["club"]))
+    fotmob = {(r["season_id"], r["understat_player_id"]): r
+              for r in db.execute("SELECT * FROM fotmob_player_stats")}
     out: dict[int, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for r in db.execute(
             "SELECT u.*, s.start_year, l.code FROM understat_player_stats u "
@@ -121,6 +147,17 @@ def understat_seasons(root: Path) -> dict[int, dict[str, list[dict]]]:
             "xgchain": _r3(r["xg_chain"]), "xgbuildup": _r3(r["xg_buildup"]),
             "yellow": _int(r["yellow_cards"]), "red": _int(r["red_cards"]),
         })
+        fm = fotmob.get((r["season_id"], r["understat_player_id"]))
+        if fm:
+            row = out[r["start_year"]][league][-1]
+            for ours, theirs in (("tackles", "tackles"), ("interceptions", "interceptions"),
+                                 ("clearances", "clearances"), ("blocks", "blocks"),
+                                 ("recoveries", "recoveries")):
+                row[ours] = _int(fm[theirs])
+            if fm["saves"] is not None:              # keepers only
+                row["saves"] = _int(fm["saves"])
+                row["ga"] = _int(fm["goals_conceded"])
+                row["goals_prevented"] = _r3(fm["goals_prevented"])
     db.close()
     return {y: {k: _sorted(v) for k, v in leagues.items()} for y, leagues in out.items()}
 
@@ -166,7 +203,18 @@ def pl_catalogue_seasons(root: Path, after: int) -> dict[int, list[dict]]:
                     "npg": _int(p.get("opta_np_goals")), "npxg": _r3(p.get("opta_np_xg")),
                     "xgchain": None, "xgbuildup": None,
                     "yellow": _int(p.get("opta_yellows")), "red": _int(p.get("opta_reds")),
+                    "tackles": _int(p.get("opta_tackles")),
+                    "interceptions": _int(p.get("opta_interceptions")),
+                    "clearances": _int(p.get("opta_clearances")),
+                    "blocks": _int(p.get("opta_blocks")),
+                    "recoveries": _int(p.get("opta_recoveries")),
                 })
+                if pos == "GK":
+                    rows[-1].update({
+                        "saves": _int(p.get("opta_saves_made")),
+                        "ga": _int(p.get("opta_goals_conceded")),
+                        "goals_prevented": _r3(p.get("opta_goals_prevented")),
+                    })
         if rows:
             out[season] = _sorted(rows)
     return out
@@ -185,6 +233,12 @@ def mls_seasons(root: Path) -> dict[int, list[dict]]:
     for path in sorted((root / "data").glob("player_xgoals_mls_[0-9][0-9][0-9][0-9]_regular.parquet")):
         year = int(path.stem.split("_")[3])
         df = pd.read_parquet(path)
+        keepers = {}
+        gk_path = path.with_name(path.name.replace("player_xgoals", "goalkeeper_xgoals"))
+        if gk_path.exists():
+            gk = pd.read_parquet(gk_path).groupby("player_id")[
+                ["saves", "goals_conceded", "goals_minus_xgoals_gk"]].sum()
+            keepers = gk.to_dict("index")
         rows = []
         for pid, g in df.groupby("player_id", sort=False):
             g = g.sort_values("minutes_played", ascending=False)
@@ -205,9 +259,87 @@ def mls_seasons(root: Path) -> dict[int, list[dict]]:
                 "npg": None, "npxg": None, "xgchain": None, "xgbuildup": None,
                 "yellow": None, "red": None,
             })
+            k = keepers.get(pid)
+            if k:
+                rows[-1].update({"saves": int(k["saves"]), "ga": int(k["goals_conceded"]),
+                                 "goals_prevented": round(-float(k["goals_minus_xgoals_gk"]), 3)})
         if rows:
             out[year] = _sorted(rows)
     return out
+
+
+# --------------------------------------------------------------------------
+# Pressures: FBref's StatsBomb-era tables (worldfootballR_data)
+# --------------------------------------------------------------------------
+
+_FBREF_COMP = {"Premier League": "epl", "La Liga": "la_liga", "Bundesliga": "bundesliga",
+               "Serie A": "serie_a", "Ligue 1": "ligue_1"}
+_FOLD_EXTRA = str.maketrans({"ø": "o", "đ": "d", "ł": "l", "ß": "ss", "æ": "ae", "ı": "i",
+                             "ð": "d", "þ": "th"})
+
+
+def _fold(name: str) -> str:
+    s = unicodedata.normalize("NFD", name.lower())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).translate(_FOLD_EXTRA)
+    return re.sub(r"[^a-z ]", "", s.replace("-", " ")).strip()
+
+
+def add_pressures(root: Path, by_season: dict[int, dict[str, list[dict]]]) -> dict[int, float]:
+    """Write pressures onto the Understat rows already in `by_season`.
+    Returns {season: share of FBref minutes that found a player}."""
+    import pyreadr
+
+    path = root / "data" / "fb_big5_advanced_statsbomb" / "big5_player_defense.rds"
+    df = pyreadr.read_r(str(path))[None]
+    # The StatsBomb snapshot ends in Aug 2022: 2022-23 is a few weeks only.
+    df = df[(df["Season_End_Year"] >= 2018) & (df["Season_End_Year"] <= 2022)]
+    df = df.groupby(["Season_End_Year", "Comp", "Player", "Born"], dropna=False).agg(
+        nineties=("Mins_Per_90", "sum"), press=("Press_Pressures", "sum"),
+        won=("Succ_Pressures", "sum"), att3=("Att 3rd_Pressures", "sum")).reset_index()
+    matched: dict[int, float] = {}
+    for (end_year, comp), g in df.groupby(["Season_End_Year", "Comp"]):
+        season, league = int(end_year) - 1, _FBREF_COMP.get(comp)
+        rows = by_season.get(season, {}).get(league)
+        if not rows:
+            continue
+        by_name: dict[str, list[dict]] = defaultdict(list)
+        for r in rows:
+            by_name[_fold(r["name"])].append(r)
+        taken: set[int] = set()
+        left = []
+
+        def give(row: dict, f) -> None:
+            row["pressures"], row["pressures_won"] = int(f.press), int(f.won)
+            row["pressures_att3"] = int(f.att3)
+            taken.add(id(row))
+
+        total = hit = 0.0
+        for f in g.itertuples():
+            minutes = f.nineties * 90
+            if minutes < 1:
+                continue
+            total += minutes
+            same = [r for r in by_name.get(_fold(f.Player), []) if id(r) not in taken]
+            if same:
+                give(min(same, key=lambda r: abs(r["min"] - minutes)), f)
+                hit += minutes
+            else:
+                left.append(f)
+        # Leftovers ("Jonny Castro" vs "Jonny"): the one unclaimed player in
+        # the league with near-identical minutes who shares a name word.
+        for f in left:
+            minutes = f.nineties * 90
+            words = set(_fold(f.Player).split())
+            near = [r for r in rows if id(r) not in taken
+                    and abs(r["min"] - minutes) <= max(15, 0.02 * minutes)
+                    and words & set(_fold(r["name"]).split())]
+            if len(near) == 1:
+                give(near[0], f)
+                hit += minutes
+        key = season
+        matched[key] = matched.get(key, 0.0) + hit
+        matched[-key - 1] = matched.get(-key - 1, 0.0) + total
+    return {s: matched[s] / matched[-s - 1] for s in matched if s >= 0}
 
 
 def main() -> int:
@@ -217,6 +349,8 @@ def main() -> int:
     ap.add_argument("--pl-catalogue", type=Path, help="checkout of oladeeayo/pl-catalogue")
     ap.add_argument("--asa", type=Path,
                     help="checkout of gavinhughes11/Hughes-Soccer-Analytics-Engine")
+    ap.add_argument("--worldfootballr", type=Path,
+                    help="checkout of JaseZiv/worldfootballR_data (pressures; needs --footyseasons)")
     ap.add_argument("--out-dir", type=Path, default=up.OUT_DIR)
     args = ap.parse_args()
     if not (args.footyseasons or args.pl_catalogue or args.asa):
@@ -228,6 +362,9 @@ def main() -> int:
         for season, leagues in understat_seasons(args.footyseasons).items():
             by_season[season].update(leagues)
         last_understat = max(by_season)
+    if args.worldfootballr and args.footyseasons:
+        for season, share in sorted(add_pressures(args.worldfootballr, by_season).items()):
+            print(f"  pressures {up.u.season_label(season)}: {share:.1%} of FBref minutes matched")
     if args.pl_catalogue:
         for season, rows in pl_catalogue_seasons(args.pl_catalogue, last_understat).items():
             by_season[season]["epl"] = rows
