@@ -372,14 +372,23 @@ export interface SimilarPlayer {
  * players who are 90th/85th/40th in the same places match, whatever their
  * raw numbers. Returns the subject's own profile alongside.
  */
+const GK_IGNORED_SECTIONS: ReadonlySet<string> = new Set(['Shooting', 'Creation', 'Pressing']);
+/** Share of the subject's profile stats a candidate must also have to be matched. */
+const MIN_PROFILE_OVERLAP = 0.75;
+
 export function similarPlayers(
   subject: PlayerSeason,
   pool: PlayerSeason[],
   count = 10,
 ): { subject: (number | null)[]; similar: SimilarPlayer[] } {
+  // A keeper's shooting and chance-creation percentiles are ranks among
+  // zeros; matching on them pairs keepers at random. Leave them out.
+  const skip = subject.group === 'GK' ? GK_IGNORED_SECTIONS : null;
   const profile = (p: PlayerSeason) =>
-    PROFILE_STATS.map((stat) => percentile(stat, p, pool, 'p90'));
+    PROFILE_STATS.map((stat) =>
+      skip?.has(stat.section) ? null : percentile(stat, p, pool, 'p90'));
   const me = profile(subject);
+  const mine = me.filter((x) => x !== null).length;
   const similar = pool
     .filter((p) => p.key !== subject.key && p.id !== subject.id)
     .map((player) => {
@@ -392,9 +401,13 @@ export function similarPlayers(
         total += (x - mine) ** 2;
         n += 1;
       });
-      const gap = n ? Math.sqrt(total / n) : 100;
-      return { player, profile: theirs, gap };
+      // A candidate missing most of what the subject is measured on (the
+      // defending and keeping feeds only cover regulars) is not comparable:
+      // matching on the few stats left would rank them above real matches.
+      const comparable = n > 0 && n >= Math.ceil(mine * MIN_PROFILE_OVERLAP);
+      return { player, profile: theirs, gap: comparable ? Math.sqrt(total / n) : null };
     })
+    .filter((c): c is typeof c & { gap: number } => c.gap !== null)
     .sort((a, b) => a.gap - b.gap)
     .slice(0, count)
     .map(({ player, profile: theirs, gap }) => ({

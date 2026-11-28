@@ -41,7 +41,7 @@ function writeKeys(keys: string[]) {
 
 /** "Goals" -> "goals" inside a sentence; "xG" and "npxG + xA" are left alone. */
 function plain(label: string): string {
-  return /^[A-Z][a-z -]+$/.test(label) ? label.toLowerCase() : label;
+  return /^[A-Z][a-z %+-]+$/.test(label) ? label.toLowerCase() : label;
 }
 
 function Notice({ children }: { children: React.ReactNode }) {
@@ -333,8 +333,13 @@ export default function CompareClient() {
   const subject = columns[0];
   const report = useMemo(() => {
     if (!subject || !subject.group || subject.pool.length < MIN_POOL) return null;
+    // Keepers are summed up by their keeping numbers (goals conceded
+    // included: its percentile is already flipped so high is good);
+    // everyone else by everything except minutes and cards.
+    const keeper = subject.group === 'GK';
     const ranked = STATS
-      .filter((s) => !s.noRank && !s.lowerBetter && s.key !== 'min')
+      .filter((s) => !s.noRank && s.key !== 'min' &&
+        (keeper ? s.section === 'Goalkeeping' : !s.lowerBetter && s.section !== 'Goalkeeping'))
       .map((stat) => ({ stat, pct: percentile(stat, subject.player, subject.pool, 'p90') }))
       .filter((r): r is { stat: (typeof STATS)[number]; pct: number } => r.pct !== null)
       .sort((a, b) => b.pct - a.pct);
