@@ -91,7 +91,7 @@ export default function SoccerPage() {
           Player comparison →
         </Link>{' '}
         <span style={{ color: 'var(--th-muted)' }}>
-          per-90 numbers and percentile ranks for any two to five players in the top 5 leagues.
+          per-90 numbers and percentile ranks for any two to five players in the top 5 leagues and MLS.
         </span>
       </p>
 

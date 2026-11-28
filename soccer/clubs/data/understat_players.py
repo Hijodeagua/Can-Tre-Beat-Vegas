@@ -47,6 +47,8 @@ LEAGUE_NAMES = {
     "bundesliga": "Bundesliga",
     "serie_a": "Serie A",
     "ligue_1": "Ligue 1",
+    # Not an Understat league: written by players_from_mirrors.py.
+    "mls": "MLS",
 }
 
 # Row layout of every season file. The page reads rows by these names

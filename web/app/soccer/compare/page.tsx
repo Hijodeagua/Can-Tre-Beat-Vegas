@@ -6,7 +6,7 @@ import CompareClient from './CompareClient';
 export const metadata: Metadata = {
   title: 'Player Comparison — Can Tre Beat Vegas',
   description:
-    'Side-by-side player comparison for Europe’s top 5 leagues: per-90 numbers with ' +
+    'Side-by-side player comparison for Europe’s top 5 leagues and MLS: per-90 numbers with ' +
     'percentile ranks against positional peers, and statistically similar players.',
 };
 

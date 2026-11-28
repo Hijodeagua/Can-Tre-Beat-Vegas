@@ -11,7 +11,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  fmtStat, fold, GROUP_LABEL, loadIndex, loadSeason, MIN_POOL, minutesFloor, peerPool,
+  effectiveScope, fmtStat, fold, GROUP_LABEL, loadIndex, loadSeason, MIN_POOL, minutesFloor, peerPool,
   ordinal, percentile, PROFILE_STATS, similarPlayers, STATS, statValue,
   type MinutesRule, type Mode, type PlayerIndex, type PlayerSeason, type PositionGroup,
   type Scope, type SeasonEntry,
@@ -433,7 +433,7 @@ export default function CompareClient() {
           <span className="text-[13px]" style={{ color: 'var(--th-muted)' }}>
             Per 90, against {subject.pool.length}{' '}
             {GROUP_LABEL[subject.group as PositionGroup].toLowerCase()} with {subject.floor}+ minutes
-            in {scope === 'top5' ? 'the top 5 leagues' : leagueName(subject.player.league)},{' '}
+            in {effectiveScope(subject.player, scope) === 'top5' ? 'the top 5 leagues' : leagueName(subject.player.league)},{' '}
             {subject.player.seasonLabel}.
           </span>
         </p>
@@ -516,9 +516,12 @@ export default function CompareClient() {
         <p className="mt-3 text-[12px] leading-normal" style={{ color: 'var(--th-muted)' }}>
           Each player is ranked inside their own season and position group, so a bar is a rank
           among peers, not a share of the leader’s number. The best raw figure in a row is bold.
-          Card percentiles are flipped: a long bar means fewer cards. Understat has no goalkeeping
+          Card percentiles are flipped: a long bar means fewer cards. There is no goalkeeping
           or defensive-action data, so keepers and centre-backs are only described by what they do
-          on the ball. Position comes from Understat’s most-used role for the season.
+          on the ball. Position is the player’s most-used role for the season. MLS players are
+          always ranked against MLS (regular season, primary assists only), and a “—” means the
+          source does not publish that number. xG comes from a different model in each source,
+          so compare it inside a league and season rather than across them.
         </p>
       )}
 

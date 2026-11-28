@@ -90,7 +90,8 @@ export function loadSeason(entry: SeasonEntry): Promise<PlayerSeason[]> {
             ...(row as unknown as PlayerSeason),
             key: `${entry.key}:${row.league}:${row.id}`,
             season: entry.key,
-            seasonLabel: entry.label,
+            // MLS plays a calendar year: its rows in the 2026-27 file are MLS 2026.
+            seasonLabel: row.league === 'mls' ? String(entry.key) : entry.label,
             min: Number(row.min) || 0,
           };
         }),
@@ -208,6 +209,18 @@ export function fmtStat(stat: StatDef, value: number | null, mode: Mode): string
 export type MinutesRule = 'auto' | number;
 export type Scope = 'top5' | 'league';
 
+/** The leagues the "Top 5 leagues" pool is made of. */
+const TOP5 = new Set(['epl', 'la_liga', 'bundesliga', 'serie_a', 'ligue_1']);
+
+/**
+ * The scope a player is actually ranked in. A player outside the five
+ * (MLS) is always ranked inside his own league: he is not a top-5 player,
+ * and his numbers come from a different provider's xG model.
+ */
+export function effectiveScope(subject: PlayerSeason, scope: Scope): Scope {
+  return TOP5.has(subject.league) ? scope : 'league';
+}
+
 /**
  * The minutes floor for a season's pool. `auto` is 900 for a finished
  * season and a third of the most-used player's minutes for one in
@@ -232,11 +245,12 @@ export function peerPool(
   season: PlayerSeason[],
   opts: { group: PositionGroup | null; floor: number; scope: Scope },
 ): PlayerSeason[] {
+  const scope = effectiveScope(subject, opts.scope);
   const pool = season.filter(
     (p) =>
       p.group === opts.group &&
       p.min >= opts.floor &&
-      (opts.scope === 'top5' || p.league === subject.league),
+      (scope === 'top5' ? TOP5.has(p.league) : p.league === subject.league),
   );
   if (!pool.some((p) => p.key === subject.key)) pool.push(subject);
   return pool;
