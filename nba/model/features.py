@@ -58,13 +58,14 @@ def schedule_features(spine: pd.DataFrame) -> pd.DataFrame:
     last: dict[tuple[int, str], dict] = {}
     rows = []
     for g in spine.itertuples(index=False):
-        here = data.venue({"neutral": g.neutral, "city": g.city, "home": g.home})
+        here = data.venue({"neutral": g.neutral, "city": g.city, "home": g.home,
+                           "season": g.season})
         row = {"game_id": g.game_id}
         for side, team in (("home", g.home), ("away", g.away)):
             st = last.get((g.season, team))
             if st is None:
                 # Season opener: rested, and travelling from home.
-                st = {"date": None, "loc": data.ARENAS[team], "legs": deque()}
+                st = {"date": None, "loc": data.arena(team, g.season), "legs": deque()}
                 last[(g.season, team)] = st
             days = REST_CAP if st["date"] is None else min(REST_CAP, (g.date - st["date"]).days)
             leg = data.miles(st["loc"], here)

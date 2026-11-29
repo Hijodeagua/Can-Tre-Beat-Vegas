@@ -129,11 +129,34 @@ def build_spine(schedule: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+# Where a franchise played before it moved, keyed by its CURRENT name:
+# (first season, last season, coordinates), seasons by end year. Only the
+# long-history build (nba.model.history) reaches these seasons.
+HISTORIC_ARENAS: dict[str, list[tuple[int, int, tuple[float, float]]]] = {
+    "Oklahoma City Thunder": [(1900, 2008, (47.622, -122.354))],        # Seattle SuperSonics
+    "Memphis Grizzlies": [(1900, 2001, (49.278, -123.109))],            # Vancouver
+    "Brooklyn Nets": [(1900, 2010, (40.812, -74.068)),                  # East Rutherford
+                      (2011, 2012, (40.734, -74.171))],                 # Newark
+    "New Orleans Pelicans": [(1900, 2002, (35.225, -80.839)),           # the first Charlotte Hornets
+                             (2006, 2007, (35.463, -97.515))],          # Oklahoma City after Katrina
+    "Washington Wizards": [(1900, 1997, (38.906, -76.847))],            # Landover
+}
+
+
+def arena(team: str, season: int | None = None) -> tuple[float, float]:
+    """A team's home floor in a given season (end year)."""
+    if season is not None:
+        for first, last, where in HISTORIC_ARENAS.get(team, ()):
+            if first <= season <= last:
+                return where
+    return ARENAS[team]
+
+
 def venue(row) -> tuple[float, float]:
     """Where a game was played: the home arena, or the neutral city."""
     if row["neutral"] and row["city"] in NEUTRAL_CITIES:
         return NEUTRAL_CITIES[row["city"]]
-    return ARENAS[row["home"]]
+    return arena(row["home"], row.get("season") if hasattr(row, "get") else None)
 
 
 # All-Star weekend teams that are not All-Stars (the Rising Stars winners
