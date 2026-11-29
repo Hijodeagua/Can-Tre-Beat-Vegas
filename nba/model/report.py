@@ -242,6 +242,28 @@ features; 0 is purely additive, 1 is pure interaction):
   so ratings run a few points below the official ones.
 - **Not compared with the betting market yet.**
 """)
+    fv = r.get("forest_v1")
+    if fv:
+        t, bm = fv["test"], fv["benchmark"]
+        w(f"""
+## Model v1: the all-in random forest
+
+A second pipeline, `python -m nba.model.forest`, fits one random forest
+regressor on the home margin with {fv['feature_counts']['all']} features (everything above in
+season-to-date and last-10 form, plus rim rates, shot quality, matchup
+products and player value), trains on 2022-23 to 2024-25, tests on the
+same {fv['games']['test']:,} games as the tables above, and trims the feature set by
+backward elimination. The full write-up is [FINDINGS.md](FINDINGS.md).
+
+| Model | Test log loss | Test accuracy |
+|---|---|---|
+| Forest, Elo only | {_f(t['elo_only_forest']['log_loss'])} | {_pct(t['elo_only_forest']['accuracy'])} |
+| Forest, all in ({fv['feature_counts']['all']} features) | {_f(t['all_in']['log_loss'])} | {_pct(t['all_in']['accuracy'])} |
+| Forest, trimmed ({len(fv['picked_features'])} features) | {_f(t['trimmed']['log_loss'])} | {_pct(t['trimmed']['accuracy'])} |
+
+On the {bm['games_with_closing_line']:,} test games that have a closing line:
+{'; '.join(f"{k} {_f(v['log_loss'])}" for k, v in bm['rows'].items())}.
+""")
     path.write_text("".join(L), encoding="utf-8")
 
 

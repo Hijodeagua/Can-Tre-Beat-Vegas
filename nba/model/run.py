@@ -254,6 +254,13 @@ def main() -> int:
     results["feature_counts"] = {label: len(cols) for label, cols, _ in MODELS}
 
     args.out.mkdir(parents=True, exist_ok=True)
+    # The forest model (forest.py) keeps its summary in this file too; a
+    # rerun of this pipeline must not drop it.
+    previous = args.out / "results.json"
+    if previous.exists():
+        kept = json.loads(previous.read_text()).get("forest_v1")
+        if kept is not None:
+            results["forest_v1"] = kept
     (args.out / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     keep = (["game_id", "season", "date", "home", "away", "home_score", "away_score", "home_win",
              "elo_prob"] + ALL_F)

@@ -145,9 +145,10 @@ def window_columns(tag: str) -> list[str]:
     return [f"{side}_{s}_{tag}" for side in ("home", "away") for s in STATS]
 
 
-def _rolled(tg: pd.DataFrame, kind: str, n: int | None) -> pd.DataFrame:
+def _rolled(tg: pd.DataFrame, kind: str, n: int | None, stats=None) -> pd.DataFrame:
     """Per team-game, the mean of each stat over the window ENDING at
     that game (inclusive); the caller shifts it to "before the next one"."""
+    STATS = list(stats) if stats is not None else globals()["STATS"]   # noqa: N806
     tg = tg.sort_values(["team", "tip", "game_id"])
     if kind == "games":
         # A short window may start once it is full; a long one once it has 5.
@@ -169,16 +170,18 @@ def _rolled(tg: pd.DataFrame, kind: str, n: int | None) -> pd.DataFrame:
     return out
 
 
-def window_features(tg: pd.DataFrame, spine: pd.DataFrame, tags=tuple(WINDOWS)) -> pd.DataFrame:
+def window_features(tg: pd.DataFrame, spine: pd.DataFrame, tags=tuple(WINDOWS),
+                    stats=None) -> pd.DataFrame:
     """home_/away_ pre-game means of every stat for every window in
     `tags`, one row per spine game. "Season to date" is blank for a team's
     first three games of a season; nothing from another season is used
     for it, where the game and day windows reach back across the summer."""
+    STATS = list(stats) if stats is not None else globals()["STATS"]   # noqa: N806
     tg = tg.merge(spine[["game_id", "season"]], on="game_id") if "season" not in tg else tg
     out = spine[["game_id"]].copy()
     for tag in tags:
         kind, n = WINDOWS[tag]
-        rolled = _rolled(tg, kind, n).sort_values("tip")
+        rolled = _rolled(tg, kind, n, STATS).sort_values("tip")
         for side in ("home", "away"):
             want = (spine[["game_id", "tip", "season", side]].rename(columns={side: "team"})
                     .sort_values("tip"))
