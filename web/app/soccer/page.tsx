@@ -87,7 +87,7 @@ export default function SoccerPage() {
       </p>
 
       <p className="mt-3 text-[14px]">
-        <Link href="/soccer/compare" className="font-semibold" style={{ color: 'var(--th-ink)' }}>
+        <Link href="/players/soccer" className="font-semibold" style={{ color: 'var(--th-ink)' }}>
           Player comparison →
         </Link>{' '}
         <span style={{ color: 'var(--th-muted)' }}>

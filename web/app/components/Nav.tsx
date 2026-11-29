@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { PLAYERS_HREF, PLAYERS_INDEX, PLAYERS_LABEL } from '@/app/lib/playerPages';
 import { NAV_COLLAPSE_AT, NAV_SPORTS } from '@/app/lib/sports';
 
 /**
@@ -20,6 +21,7 @@ interface NavLink {
 const HOME: NavLink = { href: '/', label: 'Home' };
 const SOURCES: NavLink = { href: '/methodology', label: 'Data sources' };
 const EMAILS: NavLink = { href: '/emails', label: 'Emails' };
+const PLAYERS: NavLink = { href: PLAYERS_HREF, label: PLAYERS_LABEL };
 const MODELS: NavLink = { href: '/models', label: 'How it works' };
 
 const pillBase = 'rounded-full px-3 py-1 text-[14px] no-underline transition-none';
@@ -82,6 +84,7 @@ export default function Nav() {
         ))
       )}
 
+      <Pill link={PLAYERS} active={isActive(PLAYERS_INDEX)} />
       <Pill link={MODELS} active={isActive(MODELS.href)} />
       <Pill link={EMAILS} active={isActive(EMAILS.href)} />
       <Pill link={SOURCES} active={isActive(SOURCES.href)} />

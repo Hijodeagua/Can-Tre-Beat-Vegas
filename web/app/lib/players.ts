@@ -434,3 +434,139 @@ export const GROUP_LABEL: Record<PositionGroup, string> = {
   MF: 'Midfielders',
   FW: 'Forwards',
 };
+
+/* ------------------------------------------------------------------ */
+/* profile page: bios, fixed pools, section order, colour scale        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Who a player is, from `bio.json` (soccer/clubs/data/player_bio.py).
+ * Every field is optional: what no source publishes is simply absent and
+ * the page prints a dash for it.
+ */
+export interface PlayerBio {
+  dob?: string | null;
+  height_cm?: number | null;
+  weight_kg?: number | null;
+  foot?: string | null;
+  nation?: string | null;
+  /** Detailed position: CF, CB, DM… (Transfermarkt) or ASA's ST, W, FB… */
+  position?: string | null;
+  /** FotMob player id; the headshot URL is built from it at render time. */
+  fotmob_id?: number | null;
+  /** Shirt number by season key. */
+  shirts?: Record<string, number> | null;
+}
+
+export interface BioFile {
+  bios: Record<string, PlayerBio>;
+  /** Player id -> the `<season key>:<league>` rows he has, oldest first. */
+  careers: Record<string, { season: number; league: string }[]>;
+}
+
+let bioCache: Promise<BioFile> | null = null;
+
+/** Never rejects: a missing or broken bio.json is an empty one, and the
+ * page still shows every stat. */
+export function loadBios(): Promise<BioFile> {
+  if (!bioCache) {
+    bioCache = fetch(`${DIR}/bio.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: {
+        columns: string[];
+        players: Record<string, unknown[]>;
+        career_leagues?: string[];
+        careers?: Record<string, number[]>;
+      } | null) => {
+        const out: BioFile = { bios: {}, careers: {} };
+        if (!body) return out;
+        for (const [id, values] of Object.entries(body.players ?? {})) {
+          const bio: Record<string, unknown> = {};
+          body.columns.forEach((c, i) => {
+            if (values[i] !== null && values[i] !== undefined) bio[c] = values[i];
+          });
+          out.bios[id] = bio as PlayerBio;
+        }
+        const leagues = body.career_leagues ?? [];
+        for (const [id, codes] of Object.entries(body.careers ?? {})) {
+          out.careers[id] = codes.map((code) => ({
+            season: Math.floor(code / 10),
+            league: leagues[code % 10],
+          }));
+        }
+        return out;
+      })
+      .catch(() => ({ bios: {}, careers: {} }));
+  }
+  return bioCache;
+}
+
+export function headshotUrl(bio: PlayerBio | undefined): string | null {
+  return bio?.fotmob_id
+    ? `https://images.fotmob.com/image_resources/playerimages/${bio.fotmob_id}.png`
+    : null;
+}
+
+/** Whole years between an ISO date of birth and `on`; null for a bad date. */
+export function ageOn(dob: string | null | undefined, on: Date): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob ?? '');
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  let age = on.getUTCFullYear() - y;
+  if (on.getUTCMonth() + 1 < mo || (on.getUTCMonth() + 1 === mo && on.getUTCDate() < d)) age -= 1;
+  return age >= 0 && age < 100 ? age : null;
+}
+
+/**
+ * The date a player's age is quoted for. The current season is "today";
+ * a past one is its midpoint - 1 January for a European season, 1 July
+ * for an MLS calendar year - so a 2017-18 page shows how old he was then.
+ */
+export function ageDate(player: PlayerSeason, isCurrent: boolean, today: Date): Date {
+  if (isCurrent) return today;
+  return player.league === 'mls'
+    ? new Date(Date.UTC(player.season, 6, 1))
+    : new Date(Date.UTC(player.season + 1, 0, 1));
+}
+
+export function isTop5(league: string): boolean {
+  return TOP5.has(league);
+}
+
+/**
+ * Section order for one player's table. Keepers lead with goalkeeping
+ * and drop the sections that are ranks among zeros for them.
+ */
+export function sectionsFor(group: PositionGroup | null): StatDef['section'][] {
+  const all = Array.from(new Set(STATS.map((s) => s.section)));
+  if (group !== 'GK') return all;
+  const skip = new Set<string>(['Shooting', 'Creation', 'Pressing', 'Goalkeeping']);
+  return ['Goalkeeping', ...all.filter((s) => !skip.has(s))];
+}
+
+/**
+ * Percentile -> colour: red at 0, yellow at 50, green at 100, blended
+ * smoothly in between. The three anchors are light enough that the dark
+ * ink below clears 4.5:1 on every step, and the chip carries its own
+ * background, so it reads the same on the light and the dark theme.
+ */
+const SCALE: [number, number, number][] = [[229, 96, 79], [242, 210, 75], [76, 184, 114]];
+export const PCT_INK = '#0f172a';
+
+export function pctColor(pct: number): string {
+  const t = Math.min(100, Math.max(0, pct)) / 50;
+  const [a, b] = t <= 1 ? [SCALE[0], SCALE[1]] : [SCALE[1], SCALE[2]];
+  const f = t <= 1 ? t : t - 1;
+  const mix = a.map((x, i) => Math.round(x + (b[i] - x) * f));
+  return `rgb(${mix[0]}, ${mix[1]}, ${mix[2]})`;
+}
+
+/** Badge colours per league: a fixed identity, not a theme colour. */
+export const LEAGUE_BADGE: Record<string, { bg: string; ink: string }> = {
+  epl: { bg: '#3d195b', ink: '#ffffff' },
+  la_liga: { bg: '#b3261e', ink: '#ffffff' },
+  bundesliga: { bg: '#1f2937', ink: '#ffffff' },
+  serie_a: { bg: '#0b5ea8', ink: '#ffffff' },
+  ligue_1: { bg: '#0d6b4f', ink: '#ffffff' },
+  mls: { bg: '#8a5a00', ink: '#ffffff' },
+};

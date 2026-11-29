@@ -128,6 +128,35 @@ jobs:
           [ "${{ github.event.inputs.understat_all }}" = "true" ] && ARGS+=(--all)
           python -m soccer.clubs.data.understat_players "${ARGS[@]}"
 
+      # Player bios for /players/soccer (date of birth, height, foot,
+      # nationality, shirt numbers, headshot ids), rebuilt from the public
+      # sources named in soccer/clubs/data/player_bio.py. Each source is
+      # optional: one that fails to download is skipped and the bios it
+      # supplied are carried over from the committed bio.json. Never fatal.
+      - name: Export player bios
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          SRC="$RUNNER_TEMP/player-bio"
+          mkdir -p "$SRC"
+          ARGS=()
+          git clone -q --depth 1 https://github.com/ade-olu/footyseasons "$SRC/footyseasons" \
+            && ARGS+=(--footyseasons "$SRC/footyseasons")
+          git clone -q --depth 1 https://github.com/oladeeayo/pl-catalogue "$SRC/pl-catalogue" \
+            && ARGS+=(--pl-catalogue "$SRC/pl-catalogue")
+          curl -fsSL --retry 2 -o "$SRC/players.csv.gz" \
+            https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz \
+            && ARGS+=(--tm-players "$SRC/players.csv.gz")
+          curl -fsSL --retry 2 -o "$SRC/asa_players.json" \
+            https://app.americansocceranalysis.com/api/v1/mls/players \
+            && ARGS+=(--asa-players "$SRC/asa_players.json")
+          if [ "${#ARGS[@]}" -eq 0 ]; then
+            echo "::warning::No bio source reachable; bio.json left as committed."
+            exit 0
+          fi
+          python -m soccer.clubs.data.player_bio "${ARGS[@]}"
+
       - name: Commit and push outputs
         shell: bash
         run: |

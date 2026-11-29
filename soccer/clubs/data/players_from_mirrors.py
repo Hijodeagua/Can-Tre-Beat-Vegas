@@ -1,5 +1,5 @@
 """
-Player seasons for /soccer/compare from public GitHub mirrors, for when
+Player seasons for /players/soccer from public GitHub mirrors, for when
 Understat's own endpoint is unreachable.
 
 Since ~1 Nov 2026 `understat.com/getLeagueData` answers non-browser
