@@ -713,7 +713,7 @@ The best model (by CV) at each family count, 100 trees.
 ![Best by size](artifacts/tournament_best_by_size.png)
 
 {MODEL_HEAD}""")
-    w.extend(_model_row(r, f"{r['n_families']}: ") for r in s["best_by_size"])
+    w.extend(_model_row(r, f"{int(r['n_families'])}: ") for r in s["best_by_size"])
     a(f"""
 ### Pair effects
 
@@ -725,10 +725,14 @@ separate gains, averaged over every combination of the other eight.
 """)
     pairs = sorted(((s["pairs"]["cv"][x][y], x, y) for x, y in combinations(T.FAMILY_ORDER, 2)))
     a("| Pair | CV interaction | Test interaction | Reading |\n|---|---|---|---|\n")
-    for v, x, y in pairs[:5]:
-        a(f"| {L[x]} × {L[y]} | {_s(v)} | {_s(s['pairs']['test'][x][y])} | better together |\n")
-    for v, x, y in pairs[-5:][::-1]:
-        a(f"| {L[x]} × {L[y]} | {_s(v)} | {_s(s['pairs']['test'][x][y])} | overlap (redundant) |\n")
+    def reading(v):
+        return "roughly additive" if abs(v) < 0.0005 else ("better together" if v < 0 else "overlap (redundant)")
+    for v, x, y in pairs[:5] + pairs[-8:][::-1]:
+        a(f"| {L[x]} × {L[y]} | {_s(v)} | {_s(s['pairs']['test'][x][y])} | {reading(v)} |\n")
+    neg = sum(1 for v, _, _ in pairs if v < -0.0005)
+    pos = sum(1 for v, _, _ in pairs if v > 0.0005)
+    a(f"\nOf the {len(pairs)} pairs, {pos} overlap, {neg} are better together and {len(pairs) - pos - neg} are roughly "
+      "additive (within 0.0005). The table shows the five most negative and the eight most positive.\n")
     a(f"""
 ### Cross-validation against test
 
