@@ -98,7 +98,8 @@ Lower log loss is better; 0.693 is a coin flip.
     w(_row("Forest, Elo only (2 features)", t["elo_only_forest"]))
     w(_row(f"Forest, all in ({fc['all']} features)", t["all_in"]))
     w(_row(f"Forest, trimmed ({el['picked_n']} features)", t["trimmed"]))
-    w(_row(f"Forest, at the floor ({len(el['floor_features'])} features)", t["floor"]))
+    if el["picked_n"] != len(el["floor_features"]):
+        w(_row(f"Forest, at the floor ({len(el['floor_features'])} features)", t["floor"]))
     w(f"""
 ### Against the closing line
 
@@ -145,6 +146,12 @@ taken as twice that, {_f(el['noise'])}. The smallest set inside that band has
 **{el['picked_n']} features** (CV log loss {_f(el['picked_cv']['log_loss'])}), and that is the trimmed model,
 scored once on the test games above.
 
+**How much to read into it.** The whole curve runs from {_f(min(c['log_loss'] for c in el['curve']))} to
+{_f(max(c['log_loss'] for c in el['curve']))}, a spread of {_f(max(c['log_loss'] for c in el['curve']) - min(c['log_loss'] for c in el['curve']))} against a noise band of {_f(el['noise'])}, on two
+folds. Cross-validation says trimming does not hurt; it does not clearly
+say it helps. On the test games the trimmed forest scores {_f(t['trimmed']['log_loss'])}
+and the all-in forest {_f(t['all_in']['log_loss'])}, so all-in was the better model out of sample.{" The best score sits at the floor, so the curve had not turned up yet when the search stopped." if el['best_n'] == len(el['floor_features']) else ""}
+
 ### The surviving features
 
 By family: {', '.join(f'{k} {v}' for k, v in _families(el['picked_features']).items())}.
@@ -152,8 +159,7 @@ By family: {', '.join(f'{k} {v}' for k, v in _families(el['picked_features']).it
 """)
     for c in el["picked_features"]:
         w(f"- `{c}`\n")
-    w(f"""
-The {len(el['floor_features'])} left at the floor: {', '.join(f'`{c}`' for c in el['floor_features'])}.
+    w(f"""{"" if el["picked_n"] == len(el["floor_features"]) else chr(10) + "The " + str(len(el["floor_features"])) + " left at the floor: " + ", ".join("`" + c + "`" for c in el["floor_features"]) + "."}
 
 ## Player-value stack-up
 

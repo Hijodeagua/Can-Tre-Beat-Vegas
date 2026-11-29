@@ -1851,5 +1851,107 @@
   "Boosted trees, without advanced stats": 21,
   "Boosted trees, all features": 55,
   "Boosted trees, every form window": 259
+ },
+ "forest_v1": {
+  "generated_at": "2026-11-29T14:19:39Z",
+  "games": {
+   "train": 3690,
+   "test": 1511,
+   "test_by_season": {
+    "2026": 1230,
+    "2027": 281
+   }
+  },
+  "test": {
+   "all_in": {
+    "log_loss": 0.5893629667002985,
+    "accuracy": 0.6975512905360688,
+    "n": 1511,
+    "margin_mae": 11.223877628548053
+   },
+   "elo_only_forest": {
+    "log_loss": 0.6096405388059836,
+    "accuracy": 0.6664460622104567,
+    "n": 1511,
+    "margin_mae": 11.472856517709467
+   },
+   "trimmed": {
+    "log_loss": 0.5942513477092514,
+    "accuracy": 0.6763732627399074,
+    "n": 1511,
+    "margin_mae": 11.331616584954347
+   },
+   "floor": {
+    "log_loss": 0.5942513477092514,
+    "accuracy": 0.6763732627399074,
+    "n": 1511,
+    "margin_mae": 11.331616584954345
+   }
+  },
+  "cv": {
+   "all_in": {
+    "log_loss": 0.6093887095031072,
+    "accuracy": 0.6654471544715447,
+    "n": 2460,
+    "margin_mae": 11.081767511633934
+   },
+   "elo_only": {
+    "log_loss": 0.6293451563958035,
+    "accuracy": 0.6443089430894309,
+    "n": 2460,
+    "margin_mae": 11.335532086264955
+   }
+  },
+  "benchmark": {
+   "games_with_closing_line": 1214,
+   "test_games": 1511,
+   "median_hours_before_tip": 2.63,
+   "rows": {
+    "Closing line (no vig)": {
+     "log_loss": 0.5571110844562508,
+     "accuracy": 0.7059308072487644,
+     "n": 1214
+    },
+    "Elo engine's own probability": {
+     "log_loss": 0.5870330570798191,
+     "accuracy": 0.6968698517298187,
+     "n": 1214
+    },
+    "Forest, Elo only": {
+     "log_loss": 0.5972151906548557,
+     "accuracy": 0.6779242174629324,
+     "n": 1214
+    },
+    "Forest, all in": {
+     "log_loss": 0.5741953767627186,
+     "accuracy": 0.7108731466227347,
+     "n": 1214
+    },
+    "Forest, trimmed": {
+     "log_loss": 0.5797542191336593,
+     "accuracy": 0.6902800658978583,
+     "n": 1214
+    }
+   }
+  },
+  "feature_counts": {
+   "existing": 21,
+   "team_stats": 108,
+   "matchups": 16,
+   "player_value": 12,
+   "all": 157
+  },
+  "picked_features": [
+   "away_elo",
+   "home_avail",
+   "away_avail",
+   "home_def_rtg_season",
+   "home_opp_rim_pct_season",
+   "home_efg_g10",
+   "home_def_rtg_g10",
+   "home_opp_xefg_g10",
+   "m_rtg_home_season",
+   "home_bpm_total"
+  ]
  }
 }

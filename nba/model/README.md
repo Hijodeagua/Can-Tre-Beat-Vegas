@@ -269,3 +269,21 @@ Home win rate by `home_fg3_rate` (rows) and `away_opp_fg3_rate` (columns), games
 - **Possessions are a box-score estimate** (FGA - OREB + TOV + 0.44 FTA),
   so ratings run a few points below the official ones.
 - **Not compared with the betting market yet.**
+
+## Model v1: the all-in random forest
+
+A second pipeline, `python -m nba.model.forest`, fits one random forest
+regressor on the home margin with 157 features (everything above in
+season-to-date and last-10 form, plus rim rates, shot quality, matchup
+products and player value), trains on 2022-23 to 2024-25, tests on the
+same 1,511 games as the tables above, and trims the feature set by
+backward elimination. The full write-up is [FINDINGS.md](FINDINGS.md).
+
+| Model | Test log loss | Test accuracy |
+|---|---|---|
+| Forest, Elo only | 0.6096 | 66.6% |
+| Forest, all in (157 features) | 0.5894 | 69.8% |
+| Forest, trimmed (10 features) | 0.5943 | 67.6% |
+
+On the 1,214 test games that have a closing line:
+Closing line (no vig) 0.5571; Elo engine's own probability 0.5870; Forest, Elo only 0.5972; Forest, all in 0.5742; Forest, trimmed 0.5798.
