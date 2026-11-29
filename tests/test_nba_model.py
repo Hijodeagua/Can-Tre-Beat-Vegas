@@ -190,3 +190,87 @@ class TestRosterAndAvailability:
              "current_status": "Available", "report_datetime": pd.Timestamp("2025-11-01 18:30")},
         ])
         assert F.last_reports(reports, s, {(2026, 5): 50}) == {(1, BOS): {50: "Out"}}
+
+
+# --------------------------------------------------------------------------
+# advanced team stats and form windows
+# --------------------------------------------------------------------------
+from nba.model import advanced as A  # noqa: E402
+
+
+def _box(gid, team, tid, pts, fga, fgm, fg3a, fg3m, fta, oreb, dreb, tov):
+    return {"game_id": gid, "team_display_name": team, "team_id": tid, "team_score": pts,
+            "field_goals_attempted": fga, "field_goals_made": fgm,
+            "three_point_field_goals_attempted": fg3a, "three_point_field_goals_made": fg3m,
+            "free_throws_attempted": fta, "offensive_rebounds": oreb, "defensive_rebounds": dreb,
+            "total_turnovers": tov, "turnovers": tov}
+
+
+class TestAdvanced:
+    def one_game(self):
+        s = spine(game(1, "2025-11-01", BOS, NYK, 110, 100))
+        box = pd.DataFrame([_box(1, BOS, 2, 110, 90, 40, 40, 15, 20, 10, 35, 12),
+                            _box(1, NYK, 18, 100, 85, 38, 30, 10, 25, 8, 30, 14)])
+        shots = pd.DataFrame(
+            [{"game_id": 1, "team_id": 2, "type_text": "Driving Layup Shot", "scoring_play": True}] * 6
+            + [{"game_id": 1, "team_id": 2, "type_text": "Layup Shot", "scoring_play": False}] * 4
+            + [{"game_id": 1, "team_id": 2, "type_text": "Cutting Dunk Shot", "scoring_play": True}] * 5
+            + [{"game_id": 1, "team_id": 2, "type_text": "Jump Shot", "scoring_play": True}] * 9
+            + [{"game_id": 1, "team_id": 2, "type_text": "Tip Shot", "scoring_play": True}] * 2
+            + [{"game_id": 1, "team_id": 18, "type_text": "Driving Finger Roll Layup", "scoring_play": True}] * 3)
+        return A.team_games(box, shots, s).set_index("team")
+
+    def test_per_100_possessions_share_one_possession_count(self):
+        t = self.one_game()
+        poss = ((90 - 10 + 12 + 0.44 * 20) + (85 - 8 + 14 + 0.44 * 25)) / 2
+        assert t.loc[BOS, "pace"] == pytest.approx(poss) == t.loc[NYK, "pace"]
+        assert t.loc[BOS, "off_rtg"] == pytest.approx(100 * 110 / poss)
+        assert t.loc[BOS, "def_rtg"] == pytest.approx(t.loc[NYK, "off_rtg"])
+
+    def test_shot_mix_and_rebounding(self):
+        t = self.one_game()
+        poss = t.loc[BOS, "pace"]
+        assert t.loc[BOS, "fg3_rate"] == pytest.approx(40 / 90)
+        assert t.loc[BOS, "opp_fg3_rate"] == pytest.approx(30 / 85)
+        assert t.loc[BOS, "oreb_pct"] == pytest.approx(10 / (10 + 30))
+        assert t.loc[BOS, "opp_oreb_pct"] == pytest.approx(8 / (8 + 35))
+        assert t.loc[BOS, "layups"] == pytest.approx(100 * 10 / poss)      # tip-ins are not layups
+        assert t.loc[BOS, "layup_pct"] == pytest.approx(0.6)
+        assert t.loc[BOS, "dunks"] == pytest.approx(100 * 5 / poss)
+        assert t.loc[BOS, "opp_layups"] == pytest.approx(100 * 3 / poss)
+        assert t.loc[BOS, "efg"] == pytest.approx((40 + 7.5) / 90)
+
+    def series(self, n=8):
+        games = [game(i, pd.Timestamp("2025-11-01") + pd.Timedelta(days=2 * i), BOS, NYK, 100, 90)
+                 for i in range(1, n + 1)]
+        s = spine(*games, game(99, "2025-12-15", BOS, NYK))
+        tg = pd.DataFrame([{"game_id": i, "team": team, "tip": s.loc[i - 1, "tip"], "season": 2026,
+                            **{st: float(i if team == BOS else 100 + i) for st in A.STATS}}
+                           for i in range(1, n + 1) for team in (BOS, NYK)])
+        return s, tg
+
+    def test_a_game_never_sees_its_own_numbers(self):
+        s, tg = self.series()
+        w = A.window_features(tg, s, tags=("g3", "g5")).set_index("game_id")
+        # Going into game 4, the last three games were 1, 2, 3.
+        assert w.loc[4, "home_off_rtg_g3"] == pytest.approx(2.0)
+        assert w.loc[4, "away_off_rtg_g3"] == pytest.approx(102.0)
+        assert np.isnan(w.loc[3, "home_off_rtg_g3"])          # only two games before it
+        assert np.isnan(w.loc[5, "home_off_rtg_g5"])          # four games before it
+        assert w.loc[6, "home_off_rtg_g5"] == pytest.approx(3.0)
+        # The unplayed game gets the latest window.
+        assert w.loc[99, "home_off_rtg_g3"] == pytest.approx(7.0)
+
+    def test_season_to_date_does_not_cross_seasons(self):
+        s, tg = self.series()
+        nxt = spine(game(200, "2026-10-25", BOS, NYK, season=2027))
+        both = pd.concat([s, nxt], ignore_index=True)
+        w = A.window_features(tg, both, tags=("season", "d365", "g10")).set_index("game_id")
+        assert w.loc[99, "home_off_rtg_season"] == pytest.approx(4.5)     # mean of 1..8
+        assert np.isnan(w.loc[200, "home_off_rtg_season"])                # new season, no games yet
+        assert w.loc[200, "home_off_rtg_d365"] == pytest.approx(4.5)      # the calendar window carries over
+        assert w.loc[200, "home_off_rtg_g10"] == pytest.approx(4.5)
+
+    def test_window_columns(self):
+        assert len(A.window_columns("g5")) == 2 * len(A.STATS)
+        assert A.window_columns("g5")[0] == f"home_{A.STATS[0]}_g5"
