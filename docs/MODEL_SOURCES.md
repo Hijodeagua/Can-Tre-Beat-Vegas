@@ -136,9 +136,13 @@ aren't in the ablation at all, because the replay doesn't apply them.
 
 ---
 
-## NBA — nothing exists yet
+## NBA — a backtested model, not yet on the board
 
-There is no NBA model. What's in the repo today:
+`nba/model/` holds an Elo-based game model with schedule, travel, roster
+and player-availability features, scored on 2025-26 and 2026-27
+(`nba/model/README.md`). It has no daily pipeline, picks or grades yet;
+the steps below are what is still needed for that. What else is in the
+repo today:
 
 | Asset | Local file | Upstream | Fetcher |
 |---|---|---|---|

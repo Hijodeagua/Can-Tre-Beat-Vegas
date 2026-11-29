@@ -1,0 +1,218 @@
+"""
+Build the NBA model's dataset and score it.
+
+    python -m nba.model.run            # downloads what it needs, writes artifacts/
+
+What it does, in order:
+
+1. Builds the regular-season spine for 2014-15 to now and tunes the Elo
+   (K, home advantage, carry-over) by log loss on 2015-16 to 2024-25. The
+   two evaluation seasons are never seen by the tuner.
+2. Builds schedule/travel, roster and availability features. The
+   play-probability model is fitted on 2023-24 and 2024-25 only.
+3. Scores a logistic model on last season plus this season (2025-26 and
+   2026-27, regular season), for four nested feature sets, three ways:
+   a shuffled 60/20/20 train/validation/test split of the two seasons
+   mixed together, a repeated 5-fold cross-validation of the same pool,
+   and a forward test (train on last season, test on this one).
+
+Every game-model feature is a pre-game value. The two Elo ratings go in
+raw, as two columns.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import RepeatedStratifiedKFold, train_test_split
+
+from common.evaluate import make_logistic, score_binary
+from nba.model import data, elo, features as F
+
+ELO_FIRST = 2015                 # first season in the spine (burn-in)
+ELO_TUNE = list(range(2016, 2026))
+PLAY_TRAIN = [2024, 2025]        # seasons the play-probability model learns from
+EVAL = [2026, 2027]              # "last year and this year"
+SEED = 2026
+C_GRID = [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]
+
+SIDES = ("home", "away")
+ELO_F = ["home_elo", "away_elo"]
+SCHED_F = ([f"{s}_{k}" for s in SIDES for k in ("rest", "b2b", "games_6d", "miles", "miles_7d")]
+           + ["away_b2b_road"])
+ROSTER_F = [f"{s}_{k}" for s in SIDES for k in ("veterans", "all_stars")]
+AVAIL_F = [f"{s}_{k}" for s in SIDES for k in ("all_stars_exp", "avail")]
+FEATURE_SETS = {
+    "Elo only (home Elo, away Elo)": ELO_F,
+    "+ schedule and travel": ELO_F + SCHED_F,
+    "+ veterans and All-Stars": ELO_F + SCHED_F + ROSTER_F,
+    "+ likelihood of playing": ELO_F + SCHED_F + ROSTER_F + AVAIL_F,
+}
+
+
+def build(cache: Path, last_season: int) -> dict:
+    """Everything up to the modelling frame."""
+    seasons = range(ELO_FIRST, last_season + 1)
+    schedule = data.schedules(seasons, cache)
+    spine = data.build_spine(schedule)
+    params, table = elo.tune(spine, ELO_TUNE)
+    ratings = elo.run(spine, params)
+    sched = F.schedule_features(spine)
+
+    feat_seasons = list(range(min(PLAY_TRAIN) - 1, last_season + 1))
+    box = data.player_boxes(feat_seasons, cache)
+    stars = data.all_stars(box, schedule)
+    sub = spine[spine["season"].isin(feat_seasons)].reset_index(drop=True)
+    rosters = {y: data.fetch("espn_nba_rosters", f"rosters_{y}.parquet", cache) for y in feat_seasons}
+    cross = {y: data.fetch("nba_crosswalk", f"nba_player_crosswalk_{y}.parquet", cache)
+             for y in feat_seasons}
+    reports = [r for y in feat_seasons
+               if (r := data.fetch("nba_stats_injury_report", f"injury_report_{y}.parquet", cache))
+               is not None]
+    listed = F.last_reports(pd.concat(reports, ignore_index=True), sub, F.id_map(cross))
+    cand = F.candidates(sub, F.player_games(box, sub), listed, F.experience(rosters), stars, sched)
+
+    play = F.PlayModel.fit(cand[cand["season"].isin(PLAY_TRAIN)])
+    team = F.team_features(cand, play.predict(cand))
+    frame = (spine.merge(ratings, on="game_id").merge(sched, on="game_id")
+             .merge(team, on="game_id", how="left"))
+    return {"frame": frame, "spine": spine, "elo": params, "elo_table": table,
+            "play": play, "cand": cand, "stars": stars, "listed": listed}
+
+
+def fit_score(train, test, cols, C):
+    model = make_logistic(C).fit(train[cols], train["home_win"].astype(int))
+    return score_binary(test["home_win"].to_numpy(), model.predict_proba(test[cols])[:, 1]), model
+
+
+def evaluate(frame: pd.DataFrame) -> dict:
+    pool = frame[frame["season"].isin(EVAL) & frame["played"]].reset_index(drop=True)
+    y = pool["home_win"].to_numpy()
+    out: dict = {"games": {str(s): int((pool["season"] == s).sum()) for s in EVAL},
+                 "home_win_rate": round(float(y.mean()), 4)}
+
+    # ---- 1. shuffled 60/20/20, both seasons mixed -------------------------
+    train, rest = train_test_split(pool, test_size=0.4, random_state=SEED, stratify=pool["season"])
+    val, test = train_test_split(rest, test_size=0.5, random_state=SEED, stratify=rest["season"])
+    split = {"n": {"train": len(train), "validation": len(val), "test": len(test)}, "rows": []}
+    base = float(train["home_win"].mean())
+    for name, part in (("validation", val), ("test", test)):
+        yy = part["home_win"].to_numpy()
+        split.setdefault("baselines", {})[name] = {
+            "always_home": score_binary(yy, np.full(len(yy), base)).row("home-court rate only"),
+            "elo_engine": score_binary(yy, part["elo_prob"].to_numpy()).row("Elo engine's own probability"),
+        }
+    chosen = {}
+    for label, cols in FEATURE_SETS.items():
+        best = min(C_GRID, key=lambda C: fit_score(train, val, cols, C)[0].log_loss)
+        chosen[label] = best
+        tr = fit_score(train, train, cols, best)[0]
+        va = fit_score(train, val, cols, best)[0]
+        te, model = fit_score(train, test, cols, best)
+        split["rows"].append({"model": label, "C": best, "features": len(cols),
+                              "train": tr.row(label), "validation": va.row(label), "test": te.row(label)})
+        if cols is FEATURE_SETS["+ likelihood of playing"]:
+            coef = model.named_steps["clf"].coef_[0]
+            out["coefficients"] = sorted(
+                ({"feature": c, "std_coef": round(float(w), 3)} for c, w in zip(cols, coef)),
+                key=lambda r: -abs(r["std_coef"]))
+    out["mixed_split"] = split
+
+    # ---- 2. repeated 5-fold CV on the same pool ---------------------------
+    rkf = RepeatedStratifiedKFold(n_splits=5, n_repeats=20, random_state=SEED)
+    strat = pool["season"].astype(str) + "_" + pool["home_win"].astype(int).astype(str)
+    per_repeat: dict[str, list] = {k: [] for k in FEATURE_SETS}
+    acc: dict[str, list] = {k: [] for k in FEATURE_SETS}
+    folds = list(rkf.split(pool, strat))
+    for rep in range(20):
+        loss = {k: np.zeros(len(pool)) for k in FEATURE_SETS}
+        hit = {k: np.zeros(len(pool)) for k in FEATURE_SETS}
+        for tr_idx, te_idx in folds[rep * 5:(rep + 1) * 5]:
+            tr, te = pool.iloc[tr_idx], pool.iloc[te_idx]
+            for label, cols in FEATURE_SETS.items():
+                s, m = fit_score(tr, te, cols, chosen[label])
+                loss[label][te_idx] = s.per_row_loss
+                hit[label][te_idx] = (m.predict_proba(te[cols])[:, 1] >= 0.5) == (te["home_win"] > 0.5)
+        for label in FEATURE_SETS:
+            per_repeat[label].append(loss[label].mean())
+            acc[label].append(hit[label].mean())
+    ref = np.array(per_repeat["Elo only (home Elo, away Elo)"])
+    out["cross_validation"] = {
+        "scheme": "5-fold, 20 repeats, stratified by season and result",
+        "rows": [{"model": k,
+                  "log_loss": round(float(np.mean(v)), 5), "log_loss_sd": round(float(np.std(v)), 5),
+                  "accuracy": round(float(np.mean(acc[k])), 4),
+                  "vs_elo_only": round(float(np.mean(np.array(v) - ref)), 5),
+                  "better_in_repeats": int(np.sum(np.array(v) < ref))}
+                 for k, v in per_repeat.items()],
+        "elo_engine": score_binary(y, pool["elo_prob"].to_numpy()).row("Elo engine's own probability"),
+        "always_home": score_binary(y, np.full(len(y), y.mean())).row("home-court rate only"),
+    }
+
+    # ---- 3. forward: last season -> this season ---------------------------
+    a, b = pool[pool["season"] == EVAL[0]], pool[pool["season"] == EVAL[1]]
+    fwd = {"n": {"train": len(a), "test": len(b)}, "rows": []}
+    if len(b):
+        yb = b["home_win"].to_numpy()
+        fwd["rows"].append(score_binary(yb, np.full(len(yb), a["home_win"].mean())).row("home-court rate only"))
+        fwd["rows"].append(score_binary(yb, b["elo_prob"].to_numpy()).row("Elo engine's own probability"))
+        for label, cols in FEATURE_SETS.items():
+            fwd["rows"].append(fit_score(a, b, cols, chosen[label])[0].row(label))
+    out["forward"] = fwd
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, default=data.CACHE)
+    parser.add_argument("--out", type=Path, default=data.ARTIFACTS)
+    parser.add_argument("--last-season", type=int, default=max(EVAL))
+    args = parser.parse_args()
+
+    built = build(args.cache, args.last_season)
+    frame, play, cand = built["frame"], built["play"], built["cand"]
+    results = evaluate(frame)
+    results["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    results["elo"] = {"params": built["elo"].to_dict(), "tuned_on": f"{ELO_TUNE[0] - 1}-{str(ELO_TUNE[0])[-2:]} to {ELO_TUNE[-1] - 1}-{str(ELO_TUNE[-1])[-2:]}",
+                      "top_of_grid": built["elo_table"][:5]}
+    ev = cand[cand["season"].isin(EVAL) & cand["played"].notna()]
+    p = play.predict(ev)
+    results["play_model"] = {
+        "trained_on": PLAY_TRAIN, "rows_trained": int(cand["season"].isin(PLAY_TRAIN).sum()),
+        "coefficients": play.coefficients(),
+        "holdout": score_binary(ev["played"].to_numpy(), p).row("P(play), evaluation seasons"),
+        "played_share_by_status": {
+            s: {"played_share": round(float(r["played_share"]), 3), "n": int(r["n"])}
+            for s, r in F.status_table(ev).iterrows()},
+        "b2b_all_stars": {
+            "second_night_played": round(float(ev[(ev.all_star == 1) & (ev.b2b == 1)]["played"].mean()), 3),
+            "other_nights_played": round(float(ev[(ev.all_star == 1) & (ev.b2b == 0)]["played"].mean()), 3),
+            "n_second_night": int(((ev.all_star == 1) & (ev.b2b == 1)).sum())},
+    }
+    pool = frame[frame["season"].isin(EVAL) & frame["played"]]
+    results["coverage"] = {
+        "all_stars_by_season": {str(k): len(v) for k, v in built["stars"].items()},
+        "games_with_injury_report": round(float(np.mean(
+            [(g, h) in built["listed"] or (g, a) in built["listed"]
+             for g, h, a in zip(pool["game_id"], pool["home"], pool["away"])])), 4),
+        "feature_non_null": {c: round(float(pool[c].notna().mean()), 4)
+                             for c in FEATURE_SETS["+ likelihood of playing"]},
+    }
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    keep = (["game_id", "season", "date", "home", "away", "home_score", "away_score", "home_win",
+             "elo_prob"] + FEATURE_SETS["+ likelihood of playing"])
+    frame[frame["season"].isin(EVAL)][keep].round(4).to_csv(args.out / "games_features.csv", index=False)
+    print(json.dumps({k: results[k] for k in ("games", "elo", "mixed_split", "cross_validation",
+                                               "forward", "play_model", "coverage")}, indent=1)[:9000])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
