@@ -99,7 +99,9 @@ def explain(name: str, label: str, cols: list[str], train, test, out: Path, jobs
     res["shap_feature"] = dict(zip(cols, map(float, mean_abs)))
     res["shap_family"] = {f: float(np.abs(values[:, [cols.index(c) for c in g]].sum(axis=1)).mean())
                           for f, g in groups.items()}
-    beeswarm(x, values, f"{label}: SHAP on {len(x)} test games", out / f"shap_{name}.png")
+    short = "All-in model" if name == "all_in" else f"Grid model #{name[3:]}"
+    beeswarm(x, values, f"{short}, {len(cols)} features: SHAP on {len(x)} test games",
+             out / f"shap_{name}.png")
     return res
 
 

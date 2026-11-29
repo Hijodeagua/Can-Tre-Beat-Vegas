@@ -40,6 +40,10 @@ def _pct(x):
     return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x * 100:.1f}%"
 
 
+def FAMILY_NAME(f: str) -> str:
+    return L.get(f, {"all in": "All in (157)", "all but Elo": "All but Elo (155)"}.get(f, f))
+
+
 def _names(families: str) -> str:
     return " + ".join(L[f] for f in families.split("+")) if families else "No features (base rate)"
 
@@ -439,7 +443,7 @@ def chart_elo_error(s, out):
     plt = _plt()
     fig, ax = plt.subplots(figsize=(9.5, 5.5))
     rows = [r for r in s["elo_error"] if r["variant"] == "full"]
-    _hbar(ax, [L.get(r["family"], r["family"].capitalize()) for r in rows], [r["cv_r2"] * 100 for r in rows])
+    _hbar(ax, [FAMILY_NAME(r["family"]) for r in rows], [r["cv_r2"] * 100 for r in rows])
     ax.set_xlabel("share of Elo's squared margin error explained, cross-validated (%)")
     ax.set_title("What Elo gets wrong: which families predict Elo's miss", loc="left", fontsize=12)
     fig.tight_layout(); _save(fig, out / "tournament_elo_error.png")
@@ -587,7 +591,12 @@ def section(s: dict) -> str:
     w = []
     a = w.append
     b = s["baseline"]
+    imp_rows = max((m["shap_rows"] for m in s.get("importance", {}).get("models", [])), default=0)
     gc, cvt = s["grid_check"], s["cv_vs_test"]
+    best, noelo, ea0 = s["top10_full"][0], s["no_elo_full"][0], s["elo_added"]
+    boot = {r["comparison"]: r for r in s["bootstrap"]}
+    tv = {r["family"]: r["mean"] for r in s["family_value"]["test"]}
+    top_fams = sorted(T.FAMILY_ORDER, key=lambda f: tv[f])
     a(f"""
 ---
 
@@ -614,6 +623,26 @@ round, and every one is a row in `artifacts/tournament_results.csv`
 loss {_f(b['p0/all_in']['test_log_loss'])}. Elo-only forest: {_f(b['p0/elo_only']['test_log_loss'])}. Both match round 1. The
 grid uses a lighter forest (100 trees); at that size all-in scores
 {_f(b['p0/all_in_light']['test_log_loss'])} and Elo only {_f(b['p0/elo_only_light']['test_log_loss'])}.
+
+## What round 2 says
+
+- **A {best['n_features']}-feature model matches all-in.** The best combination by CV is
+  {_names(best['families'])}: test log loss {_f(best['test_log_loss'])} against {_f(b['p0/all_in']['test_log_loss'])} for all 157
+  features. The gap is {_s(boot['Best grid model vs all-in (157)']['diff'])} with a standard error of {_f(boot['Best grid model vs all-in (157)']['se'])}.
+- **Elo can be replaced.** The best model with no Elo ({_names(noelo['families'])})
+  scores {_f(noelo['test_log_loss'])} on test, {_s(boot['Best grid model vs best model without Elo']['diff'])} from the best overall (standard error {_f(boot['Best grid model vs best model without Elo']['se'])}),
+  and beats the Elo-only forest by {_f(-boot['Best model without Elo vs Elo-only forest']['diff'])} (standard error {_f(boot['Best model without Elo vs Elo-only forest']['se'])}).
+- **Elo still helps on average.** Adding it changes log loss by {_s(ea0['cv_mean'])} in CV and
+  {_s(ea0['test_mean'])} on test across the 512 pairs, but its value shrinks sharply when
+  efficiency or matchup products are already in: those three overlap more than any other families.
+- **Five families carry the model:** {', '.join(L[f] for f in top_fams[:5])}. The other five
+  ({', '.join(L[f] for f in top_fams[5:])}) each move test log loss by {_f(max(abs(tv[f]) for f in top_fams[5:]))} or less on average.
+- **Cross-validation sorts good from bad, not best from good.** Its rank correlation with test
+  is {_f(cvt['spearman'], 2)} over the whole grid and {_f(cvt['top50_spearman'], 2)} inside the top 50; the model CV ranks
+  first is {cvt['cv_best_test_rank']} of {gc['rows']:,} on test.
+- **The closing line is still ahead**, by {_f(boot['Best grid model vs closing line (games with a line)']['diff'])} log loss (standard error {_f(boot['Best grid model vs closing line (games with a line)']['se'])}) on the
+  games that have one.
+- **Most Phase 1 champions are toss-ups.** {sum(1 for f in s['families'] if f['toss_up'])} of {len(s['families'])} families had a runner-up within noise.
 
 ## Phase 0: the families
 
@@ -771,7 +800,7 @@ error it explains; 0 means nothing, negative means worse than nothing.
 |---|---|---|---|---|---|---|
 """)
         for r in s["elo_error"]:
-            a(f"| {L.get(r['family'], r['family'].capitalize())} | {r['variant']} | {r['n_features']} | {_pct(r['cv_r2'])} | {_pct(r['test_r2'])} | "
+            a(f"| {FAMILY_NAME(r['family'])} | {r['variant']} | {r['n_features']} | {_pct(r['cv_r2'])} | {_pct(r['test_r2'])} | "
               f"{_f(r['cv_resid_mae'], 2)} ({_f(r['cv_resid_mae_elo'], 2)}) | {_f(r['test_resid_mae'], 2)} ({_f(r['test_resid_mae_elo'], 2)}) |\n")
     if "importance" in s and "noise_floor" in s["importance"]:
         nf = s["importance"]["noise_floor"]
@@ -877,6 +906,60 @@ points, on test games with no blank inputs.
 """)
         for m in s["importance"]["models"]:
             a(f"**{m['label']}** ({m['n_features']} features, {m['shap_rows']} games)\n\n![SHAP {m['name']}](artifacts/shap_{m['name']}.png)\n\n")
+    a(f"""
+## Round 2: choices, changes and gaps
+
+**Choices I made**
+
+- **Ten families**, as listed in Phase 0. Pace and the shooting and turnover
+  factors sit in efficiency; layups, dunks, rim accuracy and three-point
+  rate sit in shot profile.
+- **Champion rule:** lowest CV log loss averaged over the contexts a variant
+  was scored in. Where it is a toss-up the rule still picks the lowest.
+- **The Elo champion adds one derived column**, the rating difference
+  (`elo_diff`), next to the two raw ratings. It is built from the two
+  existing Elo features and is not one of the 157.
+- **Light forest for the big sweeps** (100 trees: playoff, grid, lottery,
+  stability). The top {T.TOP_REFIT} of the grid, the five best without Elo, the
+  baselines, the Elo-error round, the noise models and the seed check use
+  500 trees.
+- **The empty combination** is scored as the training base rate, so every
+  with-Elo model has a without-Elo partner, Elo only included.
+- **Elo's forecast margin** in the Elo-error round is a straight line on the
+  rating difference, fitted on the training games of each fold.
+- **Noise floor** importance is measured on 2024-25 with a model fitted on
+  the two earlier seasons, so the test games play no part in it.
+- **Stability** is scored on the test games, because with one training
+  season removed there is no clean forward fold left to cross-validate on.
+- **SHAP** uses up to {imp_rows} test games with no blank inputs per model, so
+  the explainer and the forest route every row the same way.
+- **Lottery subsets** include each feature with a probability drawn between
+  5% and 50% per model.
+
+**Assumptions changed from the brief**
+
+- "About 2,000" lottery models is exactly {s['rows'].get('3 lottery', 0):,}.
+- The top 20 refit also includes the five best no-Elo models ({s['rows'].get('2 refit', 0)} models).
+- All ten champions together are {s['all_champions']['n_features']} features, not 157, so the
+  10-family row of the grid is not the round 1 all-in model. All-in is
+  reported beside it throughout.
+
+**Not run**
+
+- **DARKO in the player-value playoff.** No DARKO files are in the repo;
+  player value is still the box plus-minus stand-in.
+
+**What I would test next**
+
+- **More training seasons** (back to 2014-15 for everything except the
+  injury-based features). Two CV folds cannot separate the top 50 models.
+- **Real DARKO** in the player-value family.
+- **The ratings-based core alone** (Elo, efficiency ratings, matchup rating
+  products, availability, player value) with tuned forest settings, now
+  that the families that do nothing are known.
+- **Where the best model and the closing line disagree**, and whether
+  those games are profitable.
+""")
     return "".join(w)
 
 

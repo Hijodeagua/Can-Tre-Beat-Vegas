@@ -18,6 +18,7 @@ columns marked REPORT ONLY were never used to choose anything.
 | `n_features` | Number of input columns. |
 | `trees` | Trees in the forest (100 = light, 500 = full size). |
 | `seed` | Forest seed when it is not the default. |
+| `drop_season` | Stability round: the training season left out (end year). |
 | `train_seasons` | Seasons the scored model was fitted on (end years). |
 | `target` | margin (the usual model) or elo_error (actual margin minus Elo's forecast). |
 | `cv_log_loss` | SELECTION. Cross-validated log loss inside the training seasons (forward-chained folds). The only number used to choose champions and rank models. |

@@ -272,7 +272,7 @@ with Elo and once without. The bonus rounds follow.
 **How to read the numbers.** Cross-validated (CV) log loss, measured inside
 the training seasons, is the only number that chose anything: champions,
 rankings, which models were refitted. Every test number is reported and
-none was used to choose. 1,570 models were fitted in this
+none was used to choose. 6,706 models were fitted in this
 round, and every one is a row in `artifacts/tournament_results.csv`
 (columns explained in `artifacts/tournament_columns.md`).
 
@@ -280,6 +280,26 @@ round, and every one is a row in `artifacts/tournament_results.csv`
 loss 0.5894. Elo-only forest: 0.6096. Both match round 1. The
 grid uses a lighter forest (100 trees); at that size all-in scores
 0.5902 and Elo only 0.6100.
+
+## What round 2 says
+
+- **A 43-feature model matches all-in.** The best combination by CV is
+  Elo + Efficiency + Availability + Player value + Matchup products: test log loss 0.5899 against 0.5894 for all 157
+  features. The gap is +0.0005 with a standard error of 0.0021.
+- **Elo can be replaced.** The best model with no Elo (Efficiency + Schedule and travel + Roster + Availability + Player value + Matchup products)
+  scores 0.5898 on test, +0.0002 from the best overall (standard error 0.0027),
+  and beats the Elo-only forest by 0.0199 (standard error 0.0065).
+- **Elo still helps on average.** Adding it changes log loss by -0.0078 in CV and
+  -0.0082 on test across the 512 pairs, but its value shrinks sharply when
+  efficiency or matchup products are already in: those three overlap more than any other families.
+- **Five families carry the model:** Matchup products, Efficiency, Elo, Availability, Player value. The other five
+  (Shot profile, Roster, Schedule and travel, Rebounding, Shot quality) each move test log loss by 0.0016 or less on average.
+- **Cross-validation sorts good from bad, not best from good.** Its rank correlation with test
+  is 0.78 over the whole grid and 0.08 inside the top 50; the model CV ranks
+  first is 122 of 1,024 on test.
+- **The closing line is still ahead**, by 0.0170 log loss (standard error 0.0055) on the
+  games that have one.
+- **Most Phase 1 champions are toss-ups.** 9 of 10 families had a runner-up within noise.
 
 ## Phase 0: the families
 
@@ -505,17 +525,17 @@ The best model (by CV) at each family count, 100 trees.
 
 | Families | Features | CV log loss (chooses) | Test log loss | Brier | Margin MAE | Acc 2025-26 | Acc 2026-27 | Log loss on games with a line | Closing line |
 |---|---|---|---|---|---|---|---|---|---|
-| 0.0: No features (base rate) | 0 | 0.6911 | 0.6890 | 0.2479 | 13.04 | 55.4% | 51.2% | 0.6891 | 0.5571 |
-| 1.0: Matchup products | 16 | 0.6235 | 0.6047 | 0.2079 | 11.46 | 68.2% | 64.1% | 0.5932 | 0.5571 |
-| 2.0: Availability + Matchup products | 20 | 0.6087 | 0.5906 | 0.2022 | 11.22 | 68.9% | 66.2% | 0.5769 | 0.5571 |
-| 3.0: Availability + Player value + Matchup products | 28 | 0.6068 | 0.5928 | 0.2033 | 11.20 | 69.5% | 65.8% | 0.5791 | 0.5571 |
-| 4.0: Efficiency + Availability + Player value + Matchup products | 40 | 0.6051 | 0.5915 | 0.2028 | 11.23 | 69.5% | 66.5% | 0.5766 | 0.5571 |
-| 5.0: Elo + Shot quality + Schedule and travel + Availability + Matchup products | 42 | 0.6036 | 0.5935 | 0.2036 | 11.22 | 69.0% | 68.7% | 0.5785 | 0.5571 |
-| 6.0: Elo + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 36 | 0.6018 | 0.5930 | 0.2033 | 11.24 | 69.0% | 68.0% | 0.5781 | 0.5571 |
-| 7.0: Elo + Efficiency + Schedule and travel + Roster + Availability + Player value + Matchup products | 48 | 0.6006 | 0.5923 | 0.2035 | 11.25 | 69.4% | 68.7% | 0.5751 | 0.5571 |
-| 8.0: Elo + Shot profile + Shot quality + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 78 | 0.6034 | 0.5958 | 0.2045 | 11.29 | 68.9% | 66.9% | 0.5824 | 0.5571 |
-| 9.0: Elo + Efficiency + Shot quality + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 66 | 0.6035 | 0.5915 | 0.2028 | 11.21 | 69.3% | 67.3% | 0.5764 | 0.5571 |
-| 10.0: Elo + Efficiency + Shot profile + Shot quality + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 92 | 0.6075 | 0.5945 | 0.2040 | 11.30 | 69.3% | 66.2% | 0.5791 | 0.5571 |
+| 0: No features (base rate) | 0 | 0.6911 | 0.6890 | 0.2479 | 13.04 | 55.4% | 51.2% | 0.6891 | 0.5571 |
+| 1: Matchup products | 16 | 0.6235 | 0.6047 | 0.2079 | 11.46 | 68.2% | 64.1% | 0.5932 | 0.5571 |
+| 2: Availability + Matchup products | 20 | 0.6087 | 0.5906 | 0.2022 | 11.22 | 68.9% | 66.2% | 0.5769 | 0.5571 |
+| 3: Availability + Player value + Matchup products | 28 | 0.6068 | 0.5928 | 0.2033 | 11.20 | 69.5% | 65.8% | 0.5791 | 0.5571 |
+| 4: Efficiency + Availability + Player value + Matchup products | 40 | 0.6051 | 0.5915 | 0.2028 | 11.23 | 69.5% | 66.5% | 0.5766 | 0.5571 |
+| 5: Elo + Shot quality + Schedule and travel + Availability + Matchup products | 42 | 0.6036 | 0.5935 | 0.2036 | 11.22 | 69.0% | 68.7% | 0.5785 | 0.5571 |
+| 6: Elo + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 36 | 0.6018 | 0.5930 | 0.2033 | 11.24 | 69.0% | 68.0% | 0.5781 | 0.5571 |
+| 7: Elo + Efficiency + Schedule and travel + Roster + Availability + Player value + Matchup products | 48 | 0.6006 | 0.5923 | 0.2035 | 11.25 | 69.4% | 68.7% | 0.5751 | 0.5571 |
+| 8: Elo + Shot profile + Shot quality + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 78 | 0.6034 | 0.5958 | 0.2045 | 11.29 | 68.9% | 66.9% | 0.5824 | 0.5571 |
+| 9: Elo + Efficiency + Shot quality + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 66 | 0.6035 | 0.5915 | 0.2028 | 11.21 | 69.3% | 67.3% | 0.5764 | 0.5571 |
+| 10: Elo + Efficiency + Shot profile + Shot quality + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 92 | 0.6075 | 0.5945 | 0.2040 | 11.30 | 69.3% | 66.2% | 0.5791 | 0.5571 |
 
 ### Pair effects
 
@@ -527,15 +547,20 @@ separate gains, averaged over every combination of the other eight.
 | Pair | CV interaction | Test interaction | Reading |
 |---|---|---|---|
 | Shot profile × Player value | -0.0015 | +0.0025 | better together |
-| Elo × Schedule and travel | -0.0002 | -0.0001 | better together |
-| Elo × Rebounding | -0.0001 | -0.0000 | better together |
-| Rebounding × Roster | -0.0000 | -0.0002 | better together |
-| Rebounding × Schedule and travel | +0.0000 | +0.0000 | better together |
+| Elo × Schedule and travel | -0.0002 | -0.0001 | roughly additive |
+| Elo × Rebounding | -0.0001 | -0.0000 | roughly additive |
+| Rebounding × Roster | -0.0000 | -0.0002 | roughly additive |
+| Rebounding × Schedule and travel | +0.0000 | +0.0000 | roughly additive |
 | Efficiency × Matchup products | +0.0094 | +0.0151 | overlap (redundant) |
 | Elo × Matchup products | +0.0092 | +0.0141 | overlap (redundant) |
 | Elo × Efficiency | +0.0083 | +0.0117 | overlap (redundant) |
 | Availability × Player value | +0.0074 | +0.0068 | overlap (redundant) |
 | Elo × Player value | +0.0060 | +0.0068 | overlap (redundant) |
+| Player value × Matchup products | +0.0043 | +0.0057 | overlap (redundant) |
+| Efficiency × Player value | +0.0038 | +0.0054 | overlap (redundant) |
+| Shot quality × Matchup products | +0.0032 | +0.0032 | overlap (redundant) |
+
+Of the 45 pairs, 24 overlap, 1 are better together and 20 are roughly additive (within 0.0005). The table shows the five most negative and the eight most positive.
 
 ### Cross-validation against test
 
@@ -566,3 +591,239 @@ first is better.
 | Best model without Elo vs closing line (games with a line) | +0.0176 | 0.0056 | +0.0065 to +0.0289 | 1,214 |
 
 ## Phase 3: bonus rounds
+
+### What Elo gets wrong
+
+The target is Elo's miss: the actual margin minus a straight-line
+forecast from the Elo difference (fitted on the training games). Each
+family alone tries to predict that miss. R² is the share of Elo's squared
+error it explains; 0 means nothing, negative means worse than nothing.
+
+![Elo error](artifacts/tournament_elo_error.png)
+
+| Features | Variant | Columns | CV R² | Test R² | CV error left (Elo's own) | Test error left (Elo's own) |
+|---|---|---|---|---|---|---|
+| Availability | full | 4 | 2.4% | 1.5% | 10.94 (11.07) | 11.24 (11.34) |
+| All but Elo (155) | full | 155 | 1.6% | 2.6% | 10.97 (11.07) | 11.15 (11.34) |
+| All in (157) | full | 157 | 1.5% | 2.3% | 10.97 (11.07) | 11.18 (11.34) |
+| Schedule and travel | back-to-back flags only | 3 | 1.0% | 0.1% | 10.99 (11.07) | 11.35 (11.34) |
+| Schedule and travel | full | 11 | 0.3% | -1.0% | 11.06 (11.07) | 11.46 (11.34) |
+| Player value | all four, no gaps | 8 | 0.2% | -0.7% | 11.09 (11.07) | 11.34 (11.34) |
+| Player value | full | 12 | 0.2% | -0.8% | 11.08 (11.07) | 11.36 (11.34) |
+| Shot profile | full | 52 | -0.2% | 0.3% | 11.06 (11.07) | 11.29 (11.34) |
+| Roster | All-Stars only | 2 | -0.2% | -0.2% | 11.07 (11.07) | 11.33 (11.34) |
+| Shot profile | last 10 / both sides / offence and defence | 26 | -0.3% | 0.2% | 11.10 (11.07) | 11.32 (11.34) |
+| Matchup products | full | 16 | -0.6% | 0.9% | 11.08 (11.07) | 11.29 (11.34) |
+| Shot quality | full | 16 | -0.6% | -1.3% | 11.13 (11.07) | 11.45 (11.34) |
+| Roster | full | 4 | -0.9% | -1.8% | 11.12 (11.07) | 11.45 (11.34) |
+| Rebounding | full | 8 | -1.1% | 0.3% | 11.13 (11.07) | 11.32 (11.34) |
+| Rebounding | last 10 / both sides / defence | 2 | -1.2% | -3.4% | 11.14 (11.07) | 11.57 (11.34) |
+| Efficiency | full | 32 | -1.9% | -0.7% | 11.19 (11.07) | 11.39 (11.34) |
+| Efficiency | ratings and pace | 12 | -2.0% | -0.5% | 11.18 (11.07) | 11.39 (11.34) |
+| Elo | separate and difference | 3 | -3.4% | -2.9% | 11.27 (11.07) | 11.52 (11.34) |
+| Elo | full | 2 | -3.5% | -2.3% | 11.28 (11.07) | 11.47 (11.34) |
+
+### Noise floor
+
+Five columns of random numbers are added to the all-in model, 5 times
+with fresh noise. The model is fitted on the first two training seasons
+and each column is shuffled on the third. A real feature "beats the
+noise" in a draw when shuffling it hurts more than shuffling the best of
+the five noise columns.
+
+![Noise floor](artifacts/tournament_noise_floor.png)
+
+16 of 157 features beat the best noise column in all 5 draws,
+and 32 in at least three. The ones that cleared it every time:
+`home_elo`, `away_bpm_total`, `away_elo`, `m_rtg_away_season`, `m_rtg_home_season`, `away_bpm_top5`, `away_avail`, `home_bpm_total`, `home_avail`, `away_opp_dunk_rate_season`, `away_def_rtg_season`, `home_opp_xefg_g10`, `m_rtg_home_g10`, `m_rim_home_season`, `away_opp_dunks_season`, `home_off_rtg_season`.
+
+| Family | Shuffled together: rise in log loss | Draws beating the five noise columns together | Features beating noise in 3+ draws |
+|---|---|---|---|
+| Player value | +0.0358 | 5 of 5 | 6 |
+| Elo | +0.0138 | 5 of 5 | 2 |
+| Matchup products | +0.0103 | 5 of 5 | 7 |
+| Shot profile | +0.0033 | 5 of 5 | 3 |
+| Availability | +0.0030 | 5 of 5 | 3 |
+| Efficiency | +0.0022 | 5 of 5 | 7 |
+| Rebounding | +0.0008 | 5 of 5 | 2 |
+| Schedule and travel | +0.0000 | 3 of 5 | 0 |
+| Roster | -0.0005 | 0 of 5 | 0 |
+| Shot quality | -0.0012 | 0 of 5 | 2 |
+
+The five all-in-plus-noise models themselves score 0.5888 to 0.5916 on test, against 0.5894 without the noise.
+
+### Feature lottery
+
+2,000 forests, each on a random subset of the 157 individual features
+(3 to 92 features, 43 on average). Each model's log loss is then
+regressed on which features it held, which gives every feature an
+average contribution across many different contexts. Negative helps.
+
+![Lottery](artifacts/tournament_lottery.png)
+
+31 features clearly help (more than two standard errors below zero)
+and 2 clearly hurt. The CV and test contributions agree with a
+correlation of 0.85. Bigger subsets score better: the correlation
+between feature count and log loss is -0.74 in CV and -0.75 on test.
+
+| Feature | Family | CV contribution | ± SE | Test contribution |
+|---|---|---|---|---|
+| `home_elo` | Elo | -0.0055 | 0.0005 | -0.0059 |
+| `m_rtg_away_season` | Matchup products | -0.0054 | 0.0005 | -0.0070 |
+| `away_bpm_total` | Player value | -0.0043 | 0.0005 | -0.0020 |
+| `away_elo` | Elo | -0.0043 | 0.0005 | -0.0056 |
+| `away_bpm_top5` | Player value | -0.0042 | 0.0005 | -0.0020 |
+| `home_bpm_total` | Player value | -0.0038 | 0.0005 | -0.0039 |
+| `m_rtg_home_season` | Matchup products | -0.0035 | 0.0005 | -0.0022 |
+| `home_def_rtg_season` | Efficiency | -0.0034 | 0.0005 | -0.0028 |
+| `away_bpm_top3` | Player value | -0.0029 | 0.0005 | -0.0018 |
+| `home_avail` | Availability | -0.0027 | 0.0005 | -0.0042 |
+| `home_bpm_single` | Player value | -0.0025 | 0.0005 | -0.0027 |
+| `home_off_rtg_season` | Efficiency | -0.0024 | 0.0005 | -0.0025 |
+| `home_bpm_top3` | Player value | -0.0023 | 0.0005 | -0.0019 |
+| `away_def_rtg_season` | Efficiency | -0.0023 | 0.0005 | -0.0026 |
+| `home_bpm_top5` | Player value | -0.0022 | 0.0005 | -0.0026 |
+
+| Family | Features | Sum of CV contributions | Sum of test contributions | Features clearly helping |
+|---|---|---|---|---|
+| Player value | 12 | -0.0264 | -0.0196 | 9 |
+| Efficiency | 32 | -0.0194 | -0.0237 | 9 |
+| Matchup products | 16 | -0.0130 | -0.0170 | 4 |
+| Elo | 2 | -0.0097 | -0.0114 | 2 |
+| Shot quality | 16 | -0.0082 | -0.0042 | 3 |
+| Availability | 4 | -0.0062 | -0.0075 | 3 |
+| Shot profile | 52 | -0.0019 | -0.0104 | 1 |
+| Rebounding | 8 | -0.0008 | -0.0018 | 0 |
+| Schedule and travel | 11 | -0.0005 | -0.0002 | 0 |
+| Roster | 4 | +0.0004 | -0.0002 | 0 |
+
+### Stability
+
+The whole grid is refitted three more times, each time leaving one
+training season out, and scored on the test games. The table gives each
+family's value (average change in test log loss when added) and its rank
+in brackets, 1 being most valuable.
+
+![Stability](artifacts/tournament_stability.png)
+
+| Family | All three seasons | Without 2022-23 | Without 2023-24 | Without 2024-25 | CV rank (all seasons) |
+|---|---|---|---|---|---|
+| Matchup products | -0.0103 (1) | -0.0105 (1) | -0.0106 (1) | -0.0104 (2) | 2 |
+| Efficiency | -0.0088 (2) | -0.0077 (3) | -0.0079 (3) | -0.0082 (3) | 5 |
+| Elo | -0.0082 (3) | -0.0083 (2) | -0.0097 (2) | -0.0118 (1) | 3 |
+| Availability | -0.0077 (4) | -0.0065 (4) | -0.0068 (4) | -0.0079 (4) | 4 |
+| Player value | -0.0048 (5) | -0.0048 (5) | -0.0067 (5) | -0.0046 (5) | 1 |
+| Shot profile | -0.0016 (6) | -0.0013 (6) | -0.0015 (6) | -0.0011 (6) | 10 |
+| Roster | -0.0003 (7) | -0.0003 (7) | -0.0004 (7) | -0.0003 (8) | 8 |
+| Schedule and travel | -0.0002 (8) | -0.0003 (8) | -0.0001 (8) | +0.0000 (10) | 7 |
+| Rebounding | +0.0001 (9) | -0.0000 (9) | +0.0002 (9) | -0.0000 (9) | 9 |
+| Shot quality | +0.0008 (10) | +0.0003 (10) | +0.0008 (10) | -0.0008 (7) | 6 |
+
+Rank agreement with the all-seasons ranking: without 2022-23 0.99, without 2023-24 0.99, without 2024-25 0.88.
+
+### Seed-to-seed spread (my addition)
+
+The five best models, the best without Elo, Elo only and all-in, each
+refitted with five different forest seeds at full size. This is the
+yardstick for how small a gap can be before it is just the forest's own
+randomness.
+
+| Model | Features | Mean CV log loss | CV spread (sd) | Mean test log loss | Test spread (sd) |
+|---|---|---|---|---|---|
+| Elo + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 38 | 0.6025 | 0.0002 | 0.5909 | 0.0008 |
+| Elo + Schedule and travel + Roster + Availability + Player value + Matchup products | 36 | 0.6026 | 0.0007 | 0.5911 | 0.0007 |
+| Elo + Efficiency + Availability + Player value + Matchup products | 43 | 0.6027 | 0.0006 | 0.5900 | 0.0007 |
+| Elo + Efficiency + Schedule and travel + Availability + Player value + Matchup products | 46 | 0.6027 | 0.0003 | 0.5901 | 0.0008 |
+| Elo + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 36 | 0.6028 | 0.0005 | 0.5919 | 0.0007 |
+| Efficiency + Schedule and travel + Roster + Availability + Player value + Matchup products | 45 | 0.6041 | 0.0004 | 0.5897 | 0.0004 |
+| all in (157) | 157 | 0.6063 | 0.0006 | 0.5903 | 0.0002 |
+| Elo | 3 | 0.6268 | 0.0003 | 0.6115 | 0.0006 |
+
+## Importance charts
+
+For the five best grid models and the all-in model. Permutation
+importance is the rise in test log loss when a column (or a whole family
+together) is shuffled. SHAP values are on the predicted margin, in
+points, on test games with no blank inputs.
+
+![Importance by family](artifacts/tournament_importance_family.png)
+
+![Importance by feature](artifacts/tournament_importance_feature.png)
+
+**#1: Elo + Efficiency + Availability + Player value + Matchup products** (43 features, 400 games)
+
+![SHAP top1](artifacts/shap_top1.png)
+
+**#2: Elo + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products** (38 features, 400 games)
+
+![SHAP top2](artifacts/shap_top2.png)
+
+**#3: Elo + Rebounding + Schedule and travel + Availability + Player value + Matchup products** (36 features, 400 games)
+
+![SHAP top3](artifacts/shap_top3.png)
+
+**#4: Elo + Efficiency + Schedule and travel + Availability + Player value + Matchup products** (46 features, 400 games)
+
+![SHAP top4](artifacts/shap_top4.png)
+
+**#5: Elo + Schedule and travel + Roster + Availability + Player value + Matchup products** (36 features, 400 games)
+
+![SHAP top5](artifacts/shap_top5.png)
+
+**All in (157 features)** (157 features, 400 games)
+
+![SHAP all_in](artifacts/shap_all_in.png)
+
+
+## Round 2: choices, changes and gaps
+
+**Choices I made**
+
+- **Ten families**, as listed in Phase 0. Pace and the shooting and turnover
+  factors sit in efficiency; layups, dunks, rim accuracy and three-point
+  rate sit in shot profile.
+- **Champion rule:** lowest CV log loss averaged over the contexts a variant
+  was scored in. Where it is a toss-up the rule still picks the lowest.
+- **The Elo champion adds one derived column**, the rating difference
+  (`elo_diff`), next to the two raw ratings. It is built from the two
+  existing Elo features and is not one of the 157.
+- **Light forest for the big sweeps** (100 trees: playoff, grid, lottery,
+  stability). The top 20 of the grid, the five best without Elo, the
+  baselines, the Elo-error round, the noise models and the seed check use
+  500 trees.
+- **The empty combination** is scored as the training base rate, so every
+  with-Elo model has a without-Elo partner, Elo only included.
+- **Elo's forecast margin** in the Elo-error round is a straight line on the
+  rating difference, fitted on the training games of each fold.
+- **Noise floor** importance is measured on 2024-25 with a model fitted on
+  the two earlier seasons, so the test games play no part in it.
+- **Stability** is scored on the test games, because with one training
+  season removed there is no clean forward fold left to cross-validate on.
+- **SHAP** uses up to 400 test games with no blank inputs per model, so
+  the explainer and the forest route every row the same way.
+- **Lottery subsets** include each feature with a probability drawn between
+  5% and 50% per model.
+
+**Assumptions changed from the brief**
+
+- "About 2,000" lottery models is exactly 2,000.
+- The top 20 refit also includes the five best no-Elo models (25 models).
+- All ten champions together are 92 features, not 157, so the
+  10-family row of the grid is not the round 1 all-in model. All-in is
+  reported beside it throughout.
+
+**Not run**
+
+- **DARKO in the player-value playoff.** No DARKO files are in the repo;
+  player value is still the box plus-minus stand-in.
+
+**What I would test next**
+
+- **More training seasons** (back to 2014-15 for everything except the
+  injury-based features). Two CV folds cannot separate the top 50 models.
+- **Real DARKO** in the player-value family.
+- **The ratings-based core alone** (Elo, efficiency ratings, matchup rating
+  products, availability, player value) with tuned forest settings, now
+  that the families that do nothing are known.
+- **Where the best model and the closing line disagree**, and whether
+  those games are profitable.

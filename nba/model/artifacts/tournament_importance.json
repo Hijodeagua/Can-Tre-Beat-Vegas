@@ -1,0 +1,1942 @@
+{
+ "models": [
+  {
+   "name": "top1",
+   "label": "#1: Elo + Efficiency + Availability + Player value + Matchup products",
+   "n_features": 43,
+   "test_log_loss": 0.5899120481170551,
+   "permutation_feature": {
+    "home_elo": 0.00430147224903823,
+    "away_elo": 0.0018327838163547882,
+    "elo_diff": 0.020870799036255504,
+    "home_off_rtg_season": -0.000503119098537419,
+    "home_def_rtg_season": 0.001038793324685283,
+    "home_pace_season": -0.00016721357725413277,
+    "away_off_rtg_season": 0.000780836371371274,
+    "away_def_rtg_season": 0.0007644560231144127,
+    "away_pace_season": -5.085949503635945e-05,
+    "home_off_rtg_g10": -9.139217678921785e-05,
+    "home_def_rtg_g10": 0.00025497708829449464,
+    "home_pace_g10": 0.00037168976136847665,
+    "away_off_rtg_g10": 0.00021595015541786555,
+    "away_def_rtg_g10": 0.00021643929418166952,
+    "away_pace_g10": 0.0001562453625129967,
+    "home_all_stars_exp": 0.0005117082335617251,
+    "home_avail": 0.003229292336136691,
+    "away_all_stars_exp": -0.00037514394076250125,
+    "away_avail": 0.001492451192864408,
+    "home_bpm_total": 0.00029612032820502954,
+    "home_bpm_top5": 0.0010123858677448584,
+    "home_bpm_top3": 0.0003376581712528637,
+    "home_bpm_single": 0.0005222545561379022,
+    "away_bpm_total": 0.00016439026297989656,
+    "away_bpm_top5": 0.000841642753250249,
+    "away_bpm_top3": 0.0002194674604123259,
+    "away_bpm_single": -0.000523994828779939,
+    "m_3pa_home_season": 0.0002296432092919076,
+    "m_3pa_away_season": -0.0002934798783205128,
+    "m_orb_home_season": -0.00019109567852897412,
+    "m_orb_away_season": -6.55037749935472e-05,
+    "m_rim_home_season": 0.00041259044644903486,
+    "m_rim_away_season": -0.0003213842813273082,
+    "m_rtg_home_season": 9.898573378821495e-05,
+    "m_rtg_away_season": 0.002466101386826747,
+    "m_3pa_home_g10": -0.00012180810642852258,
+    "m_3pa_away_g10": 0.00013072082559997255,
+    "m_orb_home_g10": -8.900554256143777e-05,
+    "m_orb_away_g10": 0.0008976502882416248,
+    "m_rim_home_g10": 0.00044415363177645605,
+    "m_rim_away_g10": -0.00018069920907890503,
+    "m_rtg_home_g10": 0.0004296345219367614,
+    "m_rtg_away_g10": 0.0004157755085144155
+   },
+   "permutation_family": {
+    "elo": 0.04349922297475384,
+    "efficiency": 0.004395946724407329,
+    "availability": 0.005186136477188552,
+    "player_value": 0.01414787070024528,
+    "matchup": 0.00988490749220421
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 6.750155989720952e-14,
+   "shap_feature": {
+    "home_elo": 1.0867228233703963,
+    "away_elo": 0.34782324195203546,
+    "elo_diff": 2.3651700541193743,
+    "home_off_rtg_season": 0.11577288395154914,
+    "home_def_rtg_season": 0.30404297093898935,
+    "home_pace_season": 0.05316687619877995,
+    "away_off_rtg_season": 0.12412791036165446,
+    "away_def_rtg_season": 0.21674134899848888,
+    "away_pace_season": 0.08471853287828815,
+    "home_off_rtg_g10": 0.07741330059101917,
+    "home_def_rtg_g10": 0.10741305203810127,
+    "home_pace_g10": 0.046518321475195544,
+    "away_off_rtg_g10": 0.10436296366318136,
+    "away_def_rtg_g10": 0.10346501933456292,
+    "away_pace_g10": 0.06421354518022977,
+    "home_all_stars_exp": 0.15899309503528247,
+    "home_avail": 0.37919422947216525,
+    "away_all_stars_exp": 0.05462164525711405,
+    "away_avail": 0.3965321395051249,
+    "home_bpm_total": 0.5452602281641037,
+    "home_bpm_top5": 0.41179381146903987,
+    "home_bpm_top3": 0.2257408940601519,
+    "home_bpm_single": 0.2819946691308694,
+    "away_bpm_total": 0.7512479341719085,
+    "away_bpm_top5": 0.35162703386034777,
+    "away_bpm_top3": 0.2533934139039243,
+    "away_bpm_single": 0.27005039314391843,
+    "m_3pa_home_season": 0.09553230444359045,
+    "m_3pa_away_season": 0.06448677529520949,
+    "m_orb_home_season": 0.14516526549969153,
+    "m_orb_away_season": 0.07472268083074397,
+    "m_rim_home_season": 0.19303962615081238,
+    "m_rim_away_season": 0.11197336767719455,
+    "m_rtg_home_season": 0.42211920660074354,
+    "m_rtg_away_season": 0.6614197702168672,
+    "m_3pa_home_g10": 0.051873497055115216,
+    "m_3pa_away_g10": 0.06571973675851044,
+    "m_orb_home_g10": 0.11602866529542581,
+    "m_orb_away_g10": 0.10790606627566976,
+    "m_rim_home_g10": 0.14345957084790742,
+    "m_rim_away_g10": 0.10929918841908591,
+    "m_rtg_home_g10": 0.14828445358706063,
+    "m_rtg_away_g10": 0.22530442228436054
+   },
+   "shap_family": {
+    "elo": 3.212301485545853,
+    "efficiency": 0.5807763796740535,
+    "availability": 0.5850072840884368,
+    "player_value": 1.7528860997817788,
+    "matchup": 1.3797646796381242
+   },
+   "families": "elo+efficiency+availability+player_value+matchup"
+  },
+  {
+   "name": "top2",
+   "label": "#2: Elo + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products",
+   "n_features": 38,
+   "test_log_loss": 0.5918800756646894,
+   "permutation_feature": {
+    "home_elo": 0.00412570381945423,
+    "away_elo": 0.002224797178778837,
+    "elo_diff": 0.021747642849918213,
+    "home_opp_oreb_pct_g10": 0.000833843692376135,
+    "away_opp_oreb_pct_g10": -7.386697972229239e-05,
+    "home_b2b": 1.6848297470106743e-05,
+    "away_b2b": -7.137180034093582e-05,
+    "away_b2b_road": -5.394028103258286e-05,
+    "home_all_stars": 0.0001469915386963949,
+    "away_all_stars": 0.0001199800113926841,
+    "home_all_stars_exp": 0.0005331520957809532,
+    "home_avail": 0.00339753539645542,
+    "away_all_stars_exp": -0.0002730158547745498,
+    "away_avail": 0.001559279783462042,
+    "home_bpm_total": 0.00010170302661511865,
+    "home_bpm_top5": 0.0001160826346103594,
+    "home_bpm_top3": -0.00027189935574178925,
+    "home_bpm_single": -0.0003227436725887767,
+    "away_bpm_total": 0.0002783134733096215,
+    "away_bpm_top5": -0.0007203914786642507,
+    "away_bpm_top3": 0.00018752682200062765,
+    "away_bpm_single": -0.0006684852383952667,
+    "m_3pa_home_season": 0.00023338914283241863,
+    "m_3pa_away_season": -0.0004025861760734717,
+    "m_orb_home_season": 0.0004113464568652692,
+    "m_orb_away_season": -0.00017510738823576233,
+    "m_rim_home_season": 0.0011926693887903904,
+    "m_rim_away_season": -0.0003787405161244539,
+    "m_rtg_home_season": -2.2874295458374937e-05,
+    "m_rtg_away_season": 0.0027576584903249435,
+    "m_3pa_home_g10": -0.00013905729616112695,
+    "m_3pa_away_g10": 4.648067543751022e-05,
+    "m_orb_home_g10": -0.00015340774819521118,
+    "m_orb_away_g10": 0.0009630538715555747,
+    "m_rim_home_g10": 0.00041534157033842336,
+    "m_rim_away_g10": -0.0001314973197853231,
+    "m_rtg_home_g10": 0.00015683391160279392,
+    "m_rtg_away_g10": 0.0008134438225382512
+   },
+   "permutation_family": {
+    "elo": 0.04965359722449263,
+    "rebounding": 0.0006781806090679909,
+    "schedule": 5.232219511941416e-05,
+    "roster": 0.00020773486783449703,
+    "availability": 0.005536587018237249,
+    "player_value": 0.018686917131078663,
+    "matchup": 0.015803602643804072
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 1.0658141036401503e-13,
+   "shap_feature": {
+    "home_elo": 1.2045532926379272,
+    "away_elo": 0.4534969276208487,
+    "elo_diff": 2.371655489101865,
+    "home_opp_oreb_pct_g10": 0.1406072425707576,
+    "away_opp_oreb_pct_g10": 0.13073772360504607,
+    "home_b2b": 0.032243652136832196,
+    "away_b2b": 0.05014117571797271,
+    "away_b2b_road": 0.05325188832685591,
+    "home_all_stars": 0.01137804753957826,
+    "away_all_stars": 0.01190801138086624,
+    "home_all_stars_exp": 0.151902371884933,
+    "home_avail": 0.40538784719147747,
+    "away_all_stars_exp": 0.06958097169522141,
+    "away_avail": 0.4175181743779001,
+    "home_bpm_total": 0.6480457586251758,
+    "home_bpm_top5": 0.383651076003623,
+    "home_bpm_top3": 0.2624357513326666,
+    "home_bpm_single": 0.2762989361294668,
+    "away_bpm_total": 0.6854282180305605,
+    "away_bpm_top5": 0.3865342893415676,
+    "away_bpm_top3": 0.2553747485884831,
+    "away_bpm_single": 0.32176454620091,
+    "m_3pa_home_season": 0.12487997912607211,
+    "m_3pa_away_season": 0.0691438820263225,
+    "m_orb_home_season": 0.19476290863701576,
+    "m_orb_away_season": 0.08971634808662853,
+    "m_rim_home_season": 0.22034971344019472,
+    "m_rim_away_season": 0.13552465898414806,
+    "m_rtg_home_season": 0.4748132800162542,
+    "m_rtg_away_season": 0.7240974467347483,
+    "m_3pa_home_g10": 0.05783507446308931,
+    "m_3pa_away_g10": 0.07610441058091551,
+    "m_orb_home_g10": 0.1249066436940779,
+    "m_orb_away_g10": 0.10289794144265065,
+    "m_rim_home_g10": 0.1568587344257118,
+    "m_rim_away_g10": 0.11250856140462702,
+    "m_rtg_home_g10": 0.1642550070179408,
+    "m_rtg_away_g10": 0.28195809484151135
+   },
+   "shap_family": {
+    "elo": 3.399483407508898,
+    "rebounding": 0.16680216507319023,
+    "schedule": 0.09745301344996309,
+    "roster": 0.01786126299660467,
+    "availability": 0.6226520883888713,
+    "player_value": 1.8647793474564225,
+    "matchup": 1.5732360385242519
+   },
+   "families": "elo+rebounding+schedule+roster+availability+player_value+matchup"
+  },
+  {
+   "name": "top3",
+   "label": "#3: Elo + Rebounding + Schedule and travel + Availability + Player value + Matchup products",
+   "n_features": 36,
+   "test_log_loss": 0.5909395255628554,
+   "permutation_feature": {
+    "home_elo": 0.004969338100252773,
+    "away_elo": 0.002435264485431565,
+    "elo_diff": 0.021640016192902546,
+    "home_opp_oreb_pct_g10": 0.0006195833576225551,
+    "away_opp_oreb_pct_g10": -5.9671440070574455e-05,
+    "home_b2b": 3.716179898312077e-05,
+    "away_b2b": -0.00010570126411364455,
+    "away_b2b_road": 9.185080936040535e-05,
+    "home_all_stars_exp": 9.90045833655806e-05,
+    "home_avail": 0.003982522742325001,
+    "away_all_stars_exp": -0.00037790378230253554,
+    "away_avail": 0.001949845438006559,
+    "home_bpm_total": 0.0006057040516973978,
+    "home_bpm_top5": 0.00034088293976357597,
+    "home_bpm_top3": -0.0004531977471248005,
+    "home_bpm_single": 4.2882665205290496e-05,
+    "away_bpm_total": -5.188342223225728e-05,
+    "away_bpm_top5": 6.900845398694067e-05,
+    "away_bpm_top3": 0.00018461518892132212,
+    "away_bpm_single": -0.001278468351328077,
+    "m_3pa_home_season": 0.000539517092307884,
+    "m_3pa_away_season": -5.47709438687427e-06,
+    "m_orb_home_season": 4.8589956947941995e-05,
+    "m_orb_away_season": 0.0001268740136236124,
+    "m_rim_home_season": 0.0008926007179966388,
+    "m_rim_away_season": -0.0002445866859689172,
+    "m_rtg_home_season": 0.0006415533672241569,
+    "m_rtg_away_season": 0.0022894822636859934,
+    "m_3pa_home_g10": -0.00018922046368898826,
+    "m_3pa_away_g10": -6.367334705603689e-06,
+    "m_orb_home_g10": -7.932819410931824e-05,
+    "m_orb_away_g10": 0.0009625292201363544,
+    "m_rim_home_g10": 0.0002490686570666645,
+    "m_rim_away_g10": -0.00014975067568838706,
+    "m_rtg_home_g10": 0.000603625664414631,
+    "m_rtg_away_g10": 0.0015638394267821765
+   },
+   "permutation_family": {
+    "elo": 0.050955341309988245,
+    "rebounding": 0.000269603488942427,
+    "schedule": 0.0002242928222533358,
+    "availability": 0.006102496466309981,
+    "player_value": 0.016874598918926332,
+    "matchup": 0.018258077028575494
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 7.283063041541027e-14,
+   "shap_feature": {
+    "home_elo": 1.2140050656414523,
+    "away_elo": 0.4851013925036955,
+    "elo_diff": 2.3294697672529217,
+    "home_opp_oreb_pct_g10": 0.14039976986282857,
+    "away_opp_oreb_pct_g10": 0.10186363926586742,
+    "home_b2b": 0.027200802594642776,
+    "away_b2b": 0.052419030045677856,
+    "away_b2b_road": 0.05395800540572099,
+    "home_all_stars_exp": 0.14650704175360196,
+    "home_avail": 0.3928743374844433,
+    "away_all_stars_exp": 0.06363485124990731,
+    "away_avail": 0.4116445353434704,
+    "home_bpm_total": 0.6583362982778158,
+    "home_bpm_top5": 0.40731248011794113,
+    "home_bpm_top3": 0.2967465865649972,
+    "home_bpm_single": 0.24951566520118795,
+    "away_bpm_total": 0.805559773463031,
+    "away_bpm_top5": 0.347340886800227,
+    "away_bpm_top3": 0.22161641165628665,
+    "away_bpm_single": 0.3064305681052936,
+    "m_3pa_home_season": 0.13299302802531587,
+    "m_3pa_away_season": 0.07522341029320043,
+    "m_orb_home_season": 0.1765345367107927,
+    "m_orb_away_season": 0.07404211717529284,
+    "m_rim_home_season": 0.2319446338901188,
+    "m_rim_away_season": 0.13381161198950456,
+    "m_rtg_home_season": 0.4654568156762919,
+    "m_rtg_away_season": 0.6974997328045545,
+    "m_3pa_home_g10": 0.05527915373351295,
+    "m_3pa_away_g10": 0.07357984335700227,
+    "m_orb_home_g10": 0.13527087569271157,
+    "m_orb_away_g10": 0.1000777334241383,
+    "m_rim_home_g10": 0.15145095632053485,
+    "m_rim_away_g10": 0.1462297497891595,
+    "m_rtg_home_g10": 0.17284319286718297,
+    "m_rtg_away_g10": 0.27984227285885965
+   },
+   "shap_family": {
+    "elo": 3.375748132587635,
+    "rebounding": 0.15486683268983797,
+    "schedule": 0.10202487938765419,
+    "availability": 0.6095684273718159,
+    "player_value": 1.90489654867162,
+    "matchup": 1.5385269271037092
+   },
+   "families": "elo+rebounding+schedule+availability+player_value+matchup"
+  },
+  {
+   "name": "top4",
+   "label": "#4: Elo + Efficiency + Schedule and travel + Availability + Player value + Matchup products",
+   "n_features": 46,
+   "test_log_loss": 0.5903314356180057,
+   "permutation_feature": {
+    "home_elo": 0.004199343944779654,
+    "away_elo": 0.002040821121246883,
+    "elo_diff": 0.02185857044826569,
+    "home_off_rtg_season": -0.0002047580677908112,
+    "home_def_rtg_season": 0.000900798498056865,
+    "home_pace_season": -0.00014478494864569313,
+    "away_off_rtg_season": 0.000758700016493985,
+    "away_def_rtg_season": 0.0008000861873546983,
+    "away_pace_season": 0.00012006991683550794,
+    "home_off_rtg_g10": 3.1483268808862874e-05,
+    "home_def_rtg_g10": 0.0003552875781618559,
+    "home_pace_g10": 5.8728420383280525e-05,
+    "away_off_rtg_g10": 2.8356023316100655e-05,
+    "away_def_rtg_g10": 0.00028167144986692707,
+    "away_pace_g10": -7.237258764349885e-05,
+    "home_b2b": 7.864682469447271e-05,
+    "away_b2b": -4.945523611898928e-06,
+    "away_b2b_road": 1.8533023429245787e-06,
+    "home_all_stars_exp": 0.0003053373473634657,
+    "home_avail": 0.0033657893043565366,
+    "away_all_stars_exp": -0.0002904265340809564,
+    "away_avail": 0.0016568539439538953,
+    "home_bpm_total": 0.001315409247571897,
+    "home_bpm_top5": 0.0002329691491426811,
+    "home_bpm_top3": 0.0001965072360440967,
+    "home_bpm_single": 0.00058771817503811,
+    "away_bpm_total": 0.0008760063939794894,
+    "away_bpm_top5": -0.0007996946384558167,
+    "away_bpm_top3": 3.394075930847062e-05,
+    "away_bpm_single": -0.0004878162835770583,
+    "m_3pa_home_season": 0.0002666128892796937,
+    "m_3pa_away_season": -0.00014238827196175752,
+    "m_orb_home_season": -0.00035268064395752583,
+    "m_orb_away_season": 6.944024852999498e-05,
+    "m_rim_home_season": 0.0013638019013432646,
+    "m_rim_away_season": -0.000391809434787338,
+    "m_rtg_home_season": 0.00013376092805785777,
+    "m_rtg_away_season": 0.0023161146684371526,
+    "m_3pa_home_g10": -0.00014560346768668352,
+    "m_3pa_away_g10": -5.4583689500931064e-05,
+    "m_orb_home_g10": -2.233730496359332e-05,
+    "m_orb_away_g10": 0.0007101653999075141,
+    "m_rim_home_g10": 0.00021862155571943375,
+    "m_rim_away_g10": 2.7372352949761592e-05,
+    "m_rtg_home_g10": 0.0004517649321816197,
+    "m_rtg_away_g10": 0.0009720067374956231
+   },
+   "permutation_family": {
+    "elo": 0.04704480038608401,
+    "efficiency": 0.0037237849280777,
+    "schedule": 9.589909614793335e-05,
+    "availability": 0.0058581528471861825,
+    "player_value": 0.015312651784641163,
+    "matchup": 0.012932981284101207
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 6.306066779870889e-14,
+   "shap_feature": {
+    "home_elo": 1.137560260739704,
+    "away_elo": 0.42710703133185723,
+    "elo_diff": 2.375212765879128,
+    "home_off_rtg_season": 0.08832491237616769,
+    "home_def_rtg_season": 0.28815001399487516,
+    "home_pace_season": 0.053075179034906286,
+    "away_off_rtg_season": 0.11852624307518347,
+    "away_def_rtg_season": 0.17268602311596942,
+    "away_pace_season": 0.08556068721868319,
+    "home_off_rtg_g10": 0.07824429552672581,
+    "home_def_rtg_g10": 0.10183335437029786,
+    "home_pace_g10": 0.054203622468339846,
+    "away_off_rtg_g10": 0.1076534342710315,
+    "away_def_rtg_g10": 0.09337922952628382,
+    "away_pace_g10": 0.06188294242332223,
+    "home_b2b": 0.023527167872357667,
+    "away_b2b": 0.043472415792051675,
+    "away_b2b_road": 0.03834229355165897,
+    "home_all_stars_exp": 0.13049511033149627,
+    "home_avail": 0.37144034162249645,
+    "away_all_stars_exp": 0.04748528249310377,
+    "away_avail": 0.3935393347075148,
+    "home_bpm_total": 0.5659283414819655,
+    "home_bpm_top5": 0.3895093691078897,
+    "home_bpm_top3": 0.2558276260343475,
+    "home_bpm_single": 0.28929528033401386,
+    "away_bpm_total": 0.6777426182614712,
+    "away_bpm_top5": 0.35650423653701324,
+    "away_bpm_top3": 0.21907422319359018,
+    "away_bpm_single": 0.3013701039144003,
+    "m_3pa_home_season": 0.11162925583602645,
+    "m_3pa_away_season": 0.06361911287699576,
+    "m_orb_home_season": 0.14570660037237387,
+    "m_orb_away_season": 0.06836801473023514,
+    "m_rim_home_season": 0.2093143621255104,
+    "m_rim_away_season": 0.09808172274400036,
+    "m_rtg_home_season": 0.38379832925675317,
+    "m_rtg_away_season": 0.623672220256721,
+    "m_3pa_home_g10": 0.048497790187535736,
+    "m_3pa_away_g10": 0.05796716794194261,
+    "m_orb_home_g10": 0.12113829091169846,
+    "m_orb_away_g10": 0.09009232316380884,
+    "m_rim_home_g10": 0.1324104962610448,
+    "m_rim_away_g10": 0.10608336665834005,
+    "m_rtg_home_g10": 0.14636566983893828,
+    "m_rtg_away_g10": 0.21229146588947895
+   },
+   "shap_family": {
+    "elo": 3.3240032582652734,
+    "efficiency": 0.5269437906779316,
+    "schedule": 0.07792932764297834,
+    "availability": 0.5724339714864886,
+    "player_value": 1.744858797654668,
+    "matchup": 1.3092554965353063
+   },
+   "families": "elo+efficiency+schedule+availability+player_value+matchup"
+  },
+  {
+   "name": "top5",
+   "label": "#5: Elo + Schedule and travel + Roster + Availability + Player value + Matchup products",
+   "n_features": 36,
+   "test_log_loss": 0.5907628541252431,
+   "permutation_feature": {
+    "home_elo": 0.004395741311782708,
+    "away_elo": 0.0027860575581258205,
+    "elo_diff": 0.019989461562650756,
+    "home_b2b": 5.5528566075779826e-05,
+    "away_b2b": 0.00010835305132605999,
+    "away_b2b_road": 8.686718396144766e-05,
+    "home_all_stars": 0.00014095330635401914,
+    "away_all_stars": 1.3616790339687768e-05,
+    "home_all_stars_exp": 0.0005091872849492419,
+    "home_avail": 0.004018936418099606,
+    "away_all_stars_exp": -0.0005279102071312991,
+    "away_avail": 0.002050131582125503,
+    "home_bpm_total": 0.0006358509002952096,
+    "home_bpm_top5": 0.00030028801568868777,
+    "home_bpm_top3": -0.0005442223192063444,
+    "home_bpm_single": -0.00022330838464494905,
+    "away_bpm_total": 2.4439768734141333e-05,
+    "away_bpm_top5": -0.00017610315797391695,
+    "away_bpm_top3": 0.0002811471978945823,
+    "away_bpm_single": -0.001467122110132535,
+    "m_3pa_home_season": 0.0008251361199251628,
+    "m_3pa_away_season": -5.284908093670104e-05,
+    "m_orb_home_season": 1.679207366911406e-06,
+    "m_orb_away_season": 5.507586167952106e-06,
+    "m_rim_home_season": 0.0007237916038465908,
+    "m_rim_away_season": -0.00037235674177305,
+    "m_rtg_home_season": 0.0011747456057864315,
+    "m_rtg_away_season": 0.002639669435260994,
+    "m_3pa_home_g10": -0.0003497916680384572,
+    "m_3pa_away_g10": 0.0002458200969058799,
+    "m_orb_home_g10": 3.0038763318529503e-06,
+    "m_orb_away_g10": 0.0008037044209451283,
+    "m_rim_home_g10": 0.0004538388365692425,
+    "m_rim_away_g10": -0.00032991913041511276,
+    "m_rtg_home_g10": 0.00031438958916101266,
+    "m_rtg_away_g10": 0.0020271890703990715
+   },
+   "permutation_family": {
+    "elo": 0.048830621757136775,
+    "schedule": 0.0001335398395722054,
+    "roster": 0.00017596896985245803,
+    "availability": 0.0059619130366539656,
+    "player_value": 0.01815300226225598,
+    "matchup": 0.019287561573938784
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 9.237055564881302e-14,
+   "shap_feature": {
+    "home_elo": 1.2036981978811276,
+    "away_elo": 0.4776453881236529,
+    "elo_diff": 2.2849753268637105,
+    "home_b2b": 0.03139343457591868,
+    "away_b2b": 0.055005537612834374,
+    "away_b2b_road": 0.057470073749726104,
+    "home_all_stars": 0.013100793765607346,
+    "away_all_stars": 0.014262024751293133,
+    "home_all_stars_exp": 0.15760181223061964,
+    "home_avail": 0.3955412258432966,
+    "away_all_stars_exp": 0.058760870765950886,
+    "away_avail": 0.40029769761441697,
+    "home_bpm_total": 0.6879049185459466,
+    "home_bpm_top5": 0.4128252503260322,
+    "home_bpm_top3": 0.2832442652444853,
+    "home_bpm_single": 0.26792648631190413,
+    "away_bpm_total": 0.7902528603314743,
+    "away_bpm_top5": 0.3826135395539638,
+    "away_bpm_top3": 0.23283188726941448,
+    "away_bpm_single": 0.31915627207357394,
+    "m_3pa_home_season": 0.13749935817791314,
+    "m_3pa_away_season": 0.07441122968962169,
+    "m_orb_home_season": 0.18693972490013444,
+    "m_orb_away_season": 0.08310797781599692,
+    "m_rim_home_season": 0.2186658437853215,
+    "m_rim_away_season": 0.1436689110846717,
+    "m_rtg_home_season": 0.46032194961035605,
+    "m_rtg_away_season": 0.7125097748623824,
+    "m_3pa_home_g10": 0.057784680748342296,
+    "m_3pa_away_g10": 0.08003459675865597,
+    "m_orb_home_g10": 0.14041064474917966,
+    "m_orb_away_g10": 0.1290263658045293,
+    "m_rim_home_g10": 0.1661548187388968,
+    "m_rim_away_g10": 0.15339748553065807,
+    "m_rtg_home_g10": 0.17645504882098945,
+    "m_rtg_away_g10": 0.3047407555883388
+   },
+   "shap_family": {
+    "elo": 3.3325408659124385,
+    "schedule": 0.10685898244259771,
+    "roster": 0.020380976626130955,
+    "availability": 0.6064432435582354,
+    "player_value": 1.9368569416396901,
+    "matchup": 1.5897962813402016
+   },
+   "families": "elo+schedule+roster+availability+player_value+matchup"
+  },
+  {
+   "name": "all_in",
+   "label": "All in (157 features)",
+   "n_features": 157,
+   "test_log_loss": 0.5893629667002984,
+   "permutation_feature": {
+    "home_elo": 0.012738068352507481,
+    "away_elo": 0.005866305357379931,
+    "home_rest": -1.5769187775460658e-05,
+    "home_b2b": 4.127631453463287e-05,
+    "home_games_6d": 1.9562388902327755e-06,
+    "home_miles": 2.8028797576329366e-05,
+    "home_miles_7d": 3.432098116040727e-05,
+    "away_rest": 4.713688820368045e-05,
+    "away_b2b": 9.363864992617543e-06,
+    "away_games_6d": -2.7676333798853925e-05,
+    "away_miles": -2.706094176330165e-05,
+    "away_miles_7d": 2.3399751182173746e-05,
+    "away_b2b_road": -5.241265245037319e-06,
+    "home_veterans": 2.711875928380625e-05,
+    "home_all_stars": 4.838443217360933e-05,
+    "away_veterans": -2.579519591257018e-05,
+    "away_all_stars": 5.551334440787592e-05,
+    "home_all_stars_exp": 0.00026521843112452536,
+    "home_avail": 0.002014714822901431,
+    "away_all_stars_exp": -0.00010011479786298239,
+    "away_avail": 0.0010106591671088516,
+    "home_off_rtg_season": 3.9235491014388836e-05,
+    "home_pace_season": 1.7937344022289637e-05,
+    "home_fg3_rate_season": -9.616781191770229e-05,
+    "home_efg_season": 1.818017328263366e-05,
+    "home_tov_pct_season": -0.00016154782892410235,
+    "home_ft_rate_season": 0.00013345809129483577,
+    "home_oreb_pct_season": 4.6993632981195964e-05,
+    "home_layups_season": 5.795696111183801e-05,
+    "home_layup_pct_season": -0.00026956971305511777,
+    "home_dunks_season": 9.616872393984899e-05,
+    "home_def_rtg_season": 0.0007411141049396442,
+    "home_opp_fg3_rate_season": 3.5305792634554576e-06,
+    "home_opp_efg_season": -0.00011526826830652315,
+    "home_opp_tov_pct_season": 5.0784118649094266e-05,
+    "home_opp_oreb_pct_season": 7.412170207938828e-05,
+    "home_opp_layups_season": 2.4086108697396468e-05,
+    "home_opp_dunks_season": -0.00011532612586377944,
+    "home_layup_rate_season": 9.802476749487533e-06,
+    "home_dunk_rate_season": 0.00022546476374556422,
+    "home_rim_pct_season": -9.549569334057483e-05,
+    "home_xefg_season": 7.601730173758536e-05,
+    "home_sq_gap_season": -0.0002824603972865214,
+    "home_opp_layup_rate_season": 4.604979679800891e-05,
+    "home_opp_dunk_rate_season": -0.0002044291230218098,
+    "home_opp_rim_pct_season": -9.145735929858568e-05,
+    "home_opp_xefg_season": -0.0001331514435328085,
+    "home_opp_sq_gap_season": -6.632234439769568e-05,
+    "away_off_rtg_season": 0.00043124270927512586,
+    "away_pace_season": 2.9595025312678657e-05,
+    "away_fg3_rate_season": -0.00017492920228818766,
+    "away_efg_season": 7.137797405452063e-05,
+    "away_tov_pct_season": -2.882601632516746e-05,
+    "away_ft_rate_season": 0.00011135315001604695,
+    "away_oreb_pct_season": -2.7256585119328492e-05,
+    "away_layups_season": 0.00010163960365805469,
+    "away_layup_pct_season": -5.1642954248287686e-05,
+    "away_dunks_season": -8.294402709903003e-05,
+    "away_def_rtg_season": 0.0008458174235451921,
+    "away_opp_fg3_rate_season": -6.009981641468265e-05,
+    "away_opp_efg_season": 0.00018429750065700467,
+    "away_opp_tov_pct_season": 7.15718689243694e-05,
+    "away_opp_oreb_pct_season": -0.00017264459763455253,
+    "away_opp_layups_season": 1.0050449681608953e-05,
+    "away_opp_dunks_season": -5.7265401823825e-06,
+    "away_layup_rate_season": 6.455049381548505e-05,
+    "away_dunk_rate_season": -3.8512606050122854e-05,
+    "away_rim_pct_season": -0.000134825484971568,
+    "away_xefg_season": 0.00010622434897327171,
+    "away_sq_gap_season": 5.62813000453577e-05,
+    "away_opp_layup_rate_season": 0.00029516787268348834,
+    "away_opp_dunk_rate_season": 0.00012443839582660933,
+    "away_opp_rim_pct_season": 0.00023719954947936105,
+    "away_opp_xefg_season": 8.589358990773732e-06,
+    "away_opp_sq_gap_season": 2.6683613206124336e-06,
+    "home_off_rtg_g10": 0.0002749804717880444,
+    "home_pace_g10": 3.0332026378498968e-05,
+    "home_fg3_rate_g10": -0.00010923905444284454,
+    "home_efg_g10": 2.7057768903082645e-05,
+    "home_tov_pct_g10": -0.00015097080515515948,
+    "home_ft_rate_g10": 1.7492719911427202e-05,
+    "home_oreb_pct_g10": -1.924886045738816e-05,
+    "home_layups_g10": 0.00013489376625401838,
+    "home_layup_pct_g10": -4.4853103144548714e-05,
+    "home_dunks_g10": 0.00017136620740205722,
+    "home_def_rtg_g10": 0.0003477934746299205,
+    "home_opp_fg3_rate_g10": 3.0644364261767085e-05,
+    "home_opp_efg_g10": 4.1204202138644955e-05,
+    "home_opp_tov_pct_g10": -3.110703931019643e-06,
+    "home_opp_oreb_pct_g10": 0.00010296857657539071,
+    "home_opp_layups_g10": -0.00016061418648969373,
+    "home_opp_dunks_g10": -8.047357980169866e-05,
+    "home_layup_rate_g10": 5.775119369930692e-05,
+    "home_dunk_rate_g10": 6.253735126262593e-05,
+    "home_rim_pct_g10": -0.00019225787059486965,
+    "home_xefg_g10": 7.964204613428728e-05,
+    "home_sq_gap_g10": 1.2378713437866118e-05,
+    "home_opp_layup_rate_g10": -3.5241990809176117e-06,
+    "home_opp_dunk_rate_g10": -5.148518745272668e-05,
+    "home_opp_rim_pct_g10": -0.00010566979836501567,
+    "home_opp_xefg_g10": -1.2037990586177826e-05,
+    "home_opp_sq_gap_g10": -5.252139790679067e-06,
+    "away_off_rtg_g10": 0.00031862745976558583,
+    "away_pace_g10": 1.9580745611369465e-06,
+    "away_fg3_rate_g10": -0.0002886690039349604,
+    "away_efg_g10": 0.0002110037824092581,
+    "away_tov_pct_g10": -0.00017267338778346187,
+    "away_ft_rate_g10": -4.5119224080703015e-05,
+    "away_oreb_pct_g10": 0.0001845347030133615,
+    "away_layups_g10": 6.32055046018154e-05,
+    "away_layup_pct_g10": -6.526470561194487e-05,
+    "away_dunks_g10": 0.0001005490687116195,
+    "away_def_rtg_g10": 0.00028154738706287485,
+    "away_opp_fg3_rate_g10": 9.753390074784818e-05,
+    "away_opp_efg_g10": -7.550666521738414e-06,
+    "away_opp_tov_pct_g10": -1.7318043477931865e-06,
+    "away_opp_oreb_pct_g10": -0.0001172576371466727,
+    "away_opp_layups_g10": 3.837003187159294e-05,
+    "away_opp_dunks_g10": 0.00024493239266960566,
+    "away_layup_rate_g10": -2.6125217294592494e-05,
+    "away_dunk_rate_g10": 0.00039258986674746145,
+    "away_rim_pct_g10": 4.6835489731611446e-05,
+    "away_xefg_g10": 4.6705515703204804e-05,
+    "away_sq_gap_g10": 1.613775322688582e-05,
+    "away_opp_layup_rate_g10": -3.21730210804283e-05,
+    "away_opp_dunk_rate_g10": 0.00036269020129753304,
+    "away_opp_rim_pct_g10": 0.00016976822972150085,
+    "away_opp_xefg_g10": -1.2638896246097709e-05,
+    "away_opp_sq_gap_g10": 5.5901977923378254e-06,
+    "m_3pa_home_season": 0.00010246055116658326,
+    "m_3pa_away_season": -5.258810813091319e-05,
+    "m_orb_home_season": -6.231743973028614e-06,
+    "m_orb_away_season": -2.8356087284686637e-06,
+    "m_rim_home_season": 0.00037259181152504706,
+    "m_rim_away_season": -0.00010741684616892844,
+    "m_rtg_home_season": 0.0022521224319599575,
+    "m_rtg_away_season": 0.005897599673396958,
+    "m_3pa_home_g10": 7.998346140951629e-05,
+    "m_3pa_away_g10": 0.00018224539370694792,
+    "m_orb_home_g10": 0.000282600659399912,
+    "m_orb_away_g10": 0.00019611198643758597,
+    "m_rim_home_g10": 9.630718506463687e-05,
+    "m_rim_away_g10": -1.5377149009854208e-05,
+    "m_rtg_home_g10": 0.0006350736239094879,
+    "m_rtg_away_g10": 0.0009626565311272372,
+    "home_bpm_total": 0.0009877316235529898,
+    "home_bpm_top5": 0.00121248645812444,
+    "home_bpm_top3": 4.5898494475649086e-05,
+    "home_bpm_single": 0.000471295085679535,
+    "home_bpm_top3_gap": -8.148625284125633e-05,
+    "home_bpm_star_gap": -6.876821137082877e-05,
+    "away_bpm_total": 0.002711132569767227,
+    "away_bpm_top5": -0.00033066098777343453,
+    "away_bpm_top3": 9.690497227108353e-05,
+    "away_bpm_single": -0.00030548900764302276,
+    "away_bpm_top3_gap": 0.00040036884220198134,
+    "away_bpm_star_gap": -5.224207865155428e-05
+   },
+   "permutation_family": {
+    "elo": 0.017627613672244923,
+    "schedule": 0.00011488361125251423,
+    "roster": 0.00015590541202199494,
+    "availability": 0.003980177878635471,
+    "efficiency": 0.004138830220403844,
+    "shot_profile": 0.0036933409737600177,
+    "rebounding": 0.0004225614251605503,
+    "shot_quality": 0.0001656530179441784,
+    "matchup": 0.01383354663626224,
+    "player_value": 0.026108859121368067
+   },
+   "shap_rows": 400,
+   "shap_additivity_gap": 4.618527782440651e-14,
+   "shap_feature": {
+    "home_elo": 1.7070093181815502,
+    "away_elo": 0.7631187159657535,
+    "home_rest": 0.005673982766751038,
+    "home_b2b": 0.010830823258779942,
+    "home_games_6d": 0.0032962965696607055,
+    "home_miles": 0.01692961922294446,
+    "home_miles_7d": 0.015334159503647962,
+    "away_rest": 0.017318297146157038,
+    "away_b2b": 0.011770212891815467,
+    "away_games_6d": 0.0044125313224062995,
+    "away_miles": 0.02195602675178583,
+    "away_miles_7d": 0.028127388051102643,
+    "away_b2b_road": 0.017081022365811795,
+    "home_veterans": 0.02052487218680083,
+    "home_all_stars": 0.004972145329514186,
+    "away_veterans": 0.00928738884434318,
+    "away_all_stars": 0.0036876494131775524,
+    "home_all_stars_exp": 0.12653292776632327,
+    "home_avail": 0.2247549704104446,
+    "away_all_stars_exp": 0.024640099881732467,
+    "away_avail": 0.2113906742069984,
+    "home_off_rtg_season": 0.10341989162142178,
+    "home_pace_season": 0.013845343108032466,
+    "home_fg3_rate_season": 0.04156945667661691,
+    "home_efg_season": 0.05623889162000291,
+    "home_tov_pct_season": 0.03302880669157164,
+    "home_ft_rate_season": 0.023826188018826317,
+    "home_oreb_pct_season": 0.021161598978813586,
+    "home_layups_season": 0.039086428052984984,
+    "home_layup_pct_season": 0.017755259518689177,
+    "home_dunks_season": 0.049551458612031404,
+    "home_def_rtg_season": 0.20863870337492282,
+    "home_opp_fg3_rate_season": 0.023345905606838645,
+    "home_opp_efg_season": 0.1022137943527431,
+    "home_opp_tov_pct_season": 0.026629417474258815,
+    "home_opp_oreb_pct_season": 0.035941990982582904,
+    "home_opp_layups_season": 0.025667937005574907,
+    "home_opp_dunks_season": 0.06258107216735849,
+    "home_layup_rate_season": 0.033717935528305924,
+    "home_dunk_rate_season": 0.040854119858845135,
+    "home_rim_pct_season": 0.023540428428220652,
+    "home_xefg_season": 0.013441542131082484,
+    "home_sq_gap_season": 0.031524305609659686,
+    "home_opp_layup_rate_season": 0.016990698120479708,
+    "home_opp_dunk_rate_season": 0.07394281157005314,
+    "home_opp_rim_pct_season": 0.06127947174351572,
+    "home_opp_xefg_season": 0.054121413166092563,
+    "home_opp_sq_gap_season": 0.06432278486797549,
+    "away_off_rtg_season": 0.15917726977778382,
+    "away_pace_season": 0.02597790525158053,
+    "away_fg3_rate_season": 0.023140264670103085,
+    "away_efg_season": 0.05350526200393226,
+    "away_tov_pct_season": 0.027367791828469733,
+    "away_ft_rate_season": 0.039046309256455455,
+    "away_oreb_pct_season": 0.036519846120449985,
+    "away_layups_season": 0.020612157884675374,
+    "away_layup_pct_season": 0.03999327617427239,
+    "away_dunks_season": 0.01334190906666618,
+    "away_def_rtg_season": 0.19998006129591744,
+    "away_opp_fg3_rate_season": 0.022789980962831993,
+    "away_opp_efg_season": 0.030097937330618003,
+    "away_opp_tov_pct_season": 0.027045626770345922,
+    "away_opp_oreb_pct_season": 0.11452959642266722,
+    "away_opp_layups_season": 0.04032606403709213,
+    "away_opp_dunks_season": 0.08681291775833319,
+    "away_layup_rate_season": 0.020477224795670643,
+    "away_dunk_rate_season": 0.012678537159200498,
+    "away_rim_pct_season": 0.02925148259584109,
+    "away_xefg_season": 0.04097330352809026,
+    "away_sq_gap_season": 0.0402732356266107,
+    "away_opp_layup_rate_season": 0.03844662848240725,
+    "away_opp_dunk_rate_season": 0.09709217641126781,
+    "away_opp_rim_pct_season": 0.04671929390650519,
+    "away_opp_xefg_season": 0.014434145428338062,
+    "away_opp_sq_gap_season": 0.03906049867588894,
+    "home_off_rtg_g10": 0.06591972000853262,
+    "home_pace_g10": 0.01671769920343513,
+    "home_fg3_rate_g10": 0.015313311102928799,
+    "home_efg_g10": 0.01170741220762998,
+    "home_tov_pct_g10": 0.030859147725749873,
+    "home_ft_rate_g10": 0.04398932085570603,
+    "home_oreb_pct_g10": 0.03621997324134,
+    "home_layups_g10": 0.023552579451627424,
+    "home_layup_pct_g10": 0.020619661655675362,
+    "home_dunks_g10": 0.026630261343239287,
+    "home_def_rtg_g10": 0.06405040094291767,
+    "home_opp_fg3_rate_g10": 0.013643071962352841,
+    "home_opp_efg_g10": 0.017370920310952734,
+    "home_opp_tov_pct_g10": 0.030706063221453476,
+    "home_opp_oreb_pct_g10": 0.042681838261523615,
+    "home_opp_layups_g10": 0.06598957861196542,
+    "home_opp_dunks_g10": 0.035573780770438275,
+    "home_layup_rate_g10": 0.019752678075761334,
+    "home_dunk_rate_g10": 0.018457352597128204,
+    "home_rim_pct_g10": 0.04380106033555106,
+    "home_xefg_g10": 0.03818756029683498,
+    "home_sq_gap_g10": 0.012346064042372889,
+    "home_opp_layup_rate_g10": 0.04606819210386456,
+    "home_opp_dunk_rate_g10": 0.034286814863829576,
+    "home_opp_rim_pct_g10": 0.05232303559282512,
+    "home_opp_xefg_g10": 0.08496416853005362,
+    "home_opp_sq_gap_g10": 0.019193072656590867,
+    "away_off_rtg_g10": 0.07686992517814173,
+    "away_pace_g10": 0.030193425052690244,
+    "away_fg3_rate_g10": 0.026535799374402928,
+    "away_efg_g10": 0.05373210075052315,
+    "away_tov_pct_g10": 0.031682915125341674,
+    "away_ft_rate_g10": 0.03130305757760343,
+    "away_oreb_pct_g10": 0.030079353080080334,
+    "away_layups_g10": 0.017595108578007522,
+    "away_layup_pct_g10": 0.016242192544324307,
+    "away_dunks_g10": 0.012848494262600083,
+    "away_def_rtg_g10": 0.056487131254569736,
+    "away_opp_fg3_rate_g10": 0.023028217208100287,
+    "away_opp_efg_g10": 0.029266797251153092,
+    "away_opp_tov_pct_g10": 0.05001011385381518,
+    "away_opp_oreb_pct_g10": 0.03230454224567308,
+    "away_opp_layups_g10": 0.026330962313583218,
+    "away_opp_dunks_g10": 0.0575607547915718,
+    "away_layup_rate_g10": 0.01896261348100446,
+    "away_dunk_rate_g10": 0.020327385847317966,
+    "away_rim_pct_g10": 0.011000083047895171,
+    "away_xefg_g10": 0.02560931342912806,
+    "away_sq_gap_g10": 0.026290807391953917,
+    "away_opp_layup_rate_g10": 0.02314009910015312,
+    "away_opp_dunk_rate_g10": 0.09339972821324256,
+    "away_opp_rim_pct_g10": 0.07100912794187565,
+    "away_opp_xefg_g10": 0.019738493695518743,
+    "away_opp_sq_gap_g10": 0.026786184687126072,
+    "m_3pa_home_season": 0.028514964809972076,
+    "m_3pa_away_season": 0.019764130039388348,
+    "m_orb_home_season": 0.06341471620217896,
+    "m_orb_away_season": 0.02792247972952823,
+    "m_rim_home_season": 0.07309182691111907,
+    "m_rim_away_season": 0.028345890525898802,
+    "m_rtg_home_season": 0.6158425817617628,
+    "m_rtg_away_season": 0.8930130447392777,
+    "m_3pa_home_g10": 0.015766254383645137,
+    "m_3pa_away_g10": 0.02899106957639942,
+    "m_orb_home_g10": 0.04869547355538011,
+    "m_orb_away_g10": 0.049018476263327775,
+    "m_rim_home_g10": 0.05421339507008999,
+    "m_rim_away_g10": 0.027681426647903438,
+    "m_rtg_home_g10": 0.11443123982408339,
+    "m_rtg_away_g10": 0.21195448229177546,
+    "home_bpm_total": 0.7853579359059281,
+    "home_bpm_top5": 0.36897337767819804,
+    "home_bpm_top3": 0.29213118697036106,
+    "home_bpm_single": 0.22600236609727123,
+    "home_bpm_top3_gap": 0.038819753854899136,
+    "home_bpm_star_gap": 0.030627874996801804,
+    "away_bpm_total": 1.0300894208806193,
+    "away_bpm_top5": 0.43053405735162026,
+    "away_bpm_top3": 0.26594145570000677,
+    "away_bpm_single": 0.30798575526119004,
+    "away_bpm_top3_gap": 0.029890352017099567,
+    "away_bpm_star_gap": 0.018753803717822693
+   },
+   "shap_family": {
+    "elo": 1.782258677648597,
+    "schedule": 0.06664281937519427,
+    "roster": 0.02335655330635097,
+    "availability": 0.3428447828903476,
+    "efficiency": 0.5616941991236096,
+    "shot_profile": 0.5317519439493766,
+    "rebounding": 0.14904531324036266,
+    "shot_quality": 0.16875608914033752,
+    "matchup": 1.4788737419985447,
+    "player_value": 2.2178069959666593
+   },
+   "families": "all 157"
+  }
+ ],
+ "noise_floor": {
+  "draws": 5,
+  "noise_columns": 5,
+  "trees": 300,
+  "validation_season": 2025,
+  "noise_feature_values": [
+   3.1119028864767806e-05,
+   -0.00011562964633597961,
+   5.438705459137605e-05,
+   4.692026842594288e-05,
+   0.00029312927421718535,
+   -2.4987521193975405e-05,
+   -0.0002510053252923417,
+   -0.00010627345708911218,
+   -4.7265686705322274e-05,
+   -0.00010481197080300931,
+   -8.429973694299431e-05,
+   0.00020987646194277066,
+   5.387638710905307e-05,
+   -8.167772916458648e-05,
+   -0.00022126667204822593,
+   -3.404722099031865e-05,
+   1.5387848264225568e-05,
+   6.98563895065174e-06,
+   -0.00018041849405270316,
+   -0.00010329368671209149,
+   0.00010827726292212958,
+   0.0003514887039795411,
+   6.194083138941764e-05,
+   0.00016447684828440056,
+   8.580138435703155e-05
+  ],
+  "noise_best_per_draw": [
+   0.00029312927421718535,
+   -2.4987521193975405e-05,
+   0.00020987646194277066,
+   1.5387848264225568e-05,
+   0.0003514887039795411
+  ],
+  "noise_max": 0.0003514887039795411,
+  "noise_group_per_draw": [
+   0.00011538965929647205,
+   -0.00020449509575002356,
+   -0.00011818184383005637,
+   -0.0001762021383708401,
+   0.000679396935182286
+  ],
+  "features": [
+   {
+    "feature": "home_elo",
+    "family": "elo",
+    "mean": 0.008200268103014413,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_bpm_total",
+    "family": "player_value",
+    "mean": 0.006315319260410757,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_elo",
+    "family": "elo",
+    "mean": 0.005184631168442318,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "m_rtg_away_season",
+    "family": "matchup",
+    "mean": 0.0046382838261274945,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "m_rtg_home_season",
+    "family": "matchup",
+    "mean": 0.0028951300330784724,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_bpm_top5",
+    "family": "player_value",
+    "mean": 0.0022829784259246694,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_avail",
+    "family": "availability",
+    "mean": 0.0014520854202944998,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "home_bpm_total",
+    "family": "player_value",
+    "mean": 0.0011730283184481528,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "home_avail",
+    "family": "availability",
+    "mean": 0.0010492811769826948,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_opp_dunk_rate_season",
+    "family": "shot_profile",
+    "mean": 0.0007562780687847281,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_def_rtg_season",
+    "family": "efficiency",
+    "mean": 0.0006193874727865634,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_bpm_single",
+    "family": "player_value",
+    "mean": 0.0005631599766149797,
+    "draws_beating_best_noise": 4
+   },
+   {
+    "feature": "m_rtg_away_g10",
+    "family": "matchup",
+    "mean": 0.0005052531723895592,
+    "draws_beating_best_noise": 4
+   },
+   {
+    "feature": "away_bpm_top3",
+    "family": "player_value",
+    "mean": 0.0005024759475936102,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "home_opp_xefg_g10",
+    "family": "shot_quality",
+    "mean": 0.0004484393751636162,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "m_rtg_home_g10",
+    "family": "matchup",
+    "mean": 0.0004412988573825949,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "m_rim_home_season",
+    "family": "matchup",
+    "mean": 0.00043737877309765413,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_opp_oreb_pct_season",
+    "family": "rebounding",
+    "mean": 0.0004175173937226351,
+    "draws_beating_best_noise": 4
+   },
+   {
+    "feature": "away_opp_dunks_season",
+    "family": "shot_profile",
+    "mean": 0.0004098972530310085,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "home_off_rtg_season",
+    "family": "efficiency",
+    "mean": 0.00037743824459013364,
+    "draws_beating_best_noise": 5
+   },
+   {
+    "feature": "away_opp_dunk_rate_g10",
+    "family": "shot_profile",
+    "mean": 0.000367142982062072,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "home_off_rtg_g10",
+    "family": "efficiency",
+    "mean": 0.0003128964637960596,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "away_off_rtg_g10",
+    "family": "efficiency",
+    "mean": 0.000309169315752591,
+    "draws_beating_best_noise": 4
+   },
+   {
+    "feature": "home_tov_pct_season",
+    "family": "efficiency",
+    "mean": 0.0002588082764948485,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "home_all_stars_exp",
+    "family": "availability",
+    "mean": 0.0002517633501474625,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "away_oreb_pct_season",
+    "family": "rebounding",
+    "mean": 0.0002482329760088042,
+    "draws_beating_best_noise": 4
+   },
+   {
+    "feature": "away_tov_pct_g10",
+    "family": "efficiency",
+    "mean": 0.00022946664554808206,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_def_rtg_season",
+    "family": "efficiency",
+    "mean": 0.00022525619442633981,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_efg_season",
+    "family": "efficiency",
+    "mean": 0.00021333782814569432,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "home_bpm_single",
+    "family": "player_value",
+    "mean": 0.000187928277899001,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_sq_gap_season",
+    "family": "shot_quality",
+    "mean": 0.00018633680570712572,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "away_opp_rim_pct_g10",
+    "family": "shot_profile",
+    "mean": 0.00018628897086888862,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_tov_pct_g10",
+    "family": "efficiency",
+    "mean": 0.00018236186816851686,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "m_orb_home_season",
+    "family": "matchup",
+    "mean": 0.0001567634566677434,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "away_oreb_pct_g10",
+    "family": "rebounding",
+    "mean": 0.0001508129047467488,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_rim_pct_g10",
+    "family": "shot_profile",
+    "mean": 0.0001491187716091069,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_tov_pct_g10",
+    "family": "efficiency",
+    "mean": 0.00014633974768893496,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_layup_rate_season",
+    "family": "shot_profile",
+    "mean": 0.0001446308605423008,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_efg_g10",
+    "family": "efficiency",
+    "mean": 0.00014397661694157902,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_rim_pct_season",
+    "family": "shot_profile",
+    "mean": 0.00013788317878583365,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_bpm_top3",
+    "family": "player_value",
+    "mean": 0.00013234329120249467,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "away_opp_efg_g10",
+    "family": "efficiency",
+    "mean": 0.00012381548380561378,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_oreb_pct_g10",
+    "family": "rebounding",
+    "mean": 0.00011465159516982127,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_layups_season",
+    "family": "shot_profile",
+    "mean": 0.00011411543290065662,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_oreb_pct_season",
+    "family": "rebounding",
+    "mean": 0.00011409396824966223,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "m_orb_home_g10",
+    "family": "matchup",
+    "mean": 0.00011156772829717274,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_dunks_g10",
+    "family": "shot_profile",
+    "mean": 0.00010032097974700614,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_sq_gap_season",
+    "family": "shot_quality",
+    "mean": 9.660268987108812e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "m_rim_home_g10",
+    "family": "matchup",
+    "mean": 9.232806406754612e-05,
+    "draws_beating_best_noise": 3
+   },
+   {
+    "feature": "home_dunk_rate_season",
+    "family": "shot_profile",
+    "mean": 8.731582491902756e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_layups_season",
+    "family": "shot_profile",
+    "mean": 8.533588319494355e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_layups_g10",
+    "family": "shot_profile",
+    "mean": 8.496040263004989e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_fg3_rate_g10",
+    "family": "shot_profile",
+    "mean": 8.17016914066082e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_rim_pct_season",
+    "family": "shot_profile",
+    "mean": 7.96554071831945e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_bpm_star_gap",
+    "family": "player_value",
+    "mean": 7.913153171986043e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_rim_pct_season",
+    "family": "shot_profile",
+    "mean": 7.895061183900154e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_layups_g10",
+    "family": "shot_profile",
+    "mean": 7.054447905233019e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_dunks_g10",
+    "family": "shot_profile",
+    "mean": 6.967407853954554e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_layup_rate_season",
+    "family": "shot_profile",
+    "mean": 6.81650065222117e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_dunk_rate_g10",
+    "family": "shot_profile",
+    "mean": 6.359474073463822e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_sq_gap_g10",
+    "family": "shot_quality",
+    "mean": 6.353266750019238e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_oreb_pct_g10",
+    "family": "rebounding",
+    "mean": 6.273830562337767e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "m_orb_away_g10",
+    "family": "matchup",
+    "mean": 6.0431428506215745e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_layup_rate_g10",
+    "family": "shot_profile",
+    "mean": 5.7227657642791033e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_sq_gap_season",
+    "family": "shot_quality",
+    "mean": 5.627625379095669e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_all_stars_exp",
+    "family": "availability",
+    "mean": 5.522111689835185e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_fg3_rate_g10",
+    "family": "shot_profile",
+    "mean": 5.431095170914891e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_layup_rate_g10",
+    "family": "shot_profile",
+    "mean": 5.3385118568591846e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_miles",
+    "family": "schedule",
+    "mean": 4.941613003889068e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_xefg_g10",
+    "family": "shot_quality",
+    "mean": 4.9183271272497114e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_efg_g10",
+    "family": "efficiency",
+    "mean": 4.669079058595482e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "m_orb_away_season",
+    "family": "matchup",
+    "mean": 4.656191678540366e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_def_rtg_g10",
+    "family": "efficiency",
+    "mean": 4.192600119027112e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_dunk_rate_g10",
+    "family": "shot_profile",
+    "mean": 4.05203019550715e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_rest",
+    "family": "schedule",
+    "mean": 3.999658602660715e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_opp_layups_g10",
+    "family": "shot_profile",
+    "mean": 3.920175738432175e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_layup_rate_g10",
+    "family": "shot_profile",
+    "mean": 3.87704450985904e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_layup_pct_season",
+    "family": "shot_profile",
+    "mean": 3.765557262108032e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_rim_pct_g10",
+    "family": "shot_profile",
+    "mean": 3.583749346029563e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_b2b",
+    "family": "schedule",
+    "mean": 3.3865759107150066e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_efg_season",
+    "family": "efficiency",
+    "mean": 3.2379465606169345e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_efg_g10",
+    "family": "efficiency",
+    "mean": 3.038720583714128e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_miles_7d",
+    "family": "schedule",
+    "mean": 2.9929807822228758e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_bpm_top5",
+    "family": "player_value",
+    "mean": 2.9330265817115727e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_sq_gap_g10",
+    "family": "shot_quality",
+    "mean": 2.6284754037786408e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_rest",
+    "family": "schedule",
+    "mean": 2.6258780106314106e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_b2b",
+    "family": "schedule",
+    "mean": 2.3245794556783217e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_all_stars",
+    "family": "roster",
+    "mean": 2.1904511379364776e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_off_rtg_season",
+    "family": "efficiency",
+    "mean": 2.0066462691437082e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_tov_pct_season",
+    "family": "efficiency",
+    "mean": 1.9397631038615687e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "m_3pa_away_season",
+    "family": "matchup",
+    "mean": 1.9035071188988616e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_def_rtg_g10",
+    "family": "efficiency",
+    "mean": 1.8412960870008986e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_ft_rate_g10",
+    "family": "efficiency",
+    "mean": 1.7660671476762428e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_bpm_top3_gap",
+    "family": "player_value",
+    "mean": 1.430774282665137e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_bpm_star_gap",
+    "family": "player_value",
+    "mean": 1.2575317626608572e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_veterans",
+    "family": "roster",
+    "mean": 1.2087334424841777e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "away_b2b_road",
+    "family": "schedule",
+    "mean": 1.099991346504403e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_efg_season",
+    "family": "efficiency",
+    "mean": 7.430855861052522e-06,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_dunks_season",
+    "family": "shot_profile",
+    "mean": 3.5983173631359843e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_layups_season",
+    "family": "shot_profile",
+    "mean": 1.3162041854508676e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_fg3_rate_season",
+    "family": "shot_profile",
+    "mean": -7.321725204789741e-07,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_all_stars",
+    "family": "roster",
+    "mean": -2.413308039823646e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_games_6d",
+    "family": "schedule",
+    "mean": -3.8122676984775337e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_layup_pct_season",
+    "family": "shot_profile",
+    "mean": -4.995623018611006e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_miles_7d",
+    "family": "schedule",
+    "mean": -7.195019029939686e-06,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_layup_pct_g10",
+    "family": "shot_profile",
+    "mean": -9.906596817490508e-06,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_opp_tov_pct_g10",
+    "family": "efficiency",
+    "mean": -1.080748640028606e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_layups_season",
+    "family": "shot_profile",
+    "mean": -1.3483079970812996e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_dunks_g10",
+    "family": "shot_profile",
+    "mean": -1.805677379299819e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_rim_pct_g10",
+    "family": "shot_profile",
+    "mean": -2.093123331403213e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_layup_rate_season",
+    "family": "shot_profile",
+    "mean": -2.320306909270986e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_xefg_season",
+    "family": "shot_quality",
+    "mean": -2.373673656660635e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_efg_season",
+    "family": "efficiency",
+    "mean": -2.591315029708774e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_ft_rate_season",
+    "family": "efficiency",
+    "mean": -2.6302400336097877e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "m_3pa_home_g10",
+    "family": "matchup",
+    "mean": -2.799640634189249e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_fg3_rate_season",
+    "family": "shot_profile",
+    "mean": -2.924236201396369e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "m_rim_away_season",
+    "family": "matchup",
+    "mean": -3.261136779729501e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "m_3pa_home_season",
+    "family": "matchup",
+    "mean": -3.443599565585487e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_pace_season",
+    "family": "efficiency",
+    "mean": -3.470493541131603e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_pace_g10",
+    "family": "efficiency",
+    "mean": -3.647209441695942e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_fg3_rate_season",
+    "family": "shot_profile",
+    "mean": -3.899555759248941e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_opp_dunks_g10",
+    "family": "shot_profile",
+    "mean": -4.201388148500128e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_sq_gap_season",
+    "family": "shot_quality",
+    "mean": -4.544113909068948e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "m_3pa_away_g10",
+    "family": "matchup",
+    "mean": -4.7526475120269745e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_games_6d",
+    "family": "schedule",
+    "mean": -5.016799364491398e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_layup_pct_g10",
+    "family": "shot_profile",
+    "mean": -5.02016753039669e-05,
+    "draws_beating_best_noise": 2
+   },
+   {
+    "feature": "home_opp_fg3_rate_season",
+    "family": "shot_profile",
+    "mean": -5.2738973810346755e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_opp_xefg_season",
+    "family": "shot_quality",
+    "mean": -5.4955905173836864e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_layup_rate_g10",
+    "family": "shot_profile",
+    "mean": -5.7998187013770236e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_dunks_season",
+    "family": "shot_profile",
+    "mean": -7.014245533477403e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_ft_rate_g10",
+    "family": "efficiency",
+    "mean": -7.656328043998072e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_sq_gap_g10",
+    "family": "shot_quality",
+    "mean": -8.259188554068152e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_rim_pct_season",
+    "family": "shot_profile",
+    "mean": -8.393609740691587e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_oreb_pct_season",
+    "family": "rebounding",
+    "mean": -8.924610861841487e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_opp_layups_g10",
+    "family": "shot_profile",
+    "mean": -9.749338105838223e-05,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_opp_dunk_rate_season",
+    "family": "shot_profile",
+    "mean": -9.991805279779607e-05,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_dunk_rate_g10",
+    "family": "shot_profile",
+    "mean": -0.00010834186760826815,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "m_rim_away_g10",
+    "family": "matchup",
+    "mean": -0.00011013860570582513,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_fg3_rate_g10",
+    "family": "shot_profile",
+    "mean": -0.00011143980960821142,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_opp_fg3_rate_g10",
+    "family": "shot_profile",
+    "mean": -0.00011470278200466309,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_xefg_g10",
+    "family": "shot_quality",
+    "mean": -0.00011778393817431175,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "home_opp_layup_rate_season",
+    "family": "shot_profile",
+    "mean": -0.0001230077362831539,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_dunk_rate_season",
+    "family": "shot_profile",
+    "mean": -0.0001240343551712719,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_opp_xefg_g10",
+    "family": "shot_quality",
+    "mean": -0.0001255627881694954,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_oreb_pct_g10",
+    "family": "rebounding",
+    "mean": -0.00012940856756372908,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_miles",
+    "family": "schedule",
+    "mean": -0.00013321087529749142,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_bpm_top3_gap",
+    "family": "player_value",
+    "mean": -0.00013405866746132758,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_sq_gap_g10",
+    "family": "shot_quality",
+    "mean": -0.00014742471671620906,
+    "draws_beating_best_noise": 1
+   },
+   {
+    "feature": "away_tov_pct_season",
+    "family": "efficiency",
+    "mean": -0.0001915563722100089,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_opp_tov_pct_season",
+    "family": "efficiency",
+    "mean": -0.00020735467985209862,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_opp_dunks_season",
+    "family": "shot_profile",
+    "mean": -0.000219158208132626,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_opp_xefg_season",
+    "family": "shot_quality",
+    "mean": -0.00023181223622513068,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_pace_season",
+    "family": "efficiency",
+    "mean": -0.0002562479183540045,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_pace_g10",
+    "family": "efficiency",
+    "mean": -0.0003742140288441443,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_veterans",
+    "family": "roster",
+    "mean": -0.0005668275174288649,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "away_ft_rate_season",
+    "family": "efficiency",
+    "mean": -0.0007810122187189838,
+    "draws_beating_best_noise": 0
+   },
+   {
+    "feature": "home_xefg_season",
+    "family": "shot_quality",
+    "mean": -0.0010680571136991678,
+    "draws_beating_best_noise": 0
+   }
+  ],
+  "families": [
+   {
+    "family": "elo",
+    "mean": 0.013823396471041286,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "efficiency",
+    "mean": 0.0021998467426387605,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "shot_profile",
+    "mean": 0.003281013416418821,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "shot_quality",
+    "mean": -0.0011619394185107311,
+    "draws_beating_noise_group": 0
+   },
+   {
+    "family": "rebounding",
+    "mean": 0.0007930002873834984,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "schedule",
+    "mean": 1.5918668213368297e-05,
+    "draws_beating_noise_group": 3
+   },
+   {
+    "family": "roster",
+    "mean": -0.0005198976672006505,
+    "draws_beating_noise_group": 0
+   },
+   {
+    "family": "availability",
+    "mean": 0.003029693200121075,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "player_value",
+    "mean": 0.035829856572882304,
+    "draws_beating_noise_group": 5
+   },
+   {
+    "family": "matchup",
+    "mean": 0.010303268419037554,
+    "draws_beating_noise_group": 5
+   }
+  ]
+ }
+}

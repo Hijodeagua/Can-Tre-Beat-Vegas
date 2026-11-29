@@ -287,3 +287,20 @@ backward elimination. The full write-up is [FINDINGS.md](FINDINGS.md).
 
 On the 1,214 test games that have a closing line:
 Closing line (no vig) 0.5571; Elo engine's own probability 0.5870; Forest, Elo only 0.5972; Forest, all in 0.5742; Forest, trimmed 0.5798.
+
+## Round 2: the family tournament
+
+`python -m nba.model.tournament` sorts the features into 10 families,
+runs a playoff inside each one, then fits every combination of families
+(1,024 models, each set with and without Elo), followed by bonus rounds.
+6,706 models in all, one row each in `artifacts/tournament_results.csv`.
+The write-up is the second half of [FINDINGS.md](FINDINGS.md).
+
+| Model | Features | CV log loss | Test log loss |
+|---|---|---|---|
+| Best combination (elo + efficiency + availability + player_value + matchup) | 43 | 0.6022 | 0.5899 |
+| Best with no Elo (efficiency + schedule + roster + availability + player_value + matchup) | 45 | 0.6039 | 0.5898 |
+| All in (157 features) | 157 | 0.6068 | 0.5894 |
+| Elo-only forest | 2 | 0.6284 | 0.6096 |
+
+The importance charts need the optional `shap` package (`pip install shap`).

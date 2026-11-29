@@ -264,6 +264,28 @@ backward elimination. The full write-up is [FINDINGS.md](FINDINGS.md).
 On the {bm['games_with_closing_line']:,} test games that have a closing line:
 {'; '.join(f"{k} {_f(v['log_loss'])}" for k, v in bm['rows'].items())}.
 """)
+    t2 = path.parent / "artifacts" / "tournament_summary.json"
+    if t2.exists():
+        s2 = json.loads(t2.read_text())
+        best, no_elo = s2["top10_full"][0], s2["no_elo_full"][0]
+        w(f"""
+## Round 2: the family tournament
+
+`python -m nba.model.tournament` sorts the features into {len(s2['families'])} families,
+runs a playoff inside each one, then fits every combination of families
+({s2['grid_check']['rows']:,} models, each set with and without Elo), followed by bonus rounds.
+{s2['rows_total']:,} models in all, one row each in `artifacts/tournament_results.csv`.
+The write-up is the second half of [FINDINGS.md](FINDINGS.md).
+
+| Model | Features | CV log loss | Test log loss |
+|---|---|---|---|
+| Best combination ({' + '.join(best['families'].split('+'))}) | {best['n_features']} | {_f(best['cv_log_loss'])} | {_f(best['test_log_loss'])} |
+| Best with no Elo ({' + '.join(no_elo['families'].split('+'))}) | {no_elo['n_features']} | {_f(no_elo['cv_log_loss'])} | {_f(no_elo['test_log_loss'])} |
+| All in (157 features) | 157 | {_f(s2['baseline']['p0/all_in']['cv_log_loss'])} | {_f(s2['baseline']['p0/all_in']['test_log_loss'])} |
+| Elo-only forest | 2 | {_f(s2['baseline']['p0/elo_only']['cv_log_loss'])} | {_f(s2['baseline']['p0/elo_only']['test_log_loss'])} |
+
+The importance charts need the optional `shap` package (`pip install shap`).
+""")
     path.write_text("".join(L), encoding="utf-8")
 
 
