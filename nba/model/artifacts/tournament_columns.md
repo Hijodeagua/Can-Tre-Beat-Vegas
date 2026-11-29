@@ -1,0 +1,27 @@
+# Columns of tournament_results.csv
+
+One row per model fitted in round 2. Columns marked SELECTION were used to choose;
+columns marked REPORT ONLY were never used to choose anything.
+
+| Column | Meaning |
+|---|---|
+| `id` | Unique model id; the prefix is the phase. |
+| `phase` | Which experiment the model belongs to. |
+| `label` | Free-text name for one-off models. |
+| `n_features` | Number of input columns. |
+| `trees` | Trees in the forest (100 = light, 500 = full size). |
+| `train_seasons` | Seasons the scored model was fitted on (end years). |
+| `target` | margin (the usual model) or elo_error (actual margin minus Elo's forecast). |
+| `cv_log_loss` | SELECTION. Cross-validated log loss inside the training seasons (forward-chained folds). The only number used to choose champions and rank models. |
+| `cv_accuracy` | Cross-validated accuracy. Not used to choose. |
+| `cv_margin_mae` | Cross-validated mean absolute error of the margin, points. Not used to choose. |
+| `test_log_loss` | REPORT ONLY. Log loss on the 1,511 test games. |
+| `test_brier` | REPORT ONLY. Brier score on the test games. |
+| `test_margin_mae` | REPORT ONLY. Mean absolute margin error on the test games, points. |
+| `test_accuracy` | REPORT ONLY. Accuracy on all test games. |
+| `acc_2025_26` | REPORT ONLY. Accuracy on the 1,230 games of 2025-26. |
+| `acc_2026_27` | REPORT ONLY. Accuracy on the 281 games of 2026-27. |
+| `close_subset_log_loss` | REPORT ONLY. The model's log loss on the test games that have a closing line. |
+| `closing_line_log_loss` | The closing line's own log loss on those games (no vig). Never a feature. |
+| `close_subset_games` | Number of test games with a closing line. |
+| `features` | The input columns, space separated. |

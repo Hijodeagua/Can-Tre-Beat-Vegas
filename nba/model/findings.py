@@ -274,6 +274,10 @@ up under the `darko_` prefix.
   and the line disagree most, and whether those games are profitable.
 - **Possessions from play-by-play**, to replace the estimate.
 """)
+    summary = path.parent / "artifacts" / "tournament_summary.json"
+    if summary.exists():                       # round 2 section, from its own results file
+        from . import tournament_report
+        L.append(tournament_report.section(json.loads(summary.read_text())))
     path.write_text("".join(L), encoding="utf-8")
 
 
