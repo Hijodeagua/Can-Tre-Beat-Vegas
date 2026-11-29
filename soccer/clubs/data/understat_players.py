@@ -6,7 +6,7 @@ next to `dates` and `teams`: `players`, one line per player-season with
 minutes, goals, assists, shots, key passes, xG, xA, npxG, xGChain and
 xGBuildup. This module turns that block into one compact JSON file per
 season under `web/public/data/soccer/players/`, plus an `index.json`
-listing the seasons, which is everything `/soccer/compare` reads.
+listing the seasons, which is everything `/players/soccer` reads.
 
 Fetching is `understat.fetch_league_season` and nothing else - same
 endpoint, same headers, same raw cache - so a league-season already

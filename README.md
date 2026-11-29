@@ -71,12 +71,15 @@ which refuses an old or missing draft.
   tiered K-factors, friendlies barely weighted) plus a multinomial outcome
   model with host effects and FIFA-rating squad-strength hooks; predicts the
   2026 World Cup slate (`soccer/`, spec in `soccer/SPEC.md`)
-- **Player comparison (top-5 leagues)** — `/soccer/compare` on the site puts
-  up to five player-seasons side by side with per-90 numbers, percentile bars
-  against positional peers (same season, same position group) and a
-  similar-players list. Data is Understat's player block (goals, shots, key
-  passes, xG, xA, npxG, xGChain, xGBuildup), exported per season by
-  `soccer/clubs/data/understat_players.py` in the daily soccer workflow
+- **Player comparisons (top-5 leagues + MLS)** — the `Player comparisons` tab
+  (`/players/soccer`) is a player profile page: a bio header (age, club,
+  position, height, foot, nationality, shirt number, headshot), a percentile
+  table against positional peers on a red-yellow-green scale, the ten most
+  similar players, and an optional side-by-side comparison. Season stats are
+  exported by `soccer/clubs/data/understat_players.py` and
+  `players_from_mirrors.py`; bios by `soccer/clubs/data/player_bio.py`. The tab
+  is driven by `web/app/lib/playerPages.ts`, so another sport is one entry
+  there plus its route
 - **European club Elo (top-5 leagues + their second divisions)** — one Elo
   pool per country spanning EPL/Championship, Bundesliga/2. Bundesliga,
   La Liga/Segunda, Serie A/Serie B and Ligue 1/Ligue 2, so promoted clubs
