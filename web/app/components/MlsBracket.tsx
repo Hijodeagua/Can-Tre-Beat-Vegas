@@ -25,8 +25,11 @@
  * is rarely the Cup favourite.
  */
 
+import MlsPlayoffs from '@/app/components/MlsPlayoffs';
 import { fmtPct } from '@/app/lib/format';
-import type { SoccerMlsBracket, SoccerMlsClub } from '@/app/lib/soccer';
+import type {
+  SoccerMlsBracket, SoccerMlsClub, SoccerMlsPlayoffs,
+} from '@/app/lib/soccer';
 
 /** The clubs of one conference in expected-finish order — the seeding the
  * bracket is drawn on. Index i is seed i+1. */
@@ -197,18 +200,31 @@ function ConferenceBracket({
 }
 
 export default function MlsBracket({
-  bracket, clubs,
+  bracket, clubs, playoffs,
 }: {
   bracket: SoccerMlsBracket;
   clubs: SoccerMlsClub[];
+  playoffs?: SoccerMlsPlayoffs;
 }) {
   // Round-by-round survival, deepest run first — the same numbers as the
   // conference tables, read across the bracket instead of down a table.
-  const byCup = [...clubs].sort((a, b) => b.p_cup - a.p_cup).slice(0, 10);
+  // A followed club is always in the table, even from outside the ten.
+  const ranked = [...clubs].sort((a, b) => b.p_cup - a.p_cup);
+  const byCup = ranked.filter((c, i) => i < 10 || c.tracked);
+  const tracked = new Set(clubs.filter((c) => c.tracked).map((c) => c.team));
+  // Once the table is final the seeds are settled, so the bracket to draw
+  // is the real one with its results, not the distribution over seeds.
+  const live = Boolean(playoffs?.conferences && playoffs.cup);
   return (
     <div>
-      <ConferenceBracket bracket={bracket} conference="East" clubs={clubs} />
-      <ConferenceBracket bracket={bracket} conference="West" clubs={clubs} />
+      {live ? (
+        <MlsPlayoffs playoffs={playoffs!} tracked={tracked} />
+      ) : (
+        <>
+          <ConferenceBracket bracket={bracket} conference="East" clubs={clubs} />
+          <ConferenceBracket bracket={bracket} conference="West" clubs={clubs} />
+        </>
+      )}
 
       <section className="mt-6">
         <h4 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
@@ -238,6 +254,7 @@ export default function MlsBracket({
               {byCup.map((c) => (
                 <tr key={c.team} style={{ borderTop: '1px solid var(--th-border)' }}>
                   <td className="px-2 py-1" style={{ color: 'var(--th-ink)' }}>
+                    {c.tracked && <span style={{ color: 'var(--th-accent)' }}>★ </span>}
                     <b>{shortName(c.team)}</b>{' '}
                     <span style={{ color: 'var(--th-faint)' }}>
                       {c.conference === 'East' ? 'E' : 'W'}
@@ -259,9 +276,10 @@ export default function MlsBracket({
         </div>
         <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
           Each column is the share of simulated seasons in which the club is still
-          alive at that round. The drop from Qualify to Champion is the format
-          talking: four rounds, the first of them a best-of-3, and a drawn match in
-          any of them settled by a shootout.
+          alive at that round{live ? ' — 100% for a round it has really reached, 0% once it is out' : ''}.
+          The drop from Qualify to Champion is the format talking: four rounds, the
+          first of them a best-of-3, and a drawn match in any of them settled by a
+          shootout.
         </p>
       </section>
 
@@ -283,11 +301,13 @@ export default function MlsBracket({
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-            Even the likeliest single final is a long way under 10%: there are 81
-            possible pairings and the bracket is short enough that most of them
-            stay live.
-          </p>
+          {!live && (
+            <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+              Even the likeliest single final is a long way under 10%: there are 81
+              possible pairings and the bracket is short enough that most of them
+              stay live.
+            </p>
+          )}
         </section>
       )}
     </div>

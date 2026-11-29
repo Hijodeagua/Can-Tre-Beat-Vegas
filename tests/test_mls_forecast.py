@@ -325,13 +325,42 @@ class TestChart:
 
     def test_history_covers_every_club_and_counts_matches(self, out, results,
                                                           season):
+        """The history runs through the playoffs, so a club's series is
+        one point per match of either kind plus the live rating on the
+        end. The two counts come from different places — the series from
+        the Elo replay, the totals from the table and the playoff rows of
+        the results log — which is what makes this a check and not a
+        restatement."""
         hist = out["chart"]["history"]
         table = mls.standings(results, season)
+        playoffs = mls.playoff_results(results, season)
+        extra = pd.concat([playoffs["home_team"],
+                           playoffs["away_team"]]).value_counts()
+        rows = {c["team"]: c for c in out["clubs"]}
         assert set(hist) == set(mls.CONFERENCE)
         for club, points in hist.items():
-            # One point per match played, plus the live rating on the end.
-            assert len(points) == table[club].played + 1
+            total = table[club].played + int(extra.get(club, 0))
+            assert len(points) == total + 1, club
             assert [x for x, _ in points] == list(range(len(points)))
+            # The payload states both counts, so the site can tell the
+            # regular season from the playoffs on the same axis.
+            assert rows[club]["played"] == table[club].played
+            assert rows[club]["playoff_played"] == int(extra.get(club, 0))
+            assert rows[club]["played"] <= out["chart"]["season_matches"]
+
+    def test_history_runs_through_a_finished_playoff_bracket(self, results):
+        """2025 is complete: the champion played 34 league matches and
+        then every round of the bracket, three of them in Round One."""
+        out = F.forecast(results, "2025", n_sims=20, seed=1)
+        rows = {c["team"]: c for c in out["clubs"]}
+        hist = out["chart"]["history"]
+        assert rows["Inter Miami CF"]["playoff_played"] == 6
+        assert len(hist["Inter Miami CF"]) == 34 + 6 + 1
+        missed = [c for c in out["clubs"] if c["playoff_status"] == "missed"]
+        assert len(missed) == 30 - 2 * mls.PLAYOFF_SPOTS
+        for c in missed:
+            assert c["playoff_played"] == 0
+            assert len(hist[c["team"]]) == mls.MATCHES_PER_CLUB + 1
 
     def test_projection_continues_the_history_line(self, out):
         """The first projected point must be exactly where the history
@@ -414,6 +443,255 @@ class TestCompletedSeason:
             assert c["exp_points"] == pytest.approx(c["points"])
         assert sum(c["p_cup"] for c in out["clubs"]) == pytest.approx(
             1.0, abs=0.02)
+
+    def test_a_finished_bracket_is_reported_not_resimulated(self, results):
+        """Every 2025 playoff match is in the log, so there is nothing
+        left to sample: each round's odds are 0 or 1 and they are the
+        real results."""
+        out = F.forecast(results, "2025", n_sims=50, seed=1)
+        rows = {c["team"]: c for c in out["clubs"]}
+        assert out["playoffs"]["status"] == "complete"
+        assert out["playoffs"]["champion"] == "Inter Miami CF"
+        assert rows["Inter Miami CF"]["p_cup"] == 1.0
+        assert rows["Inter Miami CF"]["playoff_status"] == "champion"
+        assert rows["Vancouver Whitecaps FC"]["p_conf_title"] == 1.0
+        assert rows["Vancouver Whitecaps FC"]["p_cup"] == 0.0
+        for c in out["clubs"]:
+            for key in ("p_conf_semi", "p_conf_final", "p_conf_title", "p_cup"):
+                assert c[key] in (0.0, 1.0), (c["team"], key)
+        assert out["bracket"]["finals"] == [
+            {"east": "Inter Miami CF", "west": "Vancouver Whitecaps FC",
+             "p": 1.0}]
+
+
+def playoff_frame(results, season, cutoff):
+    """`results` with the MLS season cut off after `cutoff` — the log as
+    it stood part-way through a bracket."""
+    from soccer.clubs.model import backtest_mls as B
+    return B.as_of(results, season, cutoff)
+
+
+class TestPlayoffBracket:
+    """Reading the real bracket off a log with no rounds, no seeds and no
+    shootout results (`mls.playoff_bracket`)."""
+
+    def test_no_bracket_while_the_regular_season_is_running(self, results):
+        frame = playoff_frame(results, "2025", "2025-07-26")
+        b = mls.playoff_bracket(frame, "2025")
+        assert b.status == "regular_season"
+        assert not b.usable
+        assert F.forecast(frame, "2025", n_sims=20, seed=1)["playoffs"] == {
+            "status": "regular_season"}
+
+    def test_final_table_with_no_playoff_match_is_not_started(self, results):
+        b = mls.playoff_bracket(playoff_frame(results, "2025", "2025-10-18"),
+                                "2025")
+        assert b.status == "not_started"
+        assert b.matches == 0
+        assert b.seeds["East"][0] == "Philadelphia Union"
+        assert b.seeds["West"][:2] == ["San Diego FC", "Vancouver Whitecaps FC"]
+        assert all(t.winner is None for t in b.all_ties())
+
+    def test_the_completed_bracket_parses_round_by_round(self, results):
+        b = mls.playoff_bracket(results, "2025")
+        assert b.status == "complete" and b.problems == []
+        assert b.matches == 30 == sum(len(t.games) for t in b.all_ties())
+        assert b.champion == "Inter Miami CF"
+        east = b.ties["East"]
+        assert east[mls.TIE_WILD_CARD].winner == "Chicago Fire FC"
+        # The Wild Card survivor meets the 1 seed.
+        one_v_eight = east[mls.TIE_ROUND_ONE]
+        assert (one_v_eight.high, one_v_eight.low) == (
+            "Philadelphia Union", "Chicago Fire FC")
+        assert east[mls.TIE_CONF_FINAL].winner == "Inter Miami CF"
+        assert b.ties["West"][mls.TIE_CONF_FINAL].winner == "Vancouver Whitecaps FC"
+        # Hosted by the finalist with the better regular-season record.
+        assert b.cup.high == "Inter Miami CF"
+
+    def test_an_unrecorded_shootout_is_read_off_what_came_next(self, results):
+        """Charlotte v NYCFC 2025: NYCFC won game 1, game 2 finished 0-0,
+        and a game 3 was played — so Charlotte must have won the game 2
+        shootout, though the log never says so."""
+        b = mls.playoff_bracket(results, "2025")
+        tie = b.ties["East"][mls.TIE_ROUND_ONE + 1]
+        assert (tie.high, tie.low) == ("Charlotte FC", "New York City FC")
+        assert [g.drawn for g in tie.games] == [False, True, False]
+        assert tie.series == (1, 2)
+        assert tie.winner == "New York City FC"
+        # Philadelphia v Chicago opened 2-2 and ended after two games:
+        # Philadelphia took the shootout and then game 2.
+        assert b.ties["East"][mls.TIE_ROUND_ONE].series == (2, 0)
+        # A level single match: Vancouver 2-2 LAFC, Vancouver played on.
+        semi = b.ties["West"][mls.TIE_CONF_SEMI + 1]
+        assert semi.games[0].drawn and semi.winner == "Vancouver Whitecaps FC"
+
+    def test_a_shootout_with_nothing_after_it_stays_open(self, results):
+        """On 2025-10-26 Philadelphia v Chicago stood at one game, 2-2.
+        Nothing later says who won the shootout, so the series is 1-0 one
+        way or the other, evenly."""
+        b = mls.playoff_bracket(playoff_frame(results, "2025", "2025-10-26"),
+                                "2025")
+        assert b.status == "in_progress" and b.problems == []
+        tie = b.ties["East"][mls.TIE_ROUND_ONE]
+        assert tie.winner is None and tie.series is None
+        assert sorted(tie.scenarios) == [(0.5, 0, 1), (0.5, 1, 0)]
+
+    def test_matches_that_do_not_fit_the_bracket_are_reported(self, results):
+        """A 'playoff' match involving a club outside the top nine cannot
+        be placed, and the bracket must say so rather than guess."""
+        frame = pd.concat([
+            results,
+            pd.DataFrame([{"date": "2025-12-20", "season": "2025",
+                           "league": "mls", "home_team": "Toronto FC",
+                           "away_team": "Inter Miami CF", "home_score": 1.0,
+                           "away_score": 0.0}]),
+        ], ignore_index=True)
+        b = mls.playoff_bracket(frame, "2025")
+        assert b.status == "unparsed" and not b.usable
+        assert any("Toronto FC" in p for p in b.problems)
+        out = F.forecast(frame, "2025", n_sims=30, seed=1)
+        assert out["playoffs"]["status"] == "unparsed"
+        assert out["playoffs"]["problems"]
+        # Falls back to simulating the whole bracket from the table.
+        assert sum(c["p_cup"] for c in out["clubs"]) == pytest.approx(
+            1.0, abs=0.02)
+        assert 0.0 < max(c["p_cup"] for c in out["clubs"]) < 1.0
+
+    def test_a_named_shootout_winner_closes_the_gap(self, results, monkeypatch):
+        """The same position as above with the shootout filled in by
+        hand: Philadelphia lead 1-0 and nothing is left open."""
+        monkeypatch.setitem(
+            mls.SHOOTOUT_WINNERS,
+            ("2025-10-26", "Philadelphia Union", "Chicago Fire FC"),
+            "Philadelphia Union")
+        b = mls.playoff_bracket(playoff_frame(results, "2025", "2025-10-26"),
+                                "2025")
+        assert b.ties["East"][mls.TIE_ROUND_ONE].series == (1, 0)
+
+    def test_a_wrong_shootout_entry_is_caught_by_the_next_round(
+            self, results, monkeypatch):
+        """Vancouver 2-2 LAFC: say LAFC won it, and the Conference Final
+        Vancouver then played contradicts the entry."""
+        monkeypatch.setitem(
+            mls.SHOOTOUT_WINNERS,
+            ("2025-11-22", "Vancouver Whitecaps FC", "Los Angeles FC"),
+            "Los Angeles FC")
+        b = mls.playoff_bracket(results, "2025")
+        assert b.status == "unparsed"
+
+    def test_live_season_bracket_fits_the_table(self, results, season):
+        b = mls.playoff_bracket(results, season)
+        assert b.status != "unparsed", b.problems
+        assert b.matches == len(mls.playoff_results(results, season))
+        assert b.matches == sum(len(t.games) for t in b.all_ties())
+
+
+@pytest.fixture(scope="module")
+def mid(results):
+    return F.forecast(playoff_frame(results, "2025", "2025-11-08"), "2025",
+                      n_sims=600, seed=2)
+
+
+class TestConditionedPlayoffs:
+    """The forecast part-way through a real bracket: 2025 as it stood on
+    the morning of 2025-11-09, with Round One still finishing."""
+
+    def test_decided_ties_are_certain(self, mid):
+        rows = {c["team"]: c for c in mid["clubs"]}
+        assert mid["playoffs"]["status"] == "in_progress"
+        # Through Round One by then, on results the log fully records.
+        for club in ("New York City FC", "Inter Miami CF", "FC Cincinnati",
+                     "Los Angeles FC"):
+            assert rows[club]["p_conf_semi"] == 1.0, club
+            assert rows[club]["playoff_status"] == "alive"
+        # Out by then: nothing left to win, whatever the ratings say.
+        for club in ("Charlotte FC", "Orlando City SC", "Nashville SC",
+                     "Columbus Crew", "Real Salt Lake", "Austin FC"):
+            assert rows[club]["playoff_status"] == "eliminated", club
+            assert rows[club]["p_conf_final"] == 0.0, club
+            assert rows[club]["p_cup"] == 0.0, club
+            assert rows[club]["p_playoffs"] == 1.0  # they did qualify
+
+    def test_a_series_in_progress_resumes_from_its_real_score(self, mid):
+        """San Diego won game 1 and game 2 at Portland finished 2-2, with
+        game 3 not yet in the log. So San Diego are either through or
+        level at 1-1 going home: both sides are live, San Diego much the
+        likelier, and exactly one of them goes through."""
+        rows = {c["team"]: c for c in mid["clubs"]}
+        sd, por = rows["San Diego FC"], rows["Portland Timbers"]
+        assert 0.0 < por["p_conf_semi"] < 0.5 < sd["p_conf_semi"] < 1.0
+        assert sd["p_conf_semi"] + por["p_conf_semi"] == pytest.approx(1.0)
+        tie = mid["playoffs"]["conferences"]["West"]["ties"][mls.TIE_ROUND_ONE]
+        assert [t["team"] for t in tie["teams"]] == [
+            "San Diego FC", "Portland Timbers"]
+        assert tie["winner"] is None and len(tie["games"]) == 2
+        assert tie["games"][1]["shootout"] and tie["series"] is None
+        assert {a["team"] for a in tie["advance"]} == {
+            "San Diego FC", "Portland Timbers"}
+
+    def test_probabilities_still_add_up(self, mid):
+        total = lambda key: sum(c[key] for c in mid["clubs"])
+        assert total("p_cup") == pytest.approx(1.0)
+        assert total("p_conf_title") == pytest.approx(2.0)
+        assert total("p_conf_final") == pytest.approx(4.0)
+        assert total("p_conf_semi") == pytest.approx(8.0)
+
+    def test_tie_block_matches_the_club_rows(self, mid):
+        """The per-tie advance odds and the per-club round odds are two
+        tallies of the same sims."""
+        rows = {c["team"]: c for c in mid["clubs"]}
+        for conf in ("East", "West"):
+            ties = mid["playoffs"]["conferences"][conf]["ties"]
+            assert len(ties) == mls.TIES_PER_CONFERENCE
+            for a in ties[mls.TIE_CONF_FINAL]["advance"]:
+                assert a["p"] == rows[a["team"]]["p_conf_title"]
+        for a in mid["playoffs"]["cup"]["advance"]:
+            assert a["p"] == rows[a["team"]]["p_cup"]
+
+
+class TestKnownTies:
+    """`_knockout` / `_series` when part of the tie is already played."""
+
+    @staticmethod
+    def _no_play(h, a, ratings, u):
+        raise AssertionError("a decided tie must not be replayed")
+
+    def test_a_decided_tie_returns_its_winner_without_playing(self):
+        rng = np.random.default_rng(0)
+        known = F._Known(winner=2)
+        assert F._knockout(1, 2, {}, rng, self._no_play, known) == 2
+        assert F._series(1, 2, {}, rng, self._no_play, known) == 2
+
+    def test_a_level_match_only_samples_the_shootout(self):
+        rng = np.random.default_rng(4)
+        known = F._Known(shootout=(1, 2))
+        wins = sum(F._knockout(1, 2, {}, rng, self._no_play, known) == 1
+                   for _ in range(4000))
+        assert 0.46 < wins / 4000 < 0.54
+
+    def test_a_series_at_one_all_plays_only_game_three_at_the_high_seed(self):
+        hosts = []
+        def play(h, a, ratings, u):
+            hosts.append(h)
+            return 1, 0, 0.0
+        rng = np.random.default_rng(0)
+        known = F._Known(scenarios=((1.0, 1, 1),), games=2)
+        assert F._series(7, 9, {}, rng, play, known) == 7
+        assert hosts == [7]
+
+    def test_a_series_led_one_nil_needs_the_trailing_side_to_win_twice(self):
+        scores = iter([(2, 0), (0, 1)])  # low wins game 2 at home, then game 3 away
+        def play(h, a, ratings, u):
+            return (*next(scores), 0.0)
+        rng = np.random.default_rng(0)
+        known = F._Known(scenarios=((1.0, 1, 0),), games=1)
+        assert F._series(7, 9, {}, rng, play, known) == 9
+
+
+class TestTracked:
+    def test_charlotte_is_flagged_and_nothing_else_is(self, out):
+        assert out["tracked"] == ["Charlotte FC"]
+        assert [c["team"] for c in out["clubs"] if c["tracked"]] == ["Charlotte FC"]
 
 
 class TestBracketPayload:

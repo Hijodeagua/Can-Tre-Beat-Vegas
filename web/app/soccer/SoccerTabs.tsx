@@ -13,7 +13,7 @@
  * no relegation and no European places, but a conference, a seed and a
  * playoff bracket instead.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import EloTrendChart from '@/app/components/EloTrendChart';
 import MlsBracket from '@/app/components/MlsBracket';
 import SlateMatchCard from '@/app/components/SlateMatchCard';
@@ -25,7 +25,8 @@ import { SOCCER_FEATURES } from '@/app/lib/modelFeatures';
 import {
   getSoccerLatest, orderedLeagueRankings, LEAGUE_ORDER, GLUED_LEAGUES,
   comparableElo, comparableEloBands,
-  type SoccerMlsChart, type SoccerMlsForecast, type SoccerSlateMetric,
+  type SoccerMlsChart, type SoccerMlsClub, type SoccerMlsForecast,
+  type SoccerMlsTie, type SoccerSlateMetric,
   type SoccerSlateRow,
 } from '@/app/lib/soccer';
 
@@ -388,7 +389,12 @@ function MlsConferenceTable({
             key: c.team,
             cells: [
               c.exp_conf_seed.toFixed(1),
-              c.team,
+              c.tracked ? (
+                <span>
+                  <span aria-label="followed club" style={{ color: 'var(--th-accent)' }}>★</span>{' '}
+                  {c.team}
+                </span>
+              ) : c.team,
               c.points,
               c.exp_points.toFixed(1),
               fmtPct(c.p_playoffs),
@@ -421,12 +427,20 @@ const mlsXLabel = (x: string | number) => `${x} GP`;
 const MLS_NOW_LABEL = 'played';
 
 function MlsEloChart({
-  chart, conference, clubs,
+  chart, conference, clubs, tracked,
 }: {
   chart: SoccerMlsChart;
   conference: 'East' | 'West';
   clubs: Set<string>;
+  tracked: string[];
 }) {
+  // The history runs through the playoffs, so anything right of the last
+  // regular-season match count is a playoff match — worth a rule, since
+  // only the clubs still playing have a line out there.
+  const playoffMarker = useMemo(
+    () => ({ x: chart.season_matches, label: 'playoffs →' }),
+    [chart.season_matches],
+  );
   const series = Object.entries(chart.history)
     .filter(([team]) => clubs.has(team))
     .map(([team, points]) => ({ team, points: points as [number, number][] }));
@@ -451,11 +465,16 @@ function MlsEloChart({
           highlight={4}
           xLabel={mlsXLabel}
           nowLabel={MLS_NOW_LABEL}
+          pinned={tracked}
+          marker={playoffMarker}
         />
       </div>
       <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         Each point is a club&apos;s Elo going into that match of the season, closing on
-        its live rating as of the {data.run_date} run. The axis is matches played
+        its live rating as of the {data.run_date} run. The line carries on through the
+        playoffs: past {chart.season_matches} GP every match is a playoff one, so only
+        the clubs that qualified have a line there and it grows with each round they
+        survive. The axis is matches played
         rather than dates, for a reason that is also a fact about the table: MLS
         clubs are up to three games apart, and the club sitting further left still
         has those games to play. It is also the only axis the projection can use
@@ -466,17 +485,126 @@ function MlsEloChart({
   );
 }
 
+const MLS_ROUND_NAME: Record<SoccerMlsTie['round'], string> = {
+  wild_card: 'Wild Card',
+  round_one: 'Round One',
+  conf_semi: 'Conference Semifinal',
+  conf_final: 'Conference Final',
+  cup: 'MLS Cup',
+};
+
+/** A followed club's line of the forecast, pulled out of the tables so it
+ * can be read without finding the row: where it stands, who it plays
+ * next, and how far the sims carry it. */
+function MlsTrackedCard({
+  club, forecast,
+}: {
+  club: SoccerMlsClub;
+  forecast: SoccerMlsForecast;
+}) {
+  const po = forecast.playoffs;
+  const ties = po?.conferences
+    ? [...po.conferences[club.conference].ties, ...(po.cup ? [po.cup] : [])]
+    : [];
+  const mine = ties.filter((t) => t.teams.some((x) => x.team === club.team));
+  const next = mine.find((t) => !t.winner);
+  const last = [...mine].reverse().find((t) => t.winner);
+  const seed = po?.conferences
+    ? po.conferences[club.conference].seeds.indexOf(club.team) + 1 : 0;
+
+  let line: string;
+  if (club.playoff_status === 'champion') {
+    line = 'MLS Cup champions.';
+  } else if (club.playoff_status === 'missed') {
+    line = 'Missed the playoffs.';
+  } else if (club.playoff_status === 'eliminated' && last) {
+    line = `Out in the ${MLS_ROUND_NAME[last.round]}, beaten by ${last.winner}.`;
+  } else if (next) {
+    const rival = next.teams.find((x) => x.team !== club.team)!;
+    const home = next.teams[0].team === club.team;
+    const p = next.advance.find((a) => a.team === club.team)?.p ?? 0;
+    const score = next.series ? `, series ${home ? next.series[0] : next.series[1]}–${home ? next.series[1] : next.series[0]}` : '';
+    line = `${MLS_ROUND_NAME[next.round]} v ${rival.team} (${home ? 'hosts' : 'away'}${score}) — ${fmtPct(p)} to go through.`;
+  } else if (club.playoff_status === 'alive') {
+    line = `${last ? `Won the ${MLS_ROUND_NAME[last.round]}; ` : ''}next opponent still to be decided.`;
+  } else {
+    line = `${club.points} pts from ${club.played}, ${fmtPct(club.p_playoffs)} to make the playoffs.`;
+  }
+
+  const odds: [string, number][] = [
+    ['Conf Semi', club.p_conf_semi],
+    ['Conf Final', club.p_conf_final],
+    ['MLS Cup', club.p_conf_title],
+    ['Champion', club.p_cup],
+  ];
+  return (
+    <section
+      className="mt-4 rounded-lg border p-3"
+      style={{ borderColor: 'var(--th-accent)', background: 'var(--th-card)' }}
+    >
+      <div className="flex flex-wrap items-baseline gap-x-2 text-[13px]"
+           style={{ color: 'var(--th-ink)' }}>
+        <span style={{ color: 'var(--th-accent)' }}>★</span>
+        <b>{club.team}</b>
+        <span className="text-[12px]" style={{ color: 'var(--th-faint)' }}>
+          {seed > 0 ? `${seed} seed · ` : ''}{club.conference} · Elo {Math.round(club.elo)}
+        </span>
+      </div>
+      <p className="mt-1 text-[12.5px]" style={{ color: 'var(--th-ink)' }}>{line}</p>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12px]">
+        {odds.map(([label, p]) => (
+          <span key={label} style={{ color: 'var(--th-muted)' }}>
+            {label}{' '}
+            <b className="tabular-nums" style={{ color: 'var(--th-ink)' }}>{fmtPct(p)}</b>
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
   const clubs = forecast.clubs ?? [];
   const east = new Set(clubs.filter((c) => c.conference === 'East').map((c) => c.team));
   const west = new Set(clubs.filter((c) => c.conference === 'West').map((c) => c.team));
+  const tracked = clubs.filter((c) => c.tracked);
+  // Stable identity, so the charts do not rebuild their model per render.
+  const trackedNames = useMemo(
+    () => (forecast.clubs ?? []).filter((c) => c.tracked).map((c) => c.team),
+    [forecast.clubs],
+  );
+  const po = forecast.playoffs;
+  const inPlayoffs = Boolean(po?.conferences);
   return (
     <div>
       <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-        {forecast.season} · {forecast.remaining_matches} regular-season matches left ·{' '}
-        {forecast.sims.toLocaleString()} season simulations, each one carried through the
-        full playoff bracket, rerun every day.
+        {inPlayoffs ? (
+          <>
+            {forecast.season} · regular season complete ·{' '}
+            {po!.status === 'complete'
+              ? `playoffs complete (${po!.matches_played} matches)`
+              : `${po!.matches_played} playoff matches played`} ·{' '}
+            {forecast.sims.toLocaleString()} simulations of what is left of the bracket,
+            with every result already in kept as it went, rerun every day.
+          </>
+        ) : (
+          <>
+            {forecast.season} · {forecast.remaining_matches} regular-season matches left ·{' '}
+            {forecast.sims.toLocaleString()} season simulations, each one carried through the
+            full playoff bracket, rerun every day.
+          </>
+        )}
       </p>
+      {po?.status === 'unparsed' && (
+        <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+          The playoff matches in the results feed do not fit the bracket the final table
+          implies{po.problems?.length ? ` (${po.problems[0]})` : ''}, so these odds
+          simulate the whole bracket rather than conditioning on results so far.
+        </p>
+      )}
+      {tracked.map((c) => (
+        <MlsTrackedCard key={c.team} club={c} forecast={forecast} />
+      ))}
       <MlsConferenceTable forecast={forecast} conference="East" />
       <MlsConferenceTable forecast={forecast} conference="West" />
       <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
@@ -488,6 +616,7 @@ function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
         is one match at the higher seed&apos;s ground, with a drawn match going to a
         shootout. Click any header to re-sort.
       </p>
+      {!inPlayoffs && (
       <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         MLS publishes no machine-readable fixture list, so the run-in is rebuilt from the
         league&apos;s format: the {forecast.schedule.intra_conference} conference fixtures
@@ -496,11 +625,14 @@ function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
         per-club home and away counts — so each simulation draws its own valid pairing of
         them rather than every run sharing one invented schedule.
       </p>
+      )}
 
       {forecast.chart && (
         <>
-          <MlsEloChart chart={forecast.chart} conference="East" clubs={east} />
-          <MlsEloChart chart={forecast.chart} conference="West" clubs={west} />
+          <MlsEloChart chart={forecast.chart} conference="East" clubs={east}
+                       tracked={trackedNames} />
+          <MlsEloChart chart={forecast.chart} conference="West" clubs={west}
+                       tracked={trackedNames} />
         </>
       )}
 
@@ -509,7 +641,7 @@ function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
           <h3 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
             MLS Cup Playoffs bracket
           </h3>
-          <MlsBracket bracket={forecast.bracket} clubs={clubs} />
+          <MlsBracket bracket={forecast.bracket} clubs={clubs} playoffs={po} />
         </section>
       )}
     </div>
