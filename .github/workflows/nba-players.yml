@@ -1,0 +1,72 @@
+# Daily NBA player export for /players/nba. The NBA has no model pipeline
+# in this repo, so this is its own small job: download this season's and
+# last season's league dashboards from the SportsDataverse release files,
+# rewrite web/public/data/nba/players/, and commit if anything changed.
+# A source that fails to download leaves the committed files as they are.
+
+name: NBA player pages
+
+on:
+  schedule:
+    # 11:23 UTC: after SportsDataverse's morning refresh, off the hour.
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      from_season:
+        description: "First season to rebuild, by the year it starts (default: last season)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-players-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  nba-players:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Export player pages
+        shell: bash
+        env:
+          FROM_SEASON: ${{ github.event.inputs.from_season }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [[ "${FROM_SEASON:-}" =~ ^[0-9]{4}$ ]]; then ARGS+=(--from "$FROM_SEASON"); fi
+          python -m nba.players.export "${ARGS[@]}"
+
+      - name: Commit and push outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/nba/players/
+          if [ -n "$(git status --porcelain web/public/data/nba/players/)" ]; then
+            git commit -m "NBA players: $(date -u +%F)"
+            bash .github/scripts/git-push-retry.sh main
+          else
+            echo "No changes to commit."
+          fi

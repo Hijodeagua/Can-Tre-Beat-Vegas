@@ -114,6 +114,14 @@ jobs:
       - name: Build cross-sport summary JSON
         run: python -m data_jobs.build_summary
 
+      # Player seasons and bios for /players/nfl: this season and last,
+      # from public release files. Never fatal, and a source that fails to
+      # download leaves the committed files as they are.
+      - name: Export player pages
+        continue-on-error: true
+        shell: bash
+        run: python -m NFL.players.export
+
       - name: Commit and push outputs
         shell: bash
         run: |

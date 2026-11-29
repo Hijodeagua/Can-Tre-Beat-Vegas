@@ -29,6 +29,33 @@ export const PLAYER_PAGES: PlayerPage[] = [
       'Profiles for Europe’s top 5 leagues (2014-15 on) and MLS (2013 on): percentile ranks ' +
       'against positional peers, the ten most similar players, and side-by-side comparison.',
   },
+  {
+    key: 'nfl',
+    label: 'NFL',
+    href: '/players/nfl',
+    status: 'live',
+    blurb:
+      'Every NFL player since 2016, ranked inside his position group: EPA and efficiency, Pro ' +
+      'Football Reference charting, Next Gen Stats, kickers, punters and snap counts.',
+  },
+  {
+    key: 'nba',
+    label: 'NBA',
+    href: '/players/nba',
+    status: 'live',
+    blurb:
+      'Every NBA player since 1996-97: scoring, playmaking, rebounding, defence and impact ' +
+      'numbers per 36 minutes or per 100 possessions, against guards, wings, bigs or everyone.',
+  },
+  {
+    key: 'cfb',
+    label: 'College football',
+    href: '/players/cfb',
+    status: 'live',
+    blurb:
+      'FBS players since 2014: box-score and play-by-play numbers against all of FBS or the ' +
+      'power conferences only, with a conference badge on every player.',
+  },
 ];
 
 export const LIVE_PLAYER_PAGES = PLAYER_PAGES.filter((p) => p.status === 'live');
