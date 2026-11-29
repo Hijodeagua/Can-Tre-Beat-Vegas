@@ -637,7 +637,7 @@ function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
       )}
 
       {forecast.bracket && (
-        <section className="mt-8">
+        <section id="mls-bracket" className="mt-8 scroll-mt-4">
           <h3 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
             MLS Cup Playoffs bracket
           </h3>
@@ -657,6 +657,20 @@ function ForecastTab() {
     (k) => (k === 'mls' ? mls !== null : Boolean(data.futures[k]?.clubs?.length)),
   );
   const [league, setLeague] = useState<string>(keys[0] ?? '');
+  // `?league=` opens a league directly, and a `#fragment` is scrolled to
+  // once that league has rendered — together they are what lets the home
+  // page link straight to the MLS bracket. Read after mount, like `?tab=`,
+  // so the default league still server-renders.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('league');
+    if (requested && keys.includes(requested as typeof keys[number])) setLeague(requested);
+    const anchor = window.location.hash.slice(1);
+    if (anchor) {
+      requestAnimationFrame(() =>
+        document.getElementById(anchor)?.scrollIntoView({ block: 'start' }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   if (keys.length === 0) {
     return <Empty>No league has published fixtures to simulate yet.</Empty>;
   }
