@@ -96,7 +96,16 @@ export interface SoccerMlsClub {
   team: string;
   conference: 'East' | 'West';
   elo: number;
+  /** Regular-season matches played (at most 34). */
   played: number;
+  /** Playoff matches on top of `played`. The chart's history for the
+   * club is played + playoff_played + 1 points long. */
+  playoff_played?: number;
+  /** Where the club stands in the real bracket; null or absent while the
+   * regular season is still running. */
+  playoff_status?: 'champion' | 'alive' | 'eliminated' | 'missed' | null;
+  /** A club the site stars wherever it appears. */
+  tracked?: boolean;
   points: number;
   wins: number;
   goal_diff: number;
@@ -140,6 +149,47 @@ export interface SoccerMlsBracket {
   finals: { east: string; west: string; p: number }[];
 }
 
+/** One tie of the real bracket: a single match, or Round One's
+ * best-of-3. */
+export interface SoccerMlsTie {
+  round: 'wild_card' | 'round_one' | 'conf_semi' | 'conf_final' | 'cup';
+  slot: number;
+  format: 'single' | 'best_of_3';
+  /** Both sides, better seed (the host) first; empty until both are known. */
+  teams: { team: string; seed: number }[];
+  games: {
+    date: string;
+    home: string;
+    away: string;
+    home_score: number;
+    away_score: number;
+    /** Level on the logged score, so settled on penalties the results
+     * feed does not record. */
+    shootout: boolean;
+  }[];
+  /** [higher seed's wins, lower seed's wins]; null for a single match or
+   * while an unrecorded shootout leaves the count open. */
+  series: [number, number] | null;
+  winner: string | null;
+  /** Share of simulations each club wins this tie in, best first. */
+  advance: { team: string; p: number }[];
+}
+
+/** The playoffs as actually played. Once the regular season is over the
+ * odds are conditioned on this: real results are kept and only the
+ * matches still to come are simulated. */
+export interface SoccerMlsPlayoffs {
+  status: 'regular_season' | 'not_started' | 'in_progress' | 'complete' | 'unparsed';
+  matches_played?: number;
+  champion?: string | null;
+  problems?: string[];
+  /** Per conference: seeds 1-9, then eight ties in bracket order — the
+   * Wild Card, four Round One series (1v8, 4v5, 2v7, 3v6), two
+   * Conference Semifinals and the Conference Final. */
+  conferences?: Record<'East' | 'West', { seeds: string[]; ties: SoccerMlsTie[] }>;
+  cup?: SoccerMlsTie;
+}
+
 /** MLS chart data. The x axis is matches played, not dates: MLS's
  * upstream carries no fixture list, so the remaining matches have no
  * dates to plot against — and clubs sit up to three games apart, which a
@@ -147,7 +197,8 @@ export interface SoccerMlsBracket {
 export interface SoccerMlsChart {
   x_axis: string;
   season_matches: number;
-  /** [matches played, Elo] per club, closing on the live rating. */
+  /** [matches played, Elo] per club, closing on the live rating. Runs
+   * through the playoffs: an x past `season_matches` is a playoff match. */
   history: Record<string, [number, number][]>;
   /** [matches played, median run, 10th pct, 90th pct], opening on the
    * live rating so it continues the history line. */
@@ -173,6 +224,9 @@ export interface SoccerMlsForecast {
   };
   format: Record<string, string | number>;
   bracket?: SoccerMlsBracket;
+  playoffs?: SoccerMlsPlayoffs;
+  /** Clubs starred across the page. */
+  tracked?: string[];
   chart?: SoccerMlsChart;
   clubs?: SoccerMlsClub[];
 }
