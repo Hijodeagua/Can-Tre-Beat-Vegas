@@ -80,6 +80,14 @@ which refuses an old or missing draft.
   `players_from_mirrors.py`; bios by `soccer/clubs/data/player_bio.py`. The tab
   is driven by `web/app/lib/playerPages.ts`, so another sport is one entry
   there plus its route
+- **Player comparisons for the NFL, NBA and college football** — `/players/nfl`,
+  `/players/nba` and `/players/cfb` use the soccer page's layout (bio header,
+  percentile table, similar players, optional comparison) on a shared engine
+  (`web/app/lib/sportPlayers.ts`, stat catalogues in `sportPlayerConfigs.ts`).
+  Data is exported from public GitHub release files by `NFL/players/export.py`
+  (nflverse), `nba/players/export.py` and `CFB/players/export.py`
+  (SportsDataverse), through `common/player_pages.py`; a failed download never
+  blanks a committed file
 - **European club Elo (top-5 leagues + their second divisions)** — one Elo
   pool per country spanning EPL/Championship, Bundesliga/2. Bundesliga,
   La Liga/Segunda, Serie A/Serie B and Ligue 1/Ligue 2, so promoted clubs
