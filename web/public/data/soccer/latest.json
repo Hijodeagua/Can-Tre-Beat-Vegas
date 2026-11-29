@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:41:01+00:00",
+  "generated_at": "2026-11-29T20:08:46+00:00",
   "run_date": "2026-11-29",
   "ratings": {
     "epl": {
@@ -5214,7 +5214,7 @@
   },
   "mls_forecast": {
     "season": "2026",
-    "generatedAt": "2026-11-29T18:41:01+00:00",
+    "generatedAt": "2026-11-29T20:08:46+00:00",
     "sims": 20000,
     "remaining_matches": 0,
     "schedule": {
@@ -5321,8 +5321,8 @@
               ]
             }
           ],
-          "favorite": "Nashville SC",
-          "p_favorite": 0.294
+          "favorite": "Charlotte FC",
+          "p_favorite": 0.3273
         },
         "West": {
           "seeds": [
@@ -5409,37 +5409,685 @@
             }
           ],
           "favorite": "Vancouver Whitecaps FC",
-          "p_favorite": 0.3447
+          "p_favorite": 0.4869
         }
       },
       "finals": [
         {
-          "east": "Nashville SC",
+          "east": "Charlotte FC",
           "west": "Vancouver Whitecaps FC",
-          "p": 0.1007
+          "p": 0.1567
         },
         {
-          "east": "Inter Miami CF",
+          "east": "Columbus Crew",
           "west": "Vancouver Whitecaps FC",
-          "p": 0.0717
+          "p": 0.1096
         },
         {
-          "east": "Nashville SC",
+          "east": "Charlotte FC",
           "west": "FC Dallas",
-          "p": 0.0534
+          "p": 0.0858
+        },
+        {
+          "east": "FC Cincinnati",
+          "west": "Vancouver Whitecaps FC",
+          "p": 0.0791
         },
         {
           "east": "Philadelphia Union",
           "west": "Vancouver Whitecaps FC",
-          "p": 0.0394
-        },
-        {
-          "east": "Inter Miami CF",
-          "west": "FC Dallas",
-          "p": 0.0384
+          "p": 0.0732
         }
       ]
     },
+    "playoffs": {
+      "status": "in_progress",
+      "matches_played": 18,
+      "champion": null,
+      "conferences": {
+        "East": {
+          "seeds": [
+            "Nashville SC",
+            "Inter Miami CF",
+            "New England Revolution",
+            "Chicago Fire FC",
+            "Charlotte FC",
+            "Philadelphia Union",
+            "Columbus Crew",
+            "Orlando City SC",
+            "FC Cincinnati"
+          ],
+          "ties": [
+            {
+              "round": "wild_card",
+              "slot": 0,
+              "format": "single",
+              "teams": [
+                {
+                  "team": "Orlando City SC",
+                  "seed": 8
+                },
+                {
+                  "team": "FC Cincinnati",
+                  "seed": 9
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-20",
+                  "home": "Orlando City SC",
+                  "away": "FC Cincinnati",
+                  "home_score": 1,
+                  "away_score": 3,
+                  "shootout": false
+                }
+              ],
+              "series": null,
+              "winner": "FC Cincinnati",
+              "advance": [
+                {
+                  "team": "FC Cincinnati",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 0,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "Nashville SC",
+                  "seed": 1
+                },
+                {
+                  "team": "FC Cincinnati",
+                  "seed": 9
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-23",
+                  "home": "Nashville SC",
+                  "away": "FC Cincinnati",
+                  "home_score": 0,
+                  "away_score": 1,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "FC Cincinnati",
+                  "away": "Nashville SC",
+                  "home_score": 1,
+                  "away_score": 0,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                0,
+                2
+              ],
+              "winner": "FC Cincinnati",
+              "advance": [
+                {
+                  "team": "FC Cincinnati",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 1,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "Chicago Fire FC",
+                  "seed": 4
+                },
+                {
+                  "team": "Charlotte FC",
+                  "seed": 5
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-22",
+                  "home": "Chicago Fire FC",
+                  "away": "Charlotte FC",
+                  "home_score": 1,
+                  "away_score": 2,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "Charlotte FC",
+                  "away": "Chicago Fire FC",
+                  "home_score": 2,
+                  "away_score": 1,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                0,
+                2
+              ],
+              "winner": "Charlotte FC",
+              "advance": [
+                {
+                  "team": "Charlotte FC",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 2,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "Inter Miami CF",
+                  "seed": 2
+                },
+                {
+                  "team": "Columbus Crew",
+                  "seed": 7
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-21",
+                  "home": "Inter Miami CF",
+                  "away": "Columbus Crew",
+                  "home_score": 0,
+                  "away_score": 3,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "Columbus Crew",
+                  "away": "Inter Miami CF",
+                  "home_score": 1,
+                  "away_score": 0,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                0,
+                2
+              ],
+              "winner": "Columbus Crew",
+              "advance": [
+                {
+                  "team": "Columbus Crew",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 3,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "New England Revolution",
+                  "seed": 3
+                },
+                {
+                  "team": "Philadelphia Union",
+                  "seed": 6
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-21",
+                  "home": "New England Revolution",
+                  "away": "Philadelphia Union",
+                  "home_score": 2,
+                  "away_score": 0,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "Philadelphia Union",
+                  "away": "New England Revolution",
+                  "home_score": 1,
+                  "away_score": 0,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                1,
+                1
+              ],
+              "winner": null,
+              "advance": [
+                {
+                  "team": "New England Revolution",
+                  "p": 0.508
+                },
+                {
+                  "team": "Philadelphia Union",
+                  "p": 0.492
+                }
+              ]
+            },
+            {
+              "round": "conf_semi",
+              "slot": 0,
+              "format": "single",
+              "teams": [
+                {
+                  "team": "Charlotte FC",
+                  "seed": 5
+                },
+                {
+                  "team": "FC Cincinnati",
+                  "seed": 9
+                }
+              ],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "Charlotte FC",
+                  "p": 0.6007
+                },
+                {
+                  "team": "FC Cincinnati",
+                  "p": 0.3993
+                }
+              ]
+            },
+            {
+              "round": "conf_semi",
+              "slot": 1,
+              "format": "single",
+              "teams": [],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "Columbus Crew",
+                  "p": 0.4427
+                },
+                {
+                  "team": "Philadelphia Union",
+                  "p": 0.2938
+                },
+                {
+                  "team": "New England Revolution",
+                  "p": 0.2635
+                }
+              ]
+            },
+            {
+              "round": "conf_final",
+              "slot": 0,
+              "format": "single",
+              "teams": [],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "Charlotte FC",
+                  "p": 0.3273
+                },
+                {
+                  "team": "Columbus Crew",
+                  "p": 0.222
+                },
+                {
+                  "team": "FC Cincinnati",
+                  "p": 0.161
+                },
+                {
+                  "team": "Philadelphia Union",
+                  "p": 0.1484
+                }
+              ]
+            }
+          ]
+        },
+        "West": {
+          "seeds": [
+            "Vancouver Whitecaps FC",
+            "FC Dallas",
+            "St. Louis City SC",
+            "San Jose Earthquakes",
+            "Houston Dynamo FC",
+            "Los Angeles FC",
+            "Portland Timbers",
+            "Seattle Sounders FC",
+            "Real Salt Lake"
+          ],
+          "ties": [
+            {
+              "round": "wild_card",
+              "slot": 0,
+              "format": "single",
+              "teams": [
+                {
+                  "team": "Seattle Sounders FC",
+                  "seed": 8
+                },
+                {
+                  "team": "Real Salt Lake",
+                  "seed": 9
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-20",
+                  "home": "Seattle Sounders FC",
+                  "away": "Real Salt Lake",
+                  "home_score": 1,
+                  "away_score": 1,
+                  "shootout": true
+                }
+              ],
+              "series": null,
+              "winner": "Real Salt Lake",
+              "advance": [
+                {
+                  "team": "Real Salt Lake",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 0,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "Vancouver Whitecaps FC",
+                  "seed": 1
+                },
+                {
+                  "team": "Real Salt Lake",
+                  "seed": 9
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-22",
+                  "home": "Vancouver Whitecaps FC",
+                  "away": "Real Salt Lake",
+                  "home_score": 2,
+                  "away_score": 0,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "Real Salt Lake",
+                  "away": "Vancouver Whitecaps FC",
+                  "home_score": 0,
+                  "away_score": 1,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                2,
+                0
+              ],
+              "winner": "Vancouver Whitecaps FC",
+              "advance": [
+                {
+                  "team": "Vancouver Whitecaps FC",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 1,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "San Jose Earthquakes",
+                  "seed": 4
+                },
+                {
+                  "team": "Houston Dynamo FC",
+                  "seed": 5
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-25",
+                  "home": "San Jose Earthquakes",
+                  "away": "Houston Dynamo FC",
+                  "home_score": 2,
+                  "away_score": 1,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-28",
+                  "home": "Houston Dynamo FC",
+                  "away": "San Jose Earthquakes",
+                  "home_score": 3,
+                  "away_score": 2,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                1,
+                1
+              ],
+              "winner": null,
+              "advance": [
+                {
+                  "team": "San Jose Earthquakes",
+                  "p": 0.5849
+                },
+                {
+                  "team": "Houston Dynamo FC",
+                  "p": 0.4151
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 2,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "FC Dallas",
+                  "seed": 2
+                },
+                {
+                  "team": "Portland Timbers",
+                  "seed": 7
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-21",
+                  "home": "FC Dallas",
+                  "away": "Portland Timbers",
+                  "home_score": 3,
+                  "away_score": 0,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-29",
+                  "home": "Portland Timbers",
+                  "away": "FC Dallas",
+                  "home_score": 2,
+                  "away_score": 2,
+                  "shootout": true
+                }
+              ],
+              "series": [
+                2,
+                0
+              ],
+              "winner": "FC Dallas",
+              "advance": [
+                {
+                  "team": "FC Dallas",
+                  "p": 1.0
+                }
+              ]
+            },
+            {
+              "round": "round_one",
+              "slot": 3,
+              "format": "best_of_3",
+              "teams": [
+                {
+                  "team": "St. Louis City SC",
+                  "seed": 3
+                },
+                {
+                  "team": "Los Angeles FC",
+                  "seed": 6
+                }
+              ],
+              "games": [
+                {
+                  "date": "2026-11-24",
+                  "home": "St. Louis City SC",
+                  "away": "Los Angeles FC",
+                  "home_score": 3,
+                  "away_score": 2,
+                  "shootout": false
+                },
+                {
+                  "date": "2026-11-29",
+                  "home": "Los Angeles FC",
+                  "away": "St. Louis City SC",
+                  "home_score": 4,
+                  "away_score": 1,
+                  "shootout": false
+                }
+              ],
+              "series": [
+                1,
+                1
+              ],
+              "winner": null,
+              "advance": [
+                {
+                  "team": "St. Louis City SC",
+                  "p": 0.5357
+                },
+                {
+                  "team": "Los Angeles FC",
+                  "p": 0.4643
+                }
+              ]
+            },
+            {
+              "round": "conf_semi",
+              "slot": 0,
+              "format": "single",
+              "teams": [],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "Vancouver Whitecaps FC",
+                  "p": 0.7203
+                },
+                {
+                  "team": "San Jose Earthquakes",
+                  "p": 0.161
+                },
+                {
+                  "team": "Houston Dynamo FC",
+                  "p": 0.1187
+                }
+              ]
+            },
+            {
+              "round": "conf_semi",
+              "slot": 1,
+              "format": "single",
+              "teams": [],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "FC Dallas",
+                  "p": 0.6059
+                },
+                {
+                  "team": "St. Louis City SC",
+                  "p": 0.198
+                },
+                {
+                  "team": "Los Angeles FC",
+                  "p": 0.1961
+                }
+              ]
+            },
+            {
+              "round": "conf_final",
+              "slot": 0,
+              "format": "single",
+              "teams": [],
+              "games": [],
+              "series": null,
+              "winner": null,
+              "advance": [
+                {
+                  "team": "Vancouver Whitecaps FC",
+                  "p": 0.4869
+                },
+                {
+                  "team": "FC Dallas",
+                  "p": 0.2556
+                },
+                {
+                  "team": "St. Louis City SC",
+                  "p": 0.0761
+                },
+                {
+                  "team": "Los Angeles FC",
+                  "p": 0.0746
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "cup": {
+        "round": "cup",
+        "slot": 0,
+        "format": "single",
+        "teams": [],
+        "games": [],
+        "series": null,
+        "winner": null,
+        "advance": [
+          {
+            "team": "Vancouver Whitecaps FC",
+            "p": 0.3209
+          },
+          {
+            "team": "Charlotte FC",
+            "p": 0.1431
+          },
+          {
+            "team": "FC Dallas",
+            "p": 0.1395
+          },
+          {
+            "team": "Columbus Crew",
+            "p": 0.0946
+          }
+        ]
+      }
+    },
+    "tracked": [
+      "Charlotte FC"
+    ],
     "chart": {
       "x_axis": "matches_played",
       "season_matches": 34,
@@ -9857,6 +10505,9 @@
         "conference": "West",
         "elo": 1600.2,
         "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
         "points": 64,
         "wins": 19,
         "goal_diff": 40,
@@ -9867,10 +10518,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 0.0,
         "p_top_seed": 1.0,
-        "p_conf_semi": 0.7082,
-        "p_conf_final": 0.5087,
-        "p_conf_title": 0.3447,
-        "p_cup": 0.1991,
+        "p_conf_semi": 1.0,
+        "p_conf_final": 0.7203,
+        "p_conf_title": 0.4869,
+        "p_cup": 0.3209,
         "seed_distribution": [
           1.0,
           0.0,
@@ -9885,10 +10536,363 @@
         ]
       },
       {
+        "team": "Charlotte FC",
+        "conference": "East",
+        "elo": 1542.3,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": true,
+        "points": 54,
+        "wins": 15,
+        "goal_diff": 15,
+        "remaining": 0,
+        "exp_points": 54.0,
+        "exp_conf_seed": 5.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 1.0,
+        "p_conf_final": 0.6007,
+        "p_conf_title": 0.3273,
+        "p_cup": 0.1431,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "FC Dallas",
+        "conference": "West",
+        "elo": 1534.0,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 58,
+        "wins": 16,
+        "goal_diff": 11,
+        "remaining": 0,
+        "exp_points": 58.0,
+        "exp_conf_seed": 2.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 1.0,
+        "p_conf_final": 0.6059,
+        "p_conf_title": 0.2556,
+        "p_cup": 0.1395,
+        "seed_distribution": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "Columbus Crew",
+        "conference": "East",
+        "elo": 1557.7,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 47,
+        "wins": 14,
+        "goal_diff": 7,
+        "remaining": 0,
+        "exp_points": 47.0,
+        "exp_conf_seed": 7.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 1.0,
+        "p_conf_final": 0.4427,
+        "p_conf_title": 0.222,
+        "p_cup": 0.0946,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "Philadelphia Union",
+        "conference": "East",
+        "elo": 1556.4,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 50,
+        "wins": 14,
+        "goal_diff": 14,
+        "remaining": 0,
+        "exp_points": 50.0,
+        "exp_conf_seed": 6.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.492,
+        "p_conf_final": 0.2938,
+        "p_conf_title": 0.1484,
+        "p_cup": 0.0638,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "New England Revolution",
+        "conference": "East",
+        "elo": 1493.7,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 58,
+        "wins": 18,
+        "goal_diff": 8,
+        "remaining": 0,
+        "exp_points": 58.0,
+        "exp_conf_seed": 3.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.508,
+        "p_conf_final": 0.2635,
+        "p_conf_title": 0.1412,
+        "p_cup": 0.0622,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "FC Cincinnati",
+        "conference": "East",
+        "elo": 1535.2,
+        "played": 34,
+        "playoff_played": 3,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 46,
+        "wins": 12,
+        "goal_diff": -8,
+        "remaining": 0,
+        "exp_points": 46.0,
+        "exp_conf_seed": 9.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 1.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 1.0,
+        "p_conf_final": 0.3993,
+        "p_conf_title": 0.161,
+        "p_cup": 0.0607,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "team": "St. Louis City SC",
+        "conference": "West",
+        "elo": 1500.5,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 54,
+        "wins": 15,
+        "goal_diff": 11,
+        "remaining": 0,
+        "exp_points": 54.0,
+        "exp_conf_seed": 3.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.5357,
+        "p_conf_final": 0.198,
+        "p_conf_title": 0.0761,
+        "p_cup": 0.0364,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "Los Angeles FC",
+        "conference": "West",
+        "elo": 1545.4,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 47,
+        "wins": 12,
+        "goal_diff": 12,
+        "remaining": 0,
+        "exp_points": 47.0,
+        "exp_conf_seed": 6.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.4643,
+        "p_conf_final": 0.1961,
+        "p_conf_title": 0.0746,
+        "p_cup": 0.0321,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "San Jose Earthquakes",
+        "conference": "West",
+        "elo": 1475.7,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 52,
+        "wins": 14,
+        "goal_diff": 6,
+        "remaining": 0,
+        "exp_points": 52.0,
+        "exp_conf_seed": 4.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.5849,
+        "p_conf_final": 0.161,
+        "p_conf_title": 0.0611,
+        "p_cup": 0.0268,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "Houston Dynamo FC",
+        "conference": "West",
+        "elo": 1489.9,
+        "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "alive",
+        "tracked": false,
+        "points": 51,
+        "wins": 14,
+        "goal_diff": 0,
+        "remaining": 0,
+        "exp_points": 51.0,
+        "exp_conf_seed": 5.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 0.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.4151,
+        "p_conf_final": 0.1187,
+        "p_conf_title": 0.0456,
+        "p_cup": 0.0199,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
         "team": "Nashville SC",
         "conference": "East",
         "elo": 1593.7,
         "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 77,
         "wins": 23,
         "goal_diff": 46,
@@ -9899,10 +10903,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 0.0,
         "p_top_seed": 1.0,
-        "p_conf_semi": 0.68,
-        "p_conf_final": 0.4599,
-        "p_conf_title": 0.294,
-        "p_cup": 0.1947,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           1.0,
           0.0,
@@ -9921,6 +10925,9 @@
         "conference": "East",
         "elo": 1581.3,
         "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 60,
         "wins": 16,
         "goal_diff": 21,
@@ -9931,10 +10938,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 0.0,
         "p_top_seed": 0.0,
-        "p_conf_semi": 0.5956,
-        "p_conf_final": 0.3935,
-        "p_conf_title": 0.2112,
-        "p_cup": 0.122,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           0.0,
           1.0,
@@ -9942,134 +10949,6 @@
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "FC Dallas",
-        "conference": "West",
-        "elo": 1534.0,
-        "played": 34,
-        "points": 58,
-        "wins": 16,
-        "goal_diff": 11,
-        "remaining": 0,
-        "exp_points": 58.0,
-        "exp_conf_seed": 2.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.6402,
-        "p_conf_final": 0.3839,
-        "p_conf_title": 0.1846,
-        "p_cup": 0.0807,
-        "seed_distribution": [
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Philadelphia Union",
-        "conference": "East",
-        "elo": 1556.4,
-        "played": 34,
-        "points": 50,
-        "wins": 14,
-        "goal_diff": 14,
-        "remaining": 0,
-        "exp_points": 50.0,
-        "exp_conf_seed": 6.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.569,
-        "p_conf_final": 0.2629,
-        "p_conf_title": 0.1155,
-        "p_cup": 0.0541,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Charlotte FC",
-        "conference": "East",
-        "elo": 1542.3,
-        "played": 34,
-        "points": 54,
-        "wins": 15,
-        "goal_diff": 15,
-        "remaining": 0,
-        "exp_points": 54.0,
-        "exp_conf_seed": 5.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.5142,
-        "p_conf_final": 0.2213,
-        "p_conf_title": 0.1031,
-        "p_cup": 0.0508,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Los Angeles FC",
-        "conference": "West",
-        "elo": 1545.4,
-        "played": 34,
-        "points": 47,
-        "wins": 12,
-        "goal_diff": 12,
-        "remaining": 0,
-        "exp_points": 47.0,
-        "exp_conf_seed": 6.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.532,
-        "p_conf_final": 0.2752,
-        "p_conf_title": 0.1195,
-        "p_cup": 0.0457,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
           0.0,
           0.0,
           0.0,
@@ -10081,6 +10960,9 @@
         "conference": "East",
         "elo": 1507.2,
         "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 55,
         "wins": 16,
         "goal_diff": 10,
@@ -10091,170 +10973,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 0.0,
         "p_top_seed": 0.0,
-        "p_conf_semi": 0.4858,
-        "p_conf_final": 0.1908,
-        "p_conf_title": 0.0814,
-        "p_cup": 0.0389,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "St. Louis City SC",
-        "conference": "West",
-        "elo": 1500.5,
-        "played": 34,
-        "points": 54,
-        "wins": 15,
-        "goal_diff": 11,
-        "remaining": 0,
-        "exp_points": 54.0,
-        "exp_conf_seed": 3.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.468,
-        "p_conf_final": 0.2145,
-        "p_conf_title": 0.0995,
-        "p_cup": 0.0372,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Columbus Crew",
-        "conference": "East",
-        "elo": 1557.7,
-        "played": 34,
-        "points": 47,
-        "wins": 14,
-        "goal_diff": 7,
-        "remaining": 0,
-        "exp_points": 47.0,
-        "exp_conf_seed": 7.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.4044,
-        "p_conf_final": 0.1777,
-        "p_conf_title": 0.0766,
-        "p_cup": 0.0355,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "New England Revolution",
-        "conference": "East",
-        "elo": 1493.7,
-        "played": 34,
-        "points": 58,
-        "wins": 18,
-        "goal_diff": 8,
-        "remaining": 0,
-        "exp_points": 58.0,
-        "exp_conf_seed": 3.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.4309,
-        "p_conf_final": 0.1658,
-        "p_conf_title": 0.0719,
-        "p_cup": 0.0338,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Houston Dynamo FC",
-        "conference": "West",
-        "elo": 1489.9,
-        "played": 34,
-        "points": 51,
-        "wins": 14,
-        "goal_diff": 0,
-        "remaining": 0,
-        "exp_points": 51.0,
-        "exp_conf_seed": 5.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.4791,
-        "p_conf_final": 0.1792,
-        "p_conf_title": 0.0771,
-        "p_cup": 0.0279,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "San Jose Earthquakes",
-        "conference": "West",
-        "elo": 1475.7,
-        "played": 34,
-        "points": 52,
-        "wins": 14,
-        "goal_diff": 6,
-        "remaining": 0,
-        "exp_points": 52.0,
-        "exp_conf_seed": 4.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 0.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.5209,
-        "p_conf_final": 0.184,
-        "p_conf_title": 0.0786,
-        "p_cup": 0.0278,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           0.0,
           0.0,
@@ -10273,6 +10995,9 @@
         "conference": "West",
         "elo": 1481.6,
         "played": 34,
+        "playoff_played": 2,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 46,
         "wins": 13,
         "goal_diff": 1,
@@ -10283,10 +11008,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 0.0,
         "p_top_seed": 0.0,
-        "p_conf_semi": 0.3598,
-        "p_conf_final": 0.1265,
-        "p_conf_title": 0.0457,
-        "p_cup": 0.0159,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           0.0,
           0.0,
@@ -10297,70 +11022,6 @@
           1.0,
           0.0,
           0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "Seattle Sounders FC",
-        "conference": "West",
-        "elo": 1516.5,
-        "played": 34,
-        "points": 46,
-        "wins": 12,
-        "goal_diff": -2,
-        "remaining": 0,
-        "exp_points": 46.0,
-        "exp_conf_seed": 8.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 1.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.2008,
-        "p_conf_final": 0.0917,
-        "p_conf_title": 0.0375,
-        "p_cup": 0.0131,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "team": "FC Cincinnati",
-        "conference": "East",
-        "elo": 1535.2,
-        "played": 34,
-        "points": 46,
-        "wins": 12,
-        "goal_diff": -8,
-        "remaining": 0,
-        "exp_points": 46.0,
-        "exp_conf_seed": 9.0,
-        "p_shield": 0.0,
-        "p_playoffs": 1.0,
-        "p_wild_card": 1.0,
-        "p_top_seed": 0.0,
-        "p_conf_semi": 0.1573,
-        "p_conf_final": 0.0678,
-        "p_conf_title": 0.0262,
-        "p_cup": 0.0108,
-        "seed_distribution": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
           0.0
         ]
       },
@@ -10369,6 +11030,9 @@
         "conference": "East",
         "elo": 1499.5,
         "played": 34,
+        "playoff_played": 1,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 46,
         "wins": 13,
         "goal_diff": -15,
@@ -10379,10 +11043,45 @@
         "p_playoffs": 1.0,
         "p_wild_card": 1.0,
         "p_top_seed": 0.0,
-        "p_conf_semi": 0.1627,
-        "p_conf_final": 0.0603,
-        "p_conf_title": 0.02,
-        "p_cup": 0.0083,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
+        "seed_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "team": "Seattle Sounders FC",
+        "conference": "West",
+        "elo": 1516.5,
+        "played": 34,
+        "playoff_played": 1,
+        "playoff_status": "eliminated",
+        "tracked": false,
+        "points": 46,
+        "wins": 12,
+        "goal_diff": -2,
+        "remaining": 0,
+        "exp_points": 46.0,
+        "exp_conf_seed": 8.0,
+        "p_shield": 0.0,
+        "p_playoffs": 1.0,
+        "p_wild_card": 1.0,
+        "p_top_seed": 0.0,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           0.0,
           0.0,
@@ -10401,6 +11100,9 @@
         "conference": "West",
         "elo": 1475.9,
         "played": 34,
+        "playoff_played": 3,
+        "playoff_status": "eliminated",
+        "tracked": false,
         "points": 45,
         "wins": 13,
         "goal_diff": 1,
@@ -10411,10 +11113,10 @@
         "p_playoffs": 1.0,
         "p_wild_card": 1.0,
         "p_top_seed": 0.0,
-        "p_conf_semi": 0.091,
-        "p_conf_final": 0.0365,
-        "p_conf_title": 0.0129,
-        "p_cup": 0.0038,
+        "p_conf_semi": 0.0,
+        "p_conf_final": 0.0,
+        "p_conf_title": 0.0,
+        "p_cup": 0.0,
         "seed_distribution": [
           0.0,
           0.0,
@@ -10433,6 +11135,9 @@
         "conference": "West",
         "elo": 1510.9,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 44,
         "wins": 11,
         "goal_diff": -2,
@@ -10465,6 +11170,9 @@
         "conference": "East",
         "elo": 1463.9,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 42,
         "wins": 12,
         "goal_diff": -14,
@@ -10497,6 +11205,9 @@
         "conference": "West",
         "elo": 1479.1,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 44,
         "wins": 11,
         "goal_diff": -7,
@@ -10529,6 +11240,9 @@
         "conference": "East",
         "elo": 1511.7,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 42,
         "wins": 10,
         "goal_diff": 4,
@@ -10561,6 +11275,9 @@
         "conference": "West",
         "elo": 1456.2,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 43,
         "wins": 12,
         "goal_diff": -3,
@@ -10593,6 +11310,9 @@
         "conference": "East",
         "elo": 1432.3,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 39,
         "wins": 9,
         "goal_diff": -15,
@@ -10625,6 +11345,9 @@
         "conference": "East",
         "elo": 1418.9,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 33,
         "wins": 9,
         "goal_diff": -17,
@@ -10657,6 +11380,9 @@
         "conference": "West",
         "elo": 1487.0,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 38,
         "wins": 9,
         "goal_diff": -6,
@@ -10689,6 +11415,9 @@
         "conference": "West",
         "elo": 1427.6,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 34,
         "wins": 8,
         "goal_diff": -23,
@@ -10721,6 +11450,9 @@
         "conference": "East",
         "elo": 1390.5,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 33,
         "wins": 7,
         "goal_diff": -22,
@@ -10753,6 +11485,9 @@
         "conference": "East",
         "elo": 1389.0,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 26,
         "wins": 6,
         "goal_diff": -32,
@@ -10785,6 +11520,9 @@
         "conference": "West",
         "elo": 1378.1,
         "played": 34,
+        "playoff_played": 0,
+        "playoff_status": "missed",
+        "tracked": false,
         "points": 26,
         "wins": 7,
         "goal_diff": -41,
