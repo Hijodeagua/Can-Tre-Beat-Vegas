@@ -20,8 +20,8 @@ import { accentVars, sportByName, type SportConfig } from '@/app/lib/sports';
 
 /** Soccer leagues on the predictions card, in the order they are read. */
 const PREDICTION_LEAGUES = ['epl', 'la_liga', 'bundesliga', 'serie_a', 'ligue_1'];
-/** College football has no single title the model simulates, so its card
- * is the four conferences whose champions the playoff is built around. */
+/** The four conferences whose champions the playoff is built around;
+ * their title races sit under the national-title row on the CFB card. */
 const CFB_POWER_CONFERENCES = ['SEC', 'Big Ten', 'Big 12', 'ACC'];
 
 /** Soccer fixtures shown inline on the home page before "see the full slate". */
@@ -227,6 +227,15 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
   if (sport.key === 'cfb') {
     const cfb = getCfbLatest();
     const teams = cfb.futures.teams ?? [];
+    // The national title comes from the playoff bracket; the committee's
+    // field is the default one, the model's own the fallback.
+    const bracket = cfb.playoff?.brackets.committee ?? cfb.playoff?.brackets.elo;
+    if (bracket) {
+      rows.push(favouriteRow(
+        'National title',
+        bracket.field.map((f) => ({ team: f.team, p: f.p_title })),
+      ));
+    }
     for (const conf of CFB_POWER_CONFERENCES) {
       rows.push(favouriteRow(
         `${conf} title`,
@@ -239,8 +248,15 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
       asOf: `run ${cfb.run_date}`,
       rows: rows.filter((r): r is PredictionRow => r !== null),
       empty: `No season simulation published.${offSeason ? returns : ''}`,
-      note: 'Conference titles — the model does not simulate the playoff, so there is no national-title pick.',
-      links: [{ href: '/cfb?tab=forecast', label: 'All forecasts →' }],
+      note: bracket
+        ? `National title from the 12-team bracket on the ${bracket.kind === 'committee' ? 'committee’s latest ranking' : 'model’s own top 12'}.`
+        : 'Conference titles only — no playoff bracket has been drawn yet.',
+      links: [
+        ...(bracket
+          ? [{ href: '/cfb?tab=playoff', label: 'Playoff bracket →', primary: true }]
+          : []),
+        { href: '/cfb?tab=forecast', label: 'All forecasts →' },
+      ],
     };
   }
 

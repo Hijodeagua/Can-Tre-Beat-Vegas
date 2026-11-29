@@ -212,6 +212,59 @@ export interface CfbInterconference {
   conference_baseline: CfbConferenceBaseline[];
 }
 
+/** One side in a playoff field. */
+export interface CfbPlayoffEntry {
+  seed: number;
+  team: string;
+  /** How it got in. `auto` / `at_large` in the committee field;
+   * `power_champion` / `top_non_power` / `at_large` in the Elo one. */
+  bid: 'auto' | 'at_large' | 'power_champion' | 'top_non_power';
+  committee_rank?: number | null;
+  /** Elo field only: in on a guaranteed place, not on rating. */
+  protected_in?: boolean;
+  conference: string | null;
+  elo: number;
+  elo_rank: number | null;
+  wins: number | null;
+  losses: number | null;
+  /** The conference this side is the projected champion of, and how
+   * likely the season sim makes that (1 once the title game is played). */
+  champion_of: string | null;
+  p_champion: number | null;
+  p_quarterfinal: number;
+  p_semifinal: number;
+  p_final: number;
+  p_title: number;
+}
+
+export interface CfbPlayoffBracket {
+  kind: 'committee' | 'elo';
+  /** Twelve sides in seed order. */
+  field: CfbPlayoffEntry[];
+  /** On-campus first-round games in bracket order: the first two feed
+   * one semifinal, the last two the other. */
+  first_round: {
+    high_seed: number;
+    high: string;
+    low_seed: number;
+    low: string;
+    p_high: number;
+    winner_meets_seed: number;
+  }[];
+  first_out: { team: string; elo_rank: number | null; elo: number }[];
+  favourite: { team: string; p_title: number };
+}
+
+/** The 12-team playoff under two fields: the selection committee's
+ * ranking and this model's own ratings. */
+export interface CfbPlayoff {
+  format: Record<string, string | number>;
+  committee_ranking: { release?: string; label?: string; source?: string } | null;
+  problems: string[];
+  champions: Record<string, { team: string; p: number; decided: boolean }>;
+  brackets: Partial<Record<'committee' | 'elo', CfbPlayoffBracket>>;
+}
+
 export interface CfbLatest {
   generated_at: string;
   run_date: string;
@@ -226,6 +279,8 @@ export interface CfbLatest {
   graded_recent: CfbGradedRow[];
   ledger: CfbLedger;
   futures: CfbFutures;
+  /** Absent on a run with no season simulation, and in older files. */
+  playoff?: CfbPlayoff | null;
   elo_history?: CfbEloHistory;
   elo_projection?: CfbEloProjection;
   interconference?: CfbInterconference;
