@@ -7,6 +7,10 @@ columns marked REPORT ONLY were never used to choose anything.
 |---|---|
 | `id` | Unique model id; the prefix is the phase. |
 | `phase` | Which experiment the model belongs to. |
+| `family` | Phase 1 and the Elo-error round: the family under test. |
+| `variant` | Phase 1: the version of that family. |
+| `context` | Phase 1: alone, with Elo (raw home and away Elo added), or swapped into all-in in place of the full family. |
+| `variant_features` | Phase 1: number of columns in the variant itself. |
 | `label` | Free-text name for one-off models. |
 | `n_features` | Number of input columns. |
 | `trees` | Trees in the forest (100 = light, 500 = full size). |
