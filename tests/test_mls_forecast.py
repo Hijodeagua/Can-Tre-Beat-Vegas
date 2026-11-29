@@ -568,6 +568,16 @@ class TestPlayoffBracket:
                                 "2025")
         assert b.ties["East"][mls.TIE_ROUND_ONE].series == (1, 0)
 
+    def test_the_recorded_2026_shootout_sends_dallas_through(self, results):
+        """Portland 2-2 Dallas in game 2 was settled on penalties for
+        Dallas, entered by hand in `SHOOTOUT_WINNERS`: a 2-0 sweep."""
+        b = mls.playoff_bracket(results, "2026")
+        assert b.status != "unparsed", b.problems
+        tie = b.ties["West"][mls.TIE_ROUND_ONE + 2]
+        assert (tie.high, tie.low) == ("FC Dallas", "Portland Timbers")
+        assert tie.series == (2, 0)
+        assert tie.winner == "FC Dallas"
+
     def test_a_wrong_shootout_entry_is_caught_by_the_next_round(
             self, results, monkeypatch):
         """Vancouver 2-2 LAFC: say LAFC won it, and the Conference Final

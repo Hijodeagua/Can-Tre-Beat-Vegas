@@ -149,7 +149,10 @@ TIES_PER_CONFERENCE = 8
 # here closes that gap by hand. It is only ever needed until the next
 # round is logged, and a wrong entry is caught there: it would contradict
 # the side that actually played on and the bracket reports `unparsed`.
-SHOOTOUT_WINNERS: dict[tuple[str, str, str], str] = {}
+SHOOTOUT_WINNERS: dict[tuple[str, str, str], str] = {
+    # 2026 Round One, game 2: 2-2, Dallas on penalties — series over 2-0.
+    ("2026-11-29", "Portland Timbers", "FC Dallas"): "FC Dallas",
+}
 
 # Points for a win / draw. MLS shootout wins in Round One decide the
 # *series*, not the table — the regular season has no shootouts.
