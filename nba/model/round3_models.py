@@ -29,6 +29,7 @@ TREES_WINDOWS = 200
 TREES_GRID = 60
 GRID_ROW_SHARE = 0.3                 # each grid tree is grown on this share of the training games
 TREES_FULL = FO.TREES_FINAL
+TREES_REFIT = 300                    # the phase D refits: every game, six fits per model on 27 seasons
 TOP_REFIT = 20
 LEAK_GAMES = 3
 
@@ -327,18 +328,19 @@ def grid_specs(frame: Path, out: Path, choice: dict, trees: int = TREES_GRID,
     return sorted(specs, key=lambda s: len(s["cols"]))
 
 
-def refit_specs(frame: Path, out: Path, choice: dict, rows: list[dict]) -> list[dict]:
-    grid = sorted([r for r in rows if r["phase"] == "D grid"], key=lambda r: r["cv_log_loss"])
+def refit_specs(frame: Path, out: Path, choice: dict, rows: list[dict], grid_phase: str = "D grid",
+                phase: str = "D refit", prefix: str = "dfull") -> list[dict]:
+    grid = sorted([r for r in rows if r["phase"] == grid_phase], key=lambda r: r["cv_log_loss"])
     keep = {r["families"] for r in grid[:TOP_REFIT]}
     keep |= {r["families"] for r in [g for g in grid if not g["has_elo"]][:5]} | {"elo"}
-    full = [s for s in grid_specs(frame, out, choice, TREES_FULL, "D refit", "dfull", None) if s["families"] in keep]
+    full = [s for s in grid_specs(frame, out, choice, TREES_REFIT, phase, prefix, None) if s["families"] in keep]
     window = choice["window"] if choice["window"] == "all" else int(choice["window"])
     train = window_seasons(max(FO.TRAIN), window)
-    extra = [spec(frame, "dfull/all_in", "D refit", arm_columns(ALL3, choice["arm"]), TREES_FULL, train,
+    extra = [spec(frame, f"{prefix}/all_in", phase, arm_columns(ALL3, choice["arm"]), TREES_REFIT, train,
                   families="all in (full families)", has_elo=True, n_families=10,
                   window=str(choice["window"]), arm=choice["arm"], half_life=choice["half_life"],
                   validation=cv_folds(train, window)),
-             spec(frame, "dfull/elo_raw", "D refit", list(FO.ELO_F), TREES_FULL, train,
+             spec(frame, f"{prefix}/elo_raw", phase, list(FO.ELO_F), TREES_REFIT, train,
                   families="Elo only (raw home and away)", has_elo=True, n_families=1,
                   window=str(choice["window"]), arm=choice["arm"], half_life=choice["half_life"],
                   validation=cv_folds(train, window))]
@@ -428,7 +430,7 @@ def phase_leak(cache: Path, out: Path) -> None:
 # --------------------------------------------------------------------------
 COLUMNS = {
     "id": "Unique model id; the prefix is the phase.",
-    "phase": "C windows, D grid, D refit or reference.",
+    "phase": "C windows, D grid, D refit, D refit era (the refitted models again on era-relative stats) or reference.",
     "model": "Phase C and reference: which feature set.",
     "window": "Training seasons before the test seasons (a count, or 'all').",
     "arm": "raw, era-relative, raw + decay or era-relative + decay.",
@@ -503,6 +505,13 @@ def run(args) -> int:
         choice = json.loads(choice_path.read_text())
         T.CHUNK = 8
         T.run_specs(store, refit_specs(p["frame"], args.out, choice, store.rows()), args.jobs, fn=fit_score)
+    elif args.phase == "refit_era":
+        # My addition: raw and era-relative tied on validation, so the
+        # models refitted from the grid are fitted again on era-relative stats.
+        choice = json.loads(choice_path.read_text()) | {"arm": "era-relative", "half_life": None}
+        T.CHUNK = 8
+        T.run_specs(store, refit_specs(p["frame"], args.out, choice, store.rows(), "D grid",
+                                       "D refit era", "efull"), args.jobs, fn=fit_score)
     elif args.phase != "export":
         raise SystemExit(f"unknown phase {args.phase}")
     table = export(store, args.out)

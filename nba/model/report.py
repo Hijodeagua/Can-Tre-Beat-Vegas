@@ -286,6 +286,34 @@ The write-up is the second half of [FINDINGS.md](FINDINGS.md).
 
 The importance charts need the optional `shap` package (`pip install shap`).
 """)
+    t3 = path.parent / "artifacts" / "round3_summary.json"
+    if t3.exists():
+        s3 = json.loads(t3.read_text())
+        sc, win = s3["play"]["scores"], s3["play"]["winner"]
+        w(f"""
+## Round 3: back to 1996-97, with a learned play-likelihood model
+
+`python -m nba.model.round3` pulls every season from 1996-97
+({s3['data']['games_total']:,} regular-season games), replaces the injury report with a
+play-likelihood model learned from past box scores and refitted every
+week, then tests how many seasons of history help and reruns the family
+grid on the long history. {s3['rows_total']:,} game models, one row each in
+`artifacts/round3_results.csv`; the write-up is the last part of
+[FINDINGS.md](FINDINGS.md).
+
+Play model, walk-forward log loss: {_f(sc[win]['log_loss'])} ({win}), against {_f(sc['rule']['log_loss'])} for
+"he plays if he played last game" and {_f(sc['base']['log_loss'])} for the league base rate.
+""")
+        g = s3.get("grid")
+        if g and g.get("top10_full"):
+            best = g["top10_full"][0]
+            w(f"""
+| Model (trained on {g['grid_check']['train_seasons']} seasons, no injury report) | Features | CV log loss | Test log loss |
+|---|---|---|---|
+| Best combination ({' + '.join(best['families'].split('+'))}) | {best['n_features']} | {_f(best['cv_log_loss'])} | {_f(best['test_log_loss'])} |
+| All in | {g['all_in_full']['n_features']} | {_f(g['all_in_full']['cv_log_loss'])} | {_f(g['all_in_full']['test_log_loss'])} |
+| Elo-only forest | {g['elo_raw_full']['n_features']} | {_f(g['elo_raw_full']['cv_log_loss'])} | {_f(g['elo_raw_full']['test_log_loss'])} |
+""")
     path.write_text("".join(L), encoding="utf-8")
 
 

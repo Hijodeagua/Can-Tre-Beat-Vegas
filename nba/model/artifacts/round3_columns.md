@@ -5,14 +5,18 @@ One row per game model fitted in round 3. SELECTION columns chose things; REPORT
 | Column | Meaning |
 |---|---|
 | `id` | Unique model id; the prefix is the phase. |
-| `phase` | C windows, D grid, D refit or reference. |
+| `phase` | C windows, D grid, D refit, D refit era (the refitted models again on era-relative stats) or reference. |
 | `model` | Phase C and reference: which feature set. |
 | `window` | Training seasons before the test seasons (a count, or 'all'). |
 | `arm` | raw, era-relative, raw + decay or era-relative + decay. |
 | `half_life` | Seasons after which a training game counts half as much; blank = every game equal. |
 | `availability` | Reference rows: report-based, report-free or none. |
+| `families` | Phase D: the families in the model, joined by +. |
+| `n_families` | Phase D: number of families. |
+| `has_elo` | Phase D: whether Elo is in the model. |
 | `n_features` | Number of input columns. |
 | `trees` | Trees in the forest. |
+| `row_share` | Phase D grid: share of the training games each tree is grown on (blank = all of them). |
 | `train_first` | First training season (end year). |
 | `train_last` | Last training season (end year). |
 | `train_seasons` | Number of training seasons. |

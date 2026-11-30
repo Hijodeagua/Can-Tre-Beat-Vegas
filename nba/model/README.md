@@ -304,3 +304,22 @@ The write-up is the second half of [FINDINGS.md](FINDINGS.md).
 | Elo-only forest | 2 | 0.6284 | 0.6096 |
 
 The importance charts need the optional `shap` package (`pip install shap`).
+
+## Round 3: back to 1996-97, with a learned play-likelihood model
+
+`python -m nba.model.round3` pulls every season from 1996-97
+(35,806 regular-season games), replaces the injury report with a
+play-likelihood model learned from past box scores and refitted every
+week, then tests how many seasons of history help and reruns the family
+grid on the long history. 1,258 game models, one row each in
+`artifacts/round3_results.csv`; the write-up is the last part of
+[FINDINGS.md](FINDINGS.md).
+
+Play model, walk-forward log loss: 0.3097 (boosting), against 0.4028 for
+"he plays if he played last game" and 0.6282 for the league base rate.
+
+| Model (trained on 27 seasons, no injury report) | Features | CV log loss | Test log loss |
+|---|---|---|---|
+| Best combination (elo + efficiency + rebounding + schedule + roster + availability) | 34 | 0.6229 | 0.5960 |
+| All in | 165 | 0.6234 | 0.6005 |
+| Elo-only forest | 2 | 0.6375 | 0.6145 |

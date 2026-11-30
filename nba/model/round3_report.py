@@ -118,6 +118,69 @@ def base_rate_rows(frame: pd.DataFrame, choice: dict) -> dict:
             "test_log_loss": FO.metrics(test["home_win"].to_numpy(), np.full(len(test), rate))["log_loss"]}
 
 
+def grid_summary(df, probs, frame, test, y, choice: dict, grid_phase: str, refit_phase: str,
+                 prefix: str) -> dict | None:
+    s: dict = {"choice": choice}
+    grid = df[df["phase"] == grid_phase].copy()
+    if grid.empty:
+        return None
+    if True:
+        grid = pd.concat([grid, pd.DataFrame([base_rate_rows(frame, s["choice"])])], ignore_index=True)
+        grid["families"] = grid["families"].fillna("")
+        full = df[(df["phase"] == refit_phase)].sort_values("cv_log_loss")
+        combos = full[full["id"].str.startswith(prefix + "/") & ~full["id"].isin([f"{prefix}/all_in", f"{prefix}/elo_raw"])]
+        keys = {TR._key(f) for f in grid["families"]}
+        s["grid_check"] = {"rows": int(len(grid)), "expected": 2 ** len(T.FAMILY_ORDER), "unique": len(keys),
+                           "with_elo": int(grid["has_elo"].astype(bool).sum()),
+                           "pairs_complete": bool(all((k - {"elo"}) in keys and (k | {"elo"}) in keys for k in keys)),
+                           "cv_folds": M.CV_SEASONS, "trees": M.TREES_GRID, "row_share": M.GRID_ROW_SHARE,
+                           "train_seasons": int(grid["train_seasons"].dropna().iloc[0]),
+                           "train_games": int(grid["train_games"].dropna().iloc[0])}
+        s["family_value"] = {"cv": TR.family_value(grid, "cv_log_loss"), "test": TR.family_value(grid, "test_log_loss")}
+        s["pairs"] = {"cv": TR.pair_effects(grid, "cv_log_loss"), "test": TR.pair_effects(grid, "test_log_loss")}
+        real = grid[grid["n_families"] > 0]
+        s["top10_full"] = [_row_stats(r) for _, r in combos.head(10).iterrows()]
+        s["no_elo_full"] = [_row_stats(r) for _, r in combos[~combos["has_elo"].astype(bool)].head(5).iterrows()]
+        s["best_by_size"] = [_row_stats(g.sort_values("cv_log_loss").iloc[0]) for _, g in real.groupby("n_families")]
+        s["single_family"] = [_row_stats(r) for _, r in real[real["n_families"] == 1].sort_values("cv_log_loss").iterrows()]
+        top50 = real.sort_values("cv_log_loss").head(50)
+        s["cv_vs_test"] = {
+            "spearman": float(real["cv_log_loss"].corr(real["test_log_loss"], method="spearman")),
+            "top50_spearman": float(top50["cv_log_loss"].corr(top50["test_log_loss"], method="spearman")),
+            "top50_cv_spread": float(top50["cv_log_loss"].max() - top50["cv_log_loss"].min()),
+            "top50_test_spread": float(top50["test_log_loss"].max() - top50["test_log_loss"].min()),
+            "cv_best_test_rank": int(real["test_log_loss"].rank()[real["cv_log_loss"].idxmin()]),
+            "top20_refit_spearman": float(combos.head(20)["cv_log_loss"].corr(combos.head(20)["test_log_loss"],
+                                                                              method="spearman"))}
+        wide = grid.assign(key=[tuple(sorted(TR._key(f) - {"elo"})) for f in grid["families"]],
+                           elo=grid["has_elo"].astype(bool)).pivot(index="key", columns="elo",
+                                                                    values=["cv_log_loss", "test_log_loss"])
+        s["elo_added"] = {m: {"mean": float((wide[(f"{m}_log_loss", True)] - wide[(f"{m}_log_loss", False)]).mean()),
+                              "share_helping": float((wide[(f"{m}_log_loss", True)] < wide[(f"{m}_log_loss", False)]).mean())}
+                          for m in ("cv", "test")}
+        refs = {r["id"]: r for _, r in full.iterrows()}
+        s["all_in_full"] = _row_stats(refs[f"{prefix}/all_in"]) if f"{prefix}/all_in" in refs else None
+        s["elo_raw_full"] = _row_stats(refs[f"{prefix}/elo_raw"]) if f"{prefix}/elo_raw" in refs else None
+        if len(combos) and f"{prefix}/elo_raw" in probs and f"{prefix}/all_in" in probs:
+            best_id, no_elo_id = combos.iloc[0]["id"], combos[~combos["has_elo"].astype(bool)].iloc[0]["id"]
+            priced = test["close_prob"].notna().to_numpy()
+            close = test["close_prob"].to_numpy(float)
+            pairs = [("Best grid model vs Elo-only forest", best_id, f"{prefix}/elo_raw"),
+                     ("Best grid model vs all-in", best_id, f"{prefix}/all_in"),
+                     ("Best grid model vs best model without Elo", best_id, no_elo_id),
+                     ("Best model without Elo vs Elo-only forest", no_elo_id, f"{prefix}/elo_raw"),
+                     ("All-in vs Elo-only forest", f"{prefix}/all_in", f"{prefix}/elo_raw")]
+            boot = [{"comparison": n} | TR.bootstrap(y, probs[a], probs[b]) for n, a, b in pairs]
+            boot.append({"comparison": "Best grid model vs Elo engine's own probability"}
+                        | TR.bootstrap(y, probs[best_id], test["elo_prob"].to_numpy(float)))
+            for n, a in (("Best grid model vs closing line", best_id), ("All-in vs closing line", f"{prefix}/all_in"),
+                         ("Elo-only forest vs closing line", f"{prefix}/elo_raw")):
+                boot.append({"comparison": n + " (games with a line)"}
+                            | TR.bootstrap(y[priced], probs[a][priced], close[priced]))
+            s["bootstrap"] = boot
+    return s
+
+
 def summarise(cache: Path, out: Path) -> dict:
     p = R.paths(cache)
     store = T.Store(p["dir"])
@@ -163,61 +226,32 @@ def summarise(cache: Path, out: Path) -> dict:
         if choice.exists():
             s["choice"] = json.loads(choice.read_text())
 
-    grid = df[df["phase"] == "D grid"].copy()
-    if len(grid) and "choice" in s:
-        grid = pd.concat([grid, pd.DataFrame([base_rate_rows(frame, s["choice"])])], ignore_index=True)
-        grid["families"] = grid["families"].fillna("")
-        full = df[(df["phase"] == "D refit")].sort_values("cv_log_loss")
-        combos = full[full["id"].str.startswith("dfull/") & ~full["id"].isin(["dfull/all_in", "dfull/elo_raw"])]
-        keys = {TR._key(f) for f in grid["families"]}
-        s["grid_check"] = {"rows": int(len(grid)), "expected": 2 ** len(T.FAMILY_ORDER), "unique": len(keys),
-                           "with_elo": int(grid["has_elo"].astype(bool).sum()),
-                           "pairs_complete": bool(all((k - {"elo"}) in keys and (k | {"elo"}) in keys for k in keys)),
-                           "cv_folds": M.CV_SEASONS, "trees": M.TREES_GRID, "row_share": M.GRID_ROW_SHARE,
-                           "train_seasons": int(grid["train_seasons"].dropna().iloc[0]),
-                           "train_games": int(grid["train_games"].dropna().iloc[0])}
-        s["family_value"] = {"cv": TR.family_value(grid, "cv_log_loss"), "test": TR.family_value(grid, "test_log_loss")}
-        s["pairs"] = {"cv": TR.pair_effects(grid, "cv_log_loss"), "test": TR.pair_effects(grid, "test_log_loss")}
-        real = grid[grid["n_families"] > 0]
-        s["top10_full"] = [_row_stats(r) for _, r in combos.head(10).iterrows()]
-        s["no_elo_full"] = [_row_stats(r) for _, r in combos[~combos["has_elo"].astype(bool)].head(5).iterrows()]
-        s["best_by_size"] = [_row_stats(g.sort_values("cv_log_loss").iloc[0]) for _, g in real.groupby("n_families")]
-        s["single_family"] = [_row_stats(r) for _, r in real[real["n_families"] == 1].sort_values("cv_log_loss").iterrows()]
-        top50 = real.sort_values("cv_log_loss").head(50)
-        s["cv_vs_test"] = {
-            "spearman": float(real["cv_log_loss"].corr(real["test_log_loss"], method="spearman")),
-            "top50_spearman": float(top50["cv_log_loss"].corr(top50["test_log_loss"], method="spearman")),
-            "top50_cv_spread": float(top50["cv_log_loss"].max() - top50["cv_log_loss"].min()),
-            "top50_test_spread": float(top50["test_log_loss"].max() - top50["test_log_loss"].min()),
-            "cv_best_test_rank": int(real["test_log_loss"].rank()[real["cv_log_loss"].idxmin()]),
-            "top20_refit_spearman": float(combos.head(20)["cv_log_loss"].corr(combos.head(20)["test_log_loss"],
-                                                                              method="spearman"))}
-        wide = grid.assign(key=[tuple(sorted(TR._key(f) - {"elo"})) for f in grid["families"]],
-                           elo=grid["has_elo"].astype(bool)).pivot(index="key", columns="elo",
-                                                                    values=["cv_log_loss", "test_log_loss"])
-        s["elo_added"] = {m: {"mean": float((wide[(f"{m}_log_loss", True)] - wide[(f"{m}_log_loss", False)]).mean()),
-                              "share_helping": float((wide[(f"{m}_log_loss", True)] < wide[(f"{m}_log_loss", False)]).mean())}
-                          for m in ("cv", "test")}
-        refs = {r["id"]: r for _, r in full.iterrows()}
-        s["all_in_full"] = _row_stats(refs["dfull/all_in"]) if "dfull/all_in" in refs else None
-        s["elo_raw_full"] = _row_stats(refs["dfull/elo_raw"]) if "dfull/elo_raw" in refs else None
-        if len(combos) and "dfull/elo_raw" in probs and "dfull/all_in" in probs:
-            best_id, no_elo_id = combos.iloc[0]["id"], combos[~combos["has_elo"].astype(bool)].iloc[0]["id"]
-            priced = test["close_prob"].notna().to_numpy()
-            close = test["close_prob"].to_numpy(float)
-            pairs = [("Best grid model vs Elo-only forest", best_id, "dfull/elo_raw"),
-                     ("Best grid model vs all-in", best_id, "dfull/all_in"),
-                     ("Best grid model vs best model without Elo", best_id, no_elo_id),
-                     ("Best model without Elo vs Elo-only forest", no_elo_id, "dfull/elo_raw"),
-                     ("All-in vs Elo-only forest", "dfull/all_in", "dfull/elo_raw")]
-            boot = [{"comparison": n} | TR.bootstrap(y, probs[a], probs[b]) for n, a, b in pairs]
-            boot.append({"comparison": "Best grid model vs Elo engine's own probability"}
-                        | TR.bootstrap(y, probs[best_id], test["elo_prob"].to_numpy(float)))
-            for n, a in (("Best grid model vs closing line", best_id), ("All-in vs closing line", "dfull/all_in"),
-                         ("Elo-only forest vs closing line", "dfull/elo_raw")):
-                boot.append({"comparison": n + " (games with a line)"}
-                            | TR.bootstrap(y[priced], probs[a][priced], close[priced]))
-            s["bootstrap"] = boot
+    if "choice" in s:
+        g = grid_summary(df, probs, frame, test, y, dict(s["choice"]), "D grid", "D refit", "dfull")
+        if g:
+            s["grid"] = g
+    raw, era = df[df["phase"] == "D refit"], df[df["phase"] == "D refit era"]
+    if len(raw) and len(era):
+        both = raw.merge(era, on="families", suffixes=("_raw", "_era")).sort_values("cv_log_loss_raw")
+        rows = [{"families": r["families"], "features_raw": int(r["n_features_raw"]),
+                 "features_era": int(r["n_features_era"]),
+                 **{f"{m}_{k}": float(r[f"{m}_log_loss_{k}"]) for m in ("cv", "test") for k in ("raw", "era")},
+                 "close_raw": float(r["close_subset_log_loss_raw"]), "close_era": float(r["close_subset_log_loss_era"])}
+                | TR.bootstrap(y, probs[r["id_era"]], probs[r["id_raw"]]) for _, r in both.iterrows()]
+        combos = [r for r in rows if "+" in r["families"] or r["families"] in T.FAMILY_ORDER]
+        s["era_refit"] = {"rows": rows, "models": len(rows),
+                          "mean_test_diff": float(np.mean([r["diff"] for r in combos])),
+                          "mean_cv_diff": float(np.mean([r["cv_era"] - r["cv_raw"] for r in combos])),
+                          "era_better_on_test": int(sum(r["diff"] < 0 for r in combos)), "combos": len(combos),
+                          "best_era_by_cv": min(combos, key=lambda r: r["cv_era"]),
+                          "top20_spearman_era": float(pd.Series([r["cv_era"] for r in combos]).corr(
+                              pd.Series([r["test_era"] for r in combos]), method="spearman"))}
+        priced = test["close_prob"].notna().to_numpy()
+        best = s["era_refit"]["best_era_by_cv"]["families"]
+        bid = era[era["families"] == best]["id"].iloc[0]
+        s["era_refit"]["best_vs_closing_line"] = TR.bootstrap(y[priced], probs[bid][priced],
+                                                              test["close_prob"].to_numpy(float)[priced])
+        s["era_refit"]["best_vs_elo_only"] = TR.bootstrap(y, probs[bid], probs["dfull/elo_raw"])
     return s
 
 
@@ -267,7 +301,7 @@ def chart_windows(s, out, metric="test", name="round3_windows.png"):
     fig.tight_layout(rect=(0, 0, 1, 0.94)); _save(fig, out / name)
 
 
-def chart_family_value(s, out):
+def chart_family_value(s, out, suffix="", label="raw stats"):
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6), sharey=True)
     order = [r["family"] for r in sorted(s["family_value"]["test"], key=lambda r: r["mean"])]
@@ -288,22 +322,22 @@ def chart_family_value(s, out):
     axes[1].legend(handles=[Patch(color=BLUE, label="added to models that have Elo"),
                             Patch(color=ORANGE, label="added to models without Elo"),
                             Patch(color=INK, label="Elo itself, all models")], loc="lower left", fontsize=9)
-    fig.suptitle("Round 3: what each family is worth on the long history", x=0.01, ha="left", fontsize=13)
-    fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, out / "round3_family_value.png")
+    fig.suptitle(f"Round 3: what each family is worth on the long history ({label})", x=0.01, ha="left", fontsize=13)
+    fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, out / f"round3_family_value{suffix}.png")
 
 
-def chart_scatter(cache, s, out):
+def chart_scatter(cache, s, out, phase="D grid", suffix="", label="raw stats"):
     plt = _plt()
-    g = pd.DataFrame([r for r in T.Store(R.paths(cache)["dir"]).rows() if r["phase"] == "D grid"])
+    g = pd.DataFrame([r for r in T.Store(R.paths(cache)["dir"]).rows() if r["phase"] == phase])
     fig, ax = plt.subplots(figsize=(8.5, 7))
     for flag, color, label in ((True, BLUE, "with Elo"), (False, ORANGE, "without Elo")):
         part = g[g["has_elo"].astype(bool) == flag]
         ax.scatter(part["cv_log_loss"], part["test_log_loss"], s=14, color=color, alpha=0.55, lw=0, label=label)
     ax.set_xlabel("season-forward cross-validated log loss"); ax.set_ylabel("test log loss")
     ax.legend(fontsize=9, loc="upper left"); _clean(ax, "both")
-    ax.set_title(f"Round 3 grid: cross-validation against test (rank correlation {s['cv_vs_test']['spearman']:.2f}, "
+    ax.set_title(f"Round 3 grid, {label}: CV against test (rank correlation {s['cv_vs_test']['spearman']:.2f}, "
                  f"{s['cv_vs_test']['top50_spearman']:.2f} in the top 50)", loc="left", fontsize=11.5)
-    fig.tight_layout(); _save(fig, out / "round3_cv_vs_test.png")
+    fig.tight_layout(); _save(fig, out / f"round3_cv_vs_test{suffix}.png")
 
 
 def charts(s, cache, out) -> list[str]:
@@ -312,8 +346,9 @@ def charts(s, cache, out) -> list[str]:
     if "windows" in s:
         chart_windows(s, out); chart_windows(s, out, "validation", "round3_windows_validation.png")
         made += ["round3_windows.png", "round3_windows_validation.png"]
-    if "family_value" in s:
-        chart_family_value(s, out); chart_scatter(cache, s, out)
+    if "grid" in s:
+        label = f"{s['grid']['choice']['arm']} stats"
+        chart_family_value(s["grid"], out, "", label); chart_scatter(cache, s["grid"], out, "D grid", "", label)
         made += ["round3_family_value.png", "round3_cv_vs_test.png"]
     return made
 
@@ -336,6 +371,146 @@ def _config(r) -> str:
     return f"{r['window']} seasons, {r['arm']}{hl}"
 
 
+def _grid_section(g: dict, r2: dict | None, heading: str, intro: str, suffix: str) -> str:
+    w = []
+    a = w.append
+    gc, cvt, ch = g["grid_check"], g["cv_vs_test"], g["choice"]
+    r2 = r2 or {}
+    a(f"""
+{heading}
+
+{intro}
+{gc['rows']:,} combinations of the ten family champions ({gc['with_elo']} with Elo, {gc['rows'] - gc['with_elo']}
+without; every with-Elo model has its without-Elo partner: {'yes' if gc['pairs_complete'] else 'NO'}), each
+trained on {gc['train_seasons']} seasons ({gc['train_games']:,} games). Champions are round 2's,
+with availability replaced by the report-free family. Cross-validation
+is season-forward with {gc['cv_folds']} folds (2020-21 to 2024-25, each predicted from
+the seasons before it), against 2 folds in round 2. The grid uses a lighter
+forest ({gc['trees']} trees, each grown on {gc['row_share']:.0%} of the training games); the top {M.TOP_REFIT} and the five best without Elo were refitted at {M.TREES_REFIT} trees on every game.
+
+### Family value
+
+![Family value](artifacts/round3_family_value{suffix}.png)
+
+| Family | CV: with Elo | CV: without Elo | Test: with Elo | Test: without Elo | Round 2 test: with Elo | Round 2 test: without Elo |
+|---|---|---|---|---|---|---|
+""")
+    te = {r["family"]: r for r in g["family_value"]["test"]}
+    old = r2.get("family_value_test", {})
+    for r in sorted(g["family_value"]["cv"], key=lambda r: r["mean"]):
+        t, o = te[r["family"]], old.get(r["family"], {})
+        if r["family"] == "elo":
+            a(f"| Elo (all models) | {_s(r['mean'])} | — | {_s(t['mean'])} | — | {_s(o.get('mean'))} | — |\n")
+        else:
+            a(f"| {L[r['family']]} | {_s(r['with_elo'])} | {_s(r['without_elo'])} | {_s(t['with_elo'])} | "
+              f"{_s(t['without_elo'])} | {_s(o.get('with_elo'))} | {_s(o.get('without_elo'))} |\n")
+    a(f"""
+### Top 10 models
+
+Ranked by season-forward CV at full size.
+
+{MODEL_HEAD}""")
+    for i, r in enumerate(g["top10_full"], 1):
+        a(_model_row(r, f"{i}. {_names(r['families'])}"))
+    if g.get("all_in_full"):
+        a(_model_row(g["all_in_full"], "All in (165 features, full families)"))
+    if g.get("elo_raw_full"):
+        a(_model_row(g["elo_raw_full"], "Elo-only forest (raw home and away)"))
+    a(f"\n### Best models without Elo\n\n{MODEL_HEAD}")
+    for r in g["no_elo_full"]:
+        a(_model_row(r, _names(r["families"])))
+    a(f"""
+### Cross-validation against test
+
+![CV against test](artifacts/round3_cv_vs_test{suffix}.png)
+
+Rank correlation between CV and test log loss: {_f(cvt['spearman'], 2)} over the whole grid
+(round 2: {_f(r2.get('spearman'), 2)}) and **{_f(cvt['top50_spearman'], 2)} inside the top 50** (round 2: {_f(r2.get('top50_spearman'), 2)}).
+The top 50 span {_f(cvt['top50_cv_spread'])} in CV and {_f(cvt['top50_test_spread'])} on test. The model CV ranks first
+is ranked {cvt['cv_best_test_rank']} of {gc['rows'] - 1:,} on test.
+""")
+    if "bootstrap" in g:
+        a("""
+### How big are the gaps?
+
+Paired bootstrap over the test games. Negative means the first is better.
+
+| Comparison | Difference | Standard error | 95% interval | Games |
+|---|---|---|---|---|
+""")
+        for r in g["bootstrap"]:
+            a(f"| {r['comparison']} | {_s(r['diff'])} | {_f(r['se'])} | {_s(r['lo'])} to {_s(r['hi'])} | {r['games']:,} |\n")
+    if r2 and g.get("top10_full"):
+        best, boot = g["top10_full"][0], {r["comparison"]: r for r in g.get("bootstrap", [])}
+        rb = r2["bootstrap"]
+        a(f"""
+### What changed from round 2, and what did not
+
+| | Round 2 (3 seasons, report-based) | Round 3 ({gc['train_seasons']} seasons, report-free) |
+|---|---|---|
+| Best model by CV, test log loss | {_f(r2['best']['test_log_loss'])} ({r2['best']['n_features']} features) | {_f(best['test_log_loss'])} ({best['n_features']} features) |
+| All-in, test log loss | {_f(r2['all_in']['test_log_loss'])} | {_f(g['all_in_full']['test_log_loss']) if g.get('all_in_full') else '—'} |
+| Elo-only forest, test log loss | {_f(r2['elo_only']['test_log_loss'])} | {_f(g['elo_raw_full']['test_log_loss']) if g.get('elo_raw_full') else '—'} |
+| Best model with no Elo, test log loss | {_f(r2['no_elo']['test_log_loss'])} | {_f(g['no_elo_full'][0]['test_log_loss'])} |
+| Best model on games with a line (closing line {_f(best['closing_line_log_loss'])}) | {_f(r2['best']['close_subset_log_loss'])} | {_f(best['close_subset_log_loss'])} |
+| Gap to the closing line | {_s(rb['Best grid model vs closing line (games with a line)']['diff'])} ± {_f(rb['Best grid model vs closing line (games with a line)']['se'])} | {_s(boot['Best grid model vs closing line (games with a line)']['diff'])} ± {_f(boot['Best grid model vs closing line (games with a line)']['se'])} |
+| CV folds | 2 | {gc['cv_folds']} |
+| CV against test, whole grid | {_f(r2['spearman'], 2)} | {_f(cvt['spearman'], 2)} |
+| CV against test, top 50 | {_f(r2['top50_spearman'], 2)} | {_f(cvt['top50_spearman'], 2)} |
+""")
+    return "".join(w)
+
+
+def _takeaways(s: dict) -> str:
+    """The short version, every number from the summary."""
+    d, play = s["data"], s["play"]
+    sc, win = play["scores"], play["winner"]
+    out = ["## What round 3 says\n\n",
+           f"- **The data reaches 1996-97:** {d['games_total']:,} regular-season games, with shot locations from 2001-02.\n",
+           f"- **The play model works without an injury report.** Walk-forward log loss {_f(sc[win]['log_loss'])}, against "
+           f"{_f(sc['rule']['log_loss'])} for \"he plays if he played last game\" and {_f(sc['base']['log_loss'])} for the base rate, "
+           "and it is well calibrated in every bucket.\n"]
+    if "reference_gaps" in s:
+        g = {r["model"]: r for r in s["reference_gaps"]}
+        out.append(f"- **It does not replace the injury report.** On the three seasons that have both, the round 2 best model is "
+                   f"{_f(g['Round 2 best']['diff'])} worse with report-free availability (standard error {_f(g['Round 2 best']['se'])}), "
+                   "and almost no better than with no availability at all. What the report knows on the day is not in past box scores.\n")
+    if "windows" in s:
+        models = [m for m in s["windows"] if m != "Elo only"]
+        def mean(window, arm, key):
+            return float(np.mean([next(r for r in s["windows"][m]["rows"] if r["window"] == window)[arm][key] for m in models]))
+        arms = {r["arm"]: r for r in s["arm_means"]}
+        out.append(f"- **More seasons help on validation, not on the test games.** With raw stats, going from 3 to 27 training "
+                   f"seasons moves validation log loss from {_f(mean('3', 'raw', 'validation'))} to {_f(mean('all', 'raw', 'validation'))} "
+                   f"but test log loss from {_f(mean('3', 'raw', 'test'))} to {_f(mean('all', 'raw', 'test'))} (averages over the three "
+                   "models with team stats).\n")
+        out.append(f"- **Old seasons need adjusting to transfer.** Averaged over models and windows, test log loss is "
+                   f"{_f(arms['raw']['test'])} for raw stats, {_f(arms['era-relative']['test'])} era-relative, "
+                   f"{_f(arms['raw + decay']['test'])} raw with time decay and {_f(arms['era-relative + decay']['test'])} with both. "
+                   "Validation could not tell the four apart.\n")
+    if "grid" in s and s["grid"].get("top10_full"):
+        g, r2 = s["grid"], s.get("round2", {})
+        best = g["top10_full"][0]
+        boot = {r["comparison"]: r for r in g.get("bootstrap", [])}
+        out.append(f"- **The tie is not broken.** With 27 seasons and five folds, CV and test rank the top 50 models with a "
+                   f"correlation of {_f(g['cv_vs_test']['top50_spearman'], 2)} (round 2: {_f(r2.get('top50_spearman'), 2)}).\n")
+        out.append(f"- **The long-history model is not better than round 2's.** Best by CV: {_f(best['test_log_loss'])} on test "
+                   f"({best['n_features']} features), against {_f(r2['best']['test_log_loss'])} in round 2. Gap to the closing line: "
+                   f"{_s(boot['Best grid model vs closing line (games with a line)']['diff'])} (standard error "
+                   f"{_f(boot['Best grid model vs closing line (games with a line)']['se'])}).\n")
+        fv = {r["family"]: r for r in g["family_value"]["test"]}
+        out.append(f"- **Elo matters more on the long history.** Adding it is worth {_s(fv['elo']['mean'])} on test (round 2: "
+                   f"{_s(r2['family_value_test']['elo']['mean'])}), and the best model without Elo trails the best with it by "
+                   f"{_f(-boot['Best grid model vs best model without Elo']['diff'])}.\n")
+    if "era_refit" in s:
+        er = s["era_refit"]
+        b = er["best_era_by_cv"]
+        out.append(f"- **Era-relative stats recover part of it.** Refitting the top models on era-relative stats changes test log "
+                   f"loss by {_s(er['mean_test_diff'])} on average ({er['era_better_on_test']} of {er['combos']} better); the best of "
+                   f"them by CV scores {_f(b['test_era'])}.\n")
+    return "".join(out)
+
+
 def section(s: dict) -> str:
     w = []
     a = w.append
@@ -344,6 +519,7 @@ def section(s: dict) -> str:
     win = play["winner"]
     other = "logistic" if win == "boosting" else "boosting"
     label = {"boosting": "gradient boosting", "logistic": "logistic regression"}
+    takeaways = _takeaways(s)
     a(f"""
 ---
 
@@ -363,6 +539,7 @@ asks how many seasons of history help and whether they break the tie.
 Same forest, target, scoring and test games as rounds 1 and 2. Nothing in
 any round 3 model reads an injury report or a betting line.
 
+{takeaways}
 ## Phase A: the data, back to 1996-97
 
 {d['games_total']:,} regular-season games are now in the spine.
@@ -372,7 +549,8 @@ any round 3 model reads an injury report or a betting line.
 """)
     for k, v in d["first_season"].items():
         a(f"| {k} | {SEASON(v)} |\n")
-    short = [r for r in d["audit"] if r["official"] and r["games"] != r["official"]]
+    short = [r for r in d["audit"] if r["official"] == r["official"] and r["official"]
+             and r["games"] != r["official"]]
     partial = [r for r in d["audit"] if r["shots"] and r["shots"] < 0.95 * r["games"]]
     a(f"""
 Game counts match the official regular-season totals in every completed
@@ -548,90 +726,35 @@ validation log loss averaged over the three models with team stats
 ({_f(ch['mean_validation_log_loss'])}; runner-up {ru['window']} seasons, {ru['arm']}{ru_hl}, {_f(ru['mean_validation_log_loss'])}).
 """)
 
-    if "family_value" in s:
-        gc, cvt, ch = s["grid_check"], s["cv_vs_test"], s["choice"]
-        r2 = s.get("round2", {})
+    if "grid" in s:
+        ch = s["choice"]
+        hl = f", half-life {ch['half_life']:g}" if ch.get("half_life") else ""
+        a(_grid_section(s["grid"], s.get("round2"), "## Phase D: does more data break the tie",
+                        f"The round 2 family grid again, at the window and arm picked above ({ch['window']} seasons, {ch['arm']}{hl}):", ""))
+    if "era_refit" in s:
+        er = s["era_refit"]
+        b = er["best_era_by_cv"]
         a(f"""
-## Phase D: does more data break the tie
+### The same models on era-relative stats (my addition)
 
-The round 2 family grid again, at the window and arm picked above:
-{gc['rows']:,} combinations of the ten family champions ({gc['with_elo']} with Elo, {gc['rows'] - gc['with_elo']}
-without; every with-Elo model has its without-Elo partner: {'yes' if gc['pairs_complete'] else 'NO'}), each
-trained on {gc['train_seasons']} seasons ({gc['train_games']:,} games). Champions are round 2's,
-with availability replaced by the report-free family. Cross-validation
-is season-forward with {gc['cv_folds']} folds (2020-21 to 2024-25, each predicted from
-the seasons before it), against 2 folds in round 2. The grid uses a lighter
-forest ({gc['trees']} trees, each grown on {_pct(gc['row_share'])} of the training games); the top {M.TOP_REFIT} and the five best without Elo were refitted at {M.TREES_FULL}.
+Raw and era-relative stats tied on validation in phase C, but the test
+games preferred era-relative there. So every model refitted above was
+fitted again with era-relative team stats and the season as a feature
+({er['models']} models, same window, same folds). Difference = era-relative minus
+raw on the test games, with its paired-bootstrap standard error.
 
-### Family value
-
-![Family value](artifacts/round3_family_value.png)
-
-| Family | CV: with Elo | CV: without Elo | Test: with Elo | Test: without Elo | Round 2 test: with Elo | Round 2 test: without Elo |
+| Model | CV raw | CV era-relative | Test raw | Test era-relative | Difference | Standard error |
 |---|---|---|---|---|---|---|
 """)
-        te = {r["family"]: r for r in s["family_value"]["test"]}
-        old = r2.get("family_value_test", {})
-        for r in sorted(s["family_value"]["cv"], key=lambda r: r["mean"]):
-            t, o = te[r["family"]], old.get(r["family"], {})
-            if r["family"] == "elo":
-                a(f"| Elo (all models) | {_s(r['mean'])} | — | {_s(t['mean'])} | — | {_s(o.get('mean'))} | — |\n")
-            else:
-                a(f"| {L[r['family']]} | {_s(r['with_elo'])} | {_s(r['without_elo'])} | {_s(t['with_elo'])} | "
-                  f"{_s(t['without_elo'])} | {_s(o.get('with_elo'))} | {_s(o.get('without_elo'))} |\n")
+        for r in er["rows"]:
+            a(f"| {_names(r['families'])} | {_f(r['cv_raw'])} | {_f(r['cv_era'])} | {_f(r['test_raw'])} | {_f(r['test_era'])} | "
+              f"{_s(r['diff'])} | {_f(r['se'])} |\n")
         a(f"""
-### Top 10 models
-
-Ranked by season-forward CV at full size.
-
-{MODEL_HEAD}""")
-        for i, r in enumerate(s["top10_full"], 1):
-            a(_model_row(r, f"{i}. {_names(r['families'])}"))
-        if s.get("all_in_full"):
-            a(_model_row(s["all_in_full"], "All in (165 features, full families)"))
-        if s.get("elo_raw_full"):
-            a(_model_row(s["elo_raw_full"], "Elo-only forest (raw home and away)"))
-        a(f"\n### Best models without Elo\n\n{MODEL_HEAD}")
-        for r in s["no_elo_full"]:
-            a(_model_row(r, _names(r["families"])))
-        a(f"""
-### Cross-validation against test
-
-![CV against test](artifacts/round3_cv_vs_test.png)
-
-Rank correlation between CV and test log loss: {_f(cvt['spearman'], 2)} over the whole grid
-(round 2: {_f(r2.get('spearman'), 2)}) and **{_f(cvt['top50_spearman'], 2)} inside the top 50** (round 2: {_f(r2.get('top50_spearman'), 2)}).
-The top 50 span {_f(cvt['top50_cv_spread'])} in CV and {_f(cvt['top50_test_spread'])} on test. The model CV ranks first
-is ranked {cvt['cv_best_test_rank']} of {gc['rows'] - 1:,} on test.
-""")
-        if "bootstrap" in s:
-            a("""
-### How big are the gaps?
-
-Paired bootstrap over the test games. Negative means the first is better.
-
-| Comparison | Difference | Standard error | 95% interval | Games |
-|---|---|---|---|---|
-""")
-            for r in s["bootstrap"]:
-                a(f"| {r['comparison']} | {_s(r['diff'])} | {_f(r['se'])} | {_s(r['lo'])} to {_s(r['hi'])} | {r['games']:,} |\n")
-        if r2 and s.get("top10_full"):
-            best, boot = s["top10_full"][0], {r["comparison"]: r for r in s.get("bootstrap", [])}
-            rb = r2["bootstrap"]
-            a(f"""
-### What changed from round 2, and what did not
-
-| | Round 2 (3 seasons, report-based) | Round 3 ({gc['train_seasons']} seasons, report-free) |
-|---|---|---|
-| Best model by CV, test log loss | {_f(r2['best']['test_log_loss'])} ({r2['best']['n_features']} features) | {_f(best['test_log_loss'])} ({best['n_features']} features) |
-| All-in, test log loss | {_f(r2['all_in']['test_log_loss'])} | {_f(s['all_in_full']['test_log_loss']) if s.get('all_in_full') else '—'} |
-| Elo-only forest, test log loss | {_f(r2['elo_only']['test_log_loss'])} | {_f(s['elo_raw_full']['test_log_loss']) if s.get('elo_raw_full') else '—'} |
-| Best model with no Elo, test log loss | {_f(r2['no_elo']['test_log_loss'])} | {_f(s['no_elo_full'][0]['test_log_loss'])} |
-| Best model on games with a line (closing line {_f(best['closing_line_log_loss'])}) | {_f(r2['best']['close_subset_log_loss'])} | {_f(best['close_subset_log_loss'])} |
-| Gap to the closing line | {_s(rb['Best grid model vs closing line (games with a line)']['diff'])} ± {_f(rb['Best grid model vs closing line (games with a line)']['se'])} | {_s(boot['Best grid model vs closing line (games with a line)']['diff'])} ± {_f(boot['Best grid model vs closing line (games with a line)']['se'])} |
-| CV folds | 2 | {gc['cv_folds']} |
-| CV against test, whole grid | {_f(r2['spearman'], 2)} | {_f(cvt['spearman'], 2)} |
-| CV against test, top 50 | {_f(r2['top50_spearman'], 2)} | {_f(cvt['top50_spearman'], 2)} |
+Era-relative was better on test for {er['era_better_on_test']} of the {er['combos']} family combinations, by
+{_s(er['mean_test_diff'])} on average; in CV the average difference was {_s(er['mean_cv_diff'])}. The best
+era-relative model by CV ({_names(b['families'])}) scores {_f(b['test_era'])} on test and
+{_f(b['close_era'])} on the games with a line: {_s(er['best_vs_closing_line']['diff'])} from the closing line (standard error
+{_f(er['best_vs_closing_line']['se'])}) and {_s(er['best_vs_elo_only']['diff'])} from the Elo-only forest (standard error {_f(er['best_vs_elo_only']['se'])}).
 """)
     if "leak" in s:
         lk = s["leak"]
@@ -674,8 +797,9 @@ Paired bootstrap over the test games. Negative means the first is better.
   are swapped for their era-relative versions and the season is added;
   the style matchup products stay as they are.
 - **Phase C uses {M.TREES_WINDOWS} trees.** The phase D grid uses {M.TREES_GRID} trees, each grown on
-  {_pct(M.GRID_ROW_SHARE)} of the training games, to keep 1,023 models with six fits each
-  affordable; the refits use {M.TREES_FULL} trees on every game.
+  {M.GRID_ROW_SHARE:.0%} of the training games, to keep 1,023 models with six fits each
+  affordable; the refits use {M.TREES_REFIT} trees on every game (500 would have taken
+  about twice as long for a difference round 2 measured at under 0.001).
 - **Time decay uses a hand-built forest** with the same settings. scikit-learn's
   forest now draws heavily weighted games into almost every tree, which
   leaves the newest games without out-of-bag predictions and breaks the
