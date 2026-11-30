@@ -19,7 +19,7 @@ import { getSoccerLatest } from '@/app/lib/soccer';
 import { accentVars, sportByName, type SportConfig } from '@/app/lib/sports';
 
 /** Soccer leagues on the predictions card, in the order they are read. */
-const PREDICTION_LEAGUES = ['epl', 'la_liga', 'bundesliga', 'serie_a', 'ligue_1'];
+const PREDICTION_LEAGUES = ['epl', 'la_liga', 'serie_a'];
 /** The four conferences whose champions the playoff is built around;
  * their title races sit under the national-title row on the CFB card. */
 const CFB_POWER_CONFERENCES = ['SEC', 'Big Ten', 'Big 12', 'ACC'];
@@ -188,6 +188,9 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
         clubs.map((c) => ({ team: c.team, p: c.p_title })),
       ));
     }
+    const ucl = soccer.ucl_forecast?.clubs ?? [];
+    rows.push(favouriteRow(
+      'Champions League', ucl.map((c) => ({ team: c.team, p: c.p_title }))));
     const mls = soccer.mls_forecast?.clubs ?? [];
     rows.push(favouriteRow('MLS Cup', mls.map((c) => ({ team: c.team, p: c.p_cup }))));
     return {
@@ -195,8 +198,11 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
       asOf: `run ${soccer.run_date}`,
       rows: rows.filter((r): r is PredictionRow => r !== null),
       empty: 'No league has published fixtures to simulate yet.',
-      note: 'League titles from the rest-of-season simulation; MLS Cup from the playoff bracket.',
+      note: 'League titles from the rest-of-season simulation; the Champions League and MLS Cup from their brackets.',
       links: [
+        ...(ucl.length > 0
+          ? [{ href: '/soccer?tab=forecast&league=ucl#ucl-bracket', label: 'UCL bracket →', primary: true }]
+          : []),
         ...(mls.length > 0
           ? [{ href: '/soccer?tab=forecast&league=mls#mls-bracket', label: 'MLS bracket →', primary: true }]
           : []),

@@ -208,6 +208,67 @@ export interface SoccerMlsChart {
   }>;
 }
 
+/** One club's row in the Champions League forecast. */
+export interface SoccerUclClub {
+  team: string;
+  /** Three-letter association code. */
+  country: string;
+  /** The tracked league its rating comes from; null for a club rated
+   * from its European results alone. */
+  league: string | null;
+  /** False for a club with no European history: it sits on a prior. */
+  rated: boolean;
+  elo: number;
+  /** Current league-phase position. */
+  position: number;
+  played: number;
+  points: number;
+  wins: number;
+  goal_diff: number;
+  goals_for: number;
+  remaining: number;
+  exp_points: number;
+  exp_position: number;
+  /** Finishing 1st-8th: straight to the round of 16. */
+  p_top8: number;
+  /** Finishing 9th-24th: into the knockout play-off. */
+  p_playoff: number;
+  p_eliminated: number;
+  p_r16: number;
+  p_qf: number;
+  p_sf: number;
+  p_final: number;
+  p_title: number;
+}
+
+/** The Champions League forecast. Like MLS it sits outside `futures`:
+ * one table of 36 clubs from many leagues, then a knockout bracket. */
+export interface SoccerUclForecast {
+  season: string;
+  sims: number;
+  /** Set (with no clubs) when a club in the fixture list could not be
+   * matched to a rating, so nothing was published. */
+  status?: string;
+  problems?: string[];
+  matches_played: number;
+  remaining_matches: number;
+  matchdays_played: number;
+  results_through: string | null;
+  ratings: {
+    outsider_prior: number;
+    outsider_k: number;
+    unrated: string[];
+  };
+  bracket: {
+    /** League positions that feed each round-of-16 pairing, in bracket
+     * order: the first two paths meet in one quarterfinal group. */
+    paths: { top: number[]; seeded: number[]; unseeded: number[] }[];
+    slots: { position: number; candidates: { team: string; p: number }[] }[];
+    finals: { teams: string[]; p: number }[];
+  };
+  clubs?: SoccerUclClub[];
+}
+
 export interface SoccerMlsForecast {
   season: string;
   sims: number;
@@ -358,6 +419,8 @@ export interface SoccerLatest {
   /** MLS lives outside `futures`: see SoccerMlsForecast. Null on a run
    * that published no MLS forecast. */
   mls_forecast?: SoccerMlsForecast | null;
+  /** Null on a run that could not build it, absent in older files. */
+  ucl_forecast?: SoccerUclForecast | null;
   elo_history?: Record<string, SoccerEloHistoryLeague>;
   elo_projection?: Record<string, SoccerEloProjectionLeague>;
 }

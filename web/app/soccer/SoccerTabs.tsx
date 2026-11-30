@@ -16,6 +16,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import EloTrendChart from '@/app/components/EloTrendChart';
 import MlsBracket from '@/app/components/MlsBracket';
+import UclForecast from '@/app/components/UclForecast';
 import SlateMatchCard from '@/app/components/SlateMatchCard';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
@@ -653,9 +654,16 @@ function ForecastTab() {
   // from its own block rather than `futures` — different questions, and
   // so a different table (see MlsForecastView).
   const mls = data.mls_forecast?.clubs?.length ? data.mls_forecast : null;
-  const keys = LEAGUE_ORDER.filter(
+  const leagueKeys = LEAGUE_ORDER.filter(
     (k) => (k === 'mls' ? mls !== null : Boolean(data.futures[k]?.clubs?.length)),
   );
+  // The Champions League is a pill too, between the leagues it draws its
+  // clubs from and MLS, which shares nothing with them.
+  const ucl = data.ucl_forecast?.clubs?.length ? data.ucl_forecast : null;
+  const keys = ucl
+    ? [...leagueKeys.filter((k) => k !== 'mls'), UCL_KEY,
+       ...leagueKeys.filter((k) => k === 'mls')]
+    : leagueKeys;
   const [league, setLeague] = useState<string>(keys[0] ?? '');
   // `?league=` opens a league directly, and a `#fragment` is scrolled to
   // once that league has rendered — together they are what lets the home
@@ -663,7 +671,7 @@ function ForecastTab() {
   // so the default league still server-renders.
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('league');
-    if (requested && keys.includes(requested as typeof keys[number])) setLeague(requested);
+    if (requested && keys.includes(requested)) setLeague(requested);
     const anchor = window.location.hash.slice(1);
     if (anchor) {
       requestAnimationFrame(() =>
@@ -673,6 +681,15 @@ function ForecastTab() {
   }, []);
   if (keys.length === 0) {
     return <Empty>No league has published fixtures to simulate yet.</Empty>;
+  }
+
+  if (league === UCL_KEY && ucl) {
+    return (
+      <div>
+        <LeaguePills keys={keys} active={league} onSelect={setLeague} labelFor={leagueLabel} />
+        <UclForecast forecast={ucl} />
+      </div>
+    );
   }
 
   if (league === 'mls' && mls) {
@@ -778,7 +795,12 @@ function ForecastTab() {
   );
 }
 
+/** The Champions League's key among the forecast pills. Not a league
+ * in `ratings`, so it carries its own label. */
+const UCL_KEY = 'ucl';
+
 function leagueLabel(key: string): string {
+  if (key === UCL_KEY) return 'Champions League';
   return data.ratings[key]?.name ?? key;
 }
 
