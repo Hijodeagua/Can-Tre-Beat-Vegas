@@ -298,7 +298,8 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
            futures: dict, ledger: dict, graded_today: pd.DataFrame,
            feeds: dict | None = None,
            mls_forecast: dict | None = None,
-           results_freshness: dict | None = None) -> None:
+           results_freshness: dict | None = None,
+           ucl_forecast: dict | None = None) -> None:
     ratings = ratings_payload(state)
     # Before the futures block is serialized — this pops its projection.
     elo_projection = elo_projection_payload(futures, run_date)
@@ -317,6 +318,11 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
         # have, so it answers a different set of questions and carries a
         # different set of columns.
         "mls_forecast": mls_forecast,
+        # The Champions League is a competition between the leagues
+        # rather than one of them: 36 clubs, 15 of them rated off their
+        # UEFA results alone, and a bracket. Its own block for the same
+        # reason MLS has one. None on a run that could not build it.
+        "ucl_forecast": ucl_forecast,
         "elo_history": elo_history_payload(state, run_date),
         "elo_projection": elo_projection,
         "feeds": feeds_payload(feeds),

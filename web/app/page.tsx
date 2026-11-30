@@ -1,6 +1,9 @@
 import GameCard from '@/app/components/GameCard';
 import DailyModels, { type DailyTab } from '@/app/components/DailyModels';
 import ModelCard from '@/app/components/ModelCard';
+import ModelPredictions, {
+  type PredictionCard, type PredictionRow,
+} from '@/app/components/ModelPredictions';
 import StatTile from '@/app/components/StatTile';
 import {
   getMeta, getSlate, getSlateSport, getSummary,
@@ -15,6 +18,12 @@ import { getMlbLatest, gradedLedgerRow, playedGraded } from '@/app/lib/mlb';
 import { getSoccerLatest } from '@/app/lib/soccer';
 import { accentVars, sportByName, type SportConfig } from '@/app/lib/sports';
 
+/** Soccer leagues on the predictions card, in the order they are read. */
+const PREDICTION_LEAGUES = ['epl', 'la_liga', 'serie_a'];
+/** College football has no single title the model simulates, so its card
+ * is the four conferences whose champions the playoff is built around. */
+const CFB_POWER_CONFERENCES = ['SEC', 'Big Ten', 'Big 12', 'ACC'];
+
 /** Soccer fixtures shown inline on the home page before "see the full slate". */
 const HOME_SOCCER_ROWS = 12;
 /** Same cap for college football — a Saturday can run to 60+ games. */
@@ -24,6 +33,11 @@ const HOME_NFL_ROWS = 16;
 
 /**
  * The model home: one board for every forecasting model.
+ *
+ * Top to bottom it answers the questions in the order a visitor has
+ * them: who do the models think wins (`ModelPredictions`), how good have
+ * the models been (`TrackRecord`), and what are they saying about
+ * today's games (the daily slates).
  *
  * Everything sport-specific is a lookup into `SPORTS` (identity and copy) and
  * `summary.json` (numbers). Whichever models are in season render their slate
@@ -81,6 +95,8 @@ export default function HomePage() {
         top, the rest wait their turn. {meta.label}
       </p>
 
+      <ModelPredictions cards={predictionCards(models)} />
+
       <TrackRecord overall={overall} models={models} />
 
       {dailyTabs.length > 0 && <DailyModels tabs={dailyTabs} />}
@@ -117,6 +133,138 @@ export default function HomePage() {
   );
 }
 
+/** The favourite and the runner-up out of a list of (name, probability),
+ * as one predictions row; null when nothing in the list has a chance. */
+function favouriteRow(
+  label: string,
+  entries: { team: string; p: number | null | undefined }[],
+): PredictionRow | null {
+  const ranked = entries
+    .filter((e): e is { team: string; p: number } => typeof e.p === 'number' && e.p > 0)
+    .sort((a, b) => b.p - a.p);
+  if (ranked.length === 0) return null;
+  const [first, second] = ranked;
+  return {
+    label,
+    winner: first.team,
+    p: first.p,
+    final: first.p >= 1,
+    next: second && second.p >= 0.005 ? second : undefined,
+  };
+}
+
+/** Every sport's card, the ones with a winner to name first: a sport
+ * that is out of season keeps its place on the board but not the top of
+ * it. The sort is stable, so each group stays in summary order. */
+function predictionCards(
+  models: { model: SummaryModel; sport: SportConfig }[],
+): PredictionCard[] {
+  return models
+    .map(({ sport, model }) => predictionCard(sport, model))
+    .sort((a, b) => Number(b.rows.length > 0) - Number(a.rows.length > 0));
+}
+
+/** One sport's predictions card. Each branch reads the same forecast
+ * its sport page draws, so the home page never carries a second copy of
+ * a number that could drift from the first. */
+function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard {
+  const base = {
+    key: sport.key,
+    name: sport.name,
+    emoji: sport.emoji,
+    accent: sport.accent,
+    accentInk: sport.accentInk,
+  };
+  const rows: (PredictionRow | null)[] = [];
+  const offSeason = model.status === 'off_season';
+  const returns = model.season_starts ? ` Back ${model.season_starts}.` : '';
+
+  if (sport.key === 'soccer') {
+    const soccer = getSoccerLatest();
+    for (const key of PREDICTION_LEAGUES) {
+      const clubs = soccer.futures[key]?.clubs ?? [];
+      rows.push(favouriteRow(
+        soccer.ratings[key]?.name ?? key,
+        clubs.map((c) => ({ team: c.team, p: c.p_title })),
+      ));
+    }
+    const ucl = soccer.ucl_forecast?.clubs ?? [];
+    rows.push(favouriteRow(
+      'Champions League', ucl.map((c) => ({ team: c.team, p: c.p_title }))));
+    const mls = soccer.mls_forecast?.clubs ?? [];
+    rows.push(favouriteRow('MLS Cup', mls.map((c) => ({ team: c.team, p: c.p_cup }))));
+    return {
+      ...base,
+      asOf: `run ${soccer.run_date}`,
+      rows: rows.filter((r): r is PredictionRow => r !== null),
+      empty: 'No league has published fixtures to simulate yet.',
+      note: 'League titles from the rest-of-season simulation; the Champions League and MLS Cup from their brackets.',
+      links: [
+        ...(ucl.length > 0
+          ? [{ href: '/soccer?tab=forecast&league=ucl#ucl-bracket', label: 'UCL bracket →', primary: true }]
+          : []),
+        ...(mls.length > 0
+          ? [{ href: '/soccer?tab=forecast&league=mls#mls-bracket', label: 'MLS bracket →', primary: true }]
+          : []),
+        { href: '/soccer?tab=forecast', label: 'All forecasts →' },
+      ],
+    };
+  }
+
+  if (sport.key === 'nfl') {
+    const nfl = getNflLatest();
+    const teams = nfl.futures.teams ?? [];
+    rows.push(favouriteRow('Super Bowl', teams.map((t) => ({ team: t.name, p: t.p_sb }))));
+    for (const conf of ['AFC', 'NFC']) {
+      rows.push(favouriteRow(
+        `${conf} champion`,
+        teams.filter((t) => t.conference === conf).map((t) => ({ team: t.name, p: t.p_conf })),
+      ));
+    }
+    return {
+      ...base,
+      asOf: `run ${nfl.run_date}`,
+      rows: rows.filter((r): r is PredictionRow => r !== null),
+      empty: `No season simulation published.${offSeason ? returns : ''}`,
+      links: [{ href: '/nfl?tab=forecast', label: 'All forecasts →' }],
+    };
+  }
+
+  if (sport.key === 'cfb') {
+    const cfb = getCfbLatest();
+    const teams = cfb.futures.teams ?? [];
+    for (const conf of CFB_POWER_CONFERENCES) {
+      rows.push(favouriteRow(
+        `${conf} title`,
+        teams.filter((t) => t.conference === conf)
+          .map((t) => ({ team: t.team, p: t.p_conf_title })),
+      ));
+    }
+    return {
+      ...base,
+      asOf: `run ${cfb.run_date}`,
+      rows: rows.filter((r): r is PredictionRow => r !== null),
+      empty: `No season simulation published.${offSeason ? returns : ''}`,
+      note: 'Conference titles — the model does not simulate the playoff, so there is no national-title pick.',
+      links: [{ href: '/cfb?tab=forecast', label: 'All forecasts →' }],
+    };
+  }
+
+  // MLB publishes division and playoff odds but no title odds, and the NBA
+  // model has no season simulation yet: neither has a winner to name, and
+  // inventing one from a ratings table would be a different, weaker claim.
+  return {
+    ...base,
+    rows: [],
+    empty: offSeason
+      ? `Off-season — nothing left to forecast.${returns}`
+      : 'No title forecast published yet.',
+    links: sport.href && sport.key === 'mlb'
+      ? [{ href: '/mlb?tab=futures', label: 'Last season’s futures →' }]
+      : [],
+  };
+}
+
 /** The cross-sport strip: one headline number, then a rung per model. */
 function TrackRecord({
   overall,
@@ -128,7 +276,7 @@ function TrackRecord({
   const reporting = overall.sports_reporting;
   return (
     <section
-      className="mt-6 rounded-lg border p-6"
+      className="mt-8 rounded-lg border p-6"
       style={{
         borderColor: 'var(--th-border)',
         borderLeft: '6px solid var(--accent-vegas)',
