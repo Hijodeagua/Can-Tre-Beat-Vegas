@@ -35,8 +35,9 @@ the one thing the odds in this same payload rule out.
 
 What is deliberately NOT here: the 12-team playoff field. Selection is a
 committee ranking, and inventing one would put a made-up number next to
-the honest ones. Elo rank and the conference title odds are the inputs a
-reader can combine themselves.
+the honest ones. `playoff.py` takes the field from a stated source
+instead — the committee's own ranking, or this model's top twelve — and
+works out the bracket from the conference title odds computed here.
 """
 
 from __future__ import annotations
