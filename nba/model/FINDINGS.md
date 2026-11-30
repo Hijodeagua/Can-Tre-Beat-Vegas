@@ -856,6 +856,7 @@ any round 3 model reads an injury report or a betting line.
 - **The tie is not broken.** With 27 seasons and five folds, CV and test rank the top 50 models with a correlation of 0.10 (round 2: 0.08).
 - **The long-history model is not better than round 2's.** Best by CV: 0.5960 on test (34 features), against 0.5899 in round 2. Gap to the closing line: +0.0222 (standard error 0.0065).
 - **Elo matters more on the long history.** Adding it is worth -0.0138 on test (round 2: -0.0082), and the best model without Elo trails the best with it by 0.0083.
+- **Era-relative stats recover part of it.** Refitting the top models on era-relative stats changes test log loss by -0.0039 on average (21 of 26 better); the best of them by CV scores 0.5968.
 
 ## Phase A: the data, back to 1996-97
 
@@ -1226,6 +1227,51 @@ Paired bootstrap over the test games. Negative means the first is better.
 | CV folds | 2 | 5 |
 | CV against test, whole grid | 0.78 | 0.77 |
 | CV against test, top 50 | 0.08 | 0.10 |
+
+### The same models on era-relative stats (my addition)
+
+Raw and era-relative stats tied on validation in phase C, but the test
+games preferred era-relative there. So every model refitted above was
+fitted again with era-relative team stats and the season as a feature
+(28 models, same window, same folds). Difference = era-relative minus
+raw on the test games, with its paired-bootstrap standard error.
+
+| Model | CV raw | CV era-relative | Test raw | Test era-relative | Difference | Standard error |
+|---|---|---|---|---|---|---|
+| Elo + Efficiency + Rebounding + Schedule and travel + Roster + Availability | 0.6229 | 0.6227 | 0.5960 | 0.5966 | +0.0006 | 0.0019 |
+| Elo + Rebounding + Schedule and travel + Availability + Matchup products | 0.6229 | 0.6226 | 0.5947 | 0.5928 | -0.0019 | 0.0017 |
+| Elo + Efficiency + Shot profile + Schedule and travel + Roster + Availability + Matchup products | 0.6233 | 0.6236 | 0.5956 | 0.5922 | -0.0034 | 0.0019 |
+| Elo + Efficiency + Shot profile + Rebounding + Schedule and travel + Roster + Availability + Player value | 0.6234 | 0.6235 | 0.5943 | 0.5952 | +0.0009 | 0.0020 |
+| all in (full families) | 0.6234 | 0.6226 | 0.6005 | 0.5945 | -0.0060 | 0.0024 |
+| Elo + Shot quality + Rebounding + Schedule and travel + Roster + Availability | 0.6234 | 0.6242 | 0.6008 | 0.5993 | -0.0015 | 0.0019 |
+| Elo + Schedule and travel + Roster + Availability + Matchup products | 0.6235 | 0.6220 | 0.5950 | 0.5919 | -0.0031 | 0.0016 |
+| Elo + Efficiency + Shot profile + Rebounding + Schedule and travel + Availability + Player value + Matchup products | 0.6235 | 0.6239 | 0.5952 | 0.5935 | -0.0017 | 0.0018 |
+| Elo + Rebounding + Availability + Matchup products | 0.6236 | 0.6234 | 0.5958 | 0.5915 | -0.0043 | 0.0017 |
+| Elo + Efficiency + Shot profile + Shot quality + Schedule and travel + Availability + Matchup products | 0.6237 | 0.6229 | 0.5969 | 0.5935 | -0.0034 | 0.0020 |
+| Elo + Schedule and travel + Roster + Availability + Player value | 0.6237 | 0.6237 | 0.5996 | 0.5996 | +0.0000 | 0.0000 |
+| Elo + Efficiency + Shot profile + Availability + Player value | 0.6237 | 0.6240 | 0.5948 | 0.5949 | +0.0001 | 0.0020 |
+| Elo + Shot profile + Rebounding + Schedule and travel + Roster + Availability + Player value | 0.6237 | 0.6235 | 0.5963 | 0.5954 | -0.0009 | 0.0017 |
+| Elo + Shot profile + Rebounding + Schedule and travel + Roster + Availability + Matchup products | 0.6238 | 0.6232 | 0.5950 | 0.5912 | -0.0038 | 0.0018 |
+| Elo + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 0.6238 | 0.6220 | 0.5976 | 0.5934 | -0.0041 | 0.0017 |
+| Elo + Efficiency + Shot profile + Schedule and travel + Roster + Availability + Player value + Matchup products | 0.6240 | 0.6232 | 0.5950 | 0.5920 | -0.0030 | 0.0019 |
+| Elo + Efficiency + Rebounding + Schedule and travel + Availability + Player value | 0.6240 | 0.6218 | 0.5981 | 0.5968 | -0.0013 | 0.0019 |
+| Elo + Shot profile + Shot quality + Schedule and travel + Roster + Availability + Player value + Matchup products | 0.6243 | 0.6225 | 0.5987 | 0.5941 | -0.0047 | 0.0018 |
+| Elo + Efficiency + Shot profile + Shot quality + Schedule and travel + Availability + Player value + Matchup products | 0.6243 | 0.6231 | 0.5957 | 0.5922 | -0.0035 | 0.0020 |
+| Elo + Efficiency + Shot profile + Schedule and travel + Availability + Player value + Matchup products | 0.6244 | 0.6223 | 0.5961 | 0.5919 | -0.0041 | 0.0019 |
+| Elo + Rebounding + Roster + Availability + Player value + Matchup products | 0.6245 | 0.6235 | 0.5963 | 0.5937 | -0.0026 | 0.0016 |
+| Efficiency + Shot profile + Shot quality + Rebounding + Schedule and travel + Availability + Matchup products | 0.6304 | 0.6257 | 0.6042 | 0.5922 | -0.0121 | 0.0034 |
+| Efficiency + Shot profile + Shot quality + Schedule and travel + Availability + Matchup products | 0.6305 | 0.6255 | 0.6053 | 0.5917 | -0.0135 | 0.0035 |
+| Efficiency + Shot profile + Shot quality + Schedule and travel + Roster + Availability | 0.6307 | 0.6264 | 0.6070 | 0.5988 | -0.0082 | 0.0029 |
+| Efficiency + Shot profile + Rebounding + Schedule and travel + Roster + Availability + Player value + Matchup products | 0.6315 | 0.6257 | 0.6061 | 0.5931 | -0.0129 | 0.0035 |
+| Efficiency + Shot quality + Rebounding + Availability + Matchup products | 0.6315 | 0.6264 | 0.6050 | 0.5950 | -0.0100 | 0.0034 |
+| Elo | 0.6373 | 0.6373 | 0.6148 | 0.6148 | +0.0000 | 0.0000 |
+| Elo only (raw home and away) | 0.6375 | 0.6375 | 0.6145 | 0.6145 | +0.0000 | 0.0000 |
+
+Era-relative was better on test for 21 of the 26 family combinations, by
+-0.0039 on average; in CV the average difference was -0.0014. The best
+era-relative model by CV (Elo + Efficiency + Rebounding + Schedule and travel + Availability + Player value) scores 0.5968 on test and
+0.5787 on the games with a line: +0.0216 from the closing line (standard error
+0.0062) and -0.0177 from the Elo-only forest (standard error 0.0049).
 
 ## Round 3 checks
 

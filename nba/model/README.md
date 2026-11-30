@@ -311,7 +311,7 @@ The importance charts need the optional `shap` package (`pip install shap`).
 (35,806 regular-season games), replaces the injury report with a
 play-likelihood model learned from past box scores and refitted every
 week, then tests how many seasons of history help and reruns the family
-grid on the long history. 1,258 game models, one row each in
+grid on the long history. 1,286 game models, one row each in
 `artifacts/round3_results.csv`; the write-up is the last part of
 [FINDINGS.md](FINDINGS.md).
 
