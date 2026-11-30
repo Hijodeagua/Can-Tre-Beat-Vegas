@@ -278,6 +278,10 @@ up under the `darko_` prefix.
     if summary.exists():                       # round 2 section, from its own results file
         from . import tournament_report
         L.append(tournament_report.section(json.loads(summary.read_text())))
+    summary3 = path.parent / "artifacts" / "round3_summary.json"
+    if summary3.exists():                      # round 3 section, from its own results file
+        from . import round3_report
+        L.append(round3_report.section(json.loads(summary3.read_text())))
     path.write_text("".join(L), encoding="utf-8")
 
 

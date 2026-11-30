@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeRegressor
 
 from . import forest as FO
 from . import history as H
@@ -26,6 +27,7 @@ VALIDATION = [2024, 2025]            # scored to choose a window and arm; the te
 CV_SEASONS = 5                       # season-forward folds in phase D
 TREES_WINDOWS = 200
 TREES_GRID = 60
+GRID_ROW_SHARE = 0.3                 # each grid tree is grown on this share of the training games
 TREES_FULL = FO.TREES_FINAL
 TOP_REFIT = 20
 LEAK_GAMES = 3
@@ -146,19 +148,55 @@ def phase_frame(cache: Path, out: Path) -> None:
 # --------------------------------------------------------------------------
 # fitting and scoring one game model
 # --------------------------------------------------------------------------
+class WeightedTrees:
+    """A random forest that takes sample weights the classic way: every
+    tree draws its bootstrap sample uniformly, and the weights only enter
+    the split search. (scikit-learn's forest now draws heavy rows more
+    often instead, which leaves the newest games almost never out-of-bag
+    and makes the out-of-bag calibration useless under time decay.) Same
+    leaf size and feature share as the v1 forest."""
+
+    def __init__(self, trees: int, seed: int = FO.SEED, share: float | None = None):
+        self.trees, self.seed, self.share, self.models = trees, seed, share, []
+
+    def fit(self, x, y: np.ndarray, weight: np.ndarray) -> "WeightedTrees":
+        x = np.asarray(x, dtype=float)
+        rng = np.random.default_rng(self.seed)
+        n = len(y)
+        total, seen = np.zeros(n), np.zeros(n)
+        for _ in range(self.trees):
+            counts = np.bincount(rng.integers(0, n, int(n * self.share) if self.share else n), minlength=n)
+            used = counts > 0
+            tree = DecisionTreeRegressor(min_samples_leaf=FO.MIN_LEAF, max_features=FO.MAX_FEATURES,
+                                         random_state=int(rng.integers(2 ** 31 - 1)))
+            tree.fit(x[used], y[used], sample_weight=(counts * weight)[used])
+            total[~used] += tree.predict(x[~used])
+            seen[~used] += 1
+            self.models.append(tree)
+        self.oob_prediction_ = total / np.maximum(seen, 1)
+        return self
+
+    def predict(self, x) -> np.ndarray:
+        x = np.asarray(x, dtype=float)
+        return np.mean([m.predict(x) for m in self.models], axis=0)
+
+
 class WeightedMargin(FO.MarginModel):
-    """The v1 forest with optional sample weights; identical to
-    `forest.MarginModel` when no weights are given."""
+    """The v1 forest with optional sample weights. With no weights it IS
+    `forest.MarginModel`; with weights the forest is `WeightedTrees` and
+    the spread and calibration are weighted the same way."""
 
     def fit(self, train: pd.DataFrame, weight: np.ndarray | None = None) -> "WeightedMargin":
+        if weight is None:
+            return super().fit(train)
         y = train["margin"].to_numpy(float)
-        self.rf.fit(train[self.cols], y, sample_weight=weight)
+        self.rf = WeightedTrees(self.rf.n_estimators, self.rf.random_state,
+                                self.rf.max_samples).fit(train[self.cols], y, weight)
         oob = self.rf.oob_prediction_
-        w = np.ones(len(y)) if weight is None else weight
         err = y - oob
-        self.sd = float(np.sqrt(np.average(err ** 2, weights=w) - np.average(err, weights=w) ** 2))
+        self.sd = float(np.sqrt(np.average(err ** 2, weights=weight) - np.average(err, weights=weight) ** 2))
         self.platt = LogisticRegression(C=1e6, max_iter=1000).fit(
-            self._logit(oob).reshape(-1, 1), (y > 0).astype(int), sample_weight=w)
+            self._logit(oob).reshape(-1, 1), (y > 0).astype(int), sample_weight=weight)
         return self
 
 
@@ -171,9 +209,12 @@ def load(path: str) -> pd.DataFrame:
     return _FRAMES[path]
 
 
-def _fit(frame, cols, seasons, half_life, trees, seed):
+def _fit(frame, cols, seasons, half_life, trees, seed, share=None):
     fit = frame[frame["season"].isin(seasons)]
-    return WeightedMargin(cols, trees, seed=seed).fit(fit, decay_weights(fit["season"].to_numpy(), half_life)), len(fit)
+    model = WeightedMargin(cols, trees, seed=seed)
+    if share:                       # a lighter forest: each tree sees a share of the rows
+        model.rf.set_params(max_samples=share)
+    return model.fit(fit, decay_weights(fit["season"].to_numpy(), half_life)), len(fit)
 
 
 def _score(model, held) -> dict:
@@ -187,7 +228,7 @@ def fit_score(spec: dict) -> dict:
     scored season) for a score that never touches the test games."""
     frame = load(spec["frame"])
     cols, trees, hl = spec["cols"], spec["trees"], spec.get("half_life")
-    seed = spec.get("seed", FO.SEED)
+    seed, share = spec.get("seed", FO.SEED), spec.get("row_share")
     row = {k: v for k, v in spec.items() if k not in ("frame", "cols", "train", "validation")}
     row.update(n_features=len(cols), features=" ".join(cols),
                train_first=min(spec["train"]), train_last=max(spec["train"]),
@@ -195,7 +236,7 @@ def fit_score(spec: dict) -> dict:
     if spec.get("validation"):
         p, m, held_rows = [], [], []
         for fit_seasons, score_seasons in spec["validation"]:
-            model, _ = _fit(frame, cols, fit_seasons, hl, trees, seed)
+            model, _ = _fit(frame, cols, fit_seasons, hl, trees, seed, share)
             held = frame[frame["season"].isin(score_seasons)]
             p.append(model.predict_proba(held)); m.append(model.predict_margin(held)); held_rows.append(held)
         held = pd.concat(held_rows)
@@ -203,7 +244,7 @@ def fit_score(spec: dict) -> dict:
                        held["margin"].to_numpy(float), np.concatenate(m))
         row.update(cv_log_loss=v["log_loss"], cv_accuracy=v["accuracy"], cv_margin_mae=v["margin_mae"],
                    cv_games=v["n"], cv_folds=len(spec["validation"]))
-    model, n = _fit(frame, cols, spec["train"], hl, trees, seed)
+    model, n = _fit(frame, cols, spec["train"], hl, trees, seed, share)
     test = frame[frame["season"].isin(FO.TEST)].reset_index(drop=True)
     prob = model.predict_proba(test)
     row.update(train_games=n, **T.test_metrics(test, prob, model.predict_margin(test)))
@@ -269,7 +310,7 @@ def cv_folds(train: list[int], window) -> list[tuple[list[int], list[int]]]:
 
 
 def grid_specs(frame: Path, out: Path, choice: dict, trees: int = TREES_GRID,
-               phase: str = "D grid", prefix: str = "d") -> list[dict]:
+               phase: str = "D grid", prefix: str = "d", row_share: float | None = GRID_ROW_SHARE) -> list[dict]:
     champs = champions(out)
     window = choice["window"] if choice["window"] == "all" else int(choice["window"])
     train = window_seasons(max(FO.TRAIN), window)
@@ -282,7 +323,7 @@ def grid_specs(frame: Path, out: Path, choice: dict, trees: int = TREES_GRID,
         specs.append(spec(frame, f"{prefix}/{'+'.join(combo)}", phase, cols, trees, train,
                           families="+".join(combo), n_families=len(combo), has_elo="elo" in combo,
                           window=str(choice["window"]), arm=choice["arm"],
-                          half_life=choice["half_life"], validation=folds))
+                          half_life=choice["half_life"], validation=folds, row_share=row_share))
     return sorted(specs, key=lambda s: len(s["cols"]))
 
 
@@ -290,7 +331,7 @@ def refit_specs(frame: Path, out: Path, choice: dict, rows: list[dict]) -> list[
     grid = sorted([r for r in rows if r["phase"] == "D grid"], key=lambda r: r["cv_log_loss"])
     keep = {r["families"] for r in grid[:TOP_REFIT]}
     keep |= {r["families"] for r in [g for g in grid if not g["has_elo"]][:5]} | {"elo"}
-    full = [s for s in grid_specs(frame, out, choice, TREES_FULL, "D refit", "dfull") if s["families"] in keep]
+    full = [s for s in grid_specs(frame, out, choice, TREES_FULL, "D refit", "dfull", None) if s["families"] in keep]
     window = choice["window"] if choice["window"] == "all" else int(choice["window"])
     train = window_seasons(max(FO.TRAIN), window)
     extra = [spec(frame, "dfull/all_in", "D refit", arm_columns(ALL3, choice["arm"]), TREES_FULL, train,
@@ -398,6 +439,7 @@ COLUMNS = {
     "has_elo": "Phase D: whether Elo is in the model.",
     "n_features": "Number of input columns.",
     "trees": "Trees in the forest.",
+    "row_share": "Phase D grid: share of the training games each tree is grown on (blank = all of them).",
     "train_first": "First training season (end year).",
     "train_last": "Last training season (end year).",
     "train_seasons": "Number of training seasons.",

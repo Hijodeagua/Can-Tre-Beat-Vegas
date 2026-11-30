@@ -244,8 +244,15 @@ def test_weighted_forest_matches_the_plain_one_without_weights():
     plain = FO.MarginModel(["a", "b"], 40).fit(frame)
     weighted = M.WeightedMargin(["a", "b"], 40).fit(frame)
     assert np.allclose(plain.predict_proba(frame), weighted.predict_proba(frame))
-    tilted = M.WeightedMargin(["a", "b"], 40).fit(frame, np.linspace(0.1, 1.0, 300))
-    assert not np.allclose(plain.predict_proba(frame), tilted.predict_proba(frame))
+    flat = M.WeightedMargin(["a", "b"], 40).fit(frame, np.ones(300))       # the hand-built forest
+    assert np.corrcoef(plain.predict_margin(frame), flat.predict_margin(frame))[0, 1] > 0.97
+    assert abs(flat.sd - plain.sd) < 1.0
+    # decay must change the fit: old rows carry a different relationship
+    frame.loc[:149, "margin"] = -8 * frame.loc[:149, "a"]
+    even = M.WeightedMargin(["a", "b"], 40).fit(frame, np.ones(300))
+    recent = M.WeightedMargin(["a", "b"], 40).fit(frame, np.r_[np.full(150, 0.01), np.ones(150)])
+    probe = pd.DataFrame({"a": [2.0], "b": [0.0]})
+    assert recent.predict_margin(probe)[0] > even.predict_margin(probe)[0] + 3
 
 
 def test_historic_arenas_and_name_matching():
