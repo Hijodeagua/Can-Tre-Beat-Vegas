@@ -341,8 +341,13 @@ class Book:
 
         val = crossfit(fit_predict, oof, pool.y_oof, pool.fold)
         weights, predict = fit(oof, pool.y_oof)
-        self.add(id_, kind, label, members, weights, val, predict(test), learned=what, **extra)
-        return {"members": members, "weights": [float(w) for w in np.atleast_1d(weights)]}
+        test_p = predict(test)
+        weights = np.atleast_1d(weights)
+        if what == "members and weights":            # a selection: record only what was picked
+            keep = weights > 0
+            members, weights = [m for m, k in zip(members, keep) if k], weights[keep]
+        self.add(id_, kind, label, members, weights, val, test_p, learned=what, **extra)
+        return {"members": members, "weights": [float(w) for w in weights]}
 
 
 def fit_two(probs, y):
@@ -351,8 +356,12 @@ def fit_two(probs, y):
 
 
 def fit_stack(probs, y):
+    """The recorded weight is the coefficient times the spread of that
+    member's log-odds: how far the member actually moves the blend. A raw
+    coefficient is not comparable between a member that barely leaves
+    50% and one that ranges widely."""
     s = Stack().fit(probs, y)
-    return s.weights, s.predict
+    return s.weights * logit(probs).std(axis=1), s.predict
 
 
 def fit_greedy(probs, y):
@@ -414,7 +423,8 @@ def build(pool: Pool) -> tuple[Book, dict]:
     singles = [i for i in pool.oof_p if not i.startswith("specialist/")]
     notes["greedy"] = book.learned("greedy/all", "greedy (my addition)", "Greedy blend", singles, fit_greedy,
                                    "members and weights")
-    notes["greedy"]["picked"] = {m: w for m, w in zip(notes["greedy"]["members"], notes["greedy"]["weights"]) if w > 0}
+    notes["greedy"]["picked"] = dict(zip(notes["greedy"]["members"], notes["greedy"]["weights"]))
+    notes["greedy"]["candidates"] = len(singles)
     refs = ["ref/r2_best", "ref/r2_all_in", "ref/r3_best_era", "ref/r3_all_in_era"]
     book.mean("refs/four", "reference average (my addition)", "Four reference models, equal", refs)
     notes["stack_refs"] = book.learned("refs/stack", "reference average (my addition)", "Four reference models, stacked",
@@ -428,7 +438,7 @@ COLUMNS = {
     "label": "Short name used in the charts.",
     "n_members": "Models in the blend.",
     "members": "Member ids, separated by '; '. r2/ and r3/ are grid models, ref/ reference models, spec/<family>/<rank> a family variant, specialist/<family> the average of that family's five variants, learn/ the boosted and logistic versions.",
-    "weights": "Weight on each member, same order. Stack rows give the logistic coefficients on the members' log-odds.",
+    "weights": "Weight on each member, same order. Stack rows give each member's influence: its logistic coefficient times the spread (standard deviation) of its log-odds.",
     "learned": "What the blend had to learn from the out-of-fold predictions: nothing, one weight, stack weights, or members and weights.",
     "val_log_loss": "SELECTION. Log loss on the 2,460 training games of 2023-24 and 2024-25, from out-of-fold member predictions. Blends that learn something are cross-fitted between the two seasons, so no game scores a blend it helped fit.",
     "val_accuracy": "Accuracy on the same games.",
