@@ -17,11 +17,11 @@ What each section reports, and where it comes from:
 
 - Soccer — the club pipeline's ledger (cumulative + rolling 7d/30d), and
   live-computed importances for the outcome model: the last ~15% of the
-  replay history (by date) is held out, the multinomial logistic is refit
-  on the rest, then (a) permutation importance = Δ held-out log loss when
-  one feature is shuffled, and (b) exact linear-SHAP mean |φ| (for a
-  linear model φ_ij = coef_j · (x_ij − x̄_j), no shap package needed).
-  Associations come from the home-win coefficients' signs.
+  replay history (by date) is held out, the production learner
+  (`soccer.clubs.model.train.make_model`) is refit on the rest, and
+  permutation importance = Δ held-out log loss when one feature is
+  shuffled. Learner-agnostic on purpose, so the section keeps working
+  when the production learner changes.
 - NFL — the v2 walk-forward scorecard (artifacts/scorecard/kpis.csv) and
   the committed importance study (artifacts/importance/): the uniform
   cross-model ranking plus the production-family (LGBM) permutation +
@@ -47,7 +47,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data_jobs.reports.email_charts import BLUE, RED, diverging_chart, hbar_chart, legend
+from data_jobs.reports.email_charts import hbar_chart
 
 REPO = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = REPO / "reports" / "models_check"
@@ -58,6 +58,7 @@ SUMMARY_JSON = REPO / "web" / "public" / "data" / "summary.json"
 
 HOLDOUT_FRAC = 0.15    # most recent slice of the soccer replay, by date
 PERM_REPEATS = 5
+SOCCER_TOP_FEATURES = 20   # of ~100; the tail is noise around zero
 
 STYLE_TABLE = (
     "border-collapse:collapse;width:100%;max-width:680px;"
@@ -155,12 +156,23 @@ def soccer_performance() -> str:
 
 
 def soccer_importances() -> str:
-    """Refit on a date split and measure held-out permutation + linear-SHAP
-    importance for the club outcome model."""
-    from sklearn.inspection import permutation_importance
-    from sklearn.linear_model import LogisticRegression
+    """Refit the production outcome learner on a date split and measure
+    held-out permutation importance.
 
-    from soccer.clubs.daily.state import FEATURES, MAX_ITER, build_state
+    The refit uses `train.make_model()` and `train.FEATURES` — the same
+    learner and columns the daily pipeline fits — so this section follows
+    the production model when either changes instead of describing an
+    old one. It used to refit a plain logistic regression and add exact
+    linear SHAP and a coefficient chart; production moved to a random
+    forest with features that are missing for some rows, which that code
+    could neither fit nor describe. Permutation importance is the reading
+    that means the same thing for any learner, so it is the one kept.
+    """
+    from sklearn.inspection import permutation_importance
+
+    from common import learners
+    from soccer.clubs.daily.state import build_state
+    from soccer.clubs.model.train import FEATURES, LEARNER, make_model
 
     state = build_state()
     hist = state.history.sort_values("date")
@@ -168,52 +180,32 @@ def soccer_importances() -> str:
     train = hist[hist["date"] < cut]
     hold = hist[hist["date"] >= cut]
 
-    model = LogisticRegression(max_iter=MAX_ITER, tol=1e-10)
+    model = make_model()
     model.fit(train[FEATURES], train["outcome"])
 
     perm = permutation_importance(
         model, hold[FEATURES], hold["outcome"], scoring="neg_log_loss",
-        n_repeats=PERM_REPEATS, random_state=17)
+        n_repeats=PERM_REPEATS, random_state=17, n_jobs=-1)
 
-    # Exact SHAP for a linear model: phi_ij = coef_j * (x_ij - mean(x_j)),
-    # per class; report the mean |phi| over holdout rows and classes.
-    X = hold[FEATURES].to_numpy()
-    centered = X - train[FEATURES].to_numpy().mean(axis=0)
-    phi = np.abs(centered[None, :, :] * model.coef_[:, None, :])  # class,row,feat
-    shap_mean = phi.mean(axis=(0, 1))
-
-    home_idx = list(model.classes_).index("H")
-    home_coef = model.coef_[home_idx]
-
-    order = np.argsort(-perm.importances_mean)
+    order = np.argsort(-perm.importances_mean)[:SOCCER_TOP_FEATURES]
     perm_rows = [(FEATURES[i], float(perm.importances_mean[i]),
                   f"&plusmn; {perm.importances_std[i]:.4f}") for i in order]
-    shap_rows = [(FEATURES[i], float(shap_mean[i]), None) for i in order]
-    coef_rows = [(FEATURES[i], float(home_coef[i]),
-                  "raises home-win odds" if home_coef[i] > 0 else "lowers home-win odds")
-                 for i in order]
     return (
         f"<h4 style='{STYLE_H3}'>Permutation importance &mdash; &Delta; held-out log loss</h4>"
         + hbar_chart(perm_rows, digits=4, signed=True)
-        + f"<h4 style='{STYLE_H3}'>Mean |SHAP|</h4>"
-        + hbar_chart(shap_rows, digits=4)
-        + f"<h4 style='{STYLE_H3}'>Direction of association &mdash; home-win coefficient</h4>"
-        + legend([(BLUE, "raises home-win odds"), (RED, "lowers home-win odds")])
-        + diverging_chart(coef_rows, digits=3)
-        + f"<p style='{STYLE_NOTE}'>Multinomial logistic refit on matches "
-        f"before {cut} and evaluated on the {len(hold)} most recent "
-        f"({int(HOLDOUT_FRAC * 100)}%) held-out matches. Permutation = how much "
-        f"held-out log loss degrades when the feature is shuffled "
+        + f"<p style='{STYLE_NOTE}'>The production learner "
+        f"({learners.describe(LEARNER)}) refit on matches before {cut} and "
+        f"evaluated on the {len(hold)} most recent "
+        f"({int(HOLDOUT_FRAC * 100)}%) held-out matches. Each bar is how much "
+        f"held-out log loss degrades when that feature is shuffled "
         f"({PERM_REPEATS} repeats, &plusmn; one standard deviation at the tip); "
-        f"SHAP is the exact linear attribution "
-        f"|coef &middot; (x &minus; x&#772;)| averaged over rows and classes. "
-        f"The bottom chart is the H-class weight on the z-scored feature "
-        f"&mdash; its sign is the direction of association. Features are "
-        f"ordered by permutation importance in all three charts.</p>"
+        f"the top {len(perm_rows)} of {len(FEATURES)} features are shown. "
+        f"Correlated features share credit, so a differential and the two "
+        f"sides it is built from each read lower than the group is worth. "
+        f"A value at or below zero means shuffling the feature did not hurt "
+        f"&mdash; the model is not relying on it.</p>"
     )
 
-
-# --- NFL --------------------------------------------------------------------
 
 def nfl_section() -> str:
     parts = []
