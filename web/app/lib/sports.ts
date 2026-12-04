@@ -12,7 +12,7 @@
  */
 
 /** Where a sport's in-season slate is read from. */
-export type SlateSource = 'mlb' | 'soccer' | 'cfb' | 'nfl' | 'odds';
+export type SlateSource = 'mlb' | 'soccer' | 'cfb' | 'nfl' | 'nba' | 'odds';
 
 export interface SportConfig {
   /** Matches the `sport` key in summary.json and the slate.json sport key. */
@@ -58,33 +58,6 @@ export function monthYear(value: string | null | undefined): string | null {
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
   return `${names[month - 1]} ${m[1]}`;
-}
-
-/** "2026-08-15 06:17:47" -> "2026-08-15". */
-function pullDate(pulledAt: string | null): string | null {
-  return pulledAt ? pulledAt.slice(0, 10) : null;
-}
-
-/**
- * Off-season copy for a sport fed by the odds API (NBA today; NFL used it
- * before its Elo pipeline gave it a page of its own).
- *
- * Kept generic because the only sport-specific part is the verb. The handoff gave NBA a "last pull ... at the end of the previous
- * season" line, which described a feed that had been idle since June — the
- * unified odds job now pulls both sports on the same schedule, so that
- * sentence would print a stale-feed claim next to today's date. The copy is
- * built from the timestamp instead of asserting anything about it.
- */
-function oddsOffseasonLead(
-  verb: string,
-  { seasonStarts, pulledAt, windowHours }: { seasonStarts: string | null; pulledAt: string | null; windowHours: number },
-): string {
-  const when = monthYear(seasonStarts);
-  const opener = when ? `${verb} ${when}.` : `${verb} date to be confirmed.`;
-  const pull = pullDate(pulledAt);
-  return pull
-    ? `${opener} The odds feed is already live — last pull ${pull}, no games inside the ${windowHours}-hour window.`
-    : `${opener} The odds feed has not been pulled yet.`;
 }
 
 export const SPORTS: SportConfig[] = [
@@ -182,15 +155,22 @@ export const SPORTS: SportConfig[] = [
     accentInk: '#06120b',
     tint: 'color-mix(in srgb, #ff2e88 18%, white)',
     dashBorder: 'color-mix(in srgb, #ff2e88 45%, white)',
-    href: null,
-    navLabel: null,
-    slateSource: 'odds',
+    href: '/nba',
+    navLabel: '🏀 NBA',
+    slateSource: 'nba',
     blurb:
-      'Logistic-regression winner model plus a ridge score model on rolling team stats.',
-    offseasonLead: (opts) => oddsOffseasonLead('Tip-off', opts),
+      'Random forest on 43 features from five families (Elo, efficiency, availability, ' +
+      'player value, matchup products), refit every run, with plain Elo as the fallback when ' +
+      'a data feed is stale. Backtest over 1,511 games: log-loss 0.590 against 0.610 for Elo ' +
+      'alone. The closing line is never an input.',
+    offseasonLead: ({ seasonStarts }) => {
+      const when = monthYear(seasonStarts);
+      return when ? `Tip-off ${when}.` : 'Season start to be confirmed.';
+    },
     offseasonNote:
-      'Logistic-regression winner model plus a ridge score model on rolling team stats. Picks ' +
-      'post to the slate; grading starts with the first played game.',
+      'Random forest over Elo, efficiency and availability features with a rest-of-season ' +
+      'Monte Carlo through the play-in and the playoffs. Grading resumes with the first ' +
+      'played game.',
   },
 ];
 

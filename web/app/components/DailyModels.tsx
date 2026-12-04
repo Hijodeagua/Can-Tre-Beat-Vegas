@@ -36,7 +36,7 @@ export interface SoccerSlateLine {
   scoreA: number;
 }
 
-/** One row of a two-way pick slate — college football and the NFL share it. */
+/** One row of a two-way pick slate — college football, the NFL and the NBA share it. */
 export interface GameSlateLine {
   key: string;
   date: string;
@@ -64,6 +64,9 @@ export interface DailyTab {
   moreCount?: number;
   /** Where the rest of a truncated slate lives ("the CFB page"). */
   morePage?: string;
+  /** Header for the last game-slate column when it is not an expected
+   * score: the NBA puts the model's line there. */
+  scoreHeader?: string;
 }
 
 const SOCCER_COLUMNS = [
@@ -167,7 +170,11 @@ export default function DailyModels({ tabs }: { tabs: DailyTab[] }) {
           <MlbSlateTable slate={tab.mlbSlate} />
         ) : tab.gameSlate ? (
           <ThemedTable
-            columns={GAME_COLUMNS}
+            columns={
+              tab.scoreHeader
+                ? [...GAME_COLUMNS.slice(0, -1), { header: tab.scoreHeader }]
+                : GAME_COLUMNS
+            }
             rows={tab.gameSlate.map((r) => ({
               key: r.key,
               cells: [r.date, r.matchup, r.pick, fmtPct(r.pickProb), r.score],

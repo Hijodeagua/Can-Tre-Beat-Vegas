@@ -6,7 +6,7 @@ import EmailArchive from './EmailArchive';
 export const metadata: Metadata = {
   title: 'Email archive — Can Tre Beat Vegas',
   description:
-    'Every report email the models have sent — MLB, soccer, college football, NFL and the ' +
+    'Every report email the models have sent — MLB, soccer, college football, NFL, NBA and the ' +
     'weekly models check — sortable by league and date.',
 };
 

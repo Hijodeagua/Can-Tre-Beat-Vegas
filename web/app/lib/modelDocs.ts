@@ -269,6 +269,77 @@ export const MODEL_DOCS: ModelDoc[] = [
     readme: 'mlb/daily/README.md',
   },
   {
+    key: 'nba',
+    name: 'NBA model',
+    emoji: '🏀',
+    summary:
+      'A random forest on 43 features from five families, refit on every run, with plain Elo ' +
+      'as the fallback when a data feed is stale. The daily pipeline grades picks against Elo ' +
+      'alone and the closing line, predicts tonight twice a day, and simulates the season and ' +
+      'the NBA Cup.',
+    facts: [
+      { label: 'Features', value: '43 columns · Elo, efficiency, availability, player value, matchup' },
+      { label: 'Training', value: 'every finished game since 2022-23, refit each run' },
+      { label: 'Backtest log loss', value: '0.590 over 1,511 games (Elo 0.610, closing line 0.557)' },
+      { label: 'Elo parameters', value: 'K 16 · home +55 · 70% carried over the off-season' },
+    ],
+    steps: [
+      {
+        title: 'Data',
+        detail:
+          'SportsDataverse release files for schedules, box scores and shots, topped up from ' +
+          'ESPN’s public scoreboard for anything newer, plus a saved injury snapshot for each ' +
+          'run. Everything dated on or after the run date is blanked first, so a backdated run ' +
+          'sees only what that day’s run would have seen.',
+        files: ['nba/daily/sources.py', 'nba/model/data.py'],
+      },
+      {
+        title: 'Features',
+        detail:
+          'Five families, 43 columns: the two Elo ratings and their gap; offensive rating, ' +
+          'defensive rating and pace over the season and the last ten games; how much of each ' +
+          'rotation is expected to play; box plus-minus totals for each roster; and matchup ' +
+          'products that set one side’s shot profile against what the other side allows.',
+        files: ['nba/model/elo.py', 'nba/model/features.py', 'nba/model/player_value.py',
+          'nba/daily/availability.py', 'nba/daily/state.py'],
+      },
+      {
+        title: 'Training and the freshness gate',
+        detail:
+          'The forest is refit each run on every finished game since 2022-23 and predicts the ' +
+          'home margin. If the box scores or the injury information are older than their ' +
+          'tolerance, the forest is switched off for that run and the picks are plain Elo; the ' +
+          'page says so when that happens.',
+        files: ['nba/daily/predict.py', 'nba/daily/config.py', 'nba/model/forest.py'],
+      },
+      {
+        title: 'Slate and grading',
+        detail:
+          'Two runs a day: the afternoon run re-predicts games that have not tipped and keeps ' +
+          'the morning pick beside each. Grading is idempotent by game id and scores every pick ' +
+          'against Elo alone and against the closing line on the games that had one. The ' +
+          'closing line is never a model input.',
+        files: ['nba/daily/predict.py', 'nba/daily/grade.py', 'nba/daily/backfill.py'],
+      },
+      {
+        title: 'Season forecast and NBA Cup',
+        detail:
+          'Ten thousand Elo replays of the remaining schedule, then the play-in and ' +
+          'best-of-seven series through the Finals. While the Cup is live a second simulator ' +
+          'plays out its knockout bracket: semi-finals at the higher seed’s arena, the final at ' +
+          'a neutral site and outside the standings.',
+        files: ['nba/daily/simulate.py', 'nba/daily/cup.py'],
+      },
+      {
+        title: 'Publishing',
+        detail: 'Site JSON on every run, the update email and the archive copy of that email.',
+        files: ['nba/daily/export_site.py', 'nba/daily/emails.py', 'nba/daily/run.py',
+          '.github/workflows/nba-daily.yml'],
+      },
+    ],
+    readme: 'nba/model/README.md',
+  },
+  {
     key: 'nfl-picks',
     name: 'NFL picks model (market-aware)',
     emoji: '📈',

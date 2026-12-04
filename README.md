@@ -53,7 +53,7 @@ which refuses an old or missing draft.
 > parameters and which features are currently dormant).
 > [`docs/MODEL_SOURCES.md`](docs/MODEL_SOURCES.md) — the same features
 > with the upstream each one is pulled from, its measured worth, and the
-> training window per model. Plus what an NBA board would need.
+> training window per model.
 
 - **Multi-sport odds ingestion** — The Odds API (free tier) for NFL and NBA
   moneylines, spreads, and totals across major US sportsbooks; World Cup planned
@@ -250,6 +250,7 @@ GitHub Actions keep the data flowing without manual pulls:
 | `soccer-daily.yml` | daily (10:00 UTC) | Club-soccer daily pipeline: refreshes top-5 league + UEFA results, regrades the ledger, predicts the slate, Monte Carlos the tables, commits site data (see `soccer/clubs/daily/README.md`) |
 | `cfb-daily.yml` | daily (10:00 UTC) | College-football daily pipeline: refreshes the season from cfbfastR-data, replays the FBS Elo, grades the ledger, predicts the slate, Monte Carlos the regular season, commits site data; Mon/Thu update email (see `CFB/daily/README.md`) |
 | `nfl-daily.yml` | daily (10:00 UTC) | NFL Elo daily pipeline: refreshes the nflverse schedule, replays the betting-blind Elo, grades the ledger, predicts the next week, Monte Carlos the season and the playoff bracket, commits site data; Tue/Thu update email (see `NFL/daily/README.md`) |
+| `nba-daily.yml` | 2x daily (10:00 / 21:30 UTC) | NBA daily pipeline: tops the release files up from ESPN, refits the 43-feature forest (Elo when a feed is stale), grades the ledger against Elo and the closing line, predicts tonight's games, Monte Carlos the season and the NBA Cup, commits site data; update email from the afternoon run (see `nba/daily/README.md`) |
 
 The 2x-daily cadence is deliberate — it captures a morning line and an
 evening line before games while conserving the free-tier API quota.
@@ -347,8 +348,11 @@ Steps to get there:
   slate (quota permitting)
 - [ ] World Cup odds ingestion (add `soccer_fifa_world_cup` to the Odds API
   config) and soccer model picks on the slate
-- [ ] Wire NBA model predictions into the slate for current games
-  (the export already joins `data/predictions/*.csv` when dates match)
+- [x] NBA model on the board: daily picks and grades, season forecast, NBA Cup
+  odds, update email and `/nba` page (`nba/daily/README.md`); picks also
+  feed the home page slate
+- [ ] NBA star-absence sub-model (plugs into `nba/daily/availability.py`)
+- [ ] DARKO in place of the box plus-minus stand-in, if a free point-in-time source turns up
 - [x] NFL model predictions for upcoming games —
   `python3 -m NFL.model.v2.predict --season 2026 --write`
 - [ ] Point `export_web_json.py` at the v2 prediction files

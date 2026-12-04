@@ -1,0 +1,97 @@
+{
+ "reproduction": [
+  {
+   "date": "2025-11-05",
+   "games": 11,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.009494752662926683,
+   "max_gap_refit_to_date": 0.028133267890371683,
+   "train_games_refit": 3799
+  },
+  {
+   "date": "2025-12-20",
+   "games": 10,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.015812562368297443,
+   "max_gap_refit_to_date": 0.0328533636414442,
+   "train_games_refit": 4096
+  },
+  {
+   "date": "2026-01-28",
+   "games": 9,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.029616690621531445,
+   "max_gap_refit_to_date": 0.05723907170852244,
+   "train_games_refit": 4387
+  },
+  {
+   "date": "2026-03-10",
+   "games": 11,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.04401831926394537,
+   "max_gap_refit_to_date": 0.08466025407774203,
+   "train_games_refit": 4653
+  },
+  {
+   "date": "2026-04-08",
+   "games": 7,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.01757095978132378,
+   "max_gap_refit_to_date": 0.04479357918799465,
+   "train_games_refit": 4877
+  },
+  {
+   "date": "2026-10-28",
+   "games": 12,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.027385472848124825,
+   "max_gap_refit_to_date": 0.060785601152749835,
+   "train_games_refit": 4976
+  },
+  {
+   "date": "2026-11-12",
+   "games": 4,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0,
+   "mean_gap_refit_to_date": 0.02898895933182319,
+   "max_gap_refit_to_date": 0.042002120202042525,
+   "train_games_refit": 5090
+  },
+  {
+   "date": "2026-11-27",
+   "games": 11,
+   "forest_on": true,
+   "max_gap_backtest_window": 0.0022999999999999687,
+   "mean_gap_refit_to_date": 0.028962427309260855,
+   "max_gap_refit_to_date": 0.06497528927070018,
+   "train_games_refit": 5190
+  }
+ ],
+ "elo_max_gap_vs_research": 0.0,
+ "elo_games_compared": 5201,
+ "no_hindsight": {
+  "date": "2026-11-12",
+  "games": 4,
+  "features_compared": 236,
+  "features_changed": 0
+ },
+ "freshness_gate": {
+  "forest_on": false,
+  "reason": "injuries (official report): 0 rows, newest None, None days old (STALE, tolerance 0)",
+  "slate_models": [
+   "elo"
+  ],
+  "p_home_equals_elo": true
+ },
+ "grading": {
+  "games": 51,
+  "ledger_log_loss": 0.5584,
+  "direct_log_loss": 0.5584
+ }
+}

@@ -113,8 +113,8 @@ def _tracker_section(ledger: dict) -> str:
                     "Elo alone (acc / log loss)", "Closing line (acc / log loss)", "Model minus line"], rows)
             + f"<p style='{STYLE_NOTE}'>Lower log loss is better. The closing line is scored on the games "
               f"that have one ({ledger.get('with_line', 0)}), and the last column is the paired difference on "
-              f"those games: positive means the line was better. Backtest on 1,511 games: model 0.590, "
-              f"Elo 0.610, closing line 0.557.</p>")
+              f"those games: positive means the line was better. Picks before 2026-12-04 were made after the "
+              f"fact from backdated runs. Backtest on 1,511 games: model 0.590, Elo 0.610, closing line 0.557.</p>")
 
 
 def _ratings_section(ratings: list[dict]) -> str:

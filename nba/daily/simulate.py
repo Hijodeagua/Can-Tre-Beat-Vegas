@@ -99,12 +99,16 @@ def best_of_seven(sim: Sim, high: np.ndarray, low: np.ndarray) -> np.ndarray:
 
 
 def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, float], season: int,
-             n_sims: int = SEASON_SIMS, seed: int = 20270) -> dict | None:
-    """Replay the rest of `season` from the spine as it stands."""
+             n_sims: int = SEASON_SIMS, seed: int = 20270, as_of: str | None = None) -> dict | None:
+    """Replay the rest of `season` from the spine as it stands. With
+    `as_of`, an unplayed game dated before it is a postponement that was
+    never made up and is left out."""
     cur = spine[spine["season"] == season]
     if cur.empty:
         return None
     played, left = cur[cur["played"]], cur[~cur["played"]].sort_values(["tip", "game_id"])
+    if as_of:
+        left = left[left["date"] >= pd.Timestamp(as_of)]
     pool = spine[spine["played"] & (spine["season"] >= season - 3)]
     margins = (pool["home_score"] - pool["away_score"]).abs().to_numpy(float)
     sim = Sim(ratings, params, margins[margins > 0], n_sims, seed)
@@ -193,7 +197,7 @@ def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, floa
 
 
 def simulate_season(state, n_sims: int = SEASON_SIMS) -> dict | None:
-    return simulate(state.spine, state.elo_params, state.ratings, state.season, n_sims)
+    return simulate(state.spine, state.elo_params, state.ratings, state.season, n_sims, as_of=state.run_date)
 
 
 def check(futures: dict) -> dict:
