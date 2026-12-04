@@ -1,0 +1,4662 @@
+{
+ "choice": {
+  "report": {
+   "kind": "logistic",
+   "validation": {
+    "logistic": 0.16091668730231742,
+    "boosting": 0.16173236724757364
+   }
+  },
+  "history": {
+   "kind": "boosting",
+   "validation": {
+    "logistic": 0.3331580971696654,
+    "boosting": 0.3170607218054015
+   }
+  },
+  "full": {
+   "kind": "boosting",
+   "validation": {
+    "logistic": 0.10285242674133056,
+    "boosting": 0.09653506959301594
+   }
+  },
+  "day_before": {
+   "kind": "boosting",
+   "validation": {
+    "logistic": 0.24445453090711408,
+    "boosting": 0.21088426367086302
+   }
+  },
+  "full_team": {
+   "kind": "boosting",
+   "validation": {
+    "logistic": 0.10470963037133399,
+    "boosting": 0.09640100081058897
+   }
+  },
+  "tonight": {
+   "kind": "boosting",
+   "validation": {
+    "logistic": 0.15877919511768973,
+    "boosting": 0.15828513813106393
+   }
+  }
+ },
+ "test_rows": 9066,
+ "train_rows": 22140,
+ "test_games": 1511,
+ "weekly_fits": 125,
+ "scores": [
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.09414853743049456,
+   "brier": 0.02163000888109201,
+   "accuracy": 0.9755129053606882
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.10115352925244454,
+   "brier": 0.02372750322359115,
+   "accuracy": 0.9707317073170731
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.09233853391925485,
+   "brier": 0.02139442880492358,
+   "accuracy": 0.9755129053606882
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.09265816548792347,
+   "brier": 0.02295912517556751,
+   "accuracy": 0.9707317073170731
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.18615337154451972,
+   "brier": 0.04760619711256562,
+   "accuracy": 0.9503639973527466
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.20198055777465077,
+   "brier": 0.05374297372751441,
+   "accuracy": 0.9361788617886179
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.18457041811669417,
+   "brier": 0.04759849823733511,
+   "accuracy": 0.9503639973527466
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.20208320633956955,
+   "brier": 0.05375886217027472,
+   "accuracy": 0.9361788617886179
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.18580247044361325,
+   "brier": 0.047740755969772376,
+   "accuracy": 0.9467240238252813
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.179615974879857,
+   "brier": 0.0464801174020525,
+   "accuracy": 0.944579945799458
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "logistic",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.184822742493586,
+   "brier": 0.047897995596959425,
+   "accuracy": 0.9467240238252813
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.17953837741127326,
+   "brier": 0.046447800021439195,
+   "accuracy": 0.9432249322493225
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "logistic",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.15536812647287584,
+   "brier": 0.03899232065447668,
+   "accuracy": 0.957533642179572
+  },
+  {
+   "version": "report",
+   "label": "Report only",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "logistic",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.16091668730231742,
+   "brier": 0.04131686478438602,
+   "accuracy": 0.9504968383017164
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.30331996213076967,
+   "brier": 0.08847532195957114,
+   "accuracy": 0.8831899404367968
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.32907330802817303,
+   "brier": 0.09644482906546213,
+   "accuracy": 0.8739837398373984
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.3041633609205394,
+   "brier": 0.08897942820920376,
+   "accuracy": 0.8841826604897419
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.332944794057141,
+   "brier": 0.0974942603496377,
+   "accuracy": 0.8753387533875339
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.3156592740459345,
+   "brier": 0.0941016684767889,
+   "accuracy": 0.8729318332230311
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.32031072888568646,
+   "brier": 0.09514795437246101,
+   "accuracy": 0.8723577235772357
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.32208081865239957,
+   "brier": 0.09587369861179076,
+   "accuracy": 0.8696227663798809
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.323060257119468,
+   "brier": 0.0956474275040351,
+   "accuracy": 0.871680216802168
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.34241637901327865,
+   "brier": 0.10208638217607653,
+   "accuracy": 0.8659827928524156
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.3017981285023451,
+   "brier": 0.08812566444734919,
+   "accuracy": 0.8841463414634146
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.3486397425019688,
+   "brier": 0.10417141335570422,
+   "accuracy": 0.8630046326935804
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.30682281640372766,
+   "brier": 0.08999931902701545,
+   "accuracy": 0.8799457994579946
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "boosting",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.3204652050633276,
+   "brier": 0.0948877908708122,
+   "accuracy": 0.8740348555040812
+  },
+  {
+   "version": "history",
+   "label": "History only",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.3170607218054015,
+   "brier": 0.09323948262842413,
+   "accuracy": 0.8768292682926829
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.05001558017274326,
+   "brier": 0.013486240565518757,
+   "accuracy": 0.9808074123097287
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.0675435819722867,
+   "brier": 0.01843457102978254,
+   "accuracy": 0.9738482384823848
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.054469372755279355,
+   "brier": 0.014539597374456587,
+   "accuracy": 0.9801455989410987
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.07300352695787021,
+   "brier": 0.02014855763252431,
+   "accuracy": 0.9734417344173442
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.07937283258919703,
+   "brier": 0.02338973897857802,
+   "accuracy": 0.9682329583057577
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.11100984824293068,
+   "brier": 0.03328095571081149,
+   "accuracy": 0.9506775067750678
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.08450000989668444,
+   "brier": 0.024817556687418512,
+   "accuracy": 0.9662475181998676
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.11950801557842249,
+   "brier": 0.03559533452624347,
+   "accuracy": 0.9505420054200542
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.09393285100393244,
+   "brier": 0.02720322116026706,
+   "accuracy": 0.9616148246194574
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.11105177856383043,
+   "brier": 0.03262772933725635,
+   "accuracy": 0.9532520325203252
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.09384211599940004,
+   "brier": 0.026882484919892955,
+   "accuracy": 0.9639311714096624
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "rank-specific",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.12057414951297252,
+   "brier": 0.0351276381275178,
+   "accuracy": 0.9513550135501355
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "boosting",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.0744404212552909,
+   "brier": 0.021359733568121278,
+   "accuracy": 0.9702183984116479
+  },
+  {
+   "version": "full",
+   "label": "Full",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.09653506959301594,
+   "brier": 0.02811441869261679,
+   "accuracy": 0.9592592592592593
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.17395832570292127,
+   "brier": 0.050555934392935646,
+   "accuracy": 0.9265387160820648
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.20948898530246962,
+   "brier": 0.0604268286873346,
+   "accuracy": 0.9169376693766937
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.19874952196237292,
+   "brier": 0.05914120714933076,
+   "accuracy": 0.914626075446724
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.21842250218105583,
+   "brier": 0.06442282273402979,
+   "accuracy": 0.9085365853658537
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.22715241951949647,
+   "brier": 0.06639282239676769,
+   "accuracy": 0.9070152217074785
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.20474130352906372,
+   "brier": 0.05926058945939542,
+   "accuracy": 0.9168021680216802
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "boosting",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.1999534223949302,
+   "brier": 0.05869665464634471,
+   "accuracy": 0.9160600044120891
+  },
+  {
+   "version": "day_before",
+   "label": "Day before",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.21088426367086302,
+   "brier": 0.06137008029358659,
+   "accuracy": 0.9140921409214092
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.05011865094163433,
+   "brier": 0.01357425433022666,
+   "accuracy": 0.9811383189940437
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.06754030751671598,
+   "brier": 0.01850516763815283,
+   "accuracy": 0.9735772357723578
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.07967705374655307,
+   "brier": 0.02332958242083687,
+   "accuracy": 0.9702183984116479
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.11073879863105979,
+   "brier": 0.033204929572214686,
+   "accuracy": 0.9508130081300813
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.09404001896567869,
+   "brier": 0.02717921300109377,
+   "accuracy": 0.9612839179351423
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.11092389628399112,
+   "brier": 0.03248199717980463,
+   "accuracy": 0.9537940379403794
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "boosting",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.07461190788462203,
+   "brier": 0.021361016584052435,
+   "accuracy": 0.970880211780278
+  },
+  {
+   "version": "full_team",
+   "label": "Full + team label",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.09640100081058897,
+   "brier": 0.028064031463390714,
+   "accuracy": 0.9593947606142728
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6091992058239576,
+   "log_loss": 0.09454619543021817,
+   "brier": 0.021700754521079998,
+   "accuracy": 0.9758438120450033
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Top player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7360433604336043,
+   "log_loss": 0.09539324452681455,
+   "brier": 0.021914083221997196,
+   "accuracy": 0.9712737127371274
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.6965585704831238,
+   "log_loss": 0.1855722052614267,
+   "brier": 0.04729445250876583,
+   "accuracy": 0.9497021839841164
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Second player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7150406504065041,
+   "log_loss": 0.20091708363253075,
+   "brier": 0.05312003480254463,
+   "accuracy": 0.9376693766937669
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "test",
+   "learner": "boosting",
+   "n": 3022,
+   "play_rate": 0.7068166776968895,
+   "log_loss": 0.18415647829822207,
+   "brier": 0.047611598425762645,
+   "accuracy": 0.9477167438782264
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "Third player",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 7380,
+   "play_rate": 0.7139566395663957,
+   "log_loss": 0.17854508623384646,
+   "brier": 0.046059225443925315,
+   "accuracy": 0.9462059620596206
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "test",
+   "learner": "boosting",
+   "n": 9066,
+   "play_rate": 0.670858151334657,
+   "log_loss": 0.1547582929966223,
+   "brier": 0.03886893515186949,
+   "accuracy": 0.957754246635782
+  },
+  {
+   "version": "tonight",
+   "label": "Tonight's report, every detail",
+   "model": "pooled",
+   "rows": "All three",
+   "part": "training seasons",
+   "learner": "boosting",
+   "n": 22140,
+   "play_rate": 0.721680216802168,
+   "log_loss": 0.15828513813106393,
+   "brier": 0.04036444782282238,
+   "accuracy": 0.9517163504968383
+  }
+ ],
+ "pooling": [
+  {
+   "version": "report",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.09414853743049456,
+   "rank_specific": 0.09233853391925485,
+   "pooled_minus_specific": 0.001810003511239715,
+   "se": 0.006670976824650425
+  },
+  {
+   "version": "report",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.10115352925244454,
+   "rank_specific": 0.09265816548792347,
+   "pooled_minus_specific": 0.008495363764521065,
+   "se": 0.002592711246179376
+  },
+  {
+   "version": "report",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.18615337154451972,
+   "rank_specific": 0.18457041811669417,
+   "pooled_minus_specific": 0.001582953427825502,
+   "se": 0.003806324676621221
+  },
+  {
+   "version": "report",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.20198055777465077,
+   "rank_specific": 0.20208320633956955,
+   "pooled_minus_specific": -0.00010264856491882167,
+   "se": 0.0024631162564959243
+  },
+  {
+   "version": "report",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.18580247044361325,
+   "rank_specific": 0.184822742493586,
+   "pooled_minus_specific": 0.0009797279500272753,
+   "se": 0.004240543393859205
+  },
+  {
+   "version": "report",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.179615974879857,
+   "rank_specific": 0.17953837741127326,
+   "pooled_minus_specific": 7.759746858372573e-05,
+   "se": 0.0015419952567895113
+  },
+  {
+   "version": "history",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.30331996213076967,
+   "rank_specific": 0.3041633609205394,
+   "pooled_minus_specific": -0.0008433987897697503,
+   "se": 0.002682033747254994
+  },
+  {
+   "version": "history",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.32907330802817303,
+   "rank_specific": 0.332944794057141,
+   "pooled_minus_specific": -0.0038714860289679864,
+   "se": 0.0022557974976878765
+  },
+  {
+   "version": "history",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.3156592740459345,
+   "rank_specific": 0.32208081865239957,
+   "pooled_minus_specific": -0.006421544606465069,
+   "se": 0.002017375415417339
+  },
+  {
+   "version": "history",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.32031072888568646,
+   "rank_specific": 0.323060257119468,
+   "pooled_minus_specific": -0.0027495282337814593,
+   "se": 0.0015947974013299077
+  },
+  {
+   "version": "history",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.34241637901327865,
+   "rank_specific": 0.3486397425019688,
+   "pooled_minus_specific": -0.006223363488690143,
+   "se": 0.0022521994887437684
+  },
+  {
+   "version": "history",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.3017981285023451,
+   "rank_specific": 0.30682281640372766,
+   "pooled_minus_specific": -0.005024687901382541,
+   "se": 0.0022049993862744885
+  },
+  {
+   "version": "full",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.05001558017274326,
+   "rank_specific": 0.054469372755279355,
+   "pooled_minus_specific": -0.004453792582536091,
+   "se": 0.004374143980735903
+  },
+  {
+   "version": "full",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.0675435819722867,
+   "rank_specific": 0.07300352695787021,
+   "pooled_minus_specific": -0.005459944985583507,
+   "se": 0.00198143403226566
+  },
+  {
+   "version": "full",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.07937283258919703,
+   "rank_specific": 0.08450000989668444,
+   "pooled_minus_specific": -0.005127177307487412,
+   "se": 0.003124436314085973
+  },
+  {
+   "version": "full",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.11100984824293068,
+   "rank_specific": 0.11950801557842249,
+   "pooled_minus_specific": -0.008498167335491783,
+   "se": 0.0024210711750625087
+  },
+  {
+   "version": "full",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "pooled": 0.09393285100393244,
+   "rank_specific": 0.09384211599940004,
+   "pooled_minus_specific": 9.073500453240577e-05,
+   "se": 0.0013653199959733308
+  },
+  {
+   "version": "full",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "pooled": 0.11105177856383043,
+   "rank_specific": 0.12057414951297252,
+   "pooled_minus_specific": -0.009522370949142085,
+   "se": 0.0026470616220776217
+  }
+ ],
+ "calibration": {
+  "report": {
+   "Top player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1107,
+     "predicted": 0.00031607528867717025,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 76,
+     "predicted": 0.6269816321168677,
+     "actual": 0.6710526315789473
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1839,
+     "predicted": 0.954741612507507,
+     "actual": 0.9733550842849374
+    }
+   ],
+   "Second player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 767,
+     "predicted": 0.000326933987890798,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 66,
+     "predicted": 0.6263426237208832,
+     "actual": 0.8636363636363636
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 2189,
+     "predicted": 0.9539180177026904,
+     "actual": 0.9355870260392873
+    }
+   ],
+   "Third player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 725,
+     "predicted": 0.0003351439590501277,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 80,
+     "predicted": 0.6269232737334948,
+     "actual": 0.6625
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 2217,
+     "predicted": 0.9541571600363302,
+     "actual": 0.9395579612088408
+    }
+   ],
+   "All three": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 2599,
+     "predicted": 0.0003245991087299777,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 222,
+     "predicted": 0.6267706265997288,
+     "actual": 0.7252252252252253
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 6245,
+     "predicted": 0.9542454427466835,
+     "actual": 0.9481184947958367
+    }
+   ]
+  },
+  "history": {
+   "Top player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 678,
+     "predicted": 0.04549660139810934,
+     "actual": 0.02654867256637168
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 166,
+     "predicted": 0.14489881317774458,
+     "actual": 0.12048192771084337
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 78,
+     "predicted": 0.2466542705444992,
+     "actual": 0.21794871794871795
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 50,
+     "predicted": 0.35288615637585347,
+     "actual": 0.24
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 54,
+     "predicted": 0.4537909298541782,
+     "actual": 0.5925925925925926
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 91,
+     "predicted": 0.5518553464920931,
+     "actual": 0.6043956043956044
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 110,
+     "predicted": 0.6510009434619018,
+     "actual": 0.5727272727272728
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 129,
+     "predicted": 0.7531302397439936,
+     "actual": 0.6821705426356589
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 400,
+     "predicted": 0.8657235916053587,
+     "actual": 0.87
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1266,
+     "predicted": 0.9378403615982154,
+     "actual": 0.9383886255924171
+    }
+   ],
+   "Second player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 368,
+     "predicted": 0.049123257782389934,
+     "actual": 0.051630434782608696
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 188,
+     "predicted": 0.14341646327163005,
+     "actual": 0.14893617021276595
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 103,
+     "predicted": 0.24774762187749114,
+     "actual": 0.23300970873786409
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 59,
+     "predicted": 0.35749389540863474,
+     "actual": 0.423728813559322
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 61,
+     "predicted": 0.44897776268061623,
+     "actual": 0.4426229508196721
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 97,
+     "predicted": 0.5474764587427278,
+     "actual": 0.5154639175257731
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 92,
+     "predicted": 0.6504053117226155,
+     "actual": 0.6304347826086957
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 119,
+     "predicted": 0.7549262496805162,
+     "actual": 0.6302521008403361
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 422,
+     "predicted": 0.8631803333694703,
+     "actual": 0.8388625592417062
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1513,
+     "predicted": 0.9404540790246985,
+     "actual": 0.9550561797752809
+    }
+   ],
+   "Third player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 340,
+     "predicted": 0.05124953205734684,
+     "actual": 0.058823529411764705
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 160,
+     "predicted": 0.1445844892078562,
+     "actual": 0.11875
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 90,
+     "predicted": 0.24521161693466376,
+     "actual": 0.23333333333333334
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 74,
+     "predicted": 0.3473661297943595,
+     "actual": 0.40540540540540543
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 75,
+     "predicted": 0.4493632839293603,
+     "actual": 0.52
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 95,
+     "predicted": 0.5567022105143989,
+     "actual": 0.6526315789473685
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 119,
+     "predicted": 0.6500112350850985,
+     "actual": 0.6050420168067226
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 137,
+     "predicted": 0.7589364832141245,
+     "actual": 0.7591240875912408
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 406,
+     "predicted": 0.8643639082947878,
+     "actual": 0.8300492610837439
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1526,
+     "predicted": 0.9391520359640553,
+     "actual": 0.9384010484927916
+    }
+   ],
+   "All three": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1386,
+     "predicted": 0.047870775982204586,
+     "actual": 0.04112554112554113
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 514,
+     "predicted": 0.1442587866844923,
+     "actual": 0.1303501945525292
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 271,
+     "predicted": 0.24659071468624455,
+     "actual": 0.22878228782287824
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 183,
+     "predicted": 0.3521395696868017,
+     "actual": 0.366120218579235
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 190,
+     "predicted": 0.4504978948965538,
+     "actual": 0.5157894736842106
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 283,
+     "predicted": 0.5519814947975016,
+     "actual": 0.5901060070671378
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 321,
+     "predicted": 0.6504633315713911,
+     "actual": 0.6012461059190031
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 385,
+     "predicted": 0.755751487894264,
+     "actual": 0.6935064935064935
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 1228,
+     "predicted": 0.8644000684786187,
+     "actual": 0.8460912052117264
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 4305,
+     "predicted": 0.9392239085316743,
+     "actual": 0.9442508710801394
+    }
+   ]
+  },
+  "full": {
+   "Top player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1105,
+     "predicted": 0.0007325641656191655,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 5,
+     "predicted": 0.16420521144111014,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 9,
+     "predicted": 0.25918209070845716,
+     "actual": 0.1111111111111111
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 10,
+     "predicted": 0.35607841926684325,
+     "actual": 0.5
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 16,
+     "predicted": 0.453093438311365,
+     "actual": 0.3125
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 17,
+     "predicted": 0.5385672387849512,
+     "actual": 0.47058823529411764
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 35,
+     "predicted": 0.6545944152021812,
+     "actual": 0.5714285714285714
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 29,
+     "predicted": 0.7404853760692982,
+     "actual": 0.7241379310344828
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 34,
+     "predicted": 0.8576503568290558,
+     "actual": 0.8529411764705882
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1762,
+     "predicted": 0.9895719337836643,
+     "actual": 0.9943246311010215
+    }
+   ],
+   "Second player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 765,
+     "predicted": 0.0007934833873621923,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 25,
+     "predicted": 0.15901053146604385,
+     "actual": 0.12
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 42,
+     "predicted": 0.2514683688329982,
+     "actual": 0.2619047619047619
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 34,
+     "predicted": 0.349486342998578,
+     "actual": 0.2647058823529412
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 21,
+     "predicted": 0.455048112283156,
+     "actual": 0.47619047619047616
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 16,
+     "predicted": 0.5431651916641305,
+     "actual": 0.5625
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 31,
+     "predicted": 0.6440448428425891,
+     "actual": 0.6451612903225806
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 54,
+     "predicted": 0.7491438132237085,
+     "actual": 0.7407407407407407
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 53,
+     "predicted": 0.8546858038271148,
+     "actual": 0.6981132075471698
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1981,
+     "predicted": 0.9883109644546224,
+     "actual": 0.9924280666330136
+    }
+   ],
+   "Third player": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 726,
+     "predicted": 0.001105325934180678,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 43,
+     "predicted": 0.15123679818986158,
+     "actual": 0.13953488372093023
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 25,
+     "predicted": 0.24000195657992746,
+     "actual": 0.16
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 21,
+     "predicted": 0.3621846018914309,
+     "actual": 0.5238095238095238
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 29,
+     "predicted": 0.45174991626843525,
+     "actual": 0.5517241379310345
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 29,
+     "predicted": 0.552597731749855,
+     "actual": 0.5517241379310345
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 39,
+     "predicted": 0.6527176718697305,
+     "actual": 0.5897435897435898
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 52,
+     "predicted": 0.752556046901866,
+     "actual": 0.75
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 82,
+     "predicted": 0.8575916578113691,
+     "actual": 0.8292682926829268
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 1976,
+     "predicted": 0.9857977164628218,
+     "actual": 0.9883603238866396
+    }
+   ],
+   "All three": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 2596,
+     "predicted": 0.0008547630287197331,
+     "actual": 0.0
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 73,
+     "predicted": 0.15478728309617393,
+     "actual": 0.1232876712328767
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 76,
+     "predicted": 0.24860998976131868,
+     "actual": 0.21052631578947367
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 65,
+     "predicted": 0.35460302298984825,
+     "actual": 0.38461538461538464
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 66,
+     "predicted": 0.45312504458655667,
+     "actual": 0.4696969696969697
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 62,
+     "predicted": 0.5463164572050976,
+     "actual": 0.532258064516129
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 105,
+     "predicted": 0.6507827034582486,
+     "actual": 0.6
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 135,
+     "predicted": 0.7485981945110146,
+     "actual": 0.7407407407407407
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 169,
+     "predicted": 0.8566921637606938,
+     "actual": 0.7928994082840237
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 5719,
+     "predicted": 0.9878310990806013,
+     "actual": 0.9916069242874629
+    }
+   ]
+  }
+ },
+ "by_status": [
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "play_rate": 0.0,
+   "log_loss_report": 0.0002713393277898516,
+   "brier_report": 7.431167174887008e-08,
+   "mean_chance_report": 0.00027130216510012233,
+   "log_loss_history": 0.5226204283545474,
+   "brier_history": 0.16872179641742935,
+   "mean_chance_history": 0.2680098118886666,
+   "log_loss_full": 0.0005389276940920217,
+   "brier_full": 3.281526084019899e-07,
+   "mean_chance_full": 0.0005387635432631408,
+   "log_loss_day_before": 0.2796475647418366,
+   "brier_day_before": 0.09126671125854154,
+   "mean_chance_day_before": 0.14150456975871803,
+   "log_loss_full_team": 0.0005529365096796449,
+   "brier_full_team": 3.3934864329001633e-07,
+   "mean_chance_full_team": 0.0005527667585746601,
+   "log_loss_tonight": 0.0002957199601036543,
+   "brier_tonight": 1.0893400782712046e-07,
+   "mean_chance_tonight": 0.0002956654758633989
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "play_rate": 0.0,
+   "log_loss_report": 0.000524578786247393,
+   "brier_report": 3.131056584026248e-07,
+   "mean_chance_report": 0.000524422163516768,
+   "log_loss_history": 0.5425844293080501,
+   "brier_history": 0.17288597291508093,
+   "mean_chance_history": 0.2760653798643302,
+   "log_loss_full": 0.0008464105092593806,
+   "brier_full": 8.421236275776537e-07,
+   "mean_chance_full": 0.0008459890861593996,
+   "log_loss_day_before": 0.28825505243097405,
+   "brier_day_before": 0.09302975133627768,
+   "mean_chance_day_before": 0.14442197754807606,
+   "log_loss_full_team": 0.000860703527420796,
+   "brier_full_team": 8.57845709573871e-07,
+   "mean_chance_full_team": 0.0008602742501672196,
+   "log_loss_tonight": 0.0004947548641590018,
+   "brier_tonight": 2.974346262078659e-07,
+   "mean_chance_tonight": 0.0004946060740049949
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "play_rate": 0.0,
+   "log_loss_report": 0.007590699068503472,
+   "brier_report": 5.75761427166512e-05,
+   "mean_chance_report": 0.007561763033205074,
+   "log_loss_history": 1.2233044715311934,
+   "brier_history": 0.4306662867190399,
+   "mean_chance_history": 0.5827550593476749,
+   "log_loss_full": 0.07404380274161391,
+   "brier_full": 0.007527994788861745,
+   "mean_chance_full": 0.06985862676938859,
+   "log_loss_day_before": 0.6639571935176086,
+   "brier_day_before": 0.21472848663768493,
+   "mean_chance_day_before": 0.3462083705997315,
+   "log_loss_full_team": 0.08114923918037771,
+   "brier_full_team": 0.009458897996912755,
+   "mean_chance_full_team": 0.07572214229697927,
+   "log_loss_tonight": 0.025851981575017495,
+   "brier_tonight": 0.000905113669104433,
+   "mean_chance_tonight": 0.02538653040853106
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "play_rate": 0.010101010101010102,
+   "log_loss_report": 0.08128772936576836,
+   "brier_report": 0.010114168796358245,
+   "mean_chance_report": 0.0028823316703640313,
+   "log_loss_history": 1.100265522190503,
+   "brier_history": 0.3574507291783221,
+   "mean_chance_history": 0.5179220745181036,
+   "log_loss_full": 0.13681172111383424,
+   "brier_full": 0.02737007084315787,
+   "mean_chance_full": 0.07248477205531405,
+   "log_loss_day_before": 0.4893511656147346,
+   "brier_day_before": 0.14527535874855263,
+   "mean_chance_day_before": 0.2533030315900293,
+   "log_loss_full_team": 0.13418363982837916,
+   "brier_full_team": 0.02690542768377369,
+   "mean_chance_full_team": 0.07256485912746925,
+   "log_loss_tonight": 0.07305754188807032,
+   "brier_tonight": 0.015942853053792286,
+   "mean_chance_tonight": 0.02824210434639858
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "play_rate": 0.7252252252252253,
+   "log_loss_report": 0.6101956052266425,
+   "brier_report": 0.20924085868863737,
+   "mean_chance_report": 0.6267706265997288,
+   "log_loss_history": 1.0125467366952656,
+   "brier_history": 0.34140272966844254,
+   "mean_chance_history": 0.6506687782176718,
+   "log_loss_full": 0.5815988287055394,
+   "brier_full": 0.19755249819146117,
+   "mean_chance_full": 0.6469097778792343,
+   "log_loss_day_before": 0.8479364293124173,
+   "brier_day_before": 0.27006399733715325,
+   "mean_chance_day_before": 0.670193766537255,
+   "log_loss_full_team": 0.5849330396196386,
+   "brier_full_team": 0.19883684978488397,
+   "mean_chance_full_team": 0.6489331637704103,
+   "log_loss_tonight": 0.6002179877826646,
+   "brier_tonight": 0.20509088029058475,
+   "mean_chance_tonight": 0.6047524795509199
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "play_rate": 0.6252319109461967,
+   "log_loss_report": 0.662539595013681,
+   "brier_report": 0.2348347237528115,
+   "mean_chance_report": 0.6189491537051592,
+   "log_loss_history": 0.9888716015698935,
+   "brier_history": 0.3287046357129631,
+   "mean_chance_history": 0.7015262745441752,
+   "log_loss_full": 0.612208685665343,
+   "brier_full": 0.21371036021253823,
+   "mean_chance_full": 0.673721390181788,
+   "log_loss_day_before": 0.8907215302290902,
+   "brier_day_before": 0.2871654341628448,
+   "mean_chance_day_before": 0.6716318280525482,
+   "log_loss_full_team": 0.6094357162634372,
+   "brier_full_team": 0.2124829713138348,
+   "mean_chance_full_team": 0.6742825228079381,
+   "log_loss_tonight": 0.6206529416676069,
+   "brier_tonight": 0.21644599635834613,
+   "mean_chance_tonight": 0.6378267291112661
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "play_rate": 0.9826086956521739,
+   "log_loss_report": 0.08834555385975827,
+   "brier_report": 0.01711291797688228,
+   "mean_chance_report": 0.9807012439227937,
+   "log_loss_history": 0.46947987350761516,
+   "brier_history": 0.14517606917897724,
+   "mean_chance_history": 0.7446284574654982,
+   "log_loss_full": 0.11009116351886426,
+   "brier_full": 0.01877110688782977,
+   "mean_chance_full": 0.9807656417423176,
+   "log_loss_day_before": 0.3177720384442359,
+   "brier_day_before": 0.0910968296431519,
+   "mean_chance_day_before": 0.8216900662819377,
+   "log_loss_full_team": 0.11109979452176981,
+   "brier_full_team": 0.018744237211519795,
+   "mean_chance_full_team": 0.9811995641519211,
+   "log_loss_tonight": 0.08906259126925799,
+   "brier_tonight": 0.017356140361053398,
+   "mean_chance_tonight": 0.9779735603436122
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "play_rate": 0.9841269841269841,
+   "log_loss_report": 0.08427788828936211,
+   "brier_report": 0.015740554260204074,
+   "mean_chance_report": 0.9795595221439,
+   "log_loss_history": 0.3573100727236955,
+   "brier_history": 0.10655154250047642,
+   "mean_chance_history": 0.7815851776718914,
+   "log_loss_full": 0.09209315568327998,
+   "brier_full": 0.017562779297831437,
+   "mean_chance_full": 0.9803476967667014,
+   "log_loss_day_before": 0.20885451121706688,
+   "brier_day_before": 0.05531530755191654,
+   "mean_chance_day_before": 0.8697701701267934,
+   "log_loss_full_team": 0.0909881843059648,
+   "brier_full_team": 0.017475463583378228,
+   "mean_chance_full_team": 0.9807306379289235,
+   "log_loss_tonight": 0.08553467890866909,
+   "brier_tonight": 0.0159682491092509,
+   "mean_chance_tonight": 0.9789373479396225
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "play_rate": 0.9710144927536232,
+   "log_loss_report": 0.13263631485162578,
+   "brier_report": 0.028213351517111376,
+   "mean_chance_report": 0.9761063932254347,
+   "log_loss_history": 0.67328480164462,
+   "brier_history": 0.2218139131135004,
+   "mean_chance_history": 0.6410713554525601,
+   "log_loss_full": 0.1139727121455304,
+   "brier_full": 0.02692589055339094,
+   "mean_chance_full": 0.9653917174203204,
+   "log_loss_day_before": 0.39972364744415323,
+   "brier_day_before": 0.12419329876899168,
+   "mean_chance_day_before": 0.7224018959661185,
+   "log_loss_full_team": 0.11240068088541008,
+   "brier_full_team": 0.026180579819406167,
+   "mean_chance_full_team": 0.9659160085499856,
+   "log_loss_tonight": 0.11677832361188253,
+   "brier_tonight": 0.027052620993049628,
+   "mean_chance_tonight": 0.9755631313081304
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "play_rate": 0.9804347826086957,
+   "log_loss_report": 0.09759758987153386,
+   "brier_report": 0.01924209519277919,
+   "mean_chance_report": 0.9758027665166004,
+   "log_loss_history": 0.5530728658535693,
+   "brier_history": 0.17854045599475,
+   "mean_chance_history": 0.6881649548456716,
+   "log_loss_full": 0.057785467398445554,
+   "brier_full": 0.013701247506580378,
+   "mean_chance_full": 0.9756033556074729,
+   "log_loss_day_before": 0.3743964776748039,
+   "brier_day_before": 0.1113045282194274,
+   "mean_chance_day_before": 0.7589189438361819,
+   "log_loss_full_team": 0.05879582102750232,
+   "brier_full_team": 0.014030168107945716,
+   "mean_chance_full_team": 0.9754133601447862,
+   "log_loss_tonight": 0.0944360750027883,
+   "brier_tonight": 0.019668104670178755,
+   "mean_chance_tonight": 0.9799156006271643
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "play_rate": 0.9457662701189643,
+   "log_loss_report": 0.21119463933735705,
+   "brier_report": 0.051330180136171744,
+   "mean_chance_report": 0.9521298285700819,
+   "log_loss_history": 0.17078701716404932,
+   "brier_history": 0.040666585699648004,
+   "mean_chance_history": 0.8607687577189621,
+   "log_loss_full": 0.08452055052345532,
+   "brier_full": 0.023852486951392728,
+   "mean_chance_full": 0.9489202803677432,
+   "log_loss_day_before": 0.12043396815103938,
+   "brier_day_before": 0.029872208926248225,
+   "mean_chance_day_before": 0.9123807586263157,
+   "log_loss_full_team": 0.08472667111449608,
+   "brier_full_team": 0.023852738592158005,
+   "mean_chance_full_team": 0.9489456952050699,
+   "log_loss_tonight": 0.21167734812829772,
+   "brier_tonight": 0.0513720033625336,
+   "mean_chance_tonight": 0.9531277228529899
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "play_rate": 0.9542289928999793,
+   "log_loss_report": 0.18613416357004248,
+   "brier_report": 0.043701183824707175,
+   "mean_chance_report": 0.9512993912901858,
+   "log_loss_history": 0.16800652309444164,
+   "brier_history": 0.040728516052809305,
+   "mean_chance_history": 0.8764411272242613,
+   "log_loss_full": 0.09334775309522052,
+   "brier_full": 0.025284097087731237,
+   "mean_chance_full": 0.9519939546721382,
+   "log_loss_day_before": 0.12167432272969485,
+   "brier_day_before": 0.030244585332775915,
+   "mean_chance_day_before": 0.9182267953407236,
+   "log_loss_full_team": 0.09334135133362562,
+   "brier_full_team": 0.025284122908667987,
+   "mean_chance_full_team": 0.9520343182753357,
+   "log_loss_tonight": 0.18544830782335212,
+   "brier_tonight": 0.04353840330712743,
+   "mean_chance_tonight": 0.9512281576424207
+  }
+ ],
+ "status_differences": [
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.00026758836630217026,
+   "se": 5.620045405044226e-06
+  },
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.00024320773398836749,
+   "se": 6.62279183926276e-06
+  },
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.5223490890267576,
+   "se": 0.04615152099432213
+  },
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.5220815006604553,
+   "se": 0.04614848017898247
+  },
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": 2.4380632313802785e-05,
+   "se": 3.399280152133486e-06
+  },
+  {
+   "status": "Out",
+   "part": "test",
+   "n": 2580,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.24297286361271075,
+   "se": 0.02540273913945226
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.00032183172301198754,
+   "se": 6.843336147396175e-06
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.0003516556451003788,
+   "se": 1.718727152009607e-05
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.5420598505218027,
+   "se": 0.03819252014172426
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.5417380187987906,
+   "se": 0.038189300857571024
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -2.982392208839127e-05,
+   "se": 1.728695886283729e-05
+  },
+  {
+   "status": "Out",
+   "part": "training seasons",
+   "n": 4969,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.254329376877076,
+   "se": 0.02018440026346018
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.06645310367311046,
+   "se": 0.006764199371810658
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.04819182116659643,
+   "se": 0.008195698689038222
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 1.21571377246269,
+   "se": 0.24228038290094217
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -1.1492606687895794,
+   "se": 0.23888476045753684
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": 0.018261282506514025,
+   "se": 0.004689588671378241
+  },
+  {
+   "status": "Doubtful",
+   "part": "test",
+   "n": 19,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.559347278013585,
+   "se": 0.23045373970908203
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.0555239917480659,
+   "se": 0.03878876860860558
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.06375417922576393,
+   "se": 0.017509075817178324
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 1.0189777928247346,
+   "se": 0.16838205437688059
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.9634538010766687,
+   "se": 0.1445854088767892
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.008230187477698032,
+   "se": 0.042572751210002056
+  },
+  {
+   "status": "Doubtful",
+   "part": "training seasons",
+   "n": 99,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.6109143565757684,
+   "se": 0.10717722344317637
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.028596776521103165,
+   "se": 0.018758494636777836
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.018619159077125184,
+   "se": 0.01851687809785888
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.4023511314686233,
+   "se": 0.06467602376086416
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.43094790798972654,
+   "se": 0.07179388811832728
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.00997761744397798,
+   "se": 0.022195239999506323
+  },
+  {
+   "status": "Questionable",
+   "part": "test",
+   "n": 222,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.16461030738284843,
+   "se": 0.05396903160648483
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.05033090934833798,
+   "se": 0.02652784219599555
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.008444256002263867,
+   "se": 0.009640369202175359
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.32633200655621253,
+   "se": 0.05450474247314916
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.3766629159045506,
+   "se": 0.03864345388380658
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.0418866533460741,
+   "se": 0.026583447296827295
+  },
+  {
+   "status": "Questionable",
+   "part": "training seasons",
+   "n": 1078,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.09815007134080334,
+   "se": 0.02842763759405174
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.021745609659106015,
+   "se": 0.014026666551785473
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.021028572249606286,
+   "se": 0.01570935745161613
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.38113431964785693,
+   "se": 0.08714144251466432
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.3593887099887509,
+   "se": 0.09090176811713863
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": 0.0007170374094997336,
+   "se": 0.002125533523288456
+  },
+  {
+   "status": "Probable",
+   "part": "test",
+   "n": 115,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.1517078350633792,
+   "se": 0.06431005280385739
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": 0.007815267393917871,
+   "se": 0.005980182873277281
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": 0.006558476774610901,
+   "se": 0.006897191441571233
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.2730321844343334,
+   "se": 0.04870639547323877
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.2652169170404155,
+   "se": 0.04696177828598451
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": 0.0012567906193069727,
+   "se": 0.003388809827934173
+  },
+  {
+   "status": "Probable",
+   "part": "training seasons",
+   "n": 567,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.14845556150662864,
+   "se": 0.032069834717850555
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.01866360270609536,
+   "se": 0.020760664169173593
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.002805611466352138,
+   "se": 0.013509547989908813
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.5406484867929944,
+   "se": 0.051235029886883096
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.5593120894990897,
+   "se": 0.04913881807298348
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.015857991239743224,
+   "se": 0.011468588239127246
+  },
+  {
+   "status": "Available",
+   "part": "test",
+   "n": 414,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.27356115420046684,
+   "se": 0.036409862869868345
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.03981212247308832,
+   "se": 0.01346299924009631
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.036650607604342744,
+   "se": 0.013525025055197542
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": 0.45547527598203547,
+   "se": 0.04946102639255021
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.49528739845512376,
+   "se": 0.04775663843661793
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.003161514868745562,
+   "se": 0.0035672022531834367
+  },
+  {
+   "status": "Available",
+   "part": "training seasons",
+   "n": 920,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.17867638817876544,
+   "se": 0.034398501983291065
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.12667408881390174,
+   "se": 0.02770455934146159
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.1271567976048424,
+   "se": 0.02808195687574417
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": -0.040407622173307775,
+   "se": 0.031384109060215395
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.08626646664059398,
+   "se": 0.006606026274141722
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": 0.00048270879094062754,
+   "se": 0.0005143338274394215
+  },
+  {
+   "status": "Not listed",
+   "part": "test",
+   "n": 5716,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.05035304901300993,
+   "se": 0.004561971326322246
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "full",
+   "b": "report",
+   "a_minus_b": -0.09278641047482192,
+   "se": 0.015392652372975404
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "full",
+   "b": "tonight",
+   "a_minus_b": -0.09210055472813161,
+   "se": 0.01528921021263717
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "history",
+   "b": "report",
+   "a_minus_b": -0.018127640475600792,
+   "se": 0.016837730019083685
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "full",
+   "b": "history",
+   "a_minus_b": -0.07465876999922114,
+   "se": 0.003981071294727213
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "tonight",
+   "b": "report",
+   "a_minus_b": -0.0006858557466903011,
+   "se": 0.000520196221591779
+  },
+  {
+   "status": "Not listed",
+   "part": "training seasons",
+   "n": 14507,
+   "a": "day_before",
+   "b": "history",
+   "a_minus_b": -0.04633220036474679,
+   "se": 0.0023946139291722256
+  }
+ ],
+ "versus": [
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.04413295725775129,
+   "se": 0.01587911149669824
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.03360994728015782,
+   "se": 0.0072185074500774335
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.10678053895532266,
+   "se": 0.02666384878509411
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.09097070953172004,
+   "se": 0.023998654291873596
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.09186961943968082,
+   "se": 0.043528448126191
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.06856419631602656,
+   "se": 0.01617703317784415
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": -0.08092770521758494,
+   "se": 0.018657024532823592
+  },
+  {
+   "a": "full",
+   "b": "report",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": -0.06438161770930147,
+   "se": 0.010456200672854094
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.2091714247002751,
+   "se": 0.027127078647046256
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": 0.22791977877572847,
+   "se": 0.015043897036560809
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.12950590250141483,
+   "se": 0.037584104679174626
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": 0.11833017111103576,
+   "se": 0.030919048252168232
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.15661390856966542,
+   "se": 0.05379914256801804
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": 0.12218215362248812,
+   "se": 0.023064922164431175
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": 0.1650970785904518,
+   "se": 0.025014702820309053
+  },
+  {
+   "a": "history",
+   "b": "report",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": 0.15614403450308412,
+   "se": 0.01581303478356767
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.2533043819580264,
+   "se": 0.018243522627837936
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.2615297260558863,
+   "se": 0.013005516609090594
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.23628644145673747,
+   "se": 0.018143483695868566
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.2093008806427558,
+   "se": 0.013153901393107056
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.24848352800934626,
+   "se": 0.01935204205705414
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.1907463499385147,
+   "se": 0.013080739454673676
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": -0.24602478380803675,
+   "se": 0.012117137333951216
+  },
+  {
+   "a": "full",
+   "b": "history",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": -0.2205256522123856,
+   "se": 0.009293647440065047
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.044530615257474905,
+   "se": 0.016130293987988247
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.02784966255452785,
+   "se": 0.006609218355949001
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.10619937267222973,
+   "se": 0.027187068382084713
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.08990723538960003,
+   "se": 0.02370050703558682
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.09022362729428964,
+   "se": 0.043520642449783056
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.06749330767001606,
+   "se": 0.01629200298131173
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": -0.08031787174133141,
+   "se": 0.018744096285700253
+  },
+  {
+   "a": "full",
+   "b": "tonight",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": -0.06175006853804799,
+   "se": 0.01042596276630444
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.12936163642784837,
+   "se": 0.010787124909928407
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.1195843227257034,
+   "se": 0.007703370393728981
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.11690975208356165,
+   "se": 0.01267157369022507
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.10188822670463067,
+   "se": 0.007045570008174776
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": -0.11526395949378221,
+   "se": 0.01177613780094911
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.0970568249732814,
+   "se": 0.007196069691857369
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": -0.12051178266839742,
+   "se": 0.007563316971249012
+  },
+  {
+   "a": "day_before",
+   "b": "history",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": -0.1061764581345385,
+   "se": 0.004977896029197418
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Top player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.00010307076889106323,
+   "se": 0.00026164374602466407
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Top player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -3.2744555707135094e-06,
+   "se": 0.0002278108472028225
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Second player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.00030422115735604744,
+   "se": 0.0004230816962090651
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Second player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.0002710496118709258,
+   "se": 0.00024268166993681294
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Third player",
+   "part": "test",
+   "n": 3022,
+   "a_minus_b": 0.00010716796174624533,
+   "se": 0.0005507990340042222
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "Third player",
+   "part": "training seasons",
+   "n": 7380,
+   "a_minus_b": -0.00012788227983929947,
+   "se": 0.00024491162420179924
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "All three",
+   "part": "test",
+   "n": 9066,
+   "a_minus_b": 0.00017148662933111865,
+   "se": 0.00023043491683592604
+  },
+  {
+   "a": "full_team",
+   "b": "full",
+   "rows": "All three",
+   "part": "training seasons",
+   "n": 22140,
+   "a_minus_b": -0.0001340687824269796,
+   "se": 0.00013653070374451933
+  }
+ ],
+ "counts": {
+  "rows": [
+   {
+    "count": "quest_30d",
+    "label": "Listed Questionable, last 30 days",
+    "gain_test": 0.00040388378056156694,
+    "gain_test_se": 0.0003095087069077264,
+    "gain_train": 1.3247895610267532e-05,
+    "gain_train_se": 0.00019609269928056082,
+    "gain_all": 0.00012673584449729176,
+    "gain_all_se": 0.00015686709255783023
+   },
+   {
+    "count": "quest_last_season",
+    "label": "Listed Questionable, last season",
+    "gain_test": 4.3224070273671314e-05,
+    "gain_test_se": 0.00014121585004245874,
+    "gain_train": 0.00012574553254896952,
+    "gain_train_se": 0.0002158604525809521,
+    "gain_all": 0.00010177131038054505,
+    "gain_all_se": 0.0001610975516978096
+   },
+   {
+    "count": "listed_7d",
+    "label": "Listed, last 7 days",
+    "gain_test": 3.6507689531711826e-06,
+    "gain_test_se": 6.367866275296618e-05,
+    "gain_train": 0.0001364431184672668,
+    "gain_train_se": 9.402840652192867e-05,
+    "gain_all": 9.78641451706318e-05,
+    "gain_all_se": 6.853118965347973e-05
+   },
+   {
+    "count": "listed_14d",
+    "label": "Listed, last 14 days",
+    "gain_test": -2.54263062987784e-05,
+    "gain_test_se": 0.00014824046075426176,
+    "gain_train": 0.00011038072841413592,
+    "gain_train_se": 0.00015910892936797362,
+    "gain_all": 7.092592559713655e-05,
+    "gain_all_se": 0.00011695250865305693
+   },
+   {
+    "count": "stints_2_seasons",
+    "label": "Separate stints, last two seasons",
+    "gain_test": 0.0003224903181968378,
+    "gain_test_se": 0.0003692922206697656,
+    "gain_train": -4.906231977331209e-05,
+    "gain_train_se": 0.0002250125882156348,
+    "gain_all": 5.888154409380894e-05,
+    "gain_all_se": 0.00020510652520425464
+   },
+   {
+    "count": "out_30d",
+    "label": "Listed Out, last 30 days",
+    "gain_test": 0.00027887707211534724,
+    "gain_test_se": 0.0003080649298074,
+    "gain_train": -9.316524901318174e-05,
+    "gain_train_se": 0.0002342961402857548,
+    "gain_all": 1.492087812106306e-05,
+    "gain_all_se": 0.00018744196591061928
+   },
+   {
+    "count": "quest_played_share",
+    "label": "Share of Questionable games played",
+    "gain_test": -0.00030661617045866737,
+    "gain_test_se": 0.0002360812883635025,
+    "gain_train": 0.00012849250328379307,
+    "gain_train_se": 0.0002122096081291625,
+    "gain_all": 2.0842729386944675e-06,
+    "gain_all_se": 0.00017081727665046832
+   },
+   {
+    "count": "listed_30d",
+    "label": "Listed, last 30 days",
+    "gain_test": 5.937867976842274e-05,
+    "gain_test_se": 0.0002204081479958992,
+    "gain_train": -2.571164674859287e-05,
+    "gain_train_se": 0.00022886030435799657,
+    "gain_all": -9.911154339974303e-07,
+    "gain_all_se": 0.0001717482607952907
+   },
+   {
+    "count": "listed_60d",
+    "label": "Listed, last 60 days",
+    "gain_test": 8.467111769938686e-05,
+    "gain_test_se": 0.00023904343257526674,
+    "gain_train": -7.474702762142364e-05,
+    "gain_train_se": 0.00021951261477214118,
+    "gain_all": -2.8432700072924366e-05,
+    "gain_all_se": 0.000162138003149468
+   },
+   {
+    "count": "stints_last_season",
+    "label": "Separate stints, last season",
+    "gain_test": 0.00011040366904697184,
+    "gain_test_se": 0.0003672021523038967,
+    "gain_train": -9.714709391103262e-05,
+    "gain_train_se": 0.000266227215425275,
+    "gain_all": -3.6849227571954654e-05,
+    "gain_all_se": 0.0002144297441385864
+   },
+   {
+    "count": "listed_season",
+    "label": "Listed, this season",
+    "gain_test": -5.959638303728383e-05,
+    "gain_test_se": 0.0003361937381605184,
+    "gain_train": -7.114379720946156e-05,
+    "gain_train_se": 0.00024414765079459536,
+    "gain_all": -6.778903027730226e-05,
+    "gain_all_se": 0.00019374237276157527
+   },
+   {
+    "count": "prob_last_season",
+    "label": "Listed Probable, last season",
+    "gain_test": -9.444051889254904e-05,
+    "gain_test_se": 0.0002977092666964533,
+    "gain_train": -6.479220766964205e-05,
+    "gain_train_se": 0.00025479510196162224,
+    "gain_all": -7.340566628487227e-05,
+    "gain_all_se": 0.00020336966521327524
+   },
+   {
+    "count": "stints_30d",
+    "label": "Separate stints, last 30 days",
+    "gain_test": -0.0002511290506218869,
+    "gain_test_se": 0.00028975507562299907,
+    "gain_train": -1.7851818679712783e-05,
+    "gain_train_se": 0.00015585750079689708,
+    "gain_all": -8.562376589459939e-05,
+    "gain_all_se": 0.00013923812249537146
+   },
+   {
+    "count": "prob_30d",
+    "label": "Listed Probable, last 30 days",
+    "gain_test": -2.544150417104737e-06,
+    "gain_test_se": 0.0001674690457671974,
+    "gain_train": -0.00012569280312912197,
+    "gain_train_se": 0.00014419398587184925,
+    "gain_all": -8.99155267884456e-05,
+    "gain_all_se": 0.00011602945487260437
+   },
+   {
+    "count": "listed_2_seasons",
+    "label": "Listed, last two seasons",
+    "gain_test": -0.00023797462360271255,
+    "gain_test_se": 0.0005331892927187148,
+    "gain_train": -7.439793678472782e-05,
+    "gain_train_se": 0.00024018491466601565,
+    "gain_all": -0.00012192040819060646,
+    "gain_all_se": 0.0002326183285315472
+   },
+   {
+    "count": "out_last_season",
+    "label": "Listed Out, last season",
+    "gain_test": -6.894679737162232e-05,
+    "gain_test_se": 0.00043502181866276806,
+    "gain_train": -0.00015384118368434033,
+    "gain_train_se": 0.00028899933089073947,
+    "gain_all": -0.00012917757712434857,
+    "gain_all_se": 0.0002259857178908436
+   },
+   {
+    "count": "listed_played_share",
+    "label": "Share of listed games played",
+    "gain_test": -0.00022777066805645976,
+    "gain_test_se": 0.00023756002057196107,
+    "gain_train": -0.00015203134183450163,
+    "gain_train_se": 0.00023514980228013423,
+    "gain_all": -0.000174035210690756,
+    "gain_all_se": 0.00018832671763978568
+   },
+   {
+    "count": "listed_last_season",
+    "label": "Listed, last season",
+    "gain_test": -0.00022398329702489237,
+    "gain_test_se": 0.0004473269451582919,
+    "gain_train": -0.00021682675767393364,
+    "gain_train_se": 0.0003013195507368756,
+    "gain_all": -0.00021890588302661548,
+    "gain_all_se": 0.00024781840564329176
+   }
+  ],
+  "no_counts": {
+   "test": 0.3206811403541806,
+   "train": 0.3167636986281902
+  },
+  "all_counts_gain": -0.00014799794259388164,
+  "all_counts_gain_se": 0.0003246973361700953
+ },
+ "rule": "rating",
+ "importance": {
+  "full": {
+   "version": "full",
+   "learner": "boosting",
+   "rows": 9066,
+   "base_log_loss": 0.07679726507290444,
+   "features": [
+    {
+     "input": "st_out",
+     "label": "Tonight: Out",
+     "group": "Tonight's report",
+     "shap": 4.078877486567742,
+     "shuffle": 1.7615903289580401
+    },
+    {
+     "input": "min_7d",
+     "label": "Minutes, last 7 days",
+     "group": "Recent workload",
+     "shap": 0.2792411819278849,
+     "shuffle": 0.0152705607470972
+    },
+    {
+     "input": "pd_status",
+     "label": "Status the day before",
+     "group": "Tonight's report",
+     "shap": 0.26452819471510547,
+     "shuffle": 0.0075634629309397575
+    },
+    {
+     "input": "share_season",
+     "label": "Share of season games played",
+     "group": "Recent workload",
+     "shap": 0.22948847460923566,
+     "shuffle": 0.01102610500302273
+    },
+    {
+     "input": "st_questionable",
+     "label": "Tonight: Questionable",
+     "group": "Tonight's report",
+     "shap": 0.22649571225726275,
+     "shuffle": 0.021199985360345446
+    },
+    {
+     "input": "mpg10",
+     "label": "Minutes per game, last 10",
+     "group": "Recent workload",
+     "shap": 0.17088233056842317,
+     "shuffle": 0.01059499040042074
+    },
+    {
+     "input": "durability",
+     "label": "Durability rating",
+     "group": "Recent workload",
+     "shap": 0.15718370877664234,
+     "shuffle": 0.007476731068108028
+    },
+    {
+     "input": "mpg_season",
+     "label": "Season minutes per game",
+     "group": "Recent workload",
+     "shap": 0.09770064880237585,
+     "shuffle": 0.0028296027365190294
+    },
+    {
+     "input": "late_losing",
+     "label": "Late and losing",
+     "group": "Team and incentives",
+     "shap": 0.069434199367733,
+     "shuffle": 0.0015296867088438499
+    },
+    {
+     "input": "days_in_stint",
+     "label": "Days on the report in this stint",
+     "group": "Tonight's report",
+     "shap": 0.06630351291738708,
+     "shuffle": -7.016177563412551e-05
+    },
+    {
+     "input": "last_min",
+     "label": "Minutes in the last game",
+     "group": "Recent workload",
+     "shap": 0.06045994563349159,
+     "shuffle": 0.0017104630242706156
+    },
+    {
+     "input": "played_last",
+     "label": "Played the last game",
+     "group": "Recent workload",
+     "shap": 0.05889781362488597,
+     "shuffle": 0.002363619877128047
+    },
+    {
+     "input": "days_since_listed",
+     "label": "Days since last listed",
+     "group": "Injury-report history",
+     "shap": 0.05753503090691381,
+     "shuffle": 0.0028770188230039183
+    },
+    {
+     "input": "value",
+     "label": "Rating",
+     "group": "Player",
+     "shap": 0.0570460424382689,
+     "shuffle": 0.0017990353898202928
+    },
+    {
+     "input": "age",
+     "label": "Age",
+     "group": "Player",
+     "shap": 0.03901827859894208,
+     "shuffle": 0.00029428029007903117
+    },
+    {
+     "input": "st_doubtful",
+     "label": "Tonight: Doubtful",
+     "group": "Tonight's report",
+     "shap": 0.03840278638580102,
+     "shuffle": 0.009298097481234346
+    },
+    {
+     "input": "listed_14d",
+     "label": "Listed, last 14 days",
+     "group": "Injury-report history",
+     "shap": 0.03391463085321275,
+     "shuffle": 0.0008508586089681317
+    },
+    {
+     "input": "st_change",
+     "label": "Change since the day before",
+     "group": "Tonight's report",
+     "shap": 0.029995470245234877,
+     "shuffle": 0.00039646559333928605
+    },
+    {
+     "input": "rsn_injury",
+     "label": "Reason: injury",
+     "group": "Tonight's report",
+     "shap": 0.02714279064715833,
+     "shuffle": -3.327458187041832e-05
+    },
+    {
+     "input": "min_14d",
+     "label": "Minutes, last 14 days",
+     "group": "Recent workload",
+     "shap": 0.02236212164436921,
+     "shuffle": 0.000333253683641635
+    },
+    {
+     "input": "slack_65",
+     "label": "Games he can still miss for 65",
+     "group": "Team and incentives",
+     "shap": 0.02032096410200155,
+     "shuffle": 0.0003087613555569607
+    },
+    {
+     "input": "last_status",
+     "label": "Status for the last game",
+     "group": "Injury-report history",
+     "shap": 0.01970199709617094,
+     "shuffle": 0.0010274445651920067
+    },
+    {
+     "input": "listed_streak",
+     "label": "Games in a row listed",
+     "group": "Injury-report history",
+     "shap": 0.019438519350220514,
+     "shuffle": 0.0007845382667500428
+    },
+    {
+     "input": "prob_last_season",
+     "label": "Listed Probable, last season",
+     "group": "Injury-report history",
+     "shap": 0.019202695916788373,
+     "shuffle": 9.6614288280919e-05
+    },
+    {
+     "input": "national_tv",
+     "label": "National TV",
+     "group": "Team and incentives",
+     "shap": 0.0190244152259868,
+     "shuffle": 0.00012882356865983046
+    },
+    {
+     "input": "st_available",
+     "label": "Tonight: Available",
+     "group": "Tonight's report",
+     "shap": 0.016475692189427377,
+     "shuffle": 0.00010909990787854457
+    },
+    {
+     "input": "player_rest",
+     "label": "Days since he last played",
+     "group": "Recent workload",
+     "shap": 0.01574639992864948,
+     "shuffle": 0.0003060982040659674
+    },
+    {
+     "input": "listed_30d",
+     "label": "Listed, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.015745391516337016,
+     "shuffle": 0.00016366102538413474
+    },
+    {
+     "input": "elo_abs",
+     "label": "Elo gap, either way",
+     "group": "Team and incentives",
+     "shap": 0.015466470485167546,
+     "shuffle": 0.00011110062109210422
+    },
+    {
+     "input": "min_drop",
+     "label": "Minutes change in the last game",
+     "group": "Recent workload",
+     "shap": 0.013629442110285404,
+     "shuffle": 0.0001198009581862905
+    },
+    {
+     "input": "out_30d",
+     "label": "Listed Out, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.012026987074655382,
+     "shuffle": 0.0002474277461443408
+    },
+    {
+     "input": "games_left",
+     "label": "Team games left",
+     "group": "Team and incentives",
+     "shap": 0.011454139516250086,
+     "shuffle": -7.608511763122772e-06
+    },
+    {
+     "input": "quest_played_share",
+     "label": "Share of Questionable games played",
+     "group": "Injury-report history",
+     "shap": 0.01136504194591968,
+     "shuffle": 0.0001253069704605092
+    },
+    {
+     "input": "missed_row",
+     "label": "Games missed in a row",
+     "group": "Recent workload",
+     "shap": 0.010386018003468705,
+     "shuffle": 0.00023967256785993872
+    },
+    {
+     "input": "elo_edge",
+     "label": "Elo edge",
+     "group": "Team and incentives",
+     "shap": 0.00995680534905697,
+     "shuffle": 0.00021024664937347725
+    },
+    {
+     "input": "stints_2_seasons",
+     "label": "Separate stints, last two seasons",
+     "group": "Injury-report history",
+     "shap": 0.009805597749041831,
+     "shuffle": 1.5934750699569954e-05
+    },
+    {
+     "input": "major_tv",
+     "label": "Major national TV",
+     "group": "Team and incentives",
+     "shap": 0.009765646606963331,
+     "shuffle": 4.1494921954934874e-05
+    },
+    {
+     "input": "career_min",
+     "label": "Career minutes",
+     "group": "Player",
+     "shap": 0.009627778809931462,
+     "shuffle": -0.00012027725436367792
+    },
+    {
+     "input": "listed_season",
+     "label": "Listed, this season",
+     "group": "Injury-report history",
+     "shap": 0.008882168983297953,
+     "shuffle": -0.00012718887926391475
+    },
+    {
+     "input": "seasons_team",
+     "label": "Seasons with team",
+     "group": "Player",
+     "shap": 0.008468774093581186,
+     "shuffle": 6.827763974085327e-05
+    },
+    {
+     "input": "to_65",
+     "label": "Games still needed for 65",
+     "group": "Team and incentives",
+     "shap": 0.008058227620254994,
+     "shuffle": 2.272595914040304e-05
+    },
+    {
+     "input": "weight_per_inch",
+     "label": "Weight per inch",
+     "group": "Player",
+     "shap": 0.007752908218853894,
+     "shuffle": 1.8924253301319526e-05
+    },
+    {
+     "input": "listed_60d",
+     "label": "Listed, last 60 days",
+     "group": "Injury-report history",
+     "shap": 0.007622821057724244,
+     "shuffle": 7.268823403992763e-05
+    },
+    {
+     "input": "team_rest_rate",
+     "label": "Team's back-to-back rest rate last season",
+     "group": "Team and incentives",
+     "shap": 0.006358197233577422,
+     "shuffle": -8.217416055311815e-05
+    },
+    {
+     "input": "listed_played_share",
+     "label": "Share of listed games played",
+     "group": "Injury-report history",
+     "shap": 0.006230417480287272,
+     "shuffle": -2.0464409237046234e-05
+    },
+    {
+     "input": "team_rest",
+     "label": "Team days of rest",
+     "group": "Schedule",
+     "shap": 0.00592276657111316,
+     "shuffle": 8.357931242396893e-05
+    },
+    {
+     "input": "win_pct",
+     "label": "Team win rate",
+     "group": "Team and incentives",
+     "shap": 0.00559491034004433,
+     "shuffle": 6.392001149922999e-05
+    },
+    {
+     "input": "miles_last",
+     "label": "Miles since the last game",
+     "group": "Schedule",
+     "shap": 0.00488548611326041,
+     "shuffle": 9.370433881105839e-05
+    },
+    {
+     "input": "miles_home",
+     "label": "Miles from home arena",
+     "group": "Schedule",
+     "shap": 0.004701721735336909,
+     "shuffle": 1.7872870078838866e-05
+    },
+    {
+     "input": "quest_last_season",
+     "label": "Listed Questionable, last season",
+     "group": "Injury-report history",
+     "shap": 0.004362593312442939,
+     "shuffle": -1.3009658357483744e-05
+    },
+    {
+     "input": "games_back_10",
+     "label": "Games behind tenth place",
+     "group": "Team and incentives",
+     "shap": 0.0041675891642557845,
+     "shuffle": -8.949405654393172e-07
+    },
+    {
+     "input": "share_recent",
+     "label": "Share of the team's last 20 games played",
+     "group": "Recent workload",
+     "shap": 0.0038683806592311747,
+     "shuffle": -2.152110292831799e-05
+    },
+    {
+     "input": "clinched_6",
+     "label": "Clinched a top-six seed",
+     "group": "Team and incentives",
+     "shap": 0.0034980774972474993,
+     "shuffle": 4.342272463275093e-05
+    },
+    {
+     "input": "height",
+     "label": "Height",
+     "group": "Player",
+     "shap": 0.0034434648468324833,
+     "shuffle": -2.578874204578613e-05
+    },
+    {
+     "input": "four_in_six",
+     "label": "Fourth game in six nights",
+     "group": "Schedule",
+     "shap": 0.0033536575323055177,
+     "shuffle": -8.022288311688997e-06
+    },
+    {
+     "input": "conf_rank",
+     "label": "Conference standing",
+     "group": "Team and incentives",
+     "shap": 0.003284243712150304,
+     "shuffle": 1.271387598263951e-05
+    },
+    {
+     "input": "listed_last_season",
+     "label": "Listed, last season",
+     "group": "Injury-report history",
+     "shap": 0.002910488109814751,
+     "shuffle": 2.8961311344041785e-06
+    },
+    {
+     "input": "sharp_drop",
+     "label": "Sharp minutes drop last game",
+     "group": "Recent workload",
+     "shap": 0.002747095674185958,
+     "shuffle": 3.2922982549742076e-05
+    },
+    {
+     "input": "rank",
+     "label": "Rank on team",
+     "group": "Player",
+     "shap": 0.002681119479580536,
+     "shuffle": 3.4107633834684624e-06
+    },
+    {
+     "input": "progress",
+     "label": "Share of season played",
+     "group": "Team and incentives",
+     "shap": 0.002501851829338205,
+     "shuffle": -8.36403655291168e-06
+    },
+    {
+     "input": "other_stars_quest",
+     "label": "Other stars Questionable tonight",
+     "group": "Tonight's report",
+     "shap": 0.002132401888737952,
+     "shuffle": -1.4434711443987724e-05
+    },
+    {
+     "input": "listed_2_seasons",
+     "label": "Listed, last two seasons",
+     "group": "Injury-report history",
+     "shap": 0.0016843228940815332,
+     "shuffle": 6.653663317826575e-06
+    },
+    {
+     "input": "stints_last_season",
+     "label": "Separate stints, last season",
+     "group": "Injury-report history",
+     "shap": 0.0014146890275592223,
+     "shuffle": 1.7766035458446904e-05
+    },
+    {
+     "input": "prob_30d",
+     "label": "Listed Probable, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.0011912226699509051,
+     "shuffle": -6.471474179894909e-06
+    },
+    {
+     "input": "quest_30d",
+     "label": "Listed Questionable, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.0006795591840484079,
+     "shuffle": 1.2465828672245105e-05
+    },
+    {
+     "input": "listed_7d",
+     "label": "Listed, last 7 days",
+     "group": "Injury-report history",
+     "shap": 0.0006516438631649821,
+     "shuffle": -1.4999873566698408e-05
+    },
+    {
+     "input": "pd_reported",
+     "label": "Team had reported the day before",
+     "group": "Tonight's report",
+     "shap": 0.00045484099482022465,
+     "shuffle": -9.134757889231459e-07
+    },
+    {
+     "input": "three_in_four",
+     "label": "Third game in four nights",
+     "group": "Schedule",
+     "shap": 0.00040153236529083747,
+     "shuffle": -5.063482911077389e-06
+    },
+    {
+     "input": "rsn_illness",
+     "label": "Reason: illness",
+     "group": "Tonight's report",
+     "shap": 0.00035070356922706154,
+     "shuffle": 3.6903223885595414e-06
+    },
+    {
+     "input": "part_knee",
+     "label": "Body part: knee",
+     "group": "Tonight's report",
+     "shap": 0.00020865852873439459,
+     "shuffle": -1.0205080818904977e-05
+    },
+    {
+     "input": "exp",
+     "label": "Seasons in league",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_g",
+     "label": "Guard",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_f",
+     "label": "Forward",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_c",
+     "label": "Center",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "weight",
+     "label": "Weight",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "missed_last",
+     "label": "Games missed last season",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "out_last_season",
+     "label": "Listed Out, last season",
+     "group": "Injury-report history",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "stints_30d",
+     "label": "Separate stints, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "st_probable",
+     "label": "Tonight: Probable",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "upgraded",
+     "label": "Upgraded",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "downgraded",
+     "label": "Downgraded",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "rsn_rest",
+     "label": "Reason: rest or management",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "rsn_other",
+     "label": "Reason: other",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "rsn_severe",
+     "label": "Reason mentions surgery, tear or fracture",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "rsn_mild",
+     "label": "Reason mentions soreness or management",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_head",
+     "label": "Body part: head",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_back",
+     "label": "Body part: back or neck",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_ankle",
+     "label": "Body part: ankle",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_foot",
+     "label": "Body part: foot or Achilles",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_hip",
+     "label": "Body part: hip or core",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_leg_muscle",
+     "label": "Body part: leg muscle",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_lower_leg",
+     "label": "Body part: lower leg",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_hand",
+     "label": "Body part: hand or wrist",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_arm",
+     "label": "Body part: shoulder or arm",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "part_other",
+     "label": "Body part: other",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "days_since_same_part",
+     "label": "Days since same body part listed",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "other_stars_out",
+     "label": "Other stars Out tonight",
+     "group": "Tonight's report",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "streak",
+     "label": "Games since returning",
+     "group": "Recent workload",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "b2b",
+     "label": "Second night of a back-to-back",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "b2b_first",
+     "label": "First night of a back-to-back",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "home",
+     "label": "Home game",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "b2b_road",
+     "label": "Second night, on the road",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "zones_crossed",
+     "label": "Time zones crossed",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "altitude",
+     "label": "Game at altitude",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "altitude_visitor",
+     "label": "Visiting at altitude",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "can_65",
+     "label": "65 games still reachable",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "other_stars_missed_last",
+     "label": "Other stars missed the last game",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "clinched_10",
+     "label": "Clinched the top ten",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "eliminated_10",
+     "label": "Eliminated from the top ten",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "lottery_pos",
+     "label": "Lottery position",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    }
+   ],
+   "groups": [
+    {
+     "group": "Tonight's report",
+     "inputs": 31,
+     "shap": 4.422381916134619,
+     "shuffle": 2.058256107658452
+    },
+    {
+     "group": "Recent workload",
+     "inputs": 14,
+     "shap": 0.7964113606877529,
+     "shuffle": 0.14598412374571187
+    },
+    {
+     "group": "Injury-report history",
+     "inputs": 21,
+     "shap": 0.14021710084647587,
+     "shuffle": 0.011367833361413619
+    },
+    {
+     "group": "Team and incentives",
+     "inputs": 19,
+     "shap": 0.111572157949979,
+     "shuffle": 0.002676651319253383
+    },
+    {
+     "group": "Player",
+     "inputs": 13,
+     "shap": 0.07432251736715847,
+     "shuffle": 0.00209658512805416
+    },
+    {
+     "group": "Schedule",
+     "inputs": 12,
+     "shap": 0.012512272089233216,
+     "shuffle": 0.0001554361304428431
+    }
+   ]
+  },
+  "history": {
+   "version": "history",
+   "learner": "boosting",
+   "rows": 9066,
+   "base_log_loss": 0.32256727049023776,
+   "features": [
+    {
+     "input": "played_last",
+     "label": "Played the last game",
+     "group": "Recent workload",
+     "shap": 0.6476135393031455,
+     "shuffle": 0.04837051885008527
+    },
+    {
+     "input": "missed_row",
+     "label": "Games missed in a row",
+     "group": "Recent workload",
+     "shap": 0.4583922284146887,
+     "shuffle": 0.04508638218497887
+    },
+    {
+     "input": "last_status",
+     "label": "Status for the last game",
+     "group": "Injury-report history",
+     "shap": 0.2122496501286917,
+     "shuffle": 0.009033235837762933
+    },
+    {
+     "input": "days_since_listed",
+     "label": "Days since last listed",
+     "group": "Injury-report history",
+     "shap": 0.1861044821617378,
+     "shuffle": 0.007125840170619541
+    },
+    {
+     "input": "share_season",
+     "label": "Share of season games played",
+     "group": "Recent workload",
+     "shap": 0.14457867581037406,
+     "shuffle": 0.006864665967715233
+    },
+    {
+     "input": "min_drop",
+     "label": "Minutes change in the last game",
+     "group": "Recent workload",
+     "shap": 0.12808295987870444,
+     "shuffle": 0.0158094450339063
+    },
+    {
+     "input": "min_7d",
+     "label": "Minutes, last 7 days",
+     "group": "Recent workload",
+     "shap": 0.09642323594204931,
+     "shuffle": 0.0020105502820117584
+    },
+    {
+     "input": "late_losing",
+     "label": "Late and losing",
+     "group": "Team and incentives",
+     "shap": 0.09238451102548025,
+     "shuffle": 0.002893938664880286
+    },
+    {
+     "input": "last_min",
+     "label": "Minutes in the last game",
+     "group": "Recent workload",
+     "shap": 0.08367463827727878,
+     "shuffle": 0.006887120323043944
+    },
+    {
+     "input": "player_rest",
+     "label": "Days since he last played",
+     "group": "Recent workload",
+     "shap": 0.08305242738620436,
+     "shuffle": 0.004647191962162972
+    },
+    {
+     "input": "durability",
+     "label": "Durability rating",
+     "group": "Recent workload",
+     "shap": 0.06965104887169572,
+     "shuffle": 0.001527218896175464
+    },
+    {
+     "input": "b2b",
+     "label": "Second night of a back-to-back",
+     "group": "Schedule",
+     "shap": 0.0639682826666691,
+     "shuffle": 0.0032988812970653645
+    },
+    {
+     "input": "min_14d",
+     "label": "Minutes, last 14 days",
+     "group": "Recent workload",
+     "shap": 0.0536005706209952,
+     "shuffle": 0.0010781445739321382
+    },
+    {
+     "input": "listed_last_season",
+     "label": "Listed, last season",
+     "group": "Injury-report history",
+     "shap": 0.0464853706986705,
+     "shuffle": -0.00012614227193162851
+    },
+    {
+     "input": "streak",
+     "label": "Games since returning",
+     "group": "Recent workload",
+     "shap": 0.03557497951272232,
+     "shuffle": 0.0006028050493868675
+    },
+    {
+     "input": "b2b_first",
+     "label": "First night of a back-to-back",
+     "group": "Schedule",
+     "shap": 0.03349818566989126,
+     "shuffle": 0.0008180193396067293
+    },
+    {
+     "input": "team_rest",
+     "label": "Team days of rest",
+     "group": "Schedule",
+     "shap": 0.031510715914737496,
+     "shuffle": 0.0023327382304338894
+    },
+    {
+     "input": "games_left",
+     "label": "Team games left",
+     "group": "Team and incentives",
+     "shap": 0.029248263521688765,
+     "shuffle": 0.002386619790778771
+    },
+    {
+     "input": "elo_edge",
+     "label": "Elo edge",
+     "group": "Team and incentives",
+     "shap": 0.026024613856502593,
+     "shuffle": -3.104966884129312e-05
+    },
+    {
+     "input": "listed_season",
+     "label": "Listed, this season",
+     "group": "Injury-report history",
+     "shap": 0.02471825686611875,
+     "shuffle": -9.755174966136205e-06
+    },
+    {
+     "input": "b2b_road",
+     "label": "Second night, on the road",
+     "group": "Schedule",
+     "shap": 0.022233374811941424,
+     "shuffle": 0.0007593684299966264
+    },
+    {
+     "input": "games_back_10",
+     "label": "Games behind tenth place",
+     "group": "Team and incentives",
+     "shap": 0.021746911224029407,
+     "shuffle": 0.002477297406546597
+    },
+    {
+     "input": "team_rest_rate",
+     "label": "Team's back-to-back rest rate last season",
+     "group": "Team and incentives",
+     "shap": 0.02122510698911252,
+     "shuffle": 0.00019057127705380817
+    },
+    {
+     "input": "national_tv",
+     "label": "National TV",
+     "group": "Team and incentives",
+     "shap": 0.020774940838047623,
+     "shuffle": 0.0002634280796689814
+    },
+    {
+     "input": "missed_last",
+     "label": "Games missed last season",
+     "group": "Player",
+     "shap": 0.01675762548965909,
+     "shuffle": -5.396962785515491e-05
+    },
+    {
+     "input": "stints_2_seasons",
+     "label": "Separate stints, last two seasons",
+     "group": "Injury-report history",
+     "shap": 0.015998926265254333,
+     "shuffle": 2.385162566834187e-05
+    },
+    {
+     "input": "listed_2_seasons",
+     "label": "Listed, last two seasons",
+     "group": "Injury-report history",
+     "shap": 0.015992923597659588,
+     "shuffle": 0.0003402501794169788
+    },
+    {
+     "input": "out_30d",
+     "label": "Listed Out, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.01554480026027843,
+     "shuffle": 0.00039283579441183326
+    },
+    {
+     "input": "clinched_6",
+     "label": "Clinched a top-six seed",
+     "group": "Team and incentives",
+     "shap": 0.015191248936628947,
+     "shuffle": 0.0006331673440410246
+    },
+    {
+     "input": "eliminated_10",
+     "label": "Eliminated from the top ten",
+     "group": "Team and incentives",
+     "shap": 0.0149164535192047,
+     "shuffle": 0.00028035442770129595
+    },
+    {
+     "input": "out_last_season",
+     "label": "Listed Out, last season",
+     "group": "Injury-report history",
+     "shap": 0.014848498015142274,
+     "shuffle": 0.00017226906083486204
+    },
+    {
+     "input": "listed_7d",
+     "label": "Listed, last 7 days",
+     "group": "Injury-report history",
+     "shap": 0.014839533609531339,
+     "shuffle": -4.827487516639861e-06
+    },
+    {
+     "input": "elo_abs",
+     "label": "Elo gap, either way",
+     "group": "Team and incentives",
+     "shap": 0.013148329194523084,
+     "shuffle": 0.00013513837640017902
+    },
+    {
+     "input": "stints_30d",
+     "label": "Separate stints, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.012903631625840153,
+     "shuffle": 8.288677675583612e-05
+    },
+    {
+     "input": "other_stars_missed_last",
+     "label": "Other stars missed the last game",
+     "group": "Team and incentives",
+     "shap": 0.0127589846128899,
+     "shuffle": 7.190111360113604e-05
+    },
+    {
+     "input": "mpg_season",
+     "label": "Season minutes per game",
+     "group": "Recent workload",
+     "shap": 0.01141773633552077,
+     "shuffle": 0.00014595500902295778
+    },
+    {
+     "input": "win_pct",
+     "label": "Team win rate",
+     "group": "Team and incentives",
+     "shap": 0.010725301364219172,
+     "shuffle": 0.00023118827819764153
+    },
+    {
+     "input": "mpg10",
+     "label": "Minutes per game, last 10",
+     "group": "Recent workload",
+     "shap": 0.010570474681257285,
+     "shuffle": 0.00038066057147110867
+    },
+    {
+     "input": "age",
+     "label": "Age",
+     "group": "Player",
+     "shap": 0.010200376427104125,
+     "shuffle": 0.0002378374434973296
+    },
+    {
+     "input": "share_recent",
+     "label": "Share of the team's last 20 games played",
+     "group": "Recent workload",
+     "shap": 0.009887204467310973,
+     "shuffle": 2.9332494022021872e-05
+    },
+    {
+     "input": "height",
+     "label": "Height",
+     "group": "Player",
+     "shap": 0.009625516917796978,
+     "shuffle": 0.00025847565527657436
+    },
+    {
+     "input": "miles_last",
+     "label": "Miles since the last game",
+     "group": "Schedule",
+     "shap": 0.009247006769684782,
+     "shuffle": -0.00012360166658414995
+    },
+    {
+     "input": "listed_played_share",
+     "label": "Share of listed games played",
+     "group": "Injury-report history",
+     "shap": 0.008327520512363861,
+     "shuffle": -1.5722520105915238e-05
+    },
+    {
+     "input": "prob_last_season",
+     "label": "Listed Probable, last season",
+     "group": "Injury-report history",
+     "shap": 0.008161122102190017,
+     "shuffle": -9.804057201301953e-05
+    },
+    {
+     "input": "listed_30d",
+     "label": "Listed, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.007391818652717887,
+     "shuffle": 6.82106294245033e-05
+    },
+    {
+     "input": "quest_30d",
+     "label": "Listed Questionable, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.0073673443396360195,
+     "shuffle": 0.00017513955158647289
+    },
+    {
+     "input": "career_min",
+     "label": "Career minutes",
+     "group": "Player",
+     "shap": 0.0072569365529750254,
+     "shuffle": -3.591428812849684e-05
+    },
+    {
+     "input": "slack_65",
+     "label": "Games he can still miss for 65",
+     "group": "Team and incentives",
+     "shap": 0.007141008686192711,
+     "shuffle": -5.97013511188571e-05
+    },
+    {
+     "input": "lottery_pos",
+     "label": "Lottery position",
+     "group": "Team and incentives",
+     "shap": 0.007103004866749077,
+     "shuffle": -6.087940056609398e-05
+    },
+    {
+     "input": "progress",
+     "label": "Share of season played",
+     "group": "Team and incentives",
+     "shap": 0.006290283417798513,
+     "shuffle": 0.00018681386549600497
+    },
+    {
+     "input": "exp",
+     "label": "Seasons in league",
+     "group": "Player",
+     "shap": 0.006220352872730778,
+     "shuffle": 8.748231758926028e-05
+    },
+    {
+     "input": "quest_played_share",
+     "label": "Share of Questionable games played",
+     "group": "Injury-report history",
+     "shap": 0.0055447867273250365,
+     "shuffle": 4.20558081508593e-05
+    },
+    {
+     "input": "prob_30d",
+     "label": "Listed Probable, last 30 days",
+     "group": "Injury-report history",
+     "shap": 0.005058151507166455,
+     "shuffle": 5.166132065825835e-05
+    },
+    {
+     "input": "stints_last_season",
+     "label": "Separate stints, last season",
+     "group": "Injury-report history",
+     "shap": 0.005030848055903159,
+     "shuffle": -2.960662295661831e-05
+    },
+    {
+     "input": "listed_60d",
+     "label": "Listed, last 60 days",
+     "group": "Injury-report history",
+     "shap": 0.003849118936337982,
+     "shuffle": 0.000197883679147004
+    },
+    {
+     "input": "value",
+     "label": "Rating",
+     "group": "Player",
+     "shap": 0.003552679346512719,
+     "shuffle": -9.492452457744438e-05
+    },
+    {
+     "input": "altitude_visitor",
+     "label": "Visiting at altitude",
+     "group": "Schedule",
+     "shap": 0.003249139485589172,
+     "shuffle": -0.00010280985305011203
+    },
+    {
+     "input": "to_65",
+     "label": "Games still needed for 65",
+     "group": "Team and incentives",
+     "shap": 0.003140089710387506,
+     "shuffle": -3.456550553123661e-05
+    },
+    {
+     "input": "weight_per_inch",
+     "label": "Weight per inch",
+     "group": "Player",
+     "shap": 0.0030043014402472805,
+     "shuffle": -0.0001141283015536898
+    },
+    {
+     "input": "weight",
+     "label": "Weight",
+     "group": "Player",
+     "shap": 0.0024228066428771504,
+     "shuffle": -6.377470817237608e-05
+    },
+    {
+     "input": "listed_streak",
+     "label": "Games in a row listed",
+     "group": "Injury-report history",
+     "shap": 0.002281416807760705,
+     "shuffle": 4.403811869887475e-05
+    },
+    {
+     "input": "listed_14d",
+     "label": "Listed, last 14 days",
+     "group": "Injury-report history",
+     "shap": 0.00226218752117762,
+     "shuffle": -2.2506630830765318e-05
+    },
+    {
+     "input": "home",
+     "label": "Home game",
+     "group": "Schedule",
+     "shap": 0.0021092379409045864,
+     "shuffle": 3.396353737844526e-06
+    },
+    {
+     "input": "seasons_team",
+     "label": "Seasons with team",
+     "group": "Player",
+     "shap": 0.0017242013049913007,
+     "shuffle": 2.669997833796289e-05
+    },
+    {
+     "input": "quest_last_season",
+     "label": "Listed Questionable, last season",
+     "group": "Injury-report history",
+     "shap": 0.0011496875676996403,
+     "shuffle": -7.629524547292376e-06
+    },
+    {
+     "input": "miles_home",
+     "label": "Miles from home arena",
+     "group": "Schedule",
+     "shap": 0.0006134344980996288,
+     "shuffle": -2.4895906922045575e-05
+    },
+    {
+     "input": "rank",
+     "label": "Rank on team",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_g",
+     "label": "Guard",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_f",
+     "label": "Forward",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "pos_c",
+     "label": "Center",
+     "group": "Player",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "sharp_drop",
+     "label": "Sharp minutes drop last game",
+     "group": "Recent workload",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "three_in_four",
+     "label": "Third game in four nights",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "four_in_six",
+     "label": "Fourth game in six nights",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "zones_crossed",
+     "label": "Time zones crossed",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "altitude",
+     "label": "Game at altitude",
+     "group": "Schedule",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "conf_rank",
+     "label": "Conference standing",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "major_tv",
+     "label": "Major national TV",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "can_65",
+     "label": "65 games still reachable",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    },
+    {
+     "input": "clinched_10",
+     "label": "Clinched the top ten",
+     "group": "Team and incentives",
+     "shap": 0.0,
+     "shuffle": 0.0
+    }
+   ],
+   "groups": [
+    {
+     "group": "Recent workload",
+     "inputs": 14,
+     "shap": 1.455599691564311,
+     "shuffle": 0.47765349193727513
+    },
+    {
+     "group": "Injury-report history",
+     "inputs": 21,
+     "shap": 0.39088751834576485,
+     "shuffle": 0.024396838053701624
+    },
+    {
+     "group": "Team and incentives",
+     "inputs": 19,
+     "shap": 0.16812859327626622,
+     "shuffle": 0.012441562540863638
+    },
+    {
+     "group": "Schedule",
+     "inputs": 12,
+     "shap": 0.11367679807529762,
+     "shuffle": 0.007721657518807429
+    },
+    {
+     "group": "Player",
+     "inputs": 13,
+     "shap": 0.03162759323742357,
+     "shuffle": 0.00042515145679525854
+    }
+   ]
+  }
+ },
+ "team_label": {
+  "without": {
+   "in_sample": 0.08685216085229613,
+   "later_seasons": 0.07694246827468405
+  },
+  "with": {
+   "in_sample": 0.08675902381859542,
+   "later_seasons": 0.07824077376859664
+  }
+ }
+}

@@ -1,0 +1,2100 @@
+{
+ "top5": [
+  {
+   "n": 10,
+   "features": [
+    "away_elo",
+    "home_avail",
+    "away_avail",
+    "home_def_rtg_season",
+    "home_opp_rim_pct_season",
+    "home_efg_g10",
+    "home_def_rtg_g10",
+    "home_opp_xefg_g10",
+    "m_rtg_home_season",
+    "home_bpm_total"
+   ],
+   "cv": {
+    "log_loss": 0.605271383553,
+    "accuracy": 0.6723577235772358,
+    "margin_mae": 11.015924404200394
+   },
+   "test": {
+    "log_loss": 0.5942513477092514,
+    "accuracy": 0.6763732627399074,
+    "n": 1511,
+    "margin_mae": 11.331616584954345
+   },
+   "test_by_season": {
+    "2025-26": {
+     "log_loss": 0.5903253875467622,
+     "accuracy": 0.6804878048780488,
+     "n": 1230
+    },
+    "2026-27": {
+     "log_loss": 0.61143615553794,
+     "accuracy": 0.6583629893238434,
+     "n": 281
+    }
+   },
+   "importance": {
+    "away_elo": 0.0415458669029364,
+    "home_avail": 0.008756736761584127,
+    "away_avail": 0.004232377043689195,
+    "home_def_rtg_season": 0.011025094366908439,
+    "home_opp_rim_pct_season": -0.0004679973234460899,
+    "home_efg_g10": 0.0008626139164795932,
+    "home_def_rtg_g10": 0.0025411658575313022,
+    "home_opp_xefg_g10": -0.0001264638573067911,
+    "m_rtg_home_season": 0.010268883515689397,
+    "home_bpm_total": 0.02079078166495496
+   },
+   "adds_over_next_smaller": [],
+   "adds_families": {}
+  },
+  {
+   "n": 145,
+   "features": [
+    "home_elo",
+    "away_elo",
+    "home_rest",
+    "home_b2b",
+    "home_games_6d",
+    "home_miles",
+    "home_miles_7d",
+    "away_rest",
+    "away_b2b",
+    "away_games_6d",
+    "away_miles",
+    "away_miles_7d",
+    "away_b2b_road",
+    "home_veterans",
+    "home_all_stars",
+    "away_veterans",
+    "away_all_stars",
+    "home_all_stars_exp",
+    "home_avail",
+    "away_all_stars_exp",
+    "away_avail",
+    "home_off_rtg_season",
+    "home_pace_season",
+    "home_fg3_rate_season",
+    "home_efg_season",
+    "home_tov_pct_season",
+    "home_ft_rate_season",
+    "home_oreb_pct_season",
+    "home_layups_season",
+    "home_layup_pct_season",
+    "home_dunks_season",
+    "home_def_rtg_season",
+    "home_opp_fg3_rate_season",
+    "home_opp_efg_season",
+    "home_opp_tov_pct_season",
+    "home_opp_oreb_pct_season",
+    "home_opp_layups_season",
+    "home_opp_dunks_season",
+    "home_layup_rate_season",
+    "home_dunk_rate_season",
+    "home_rim_pct_season",
+    "home_sq_gap_season",
+    "home_opp_layup_rate_season",
+    "home_opp_dunk_rate_season",
+    "home_opp_rim_pct_season",
+    "home_opp_xefg_season",
+    "away_off_rtg_season",
+    "away_pace_season",
+    "away_fg3_rate_season",
+    "away_efg_season",
+    "away_tov_pct_season",
+    "away_ft_rate_season",
+    "away_oreb_pct_season",
+    "away_layups_season",
+    "away_layup_pct_season",
+    "away_dunks_season",
+    "away_def_rtg_season",
+    "away_opp_fg3_rate_season",
+    "away_opp_efg_season",
+    "away_opp_tov_pct_season",
+    "away_opp_oreb_pct_season",
+    "away_opp_layups_season",
+    "away_opp_dunks_season",
+    "away_layup_rate_season",
+    "away_dunk_rate_season",
+    "away_rim_pct_season",
+    "away_xefg_season",
+    "away_sq_gap_season",
+    "away_opp_layup_rate_season",
+    "away_opp_dunk_rate_season",
+    "away_opp_rim_pct_season",
+    "away_opp_xefg_season",
+    "away_opp_sq_gap_season",
+    "home_off_rtg_g10",
+    "home_pace_g10",
+    "home_fg3_rate_g10",
+    "home_efg_g10",
+    "home_tov_pct_g10",
+    "home_ft_rate_g10",
+    "home_oreb_pct_g10",
+    "home_layups_g10",
+    "home_layup_pct_g10",
+    "home_dunks_g10",
+    "home_def_rtg_g10",
+    "home_opp_efg_g10",
+    "home_opp_tov_pct_g10",
+    "home_opp_oreb_pct_g10",
+    "home_opp_layups_g10",
+    "home_opp_dunks_g10",
+    "home_layup_rate_g10",
+    "home_dunk_rate_g10",
+    "home_rim_pct_g10",
+    "home_xefg_g10",
+    "home_sq_gap_g10",
+    "home_opp_layup_rate_g10",
+    "home_opp_dunk_rate_g10",
+    "home_opp_rim_pct_g10",
+    "home_opp_xefg_g10",
+    "home_opp_sq_gap_g10",
+    "away_off_rtg_g10",
+    "away_pace_g10",
+    "away_fg3_rate_g10",
+    "away_oreb_pct_g10",
+    "away_layups_g10",
+    "away_layup_pct_g10",
+    "away_dunks_g10",
+    "away_def_rtg_g10",
+    "away_opp_fg3_rate_g10",
+    "away_opp_efg_g10",
+    "away_opp_tov_pct_g10",
+    "away_opp_oreb_pct_g10",
+    "away_opp_dunks_g10",
+    "away_layup_rate_g10",
+    "away_dunk_rate_g10",
+    "away_rim_pct_g10",
+    "away_xefg_g10",
+    "away_sq_gap_g10",
+    "away_opp_layup_rate_g10",
+    "away_opp_dunk_rate_g10",
+    "away_opp_rim_pct_g10",
+    "away_opp_xefg_g10",
+    "away_opp_sq_gap_g10",
+    "m_3pa_home_season",
+    "m_3pa_away_season",
+    "m_rim_home_season",
+    "m_rim_away_season",
+    "m_rtg_home_season",
+    "m_rtg_away_season",
+    "m_3pa_home_g10",
+    "m_3pa_away_g10",
+    "m_orb_away_g10",
+    "m_rim_home_g10",
+    "m_rtg_away_g10",
+    "home_bpm_total",
+    "home_bpm_top5",
+    "home_bpm_top3",
+    "home_bpm_single",
+    "home_bpm_top3_gap",
+    "home_bpm_star_gap",
+    "away_bpm_total",
+    "away_bpm_top5",
+    "away_bpm_top3",
+    "away_bpm_single",
+    "away_bpm_top3_gap",
+    "away_bpm_star_gap"
+   ],
+   "cv": {
+    "log_loss": 0.6054807527118677,
+    "accuracy": 0.6670731707317074,
+    "margin_mae": 11.059215931199212
+   },
+   "test": {
+    "log_loss": 0.5894546810363278,
+    "accuracy": 0.6929185969556585,
+    "n": 1511,
+    "margin_mae": 11.240014130228495
+   },
+   "test_by_season": {
+    "2025-26": {
+     "log_loss": 0.5887593083338933,
+     "accuracy": 0.6967479674796748,
+     "n": 1230
+    },
+    "2026-27": {
+     "log_loss": 0.5924984832569483,
+     "accuracy": 0.6761565836298933,
+     "n": 281
+    }
+   },
+   "importance": {
+    "home_elo": 0.011297732125884608,
+    "away_elo": 0.005694477125087238,
+    "home_rest": -2.7048018760500446e-05,
+    "home_b2b": 1.412413733110629e-05,
+    "home_games_6d": -2.7742599256330715e-05,
+    "home_miles": -1.2916487768466212e-06,
+    "home_miles_7d": 6.557309362789087e-05,
+    "away_rest": 3.207120332995306e-05,
+    "away_b2b": 1.0221622548134413e-05,
+    "away_games_6d": -2.2085983131026054e-06,
+    "away_miles": 3.9983479773875176e-05,
+    "away_miles_7d": 0.00012292186618976242,
+    "away_b2b_road": 1.3790273044556046e-05,
+    "home_veterans": -2.4810274418052282e-05,
+    "home_all_stars": 4.928174278129305e-05,
+    "away_veterans": -7.219777319344978e-05,
+    "away_all_stars": 1.897808327149253e-05,
+    "home_all_stars_exp": 0.00010003696245723948,
+    "home_avail": 0.002206083137074777,
+    "away_all_stars_exp": -0.00010750895030331442,
+    "away_avail": 0.0008510127445290116,
+    "home_off_rtg_season": 0.00017147209894055048,
+    "home_pace_season": 2.9979658658674245e-05,
+    "home_fg3_rate_season": 2.050718017267972e-05,
+    "home_efg_season": 1.479938570736472e-05,
+    "home_tov_pct_season": -6.391467346229529e-05,
+    "home_ft_rate_season": 5.7178877903041327e-05,
+    "home_oreb_pct_season": 8.697279174330053e-05,
+    "home_layups_season": -1.6246820691900864e-06,
+    "home_layup_pct_season": -0.00022029962341720832,
+    "home_dunks_season": -4.874794761433598e-06,
+    "home_def_rtg_season": 0.0005773453272106099,
+    "home_opp_fg3_rate_season": 0.0001319352343454927,
+    "home_opp_efg_season": -0.0001892019700401759,
+    "home_opp_tov_pct_season": 1.3777602863984662e-05,
+    "home_opp_oreb_pct_season": 2.3187580620431803e-05,
+    "home_opp_layups_season": 8.952938166986168e-05,
+    "home_opp_dunks_season": -0.000175557992546449,
+    "home_layup_rate_season": 2.8816969505451872e-05,
+    "home_dunk_rate_season": 0.00015847001634170522,
+    "home_rim_pct_season": -0.0001871640617886694,
+    "home_sq_gap_season": -0.00018891134863232572,
+    "home_opp_layup_rate_season": 2.1814607780168417e-07,
+    "home_opp_dunk_rate_season": -0.00013218096372582532,
+    "home_opp_rim_pct_season": -0.0004217253698949097,
+    "home_opp_xefg_season": -0.0002241820158848773,
+    "away_off_rtg_season": 0.00019321295036121012,
+    "away_pace_season": -0.00014065719340787818,
+    "away_fg3_rate_season": 1.031305962064799e-05,
+    "away_efg_season": -7.19649365571895e-05,
+    "away_tov_pct_season": -7.216937096874432e-05,
+    "away_ft_rate_season": -4.105346641187779e-05,
+    "away_oreb_pct_season": -0.0003064016028666794,
+    "away_layups_season": -3.7504876126370765e-05,
+    "away_layup_pct_season": 0.00015230107690753503,
+    "away_dunks_season": 5.9379244896562436e-05,
+    "away_def_rtg_season": 0.0003264343222398214,
+    "away_opp_fg3_rate_season": -9.552650877249213e-05,
+    "away_opp_efg_season": 0.00023338387044526953,
+    "away_opp_tov_pct_season": -5.948230627237372e-05,
+    "away_opp_oreb_pct_season": -3.668735030937231e-05,
+    "away_opp_layups_season": 0.0002424785243082761,
+    "away_opp_dunks_season": 0.00011297696374039657,
+    "away_layup_rate_season": 3.004286363441633e-05,
+    "away_dunk_rate_season": -8.458503074870727e-05,
+    "away_rim_pct_season": 3.140473634097862e-05,
+    "away_xefg_season": 0.00018991641120684742,
+    "away_sq_gap_season": -3.766900930903816e-05,
+    "away_opp_layup_rate_season": 0.0002548640389660628,
+    "away_opp_dunk_rate_season": 8.429937517491215e-05,
+    "away_opp_rim_pct_season": 0.000199518948583588,
+    "away_opp_xefg_season": 8.96017063309218e-05,
+    "away_opp_sq_gap_season": 7.98966849269167e-05,
+    "home_off_rtg_g10": 0.0003403200559956909,
+    "home_pace_g10": 1.5119555318854339e-05,
+    "home_fg3_rate_g10": -9.401937566209107e-05,
+    "home_efg_g10": 3.2326756292455625e-05,
+    "home_tov_pct_g10": -3.930410878936197e-05,
+    "home_ft_rate_g10": -0.0002460665342383095,
+    "home_oreb_pct_g10": 0.0001200312946070703,
+    "home_layups_g10": 0.00012700943707155687,
+    "home_layup_pct_g10": -6.48552772164468e-05,
+    "home_dunks_g10": 6.381775185493321e-05,
+    "home_def_rtg_g10": 0.0003249683353142796,
+    "home_opp_efg_g10": 0.00015590063185444425,
+    "home_opp_tov_pct_g10": -2.7156444219000873e-05,
+    "home_opp_oreb_pct_g10": 3.266676501425536e-05,
+    "home_opp_layups_g10": 8.965654556369884e-05,
+    "home_opp_dunks_g10": -1.6012563029299542e-05,
+    "home_layup_rate_g10": 4.395553972265098e-05,
+    "home_dunk_rate_g10": 8.466828589468456e-05,
+    "home_rim_pct_g10": -6.159652806174698e-05,
+    "home_xefg_g10": 0.00015813915519649057,
+    "home_sq_gap_g10": 4.477341023596537e-05,
+    "home_opp_layup_rate_g10": -0.00013773706314665902,
+    "home_opp_dunk_rate_g10": -0.00029864553700069684,
+    "home_opp_rim_pct_g10": -8.747070918926347e-05,
+    "home_opp_xefg_g10": 0.00014276595219000487,
+    "home_opp_sq_gap_g10": -0.00015457315310538622,
+    "away_off_rtg_g10": 0.00032719710993860395,
+    "away_pace_g10": -3.360036630291052e-05,
+    "away_fg3_rate_g10": 1.3146232890970388e-05,
+    "away_oreb_pct_g10": 0.0001685516151540556,
+    "away_layups_g10": -2.7408902694792124e-05,
+    "away_layup_pct_g10": -1.2145508530214677e-05,
+    "away_dunks_g10": 7.99537767697034e-05,
+    "away_def_rtg_g10": 0.0003972674220309669,
+    "away_opp_fg3_rate_g10": 0.00014118494338795086,
+    "away_opp_efg_g10": 1.641279844151189e-05,
+    "away_opp_tov_pct_g10": -2.5014583268068157e-05,
+    "away_opp_oreb_pct_g10": -5.931050098542112e-05,
+    "away_opp_dunks_g10": 0.0001952470780127502,
+    "away_layup_rate_g10": -1.0992555835920292e-05,
+    "away_dunk_rate_g10": 4.8766805646960346e-05,
+    "away_rim_pct_g10": -6.169553206960554e-05,
+    "away_xefg_g10": 0.00025247910337526934,
+    "away_sq_gap_g10": 1.7108299436552342e-05,
+    "away_opp_layup_rate_g10": 1.6757452847748767e-05,
+    "away_opp_dunk_rate_g10": 0.00022207188062417504,
+    "away_opp_rim_pct_g10": 0.00010238545787701891,
+    "away_opp_xefg_g10": -2.0296586400836424e-05,
+    "away_opp_sq_gap_g10": 0.00017943291074333788,
+    "m_3pa_home_season": 0.00012805132507693885,
+    "m_3pa_away_season": -6.793660356154695e-05,
+    "m_rim_home_season": 0.00037698633442291297,
+    "m_rim_away_season": -6.694911963591731e-05,
+    "m_rtg_home_season": 0.0021475709618134164,
+    "m_rtg_away_season": 0.0053581016900458465,
+    "m_3pa_home_g10": -4.790629099007404e-05,
+    "m_3pa_away_g10": -7.899518974618935e-06,
+    "m_orb_away_g10": 0.00026048420873603373,
+    "m_rim_home_g10": 0.0002063023584521595,
+    "m_rtg_away_g10": 0.0006361698461954113,
+    "home_bpm_total": 0.0014690098534557495,
+    "home_bpm_top5": 0.001123628518856945,
+    "home_bpm_top3": 0.0005884674795189504,
+    "home_bpm_single": 0.0005242517540544167,
+    "home_bpm_top3_gap": -6.335020736059072e-05,
+    "home_bpm_star_gap": -1.8463955829206568e-05,
+    "away_bpm_total": 0.0021202732189509856,
+    "away_bpm_top5": 0.0004506889766250799,
+    "away_bpm_top3": 0.00024115258969183983,
+    "away_bpm_single": -0.00029584632255161834,
+    "away_bpm_top3_gap": 0.0003122113786449221,
+    "away_bpm_star_gap": 2.1184406916874286e-05
+   },
+   "adds_over_next_smaller": [
+    "away_oreb_pct_season",
+    "away_layup_pct_season",
+    "away_xefg_g10"
+   ],
+   "adds_families": {
+    "team stats (season to date)": 2,
+    "team stats (last 10)": 1
+   }
+  },
+  {
+   "n": 13,
+   "features": [
+    "away_elo",
+    "home_avail",
+    "away_avail",
+    "home_def_rtg_season",
+    "home_opp_rim_pct_season",
+    "away_opp_fg3_rate_season",
+    "away_opp_layups_season",
+    "home_fg3_rate_g10",
+    "home_efg_g10",
+    "home_def_rtg_g10",
+    "home_opp_xefg_g10",
+    "m_rtg_home_season",
+    "home_bpm_total"
+   ],
+   "cv": {
+    "log_loss": 0.6055650455953265,
+    "accuracy": 0.667479674796748,
+    "margin_mae": 11.056857090735287
+   },
+   "test": {
+    "log_loss": 0.5924393311152241,
+    "accuracy": 0.6803441429516877,
+    "n": 1511,
+    "margin_mae": 11.316090303636756
+   },
+   "test_by_season": {
+    "2025-26": {
+     "log_loss": 0.5884028061127852,
+     "accuracy": 0.6861788617886179,
+     "n": 1230
+    },
+    "2026-27": {
+     "log_loss": 0.6101081060369314,
+     "accuracy": 0.6548042704626335,
+     "n": 281
+    }
+   },
+   "importance": {
+    "away_elo": 0.041479944126762945,
+    "home_avail": 0.00878931290790772,
+    "away_avail": 0.0035976197582682223,
+    "home_def_rtg_season": 0.009905239723192284,
+    "home_opp_rim_pct_season": -0.00047432015736195157,
+    "away_opp_fg3_rate_season": 0.001132652980749338,
+    "away_opp_layups_season": 0.0010686413157234842,
+    "home_fg3_rate_g10": 0.0002257488079181247,
+    "home_efg_g10": -0.00011040403072204441,
+    "home_def_rtg_g10": 0.0012734512022536614,
+    "home_opp_xefg_g10": 0.00028533876908158894,
+    "m_rtg_home_season": 0.010226816230213532,
+    "home_bpm_total": 0.021802673707344965
+   },
+   "adds_over_next_smaller": [
+    "away_opp_fg3_rate_season",
+    "away_opp_layups_season",
+    "home_fg3_rate_g10"
+   ],
+   "adds_families": {
+    "team stats (season to date)": 2,
+    "team stats (last 10)": 1
+   }
+  },
+  {
+   "n": 142,
+   "features": [
+    "home_elo",
+    "away_elo",
+    "home_rest",
+    "home_b2b",
+    "home_games_6d",
+    "home_miles",
+    "home_miles_7d",
+    "away_rest",
+    "away_b2b",
+    "away_games_6d",
+    "away_miles",
+    "away_miles_7d",
+    "away_b2b_road",
+    "home_veterans",
+    "home_all_stars",
+    "away_veterans",
+    "away_all_stars",
+    "home_all_stars_exp",
+    "home_avail",
+    "away_all_stars_exp",
+    "away_avail",
+    "home_off_rtg_season",
+    "home_pace_season",
+    "home_fg3_rate_season",
+    "home_efg_season",
+    "home_tov_pct_season",
+    "home_ft_rate_season",
+    "home_oreb_pct_season",
+    "home_layups_season",
+    "home_layup_pct_season",
+    "home_dunks_season",
+    "home_def_rtg_season",
+    "home_opp_fg3_rate_season",
+    "home_opp_efg_season",
+    "home_opp_tov_pct_season",
+    "home_opp_oreb_pct_season",
+    "home_opp_layups_season",
+    "home_opp_dunks_season",
+    "home_layup_rate_season",
+    "home_dunk_rate_season",
+    "home_rim_pct_season",
+    "home_sq_gap_season",
+    "home_opp_layup_rate_season",
+    "home_opp_dunk_rate_season",
+    "home_opp_rim_pct_season",
+    "home_opp_xefg_season",
+    "away_off_rtg_season",
+    "away_pace_season",
+    "away_fg3_rate_season",
+    "away_efg_season",
+    "away_tov_pct_season",
+    "away_ft_rate_season",
+    "away_layups_season",
+    "away_dunks_season",
+    "away_def_rtg_season",
+    "away_opp_fg3_rate_season",
+    "away_opp_efg_season",
+    "away_opp_tov_pct_season",
+    "away_opp_oreb_pct_season",
+    "away_opp_layups_season",
+    "away_opp_dunks_season",
+    "away_layup_rate_season",
+    "away_dunk_rate_season",
+    "away_rim_pct_season",
+    "away_xefg_season",
+    "away_sq_gap_season",
+    "away_opp_layup_rate_season",
+    "away_opp_dunk_rate_season",
+    "away_opp_rim_pct_season",
+    "away_opp_xefg_season",
+    "away_opp_sq_gap_season",
+    "home_off_rtg_g10",
+    "home_pace_g10",
+    "home_fg3_rate_g10",
+    "home_efg_g10",
+    "home_tov_pct_g10",
+    "home_ft_rate_g10",
+    "home_oreb_pct_g10",
+    "home_layups_g10",
+    "home_layup_pct_g10",
+    "home_dunks_g10",
+    "home_def_rtg_g10",
+    "home_opp_efg_g10",
+    "home_opp_tov_pct_g10",
+    "home_opp_oreb_pct_g10",
+    "home_opp_layups_g10",
+    "home_opp_dunks_g10",
+    "home_layup_rate_g10",
+    "home_dunk_rate_g10",
+    "home_rim_pct_g10",
+    "home_xefg_g10",
+    "home_sq_gap_g10",
+    "home_opp_layup_rate_g10",
+    "home_opp_dunk_rate_g10",
+    "home_opp_rim_pct_g10",
+    "home_opp_xefg_g10",
+    "home_opp_sq_gap_g10",
+    "away_off_rtg_g10",
+    "away_pace_g10",
+    "away_fg3_rate_g10",
+    "away_oreb_pct_g10",
+    "away_layups_g10",
+    "away_layup_pct_g10",
+    "away_dunks_g10",
+    "away_def_rtg_g10",
+    "away_opp_fg3_rate_g10",
+    "away_opp_efg_g10",
+    "away_opp_tov_pct_g10",
+    "away_opp_oreb_pct_g10",
+    "away_opp_dunks_g10",
+    "away_layup_rate_g10",
+    "away_dunk_rate_g10",
+    "away_rim_pct_g10",
+    "away_sq_gap_g10",
+    "away_opp_layup_rate_g10",
+    "away_opp_dunk_rate_g10",
+    "away_opp_rim_pct_g10",
+    "away_opp_xefg_g10",
+    "away_opp_sq_gap_g10",
+    "m_3pa_home_season",
+    "m_3pa_away_season",
+    "m_rim_home_season",
+    "m_rim_away_season",
+    "m_rtg_home_season",
+    "m_rtg_away_season",
+    "m_3pa_home_g10",
+    "m_3pa_away_g10",
+    "m_orb_away_g10",
+    "m_rim_home_g10",
+    "m_rtg_away_g10",
+    "home_bpm_total",
+    "home_bpm_top5",
+    "home_bpm_top3",
+    "home_bpm_single",
+    "home_bpm_top3_gap",
+    "home_bpm_star_gap",
+    "away_bpm_total",
+    "away_bpm_top5",
+    "away_bpm_top3",
+    "away_bpm_single",
+    "away_bpm_top3_gap",
+    "away_bpm_star_gap"
+   ],
+   "cv": {
+    "log_loss": 0.6061982882597304,
+    "accuracy": 0.6727642276422764,
+    "margin_mae": 11.048512635793593
+   },
+   "test": {
+    "log_loss": 0.5894480795788329,
+    "accuracy": 0.6922567835870285,
+    "n": 1511,
+    "margin_mae": 11.230071697553168
+   },
+   "test_by_season": {
+    "2025-26": {
+     "log_loss": 0.5886205888158395,
+     "accuracy": 0.6951219512195121,
+     "n": 1230
+    },
+    "2026-27": {
+     "log_loss": 0.5930701921712958,
+     "accuracy": 0.6797153024911032,
+     "n": 281
+    }
+   },
+   "importance": {
+    "home_elo": 0.012555237218399018,
+    "away_elo": 0.006036924100169427,
+    "home_rest": -1.4253196337499219e-05,
+    "home_b2b": 4.20434089783539e-05,
+    "home_games_6d": -1.0730955139504061e-05,
+    "home_miles": 2.9158887424074466e-05,
+    "home_miles_7d": 0.00013492721794428064,
+    "away_rest": 1.4534249673148203e-05,
+    "away_b2b": -9.504161627216235e-06,
+    "away_games_6d": 2.4931527287330724e-06,
+    "away_miles": -0.00012997336553637328,
+    "away_miles_7d": 0.00011995797074357828,
+    "away_b2b_road": 1.2818049795115805e-05,
+    "home_veterans": -4.0828070982379394e-05,
+    "home_all_stars": 1.951424554293979e-05,
+    "away_veterans": -4.4397100910487095e-05,
+    "away_all_stars": 3.781017678485821e-05,
+    "home_all_stars_exp": 0.00031412605392697743,
+    "home_avail": 0.002030837892083204,
+    "away_all_stars_exp": -5.053339914384836e-06,
+    "away_avail": 0.0009683137760427618,
+    "home_off_rtg_season": -8.855016985762632e-05,
+    "home_pace_season": 1.4989814489130282e-05,
+    "home_fg3_rate_season": -0.0001097200285498312,
+    "home_efg_season": -1.9802874204777332e-05,
+    "home_tov_pct_season": 2.7671356349556752e-05,
+    "home_ft_rate_season": -3.648615174398628e-05,
+    "home_oreb_pct_season": 6.083890760033572e-05,
+    "home_layups_season": 1.1357583973969909e-05,
+    "home_layup_pct_season": -0.00031431004188080535,
+    "home_dunks_season": 0.00011971752014656722,
+    "home_def_rtg_season": 0.0007806894655874696,
+    "home_opp_fg3_rate_season": -3.34124087348231e-05,
+    "home_opp_efg_season": -0.00014677175337471927,
+    "home_opp_tov_pct_season": 5.28641014063691e-05,
+    "home_opp_oreb_pct_season": 0.00015554113825668736,
+    "home_opp_layups_season": -6.163754181192083e-05,
+    "home_opp_dunks_season": -1.8144706449096935e-05,
+    "home_layup_rate_season": -7.386783066247738e-05,
+    "home_dunk_rate_season": 0.00011767814672787313,
+    "home_rim_pct_season": -0.0004852275138497175,
+    "home_sq_gap_season": -0.00018721511724519856,
+    "home_opp_layup_rate_season": 3.673570393107895e-05,
+    "home_opp_dunk_rate_season": -0.00026647705771343233,
+    "home_opp_rim_pct_season": -0.00031105666277331245,
+    "home_opp_xefg_season": 1.4500962868435608e-05,
+    "away_off_rtg_season": 0.00021537216312850216,
+    "away_pace_season": -9.539122527961741e-05,
+    "away_fg3_rate_season": 7.217470219256228e-05,
+    "away_efg_season": -3.9981976031411294e-05,
+    "away_tov_pct_season": -0.00010044223534306784,
+    "away_ft_rate_season": -7.937175927117402e-05,
+    "away_layups_season": 0.00014115764409867727,
+    "away_dunks_season": -6.245072283419528e-05,
+    "away_def_rtg_season": 0.0007722148014685625,
+    "away_opp_fg3_rate_season": -0.00017838621959198608,
+    "away_opp_efg_season": 5.4806661453121744e-05,
+    "away_opp_tov_pct_season": -8.906226766680624e-06,
+    "away_opp_oreb_pct_season": -0.0001935769601582038,
+    "away_opp_layups_season": 0.0002778896066048642,
+    "away_opp_dunks_season": 0.00016361274762655142,
+    "away_layup_rate_season": 0.0001353793507159695,
+    "away_dunk_rate_season": -9.687234527497868e-05,
+    "away_rim_pct_season": 0.0001403426096945326,
+    "away_xefg_season": 5.307816658892683e-05,
+    "away_sq_gap_season": 0.00019857044689426396,
+    "away_opp_layup_rate_season": 0.00010259709747801881,
+    "away_opp_dunk_rate_season": 0.00011618699946536193,
+    "away_opp_rim_pct_season": 0.00026718951874962207,
+    "away_opp_xefg_season": 4.094401164158601e-05,
+    "away_opp_sq_gap_season": 0.00010505958015405437,
+    "home_off_rtg_g10": 0.00014936925759765352,
+    "home_pace_g10": -2.8096712274394698e-05,
+    "home_fg3_rate_g10": -6.21704631402098e-05,
+    "home_efg_g10": -4.304272105644102e-05,
+    "home_tov_pct_g10": 2.1145083083173867e-05,
+    "home_ft_rate_g10": -0.00019235817648231013,
+    "home_oreb_pct_g10": 0.00014114670524361105,
+    "home_layups_g10": 7.921049762584786e-05,
+    "home_layup_pct_g10": 5.431817601508903e-06,
+    "home_dunks_g10": 3.02739689256315e-05,
+    "home_def_rtg_g10": 0.0001895053941383118,
+    "home_opp_efg_g10": -8.010254428718611e-05,
+    "home_opp_tov_pct_g10": -0.00012036001918593885,
+    "home_opp_oreb_pct_g10": 0.00012849194218098604,
+    "home_opp_layups_g10": 0.00022081589155469316,
+    "home_opp_dunks_g10": -0.00010307596521692552,
+    "home_layup_rate_g10": 3.8419214032070495e-05,
+    "home_dunk_rate_g10": 3.905887434765276e-05,
+    "home_rim_pct_g10": 6.892459695493348e-05,
+    "home_xefg_g10": 7.738584387828595e-05,
+    "home_sq_gap_g10": -2.741006600381901e-05,
+    "home_opp_layup_rate_g10": 5.2657964521185543e-05,
+    "home_opp_dunk_rate_g10": -0.000101740172656406,
+    "home_opp_rim_pct_g10": 4.471953866125311e-06,
+    "home_opp_xefg_g10": -0.00011866372809794523,
+    "home_opp_sq_gap_g10": -6.187876434229355e-05,
+    "away_off_rtg_g10": 0.00013172783640615914,
+    "away_pace_g10": -7.108454625022187e-05,
+    "away_fg3_rate_g10": 7.414312148468216e-05,
+    "away_oreb_pct_g10": 0.0003335163993580359,
+    "away_layups_g10": 3.1305394440028775e-05,
+    "away_layup_pct_g10": 1.433794916150255e-06,
+    "away_dunks_g10": -1.2951351152756807e-05,
+    "away_def_rtg_g10": 8.882346328542567e-05,
+    "away_opp_fg3_rate_g10": -1.1279498529770393e-05,
+    "away_opp_efg_g10": -4.3727283275396545e-05,
+    "away_opp_tov_pct_g10": -8.420680827623262e-05,
+    "away_opp_oreb_pct_g10": -4.406385546817937e-05,
+    "away_opp_dunks_g10": 0.00043928224285587624,
+    "away_layup_rate_g10": 3.365117542364349e-05,
+    "away_dunk_rate_g10": 0.00019262412606324553,
+    "away_rim_pct_g10": 1.1746926793909652e-05,
+    "away_sq_gap_g10": -3.2222144938920396e-07,
+    "away_opp_layup_rate_g10": 3.0314654391072615e-05,
+    "away_opp_dunk_rate_g10": -7.347167292557356e-05,
+    "away_opp_rim_pct_g10": 0.0004325994505366859,
+    "away_opp_xefg_g10": -0.00023354055260345065,
+    "away_opp_sq_gap_g10": 6.771000378509306e-05,
+    "m_3pa_home_season": 4.190632772129721e-05,
+    "m_3pa_away_season": -0.00026535307420287867,
+    "m_rim_home_season": 0.0002480544148198316,
+    "m_rim_away_season": -7.851682111004177e-05,
+    "m_rtg_home_season": 0.0025966509577836083,
+    "m_rtg_away_season": 0.005341131989817538,
+    "m_3pa_home_g10": -0.00010593823623543664,
+    "m_3pa_away_g10": 0.00014513207438100474,
+    "m_orb_away_g10": 0.00012695587468547487,
+    "m_rim_home_g10": 0.00024050653044418446,
+    "m_rtg_away_g10": 0.0008537204688708888,
+    "home_bpm_total": 0.0031669071852682197,
+    "home_bpm_top5": 0.0003896347480083051,
+    "home_bpm_top3": 0.00047319630175766123,
+    "home_bpm_single": 0.00027306983099864015,
+    "home_bpm_top3_gap": -7.162452005380349e-05,
+    "home_bpm_star_gap": -0.00014681097617905703,
+    "away_bpm_total": 0.003001662461714227,
+    "away_bpm_top5": -1.0919139076226437e-05,
+    "away_bpm_top3": -0.0003478301780412307,
+    "away_bpm_single": -0.0008383214618427947,
+    "away_bpm_top3_gap": 0.0001848828227260846,
+    "away_bpm_star_gap": 9.656646344047281e-06
+   },
+   "adds_over_next_smaller": [
+    "home_elo",
+    "home_rest",
+    "home_b2b",
+    "home_games_6d",
+    "home_miles",
+    "home_miles_7d",
+    "away_rest",
+    "away_b2b",
+    "away_games_6d",
+    "away_miles",
+    "away_miles_7d",
+    "away_b2b_road",
+    "home_veterans",
+    "home_all_stars",
+    "away_veterans",
+    "away_all_stars",
+    "home_all_stars_exp",
+    "away_all_stars_exp",
+    "home_off_rtg_season",
+    "home_pace_season",
+    "home_fg3_rate_season",
+    "home_efg_season",
+    "home_tov_pct_season",
+    "home_ft_rate_season",
+    "home_oreb_pct_season",
+    "home_layups_season",
+    "home_dunks_season",
+    "home_opp_fg3_rate_season",
+    "home_opp_efg_season",
+    "home_opp_tov_pct_season",
+    "home_opp_oreb_pct_season",
+    "home_opp_layups_season",
+    "home_opp_dunks_season",
+    "home_dunk_rate_season",
+    "home_rim_pct_season",
+    "home_sq_gap_season",
+    "home_opp_layup_rate_season",
+    "home_opp_dunk_rate_season",
+    "home_opp_xefg_season",
+    "away_off_rtg_season",
+    "away_pace_season",
+    "away_fg3_rate_season",
+    "away_efg_season",
+    "away_tov_pct_season",
+    "away_ft_rate_season",
+    "away_layups_season",
+    "away_dunks_season",
+    "away_opp_tov_pct_season",
+    "away_opp_oreb_pct_season",
+    "away_opp_dunks_season",
+    "away_layup_rate_season",
+    "away_xefg_season",
+    "away_sq_gap_season",
+    "away_opp_layup_rate_season",
+    "away_opp_dunk_rate_season",
+    "away_opp_rim_pct_season",
+    "away_opp_xefg_season",
+    "away_opp_sq_gap_season",
+    "home_pace_g10",
+    "home_tov_pct_g10",
+    "home_ft_rate_g10",
+    "home_oreb_pct_g10",
+    "home_dunks_g10",
+    "home_opp_efg_g10",
+    "home_opp_tov_pct_g10",
+    "home_opp_oreb_pct_g10",
+    "home_opp_dunks_g10",
+    "home_layup_rate_g10",
+    "home_dunk_rate_g10",
+    "home_rim_pct_g10",
+    "home_xefg_g10",
+    "home_sq_gap_g10",
+    "home_opp_layup_rate_g10",
+    "home_opp_dunk_rate_g10",
+    "home_opp_rim_pct_g10",
+    "home_opp_sq_gap_g10",
+    "away_off_rtg_g10",
+    "away_pace_g10",
+    "away_fg3_rate_g10",
+    "away_oreb_pct_g10",
+    "away_layups_g10",
+    "away_layup_pct_g10",
+    "away_dunks_g10",
+    "away_def_rtg_g10",
+    "away_opp_fg3_rate_g10",
+    "away_opp_efg_g10",
+    "away_opp_dunks_g10",
+    "away_layup_rate_g10",
+    "away_rim_pct_g10",
+    "away_opp_layup_rate_g10",
+    "away_opp_dunk_rate_g10",
+    "away_opp_rim_pct_g10",
+    "away_opp_xefg_g10",
+    "away_opp_sq_gap_g10",
+    "m_3pa_home_season",
+    "m_3pa_away_season",
+    "m_rim_home_season",
+    "m_rim_away_season",
+    "m_rtg_away_season",
+    "m_3pa_home_g10",
+    "m_3pa_away_g10",
+    "m_orb_away_g10",
+    "m_rim_home_g10",
+    "m_rtg_away_g10",
+    "home_bpm_top5",
+    "home_bpm_top3",
+    "home_bpm_single",
+    "home_bpm_top3_gap",
+    "home_bpm_star_gap",
+    "away_bpm_total",
+    "away_bpm_top5",
+    "away_bpm_top3",
+    "away_bpm_single",
+    "away_bpm_top3_gap",
+    "away_bpm_star_gap"
+   ],
+   "adds_families": {
+    "team stats (season to date)": 40,
+    "team stats (last 10)": 36,
+    "schedule and travel": 11,
+    "player value": 11,
+    "matchup products": 10,
+    "roster and availability": 6,
+    "Elo": 1
+   }
+  },
+  {
+   "n": 27,
+   "features": [
+    "away_elo",
+    "home_avail",
+    "away_avail",
+    "home_layup_pct_season",
+    "home_def_rtg_season",
+    "home_layup_rate_season",
+    "home_opp_rim_pct_season",
+    "away_def_rtg_season",
+    "away_opp_fg3_rate_season",
+    "away_opp_efg_season",
+    "away_opp_layups_season",
+    "away_dunk_rate_season",
+    "away_rim_pct_season",
+    "home_off_rtg_g10",
+    "home_fg3_rate_g10",
+    "home_efg_g10",
+    "home_layups_g10",
+    "home_layup_pct_g10",
+    "home_def_rtg_g10",
+    "home_opp_layups_g10",
+    "home_opp_xefg_g10",
+    "away_opp_tov_pct_g10",
+    "away_opp_oreb_pct_g10",
+    "away_dunk_rate_g10",
+    "away_sq_gap_g10",
+    "m_rtg_home_season",
+    "home_bpm_total"
+   ],
+   "cv": {
+    "log_loss": 0.6063261188074138,
+    "accuracy": 0.6601626016260163,
+    "margin_mae": 11.03886881261565
+   },
+   "test": {
+    "log_loss": 0.5944830094051207,
+    "accuracy": 0.6757114493712773,
+    "n": 1511,
+    "margin_mae": 11.345469019726673
+   },
+   "test_by_season": {
+    "2025-26": {
+     "log_loss": 0.5895582712999137,
+     "accuracy": 0.6829268292682927,
+     "n": 1230
+    },
+    "2026-27": {
+     "log_loss": 0.6160396922143895,
+     "accuracy": 0.6441281138790036,
+     "n": 281
+    }
+   },
+   "importance": {
+    "away_elo": 0.028858988297635113,
+    "home_avail": 0.006735567075843485,
+    "away_avail": 0.0021526396640556113,
+    "home_layup_pct_season": -0.0005229927168769466,
+    "home_def_rtg_season": 0.010937432656015055,
+    "home_layup_rate_season": -4.7883334688192395e-06,
+    "home_opp_rim_pct_season": -0.0004989088883641468,
+    "away_def_rtg_season": 0.001765207079532094,
+    "away_opp_fg3_rate_season": 0.0007649942620374883,
+    "away_opp_efg_season": -4.9959426969325985e-05,
+    "away_opp_layups_season": 0.0007371190363997914,
+    "away_dunk_rate_season": -0.0005491526175439576,
+    "away_rim_pct_season": -0.00016794676239217932,
+    "home_off_rtg_g10": 0.0017879614688468104,
+    "home_fg3_rate_g10": 7.796924952809813e-05,
+    "home_efg_g10": -0.00012643763660753483,
+    "home_layups_g10": 0.00015307586150268282,
+    "home_layup_pct_g10": -0.0008094927797607454,
+    "home_def_rtg_g10": 0.0007422591281480928,
+    "home_opp_layups_g10": 0.00011550230734058697,
+    "home_opp_xefg_g10": 0.0007274056575911735,
+    "away_opp_tov_pct_g10": 0.0001334645030196979,
+    "away_opp_oreb_pct_g10": 0.0003543787878416582,
+    "away_dunk_rate_g10": 3.3764943559488894e-05,
+    "away_sq_gap_g10": 0.00013685569508457008,
+    "m_rtg_home_season": 0.0063277363688036825,
+    "home_bpm_total": 0.021526945306514868
+   },
+   "adds_over_next_smaller": [
+    "home_layup_pct_season",
+    "home_layup_rate_season",
+    "away_def_rtg_season",
+    "away_opp_efg_season",
+    "away_dunk_rate_season",
+    "away_rim_pct_season",
+    "home_off_rtg_g10",
+    "home_layups_g10",
+    "home_layup_pct_g10",
+    "home_opp_layups_g10",
+    "away_opp_tov_pct_g10",
+    "away_opp_oreb_pct_g10",
+    "away_dunk_rate_g10",
+    "away_sq_gap_g10"
+   ],
+   "adds_families": {
+    "team stats (last 10)": 8,
+    "team stats (season to date)": 6
+   }
+  }
+ ],
+ "aggregate": {
+  "sets": 64,
+  "validation_season": 2025,
+  "trees": 200,
+  "features": [
+   {
+    "feature": "away_elo",
+    "sets": 64,
+    "mean_all": 0.022336307434931976,
+    "mean_when_present": 0.02233630743493198,
+    "median_when_present": 0.0251682682191125
+   },
+   {
+    "feature": "home_bpm_total",
+    "sets": 64,
+    "mean_all": 0.011697113953464922,
+    "mean_when_present": 0.011697113953464924,
+    "median_when_present": 0.013773718643615446
+   },
+   {
+    "feature": "away_avail",
+    "sets": 64,
+    "mean_all": 0.005905693394850173,
+    "mean_when_present": 0.005905693394850173,
+    "median_when_present": 0.0056694352562262264
+   },
+   {
+    "feature": "m_rtg_home_season",
+    "sets": 64,
+    "mean_all": 0.005761410970555144,
+    "mean_when_present": 0.005761410970555143,
+    "median_when_present": 0.005360410965093913
+   },
+   {
+    "feature": "home_def_rtg_season",
+    "sets": 64,
+    "mean_all": 0.004581090587029019,
+    "mean_when_present": 0.004581090587029019,
+    "median_when_present": 0.004249192327957655
+   },
+   {
+    "feature": "m_rtg_away_season",
+    "sets": 21,
+    "mean_all": 0.002339553401139064,
+    "mean_when_present": 0.007130067508233339,
+    "median_when_present": 0.006112423226884729
+   },
+   {
+    "feature": "home_off_rtg_g10",
+    "sets": 59,
+    "mean_all": 0.0014332465108348972,
+    "mean_when_present": 0.0015547080795497192,
+    "median_when_present": 0.0013734593005065114
+   },
+   {
+    "feature": "home_avail",
+    "sets": 64,
+    "mean_all": 0.001397471431063042,
+    "mean_when_present": 0.001397471431063042,
+    "median_when_present": 0.0012414665289537017
+   },
+   {
+    "feature": "home_opp_xefg_g10",
+    "sets": 64,
+    "mean_all": 0.0010891262308354618,
+    "mean_when_present": 0.0010891262308354618,
+    "median_when_present": 0.0008638768214963936
+   },
+   {
+    "feature": "away_bpm_top5",
+    "sets": 18,
+    "mean_all": 0.0010340396810208906,
+    "mean_when_present": 0.0036765855325187227,
+    "median_when_present": 0.0038175726960310574
+   },
+   {
+    "feature": "away_bpm_total",
+    "sets": 9,
+    "mean_all": 0.0009765182786727368,
+    "mean_when_present": 0.006944129981672795,
+    "median_when_present": 0.007187905090672464
+   },
+   {
+    "feature": "home_elo",
+    "sets": 7,
+    "mean_all": 0.0008439683353829209,
+    "mean_when_present": 0.007716281923500991,
+    "median_when_present": 0.007883239854144963
+   },
+   {
+    "feature": "away_off_rtg_g10",
+    "sets": 37,
+    "mean_all": 0.0008421841282852324,
+    "mean_when_present": 0.0014567509246014832,
+    "median_when_present": 0.0007105096322945759
+   },
+   {
+    "feature": "away_def_rtg_season",
+    "sets": 48,
+    "mean_all": 0.0008204418147081399,
+    "mean_when_present": 0.0010939224196108534,
+    "median_when_present": 0.00101557335772647
+   },
+   {
+    "feature": "home_off_rtg_season",
+    "sets": 41,
+    "mean_all": 0.0007865028680574601,
+    "mean_when_present": 0.0012277117940409131,
+    "median_when_present": 0.001354230650614352
+   },
+   {
+    "feature": "home_bpm_top3",
+    "sets": 23,
+    "mean_all": 0.0006706120664128276,
+    "mean_when_present": 0.0018660509674096072,
+    "median_when_present": 0.0017800347680953694
+   },
+   {
+    "feature": "away_sq_gap_g10",
+    "sets": 60,
+    "mean_all": 0.0006583105107750269,
+    "mean_when_present": 0.0007021978781600287,
+    "median_when_present": 0.00036334197058033685
+   },
+   {
+    "feature": "home_def_rtg_g10",
+    "sets": 64,
+    "mean_all": 0.000628305774977044,
+    "mean_when_present": 0.0006283057749770441,
+    "median_when_present": 0.0006297230289242043
+   },
+   {
+    "feature": "away_opp_dunk_rate_season",
+    "sets": 28,
+    "mean_all": 0.0005964625954414093,
+    "mean_when_present": 0.00136334307529465,
+    "median_when_present": 0.0009246163079464539
+   },
+   {
+    "feature": "home_opp_rim_pct_season",
+    "sets": 64,
+    "mean_all": 0.0005719859062609268,
+    "mean_when_present": 0.0005719859062609268,
+    "median_when_present": 0.0005854383259916902
+   },
+   {
+    "feature": "away_bpm_top3",
+    "sets": 18,
+    "mean_all": 0.0004657043934119711,
+    "mean_when_present": 0.0016558378432425637,
+    "median_when_present": 0.0015513625199406467
+   },
+   {
+    "feature": "home_tov_pct_season",
+    "sets": 46,
+    "mean_all": 0.00041758396283698464,
+    "mean_when_present": 0.0005809863830775438,
+    "median_when_present": 0.000488764889885048
+   },
+   {
+    "feature": "home_efg_g10",
+    "sets": 64,
+    "mean_all": 0.00035724803726211565,
+    "mean_when_present": 0.0003572480372621157,
+    "median_when_present": 0.00015508533282052966
+   },
+   {
+    "feature": "away_all_stars_exp",
+    "sets": 32,
+    "mean_all": 0.00033960998575018113,
+    "mean_when_present": 0.0006792199715003621,
+    "median_when_present": 0.00042324480865674197
+   },
+   {
+    "feature": "away_rim_pct_season",
+    "sets": 56,
+    "mean_all": 0.0003297279275009622,
+    "mean_when_present": 0.00037683191714395675,
+    "median_when_present": 0.00014511428867134785
+   },
+   {
+    "feature": "m_rtg_away_g10",
+    "sets": 21,
+    "mean_all": 0.0002537381022719853,
+    "mean_when_present": 0.0007732970735908123,
+    "median_when_present": 0.0005986779329723765
+   },
+   {
+    "feature": "away_opp_layups_season",
+    "sets": 63,
+    "mean_all": 0.00023023251820418768,
+    "mean_when_present": 0.0002338870026201271,
+    "median_when_present": 0.0001830329799334581
+   },
+   {
+    "feature": "away_opp_efg_season",
+    "sets": 57,
+    "mean_all": 0.00019299253411869956,
+    "mean_when_present": 0.0002166933716420486,
+    "median_when_present": 0.00016826038244347843
+   },
+   {
+    "feature": "away_opp_oreb_pct_g10",
+    "sets": 58,
+    "mean_all": 0.00019156133319462795,
+    "mean_when_present": 0.00021137802283545154,
+    "median_when_present": 0.00014229822662699862
+   },
+   {
+    "feature": "away_opp_oreb_pct_season",
+    "sets": 20,
+    "mean_all": 0.00017041648233573348,
+    "mean_when_present": 0.0005453327434743471,
+    "median_when_present": 0.0005604067990329458
+   },
+   {
+    "feature": "home_efg_season",
+    "sets": 25,
+    "mean_all": 0.00012938212744326738,
+    "mean_when_present": 0.0003312182462547645,
+    "median_when_present": 0.0003130659406550181
+   },
+   {
+    "feature": "away_opp_layup_rate_season",
+    "sets": 41,
+    "mean_all": 0.00012697368230269943,
+    "mean_when_present": 0.0001982028211554332,
+    "median_when_present": 0.00020501872180467284
+   },
+   {
+    "feature": "m_orb_away_g10",
+    "sets": 38,
+    "mean_all": 0.0001227997504451636,
+    "mean_when_present": 0.0002068206323286966,
+    "median_when_present": 0.00020844177771850436
+   },
+   {
+    "feature": "away_tov_pct_season",
+    "sets": 34,
+    "mean_all": 0.00012277217680987536,
+    "mean_when_present": 0.00023110056811270654,
+    "median_when_present": 6.333877449471448e-06
+   },
+   {
+    "feature": "home_bpm_star_gap",
+    "sets": 33,
+    "mean_all": 0.00011956716483470474,
+    "mean_when_present": 0.0002318878348309425,
+    "median_when_present": 0.00020842618288149004
+   },
+   {
+    "feature": "away_opp_rim_pct_g10",
+    "sets": 24,
+    "mean_all": 0.0001186808980875257,
+    "mean_when_present": 0.0003164823949000685,
+    "median_when_present": 0.00028158396362546834
+   },
+   {
+    "feature": "home_opp_rim_pct_g10",
+    "sets": 28,
+    "mean_all": 0.00011710237070755927,
+    "mean_when_present": 0.00026766256161727834,
+    "median_when_present": 0.0002876660539049188
+   },
+   {
+    "feature": "away_opp_efg_g10",
+    "sets": 39,
+    "mean_all": 0.00011671156301563898,
+    "mean_when_present": 0.00019152666751284344,
+    "median_when_present": 0.00021305285260138826
+   },
+   {
+    "feature": "away_sq_gap_season",
+    "sets": 23,
+    "mean_all": 0.00011539693504149413,
+    "mean_when_present": 0.0003211045148980706,
+    "median_when_present": 0.00022256255936673833
+   },
+   {
+    "feature": "away_opp_dunks_season",
+    "sets": 17,
+    "mean_all": 0.0001152360099903373,
+    "mean_when_present": 0.0004338296846695051,
+    "median_when_present": 0.0004597768519647438
+   },
+   {
+    "feature": "away_efg_season",
+    "sets": 30,
+    "mean_all": 0.00010493500069643005,
+    "mean_when_present": 0.00022386133481905074,
+    "median_when_present": 4.204377101487318e-05
+   },
+   {
+    "feature": "home_tov_pct_g10",
+    "sets": 29,
+    "mean_all": 0.00010405297347030815,
+    "mean_when_present": 0.00022963414834826625,
+    "median_when_present": 0.00016356433388882893
+   },
+   {
+    "feature": "home_bpm_single",
+    "sets": 18,
+    "mean_all": 0.00010345224381578624,
+    "mean_when_present": 0.00036783020023390664,
+    "median_when_present": 0.0003486828410146544
+   },
+   {
+    "feature": "home_layup_rate_season",
+    "sets": 50,
+    "mean_all": 8.320592432153942e-05,
+    "mean_when_present": 0.00010650358313157046,
+    "median_when_present": 0.0001278535724290042
+   },
+   {
+    "feature": "home_layups_season",
+    "sets": 35,
+    "mean_all": 7.426045586374508e-05,
+    "mean_when_present": 0.00013579054786513385,
+    "median_when_present": 0.00011517850583723603
+   },
+   {
+    "feature": "home_opp_tov_pct_g10",
+    "sets": 22,
+    "mean_all": 7.398269749419167e-05,
+    "mean_when_present": 0.00021522239271037574,
+    "median_when_present": 0.0002058576458286998
+   },
+   {
+    "feature": "away_opp_dunks_g10",
+    "sets": 16,
+    "mean_all": 6.987659792464611e-05,
+    "mean_when_present": 0.0002795063916985845,
+    "median_when_present": 0.00022949529863029267
+   },
+   {
+    "feature": "m_rim_home_season",
+    "sets": 10,
+    "mean_all": 6.919210983551832e-05,
+    "mean_when_present": 0.00044282950294731726,
+    "median_when_present": 0.00039469522302015836
+   },
+   {
+    "feature": "home_layup_pct_g10",
+    "sets": 51,
+    "mean_all": 6.87733257841745e-05,
+    "mean_when_present": 8.630378137621898e-05,
+    "median_when_present": 7.68062082531958e-05
+   },
+   {
+    "feature": "home_opp_tov_pct_season",
+    "sets": 34,
+    "mean_all": 6.84474329313324e-05,
+    "mean_when_present": 0.00012884222669427275,
+    "median_when_present": 5.4652438144157475e-05
+   },
+   {
+    "feature": "home_dunks_g10",
+    "sets": 40,
+    "mean_all": 6.436130417593218e-05,
+    "mean_when_present": 0.00010297808668149148,
+    "median_when_present": 8.87957180942071e-05
+   },
+   {
+    "feature": "away_def_rtg_g10",
+    "sets": 42,
+    "mean_all": 6.421730628480779e-05,
+    "mean_when_present": 9.785494291018332e-05,
+    "median_when_present": 6.66322671111034e-05
+   },
+   {
+    "feature": "home_all_stars_exp",
+    "sets": 17,
+    "mean_all": 6.188868442819825e-05,
+    "mean_when_present": 0.0002329926943179228,
+    "median_when_present": 0.00015918596020521777
+   },
+   {
+    "feature": "away_bpm_single",
+    "sets": 6,
+    "mean_all": 6.112154724990532e-05,
+    "mean_when_present": 0.0006519631706656567,
+    "median_when_present": 0.0006415552305315542
+   },
+   {
+    "feature": "home_pace_season",
+    "sets": 41,
+    "mean_all": 5.874110173401751e-05,
+    "mean_when_present": 9.169342709700294e-05,
+    "median_when_present": 1.8236201417165532e-05
+   },
+   {
+    "feature": "away_oreb_pct_g10",
+    "sets": 14,
+    "mean_all": 5.759036927929957e-05,
+    "mean_when_present": 0.00026327025956251234,
+    "median_when_present": 0.00025965487158243394
+   },
+   {
+    "feature": "away_layups_g10",
+    "sets": 31,
+    "mean_all": 5.5891242114496316e-05,
+    "mean_when_present": 0.00011538837081702467,
+    "median_when_present": 0.00013522394965681528
+   },
+   {
+    "feature": "away_off_rtg_season",
+    "sets": 11,
+    "mean_all": 5.393137077028496e-05,
+    "mean_when_present": 0.00031378252084529433,
+    "median_when_present": 0.0002451868774619263
+   },
+   {
+    "feature": "away_opp_sq_gap_g10",
+    "sets": 36,
+    "mean_all": 4.856025310249109e-05,
+    "mean_when_present": 8.632933884887305e-05,
+    "median_when_present": 8.092087038639542e-05
+   },
+   {
+    "feature": "away_opp_tov_pct_g10",
+    "sets": 52,
+    "mean_all": 4.11405980823692e-05,
+    "mean_when_present": 5.063458225522364e-05,
+    "median_when_present": 6.894343776943831e-05
+   },
+   {
+    "feature": "home_dunk_rate_season",
+    "sets": 37,
+    "mean_all": 3.936434063474964e-05,
+    "mean_when_present": 6.808967028713452e-05,
+    "median_when_present": 4.325670624653425e-05
+   },
+   {
+    "feature": "m_rim_home_g10",
+    "sets": 21,
+    "mean_all": 3.424717257382847e-05,
+    "mean_when_present": 0.00010437233546309629,
+    "median_when_present": 7.477408545020214e-05
+   },
+   {
+    "feature": "away_opp_dunk_rate_g10",
+    "sets": 6,
+    "mean_all": 3.3750952074037305e-05,
+    "mean_when_present": 0.00036001015545639793,
+    "median_when_present": 0.0003875723325516186
+   },
+   {
+    "feature": "home_bpm_top5",
+    "sets": 9,
+    "mean_all": 3.3745347323703316e-05,
+    "mean_when_present": 0.00023996691430189026,
+    "median_when_present": -8.74167101187299e-07
+   },
+   {
+    "feature": "away_opp_rim_pct_season",
+    "sets": 28,
+    "mean_all": 3.0037244645792747e-05,
+    "mean_when_present": 6.865655919038343e-05,
+    "median_when_present": 7.864094803415136e-05
+   },
+   {
+    "feature": "away_b2b",
+    "sets": 27,
+    "mean_all": 2.9644199550798885e-05,
+    "mean_when_present": 7.02677322685603e-05,
+    "median_when_present": 5.86100605816838e-05
+   },
+   {
+    "feature": "away_xefg_season",
+    "sets": 29,
+    "mean_all": 2.891690640872968e-05,
+    "mean_when_present": 6.381662103995515e-05,
+    "median_when_present": 2.179978301778777e-05
+   },
+   {
+    "feature": "away_miles_7d",
+    "sets": 7,
+    "mean_all": 2.8228010308233367e-05,
+    "mean_when_present": 0.0002580846656752765,
+    "median_when_present": 0.00030124209612425457
+   },
+   {
+    "feature": "away_opp_sq_gap_season",
+    "sets": 10,
+    "mean_all": 2.816627513741188e-05,
+    "mean_when_present": 0.00018026416087943607,
+    "median_when_present": 0.00015664351207108257
+   },
+   {
+    "feature": "away_b2b_road",
+    "sets": 27,
+    "mean_all": 2.6167904604174525e-05,
+    "mean_when_present": 6.202762572841368e-05,
+    "median_when_present": 5.706626836236387e-05
+   },
+   {
+    "feature": "m_rtg_home_g10",
+    "sets": 4,
+    "mean_all": 2.5765225130114713e-05,
+    "mean_when_present": 0.0004122436020818354,
+    "median_when_present": 0.00031994984626038114
+   },
+   {
+    "feature": "home_dunks_season",
+    "sets": 19,
+    "mean_all": 2.5291524957441146e-05,
+    "mean_when_present": 8.519250511980176e-05,
+    "median_when_present": 8.024476936818736e-05
+   },
+   {
+    "feature": "home_layups_g10",
+    "sets": 54,
+    "mean_all": 2.4802853477582282e-05,
+    "mean_when_present": 2.9395974491949377e-05,
+    "median_when_present": 2.5884333754370527e-05
+   },
+   {
+    "feature": "home_opp_efg_season",
+    "sets": 8,
+    "mean_all": 2.0808974704522587e-05,
+    "mean_when_present": 0.0001664717976361807,
+    "median_when_present": 0.0001869032311800911
+   },
+   {
+    "feature": "home_rim_pct_g10",
+    "sets": 11,
+    "mean_all": 2.0557812190364483e-05,
+    "mean_when_present": 0.00011960908910757519,
+    "median_when_present": 0.00010528495673726528
+   },
+   {
+    "feature": "away_dunk_rate_g10",
+    "sets": 49,
+    "mean_all": 2.0025455460193773e-05,
+    "mean_when_present": 2.6155696927600024e-05,
+    "median_when_present": 2.186617284275864e-05
+   },
+   {
+    "feature": "home_rest",
+    "sets": 38,
+    "mean_all": 1.965876224008581e-05,
+    "mean_when_present": 3.310949429909189e-05,
+    "median_when_present": 1.4349572972601383e-05
+   },
+   {
+    "feature": "home_oreb_pct_season",
+    "sets": 22,
+    "mean_all": 1.8952812142283143e-05,
+    "mean_when_present": 5.513545350482369e-05,
+    "median_when_present": -5.959575320494774e-06
+   },
+   {
+    "feature": "away_layup_pct_season",
+    "sets": 5,
+    "mean_all": 1.879828933166264e-05,
+    "mean_when_present": 0.00024061810344528186,
+    "median_when_present": 0.000168444185051575
+   },
+   {
+    "feature": "home_b2b",
+    "sets": 40,
+    "mean_all": 1.875724665922722e-05,
+    "mean_when_present": 3.0011594654763552e-05,
+    "median_when_present": 1.917972625792297e-05
+   },
+   {
+    "feature": "m_3pa_away_season",
+    "sets": 39,
+    "mean_all": 1.8550865861844307e-05,
+    "mean_when_present": 3.0442446542513735e-05,
+    "median_when_present": 3.1806193674562465e-05
+   },
+   {
+    "feature": "home_sq_gap_season",
+    "sets": 13,
+    "mean_all": 1.8127457582105037e-05,
+    "mean_when_present": 8.924286809651711e-05,
+    "median_when_present": 6.469782583595762e-05
+   },
+   {
+    "feature": "home_opp_efg_g10",
+    "sets": 22,
+    "mean_all": 1.720195260509055e-05,
+    "mean_when_present": 5.004204394208159e-05,
+    "median_when_present": 2.5898016127123835e-05
+   },
+   {
+    "feature": "home_dunk_rate_g10",
+    "sets": 12,
+    "mean_all": 1.7120955720598244e-05,
+    "mean_when_present": 9.131176384319065e-05,
+    "median_when_present": 7.249154104636372e-05
+   },
+   {
+    "feature": "away_fg3_rate_g10",
+    "sets": 14,
+    "mean_all": 1.617908491607344e-05,
+    "mean_when_present": 7.396153104490715e-05,
+    "median_when_present": 7.544125009983915e-05
+   },
+   {
+    "feature": "home_miles",
+    "sets": 25,
+    "mean_all": 1.3448785595569895e-05,
+    "mean_when_present": 3.442889112465893e-05,
+    "median_when_present": 3.7379826237452875e-05
+   },
+   {
+    "feature": "away_tov_pct_g10",
+    "sets": 2,
+    "mean_all": 1.3357132516740356e-05,
+    "mean_when_present": 0.0004274282405356914,
+    "median_when_present": 0.0004274282405356914
+   },
+   {
+    "feature": "away_fg3_rate_season",
+    "sets": 17,
+    "mean_all": 1.3191961148757586e-05,
+    "mean_when_present": 4.9663853736499155e-05,
+    "median_when_present": 4.3318997819397076e-05
+   },
+   {
+    "feature": "away_oreb_pct_season",
+    "sets": 5,
+    "mean_all": 1.281383402565219e-05,
+    "mean_when_present": 0.000164017075528348,
+    "median_when_present": 0.00016269851202862137
+   },
+   {
+    "feature": "away_rest",
+    "sets": 15,
+    "mean_all": 1.263781906960896e-05,
+    "mean_when_present": 5.39213613636649e-05,
+    "median_when_present": 5.538079887675481e-05
+   },
+   {
+    "feature": "away_bpm_top3_gap",
+    "sets": 19,
+    "mean_all": 1.2231037589095889e-05,
+    "mean_when_present": 4.1199284510638786e-05,
+    "median_when_present": -0.00010039548715945479
+   },
+   {
+    "feature": "m_orb_home_season",
+    "sets": 3,
+    "mean_all": 1.2010414337583717e-05,
+    "mean_when_present": 0.0002562221725351193,
+    "median_when_present": 0.00025122710347054894
+   },
+   {
+    "feature": "home_pace_g10",
+    "sets": 12,
+    "mean_all": 1.1698634489765505e-05,
+    "mean_when_present": 6.239271727874937e-05,
+    "median_when_present": 7.413035964382031e-05
+   },
+   {
+    "feature": "home_bpm_top3_gap",
+    "sets": 9,
+    "mean_all": 1.1414511483200223e-05,
+    "mean_when_present": 8.116985943609047e-05,
+    "median_when_present": 8.784778113187415e-05
+   },
+   {
+    "feature": "away_rim_pct_g10",
+    "sets": 42,
+    "mean_all": 9.618823740787399e-06,
+    "mean_when_present": 1.465725522405699e-05,
+    "median_when_present": 3.210056992995296e-05
+   },
+   {
+    "feature": "home_opp_sq_gap_g10",
+    "sets": 29,
+    "mean_all": 8.351074542942613e-06,
+    "mean_when_present": 1.8429957612011286e-05,
+    "median_when_present": 2.6381676180483222e-05
+   },
+   {
+    "feature": "away_xefg_g10",
+    "sets": 5,
+    "mean_all": 8.253869722736848e-06,
+    "mean_when_present": 0.00010564953245103166,
+    "median_when_present": 0.00013077168741918813
+   },
+   {
+    "feature": "m_3pa_away_g10",
+    "sets": 25,
+    "mean_all": 6.472134584608926e-06,
+    "mean_when_present": 1.656866453659885e-05,
+    "median_when_present": 3.482312493940931e-05
+   },
+   {
+    "feature": "m_orb_home_g10",
+    "sets": 4,
+    "mean_all": 6.196122606516354e-06,
+    "mean_when_present": 9.913796170426166e-05,
+    "median_when_present": 9.812390543415908e-05
+   },
+   {
+    "feature": "away_dunks_g10",
+    "sets": 20,
+    "mean_all": 6.195878696811998e-06,
+    "mean_when_present": 1.9826811829798396e-05,
+    "median_when_present": 1.760700577430052e-05
+   },
+   {
+    "feature": "away_efg_g10",
+    "sets": 2,
+    "mean_all": 6.169173946498722e-06,
+    "mean_when_present": 0.0001974135662879591,
+    "median_when_present": 0.0001974135662879591
+   },
+   {
+    "feature": "home_all_stars",
+    "sets": 15,
+    "mean_all": 5.700262232772799e-06,
+    "mean_when_present": 2.4321118859830605e-05,
+    "median_when_present": -5.5689713573947586e-06
+   },
+   {
+    "feature": "away_layup_pct_g10",
+    "sets": 31,
+    "mean_all": 5.420207969821534e-06,
+    "mean_when_present": 1.1190106776405747e-05,
+    "median_when_present": 2.47660925321395e-05
+   },
+   {
+    "feature": "m_orb_away_season",
+    "sets": 3,
+    "mean_all": 3.6167293151924177e-06,
+    "mean_when_present": 7.715689205743824e-05,
+    "median_when_present": 0.00010550565712756181
+   },
+   {
+    "feature": "away_opp_xefg_g10",
+    "sets": 6,
+    "mean_all": 2.92198212824106e-06,
+    "mean_when_present": 3.116780936790464e-05,
+    "median_when_present": 4.8298889955944446e-05
+   },
+   {
+    "feature": "away_games_6d",
+    "sets": 32,
+    "mean_all": 2.8371732376485104e-06,
+    "mean_when_present": 5.674346475297021e-06,
+    "median_when_present": -2.382982345783269e-06
+   },
+   {
+    "feature": "home_veterans",
+    "sets": 7,
+    "mean_all": 2.687401478740937e-06,
+    "mean_when_present": 2.4570527805631422e-05,
+    "median_when_present": 2.7434586399347854e-05
+   },
+   {
+    "feature": "away_opp_layups_g10",
+    "sets": 3,
+    "mean_all": 2.0550175605585598e-06,
+    "mean_when_present": 4.384037462524927e-05,
+    "median_when_present": 2.128037812002918e-05
+   },
+   {
+    "feature": "home_opp_layup_rate_season",
+    "sets": 13,
+    "mean_all": 1.6425572579431094e-06,
+    "mean_when_present": 8.086435731412228e-06,
+    "median_when_present": -2.3339047250936495e-05
+   },
+   {
+    "feature": "home_fg3_rate_season",
+    "sets": 24,
+    "mean_all": 9.971595839105894e-07,
+    "mean_when_present": 2.6590922237615723e-06,
+    "median_when_present": 3.304266083677583e-05
+   },
+   {
+    "feature": "home_opp_sq_gap_season",
+    "sets": 1,
+    "mean_all": 4.4787152633785077e-07,
+    "mean_when_present": 2.866377768562245e-05,
+    "median_when_present": 2.866377768562245e-05
+   },
+   {
+    "feature": "m_rim_away_g10",
+    "sets": 4,
+    "mean_all": 1.4586854340155792e-07,
+    "mean_when_present": 2.3338966944249267e-06,
+    "median_when_present": 2.2559199117089257e-06
+   },
+   {
+    "feature": "away_layup_rate_g10",
+    "sets": 16,
+    "mean_all": -1.0164705168732437e-06,
+    "mean_when_present": -4.065882067492976e-06,
+    "median_when_present": -2.2033520542030782e-05
+   },
+   {
+    "feature": "away_all_stars",
+    "sets": 32,
+    "mean_all": -1.2577205803845912e-06,
+    "mean_when_present": -2.515441160769183e-06,
+    "median_when_present": -6.217778987423669e-07
+   },
+   {
+    "feature": "home_sq_gap_g10",
+    "sets": 40,
+    "mean_all": -1.5056782884254522e-06,
+    "mean_when_present": -2.4090852614807235e-06,
+    "median_when_present": -5.0951326667991736e-05
+   },
+   {
+    "feature": "home_opp_dunk_rate_g10",
+    "sets": 16,
+    "mean_all": -2.95436094867839e-06,
+    "mean_when_present": -1.181744379471356e-05,
+    "median_when_present": -1.6967962711629998e-05
+   },
+   {
+    "feature": "home_layup_rate_g10",
+    "sets": 11,
+    "mean_all": -3.239835191876095e-06,
+    "mean_when_present": -1.8849950207279097e-05,
+    "median_when_present": -3.224753087634665e-06
+   },
+   {
+    "feature": "home_opp_fg3_rate_g10",
+    "sets": 1,
+    "mean_all": -3.2579110361812455e-06,
+    "mean_when_present": -0.00020850630631559972,
+    "median_when_present": -0.00020850630631559972
+   },
+   {
+    "feature": "home_opp_oreb_pct_season",
+    "sets": 8,
+    "mean_all": -3.3635418571527588e-06,
+    "mean_when_present": -2.6908334857222073e-05,
+    "median_when_present": -3.141426998015673e-05
+   },
+   {
+    "feature": "away_opp_xefg_season",
+    "sets": 44,
+    "mean_all": -4.367066385027596e-06,
+    "mean_when_present": -6.352096560040139e-06,
+    "median_when_present": -2.806709763741866e-05
+   },
+   {
+    "feature": "away_ft_rate_g10",
+    "sets": 2,
+    "mean_all": -4.731682014734335e-06,
+    "mean_when_present": -0.00015141382447149873,
+    "median_when_present": -0.00015141382447149873
+   },
+   {
+    "feature": "home_rim_pct_season",
+    "sets": 43,
+    "mean_all": -1.18194077846738e-05,
+    "mean_when_present": -1.759167670277031e-05,
+    "median_when_present": -2.5980696923203855e-05
+   },
+   {
+    "feature": "m_rim_away_season",
+    "sets": 10,
+    "mean_all": -1.2939566535505436e-05,
+    "mean_when_present": -8.28132258272348e-05,
+    "median_when_present": -0.00012666361818327218
+   },
+   {
+    "feature": "home_xefg_season",
+    "sets": 1,
+    "mean_all": -1.7200827362370944e-05,
+    "mean_when_present": -0.0011008529511917404,
+    "median_when_present": -0.0011008529511917404
+   },
+   {
+    "feature": "home_ft_rate_season",
+    "sets": 23,
+    "mean_all": -1.8949950808297422e-05,
+    "mean_when_present": -5.273029790134934e-05,
+    "median_when_present": -7.006783223647191e-05
+   },
+   {
+    "feature": "away_opp_layup_rate_g10",
+    "sets": 24,
+    "mean_all": -2.0020664281394582e-05,
+    "mean_when_present": -5.3388438083718876e-05,
+    "median_when_present": -4.1257065706049964e-05
+   },
+   {
+    "feature": "away_bpm_star_gap",
+    "sets": 19,
+    "mean_all": -2.011914114436776e-05,
+    "mean_when_present": -6.776973859155457e-05,
+    "median_when_present": -5.167606127332025e-05
+   },
+   {
+    "feature": "home_games_6d",
+    "sets": 38,
+    "mean_all": -2.0705661625580046e-05,
+    "mean_when_present": -3.487269326413482e-05,
+    "median_when_present": -3.84478713784849e-05
+   },
+   {
+    "feature": "home_opp_dunks_g10",
+    "sets": 33,
+    "mean_all": -2.2141612614663107e-05,
+    "mean_when_present": -4.2941309313286025e-05,
+    "median_when_present": -3.5572901394812874e-05
+   },
+   {
+    "feature": "home_opp_dunk_rate_season",
+    "sets": 13,
+    "mean_all": -2.303484052848988e-05,
+    "mean_when_present": -0.00011340229183256557,
+    "median_when_present": -0.00010581157258796973
+   },
+   {
+    "feature": "home_ft_rate_g10",
+    "sets": 39,
+    "mean_all": -2.598364056696489e-05,
+    "mean_when_present": -4.263982041758341e-05,
+    "median_when_present": -5.629654534907343e-05
+   },
+   {
+    "feature": "away_dunks_season",
+    "sets": 26,
+    "mean_all": -3.414972026835895e-05,
+    "mean_when_present": -8.40608498913451e-05,
+    "median_when_present": -5.130675858596352e-05
+   },
+   {
+    "feature": "away_miles",
+    "sets": 27,
+    "mean_all": -3.559111495880727e-05,
+    "mean_when_present": -8.436412434680241e-05,
+    "median_when_present": -5.0385042458689355e-05
+   },
+   {
+    "feature": "away_dunk_rate_season",
+    "sets": 53,
+    "mean_all": -3.634826272909455e-05,
+    "mean_when_present": -4.3892241786076436e-05,
+    "median_when_present": -7.312953467393986e-05
+   },
+   {
+    "feature": "home_opp_dunks_season",
+    "sets": 8,
+    "mean_all": -3.712486933778007e-05,
+    "mean_when_present": -0.0002969989547022406,
+    "median_when_present": -0.0003050123177859576
+   },
+   {
+    "feature": "home_xefg_g10",
+    "sets": 12,
+    "mean_all": -3.741461711095443e-05,
+    "mean_when_present": -0.00019954462459175696,
+    "median_when_present": -0.0001901690092372029
+   },
+   {
+    "feature": "m_3pa_home_season",
+    "sets": 36,
+    "mean_all": -4.025457684511969e-05,
+    "mean_when_present": -7.156369216910166e-05,
+    "median_when_present": -7.315596748369568e-05
+   },
+   {
+    "feature": "home_oreb_pct_g10",
+    "sets": 35,
+    "mean_all": -4.501444498306202e-05,
+    "mean_when_present": -8.23121279690277e-05,
+    "median_when_present": -0.0001036213848888042
+   },
+   {
+    "feature": "m_3pa_home_g10",
+    "sets": 36,
+    "mean_all": -4.5290708206108254e-05,
+    "mean_when_present": -8.05168145886369e-05,
+    "median_when_present": -6.289769615854442e-05
+   },
+   {
+    "feature": "home_miles_7d",
+    "sets": 33,
+    "mean_all": -5.2971567106202315e-05,
+    "mean_when_present": -0.00010273273620596811,
+    "median_when_present": -0.00011890577473838704
+   },
+   {
+    "feature": "home_opp_oreb_pct_g10",
+    "sets": 42,
+    "mean_all": -5.326071957852697e-05,
+    "mean_when_present": -8.115919173870776e-05,
+    "median_when_present": -8.940157299982174e-05
+   },
+   {
+    "feature": "away_opp_fg3_rate_g10",
+    "sets": 20,
+    "mean_all": -5.5898143473186286e-05,
+    "mean_when_present": -0.0001788740591141961,
+    "median_when_present": -0.00015302107013800043
+   },
+   {
+    "feature": "away_opp_fg3_rate_season",
+    "sets": 61,
+    "mean_all": -6.109693663082273e-05,
+    "mean_when_present": -6.41017040061091e-05,
+    "median_when_present": -2.8792710612809042e-05
+   },
+   {
+    "feature": "away_layup_rate_season",
+    "sets": 31,
+    "mean_all": -6.125003318720353e-05,
+    "mean_when_present": -0.00012645168141874277,
+    "median_when_present": -8.491319947256937e-05
+   },
+   {
+    "feature": "away_layups_season",
+    "sets": 26,
+    "mean_all": -6.575961378641436e-05,
+    "mean_when_present": -0.00016186981855117381,
+    "median_when_present": -0.00016736717762957004
+   },
+   {
+    "feature": "home_opp_layup_rate_g10",
+    "sets": 37,
+    "mean_all": -6.723915713159959e-05,
+    "mean_when_present": -0.00011630556909249658,
+    "median_when_present": -9.901958345848172e-05
+   },
+   {
+    "feature": "home_opp_fg3_rate_season",
+    "sets": 35,
+    "mean_all": -7.814509912410933e-05,
+    "mean_when_present": -0.0001428938955412285,
+    "median_when_present": -8.008630385636373e-05
+   },
+   {
+    "feature": "away_pace_g10",
+    "sets": 14,
+    "mean_all": -9.727200939442747e-05,
+    "mean_when_present": -0.00044467204294595415,
+    "median_when_present": -0.0004336376471395509
+   },
+   {
+    "feature": "home_opp_xefg_season",
+    "sets": 30,
+    "mean_all": -0.00010380457314584171,
+    "mean_when_present": -0.00022144975604446228,
+    "median_when_present": -0.00022310625652993687
+   },
+   {
+    "feature": "away_pace_season",
+    "sets": 30,
+    "mean_all": -0.000110746057449902,
+    "mean_when_present": -0.0002362582558931243,
+    "median_when_present": -0.00022138846122636097
+   },
+   {
+    "feature": "home_layup_pct_season",
+    "sets": 47,
+    "mean_all": -0.0001124228878565606,
+    "mean_when_present": -0.0001530864855919123,
+    "median_when_present": -8.802525253622424e-05
+   },
+   {
+    "feature": "away_veterans",
+    "sets": 15,
+    "mean_all": -0.00011299863018236246,
+    "mean_when_present": -0.00048212748877807986,
+    "median_when_present": -0.0005598515683414481
+   },
+   {
+    "feature": "home_opp_layups_season",
+    "sets": 34,
+    "mean_all": -0.00013094184459779348,
+    "mean_when_present": -0.0002464787663017289,
+    "median_when_present": -0.0002179641505464236
+   },
+   {
+    "feature": "home_fg3_rate_g10",
+    "sets": 62,
+    "mean_all": -0.0002263806054636468,
+    "mean_when_present": -0.00023368320563989348,
+    "median_when_present": -0.00022497733475336973
+   },
+   {
+    "feature": "home_opp_layups_g10",
+    "sets": 55,
+    "mean_all": -0.0002466081918556541,
+    "mean_when_present": -0.00028696225961385194,
+    "median_when_present": -0.00013937081688852881
+   },
+   {
+    "feature": "away_opp_tov_pct_season",
+    "sets": 45,
+    "mean_all": -0.0002663567267587926,
+    "mean_when_present": -0.0003788184558347273,
+    "median_when_present": -0.0003641499368923033
+   },
+   {
+    "feature": "away_ft_rate_season",
+    "sets": 26,
+    "mean_all": -0.0003494064630654367,
+    "mean_when_present": -0.0008600774475456904,
+    "median_when_present": -0.0008674454948202626
+   }
+  ]
+ }
+}

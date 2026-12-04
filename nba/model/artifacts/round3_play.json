@@ -1,0 +1,840 @@
+{
+ "winner": "boosting",
+ "rows_scored": 1003140,
+ "weeks": 686,
+ "first_predicted_season": 1999,
+ "inputs": [
+  "age",
+  "exp",
+  "value",
+  "played_last",
+  "missed",
+  "streak",
+  "min_drop",
+  "mpg10",
+  "last_min",
+  "share_season",
+  "share_last",
+  "min_7d",
+  "min_14d",
+  "player_rest",
+  "team_rest",
+  "b2b",
+  "b2b_first",
+  "miles",
+  "games_6d",
+  "home",
+  "win_pct",
+  "progress",
+  "late_losing",
+  "elo_edge",
+  "elo_abs",
+  "season",
+  "durability"
+ ],
+ "scores": {
+  "logistic": {
+   "n": 1003140,
+   "play_rate": 0.6789859840102079,
+   "log_loss": 0.33004798659198675,
+   "brier": 0.10087540205350398,
+   "accuracy": 0.858282991406982
+  },
+  "boosting": {
+   "n": 1003140,
+   "play_rate": 0.6789859840102079,
+   "log_loss": 0.30968436576155267,
+   "brier": 0.09450549445155441,
+   "accuracy": 0.8679067727336165
+  },
+  "base": {
+   "n": 1003140,
+   "play_rate": 0.6789859840102079,
+   "log_loss": 0.6281943478929907,
+   "brier": 0.21819941132095277,
+   "accuracy": 0.6789859840102079
+  },
+  "rule": {
+   "n": 1003140,
+   "play_rate": 0.6789859840102079,
+   "log_loss": 0.4028220751827868,
+   "brier": 0.12076765694744687,
+   "accuracy": 0.856230436429611
+  }
+ },
+ "rule_as_hard_call": {
+  "accuracy": 0.856230436429611
+ },
+ "calibration": [
+  {
+   "bucket": "0.0 to 0.1",
+   "n": 115408,
+   "predicted": 0.0427676281740522,
+   "actual": 0.04377512824067656
+  },
+  {
+   "bucket": "0.1 to 0.2",
+   "n": 55522,
+   "predicted": 0.14840255526671706,
+   "actual": 0.14990454234357553
+  },
+  {
+   "bucket": "0.2 to 0.3",
+   "n": 50947,
+   "predicted": 0.25024712332534815,
+   "actual": 0.25343984925510826
+  },
+  {
+   "bucket": "0.3 to 0.4",
+   "n": 53474,
+   "predicted": 0.3496035929987612,
+   "actual": 0.351535325578786
+  },
+  {
+   "bucket": "0.4 to 0.5",
+   "n": 45207,
+   "predicted": 0.44890519008859125,
+   "actual": 0.45207600592828545
+  },
+  {
+   "bucket": "0.5 to 0.6",
+   "n": 38895,
+   "predicted": 0.5470686207077211,
+   "actual": 0.5399408664352745
+  },
+  {
+   "bucket": "0.6 to 0.7",
+   "n": 28478,
+   "predicted": 0.6489498699643101,
+   "actual": 0.6460074443430016
+  },
+  {
+   "bucket": "0.7 to 0.8",
+   "n": 34370,
+   "predicted": 0.7534395348970989,
+   "actual": 0.744137329066046
+  },
+  {
+   "bucket": "0.8 to 0.9",
+   "n": 69759,
+   "predicted": 0.8592171803913935,
+   "actual": 0.8454536332229533
+  },
+  {
+   "bucket": "0.9 to 1.0",
+   "n": 511080,
+   "predicted": 0.9631950115352974,
+   "actual": 0.9619707286530484
+  }
+ ],
+ "splits": [
+  {
+   "split": "all",
+   "group": "all",
+   "n": 1003140,
+   "play_rate": 0.6789859840102079,
+   "log_loss_logistic": 0.33004798659198675,
+   "log_loss_boosting": 0.30968436576155267,
+   "log_loss_base": 0.6281943478929907,
+   "log_loss_rule": 0.4028220751827868
+  },
+  {
+   "split": "back-to-back",
+   "group": "first night",
+   "n": 217801,
+   "play_rate": 0.6885918797434355,
+   "log_loss_logistic": 0.32248546907646713,
+   "log_loss_boosting": 0.3050077014667232,
+   "log_loss_base": 0.6200428201033812,
+   "log_loss_rule": 0.39297869047430767
+  },
+  {
+   "split": "back-to-back",
+   "group": "neither",
+   "n": 564870,
+   "play_rate": 0.6732770371943987,
+   "log_loss_logistic": 0.331319832205383,
+   "log_loss_boosting": 0.31069356211917126,
+   "log_loss_base": 0.6329647049905445,
+   "log_loss_rule": 0.4097086940058074
+  },
+  {
+   "split": "back-to-back",
+   "group": "second night",
+   "n": 220469,
+   "play_rate": 0.6841233914972173,
+   "log_loss_logistic": 0.3342603540711267,
+   "log_loss_boosting": 0.31171874435242075,
+   "log_loss_base": 0.6240249603165497,
+   "log_loss_rule": 0.39490193520089295
+  },
+  {
+   "split": "age",
+   "group": "under 24",
+   "n": 275558,
+   "play_rate": 0.66567111098208,
+   "log_loss_logistic": 0.35407186325382495,
+   "log_loss_boosting": 0.33300561418849367,
+   "log_loss_base": 0.6397212485095913,
+   "log_loss_rule": 0.43492023983994166
+  },
+  {
+   "split": "age",
+   "group": "24 to 27",
+   "n": 340496,
+   "play_rate": 0.6909214792537944,
+   "log_loss_logistic": 0.3190466130350121,
+   "log_loss_boosting": 0.29820524425555056,
+   "log_loss_base": 0.6166315932427894,
+   "log_loss_rule": 0.38903895143688527
+  },
+  {
+   "split": "age",
+   "group": "28 to 31",
+   "n": 223197,
+   "play_rate": 0.7216091614134599,
+   "log_loss_logistic": 0.31471879314315565,
+   "log_loss_boosting": 0.29449254549017756,
+   "log_loss_base": 0.590791279696911,
+   "log_loss_rule": 0.3731358027900003
+  },
+  {
+   "split": "age",
+   "group": "32 and up",
+   "n": 149610,
+   "play_rate": 0.6503910166432725,
+   "log_loss_logistic": 0.33287052902719244,
+   "log_loss_boosting": 0.3140031831769198,
+   "log_loss_base": 0.6550735763798426,
+   "log_loss_rule": 0.40903429552152376
+  },
+  {
+   "split": "player value",
+   "group": "role",
+   "n": 692844,
+   "play_rate": 0.6276044823943052,
+   "log_loss_logistic": 0.3543051655153107,
+   "log_loss_boosting": 0.3347888725566863,
+   "log_loss_base": 0.6742761370790877,
+   "log_loss_rule": 0.4421151494722857
+  },
+  {
+   "split": "player value",
+   "group": "rotation",
+   "n": 259068,
+   "play_rate": 0.7853922522272144,
+   "log_loss_logistic": 0.27976495992576716,
+   "log_loss_boosting": 0.2583160432515824,
+   "log_loss_base": 0.5329660834046375,
+   "log_loss_rule": 0.3211034689882387
+  },
+  {
+   "split": "player value",
+   "group": "star",
+   "n": 51228,
+   "play_rate": 0.8357929257437339,
+   "log_loss_logistic": 0.25626572451680646,
+   "log_loss_boosting": 0.22993074801433167,
+   "log_loss_base": 0.48653558467007635,
+   "log_loss_rule": 0.28465828012101546
+  },
+  {
+   "split": "era",
+   "group": "1998-99 to 2003-04",
+   "n": 184936,
+   "play_rate": 0.7166911796513389,
+   "log_loss_logistic": 0.2823814413691689,
+   "log_loss_boosting": 0.26779848243344667,
+   "log_loss_base": 0.5964801514716488,
+   "log_loss_rule": 0.35560175564818053
+  },
+  {
+   "split": "era",
+   "group": "2004-05 to 2010-11",
+   "n": 241369,
+   "play_rate": 0.7081605342856788,
+   "log_loss_logistic": 0.3086653050575708,
+   "log_loss_boosting": 0.2905244021194209,
+   "log_loss_base": 0.6040709127497939,
+   "log_loss_rule": 0.37956282498140026
+  },
+  {
+   "split": "era",
+   "group": "2011-12 to 2016-17",
+   "n": 210647,
+   "play_rate": 0.6997156380105105,
+   "log_loss_logistic": 0.324804787138053,
+   "log_loss_boosting": 0.3045465569804947,
+   "log_loss_base": 0.6115412817426218,
+   "log_loss_rule": 0.3990515498179345
+  },
+  {
+   "split": "era",
+   "group": "2017-18 to 2021-22",
+   "n": 189429,
+   "play_rate": 0.6391048889029662,
+   "log_loss_logistic": 0.3543071801843332,
+   "log_loss_boosting": 0.3317455972247955,
+   "log_loss_base": 0.6632966259228322,
+   "log_loss_rule": 0.4230888399375798
+  },
+  {
+   "split": "era",
+   "group": "2022-23 on",
+   "n": 176759,
+   "play_rate": 0.617733750473809,
+   "log_loss_logistic": 0.38936856500086925,
+   "log_loss_boosting": 0.36215160066872676,
+   "log_loss_base": 0.6765442200178474,
+   "log_loss_rule": 0.4667618793857117
+  }
+ ],
+ "by_season": [
+  {
+   "season": 1999,
+   "players": 21022,
+   "play_rate": 0.6968414042431739,
+   "log_loss_logistic": 0.2757172894594064,
+   "log_loss_boosting": 0.26249006438205713,
+   "log_loss_base": 0.6172877232282478,
+   "log_loss_rule": 0.35125591843702775
+  },
+  {
+   "season": 2000,
+   "players": 32174,
+   "play_rate": 0.72900478647355,
+   "log_loss_logistic": 0.27006680944196465,
+   "log_loss_boosting": 0.256070883905385,
+   "log_loss_base": 0.5843316606356259,
+   "log_loss_rule": 0.347653960925512
+  },
+  {
+   "season": 2001,
+   "players": 32971,
+   "play_rate": 0.7168117436535137,
+   "log_loss_logistic": 0.2897333440742775,
+   "log_loss_boosting": 0.2755342459351755,
+   "log_loss_base": 0.5962782749053467,
+   "log_loss_rule": 0.3585116237639458
+  },
+  {
+   "season": 2002,
+   "players": 33244,
+   "play_rate": 0.710293586812658,
+   "log_loss_logistic": 0.2940417320906317,
+   "log_loss_boosting": 0.27803857610869126,
+   "log_loss_base": 0.6024835340172439,
+   "log_loss_rule": 0.36945662275169977
+  },
+  {
+   "season": 2003,
+   "players": 32746,
+   "play_rate": 0.7226531484761498,
+   "log_loss_logistic": 0.2769222271239299,
+   "log_loss_boosting": 0.26163938801903214,
+   "log_loss_base": 0.5904813476258696,
+   "log_loss_rule": 0.35178696737890863
+  },
+  {
+   "season": 2004,
+   "players": 32779,
+   "play_rate": 0.7177461179413649,
+   "log_loss_logistic": 0.28497572154589934,
+   "log_loss_boosting": 0.2707005078905152,
+   "log_loss_base": 0.595167275067446,
+   "log_loss_rule": 0.3530225778297995
+  },
+  {
+   "season": 2005,
+   "players": 34317,
+   "play_rate": 0.7148352128682577,
+   "log_loss_logistic": 0.2930877546645634,
+   "log_loss_boosting": 0.2770160990982178,
+   "log_loss_base": 0.597914842654152,
+   "log_loss_rule": 0.35531592839311277
+  },
+  {
+   "season": 2006,
+   "players": 34438,
+   "play_rate": 0.7022184795865033,
+   "log_loss_logistic": 0.3207169937579439,
+   "log_loss_boosting": 0.30111551883874055,
+   "log_loss_base": 0.6098305569477622,
+   "log_loss_rule": 0.3994390308044905
+  },
+  {
+   "season": 2007,
+   "players": 35172,
+   "play_rate": 0.6984248834300011,
+   "log_loss_logistic": 0.3171457526434655,
+   "log_loss_boosting": 0.29899221924752245,
+   "log_loss_base": 0.6131990101519563,
+   "log_loss_rule": 0.3908672228913192
+  },
+  {
+   "season": 2008,
+   "players": 34606,
+   "play_rate": 0.7066404669710454,
+   "log_loss_logistic": 0.3115315491453645,
+   "log_loss_boosting": 0.2945432435799035,
+   "log_loss_base": 0.6054161758081298,
+   "log_loss_rule": 0.3826693547783694
+  },
+  {
+   "season": 2009,
+   "players": 34251,
+   "play_rate": 0.7068114799567896,
+   "log_loss_logistic": 0.3110764188297257,
+   "log_loss_boosting": 0.292246535490817,
+   "log_loss_base": 0.6052105697584091,
+   "log_loss_rule": 0.38205154015488346
+  },
+  {
+   "season": 2010,
+   "players": 34048,
+   "play_rate": 0.7150199718045113,
+   "log_loss_logistic": 0.29871750079168097,
+   "log_loss_boosting": 0.27954816445090935,
+   "log_loss_base": 0.5976143637753492,
+   "log_loss_rule": 0.37171353967158677
+  },
+  {
+   "season": 2011,
+   "players": 34537,
+   "play_rate": 0.713466716854388,
+   "log_loss_logistic": 0.3080339525317302,
+   "log_loss_boosting": 0.2898484782007662,
+   "log_loss_base": 0.5990356694639463,
+   "log_loss_rule": 0.37448110402893303
+  },
+  {
+   "season": 2012,
+   "players": 29369,
+   "play_rate": 0.6936565766624673,
+   "log_loss_logistic": 0.3234343287924383,
+   "log_loss_boosting": 0.2997256287695353,
+   "log_loss_base": 0.6172494426169013,
+   "log_loss_rule": 0.3902767512271756
+  },
+  {
+   "season": 2013,
+   "players": 35751,
+   "play_rate": 0.7036166820508517,
+   "log_loss_logistic": 0.3200086642292023,
+   "log_loss_boosting": 0.29985272865019935,
+   "log_loss_base": 0.6080506017236216,
+   "log_loss_rule": 0.40349190726110384
+  },
+  {
+   "season": 2014,
+   "players": 35766,
+   "play_rate": 0.7011127886819885,
+   "log_loss_logistic": 0.3158858968766149,
+   "log_loss_boosting": 0.29547432666359,
+   "log_loss_base": 0.6102842447177556,
+   "log_loss_rule": 0.3908160407703432
+  },
+  {
+   "season": 2015,
+   "players": 36544,
+   "play_rate": 0.6966396672504378,
+   "log_loss_logistic": 0.3329611335962904,
+   "log_loss_boosting": 0.31310086546790905,
+   "log_loss_base": 0.614290665427424,
+   "log_loss_rule": 0.4056003548090548
+  },
+  {
+   "season": 2016,
+   "players": 36327,
+   "play_rate": 0.7061964929666639,
+   "log_loss_logistic": 0.32318663339954296,
+   "log_loss_boosting": 0.3052181946729989,
+   "log_loss_base": 0.6056077000873031,
+   "log_loss_rule": 0.396132444500998
+  },
+  {
+   "season": 2017,
+   "players": 36890,
+   "play_rate": 0.6960693955001356,
+   "log_loss_logistic": 0.332704634149338,
+   "log_loss_boosting": 0.3125938612623814,
+   "log_loss_base": 0.6147179489773539,
+   "log_loss_rule": 0.4061058698697167
+  },
+  {
+   "season": 2018,
+   "players": 38449,
+   "play_rate": 0.6646986917735181,
+   "log_loss_logistic": 0.3272906287740416,
+   "log_loss_boosting": 0.3102837634233933,
+   "log_loss_base": 0.6426343151311633,
+   "log_loss_rule": 0.39995063892312543
+  },
+  {
+   "season": 2019,
+   "players": 38956,
+   "play_rate": 0.6571259882944861,
+   "log_loss_logistic": 0.33380885052970755,
+   "log_loss_boosting": 0.31174310463991906,
+   "log_loss_base": 0.6487899708062351,
+   "log_loss_rule": 0.40401093370710006
+  },
+  {
+   "season": 2020,
+   "players": 34262,
+   "play_rate": 0.6387543050610005,
+   "log_loss_logistic": 0.3404487530850001,
+   "log_loss_boosting": 0.31374056661244404,
+   "log_loss_base": 0.6641174634663445,
+   "log_loss_rule": 0.4065736927721211
+  },
+  {
+   "season": 2021,
+   "players": 35734,
+   "play_rate": 0.631807242402194,
+   "log_loss_logistic": 0.38318901706382114,
+   "log_loss_boosting": 0.3598717346984483,
+   "log_loss_base": 0.6691568096362112,
+   "log_loss_rule": 0.4538661429988838
+  },
+  {
+   "season": 2022,
+   "players": 42028,
+   "play_rate": 0.6054773008470543,
+   "log_loss_logistic": 0.38476416565653326,
+   "log_loss_boosting": 0.3606842122272566,
+   "log_loss_base": 0.6899939492220927,
+   "log_loss_rule": 0.44923534775402674
+  },
+  {
+   "season": 2023,
+   "players": 40315,
+   "play_rate": 0.6304849311670594,
+   "log_loss_logistic": 0.38966845439070663,
+   "log_loss_boosting": 0.3613171915903438,
+   "log_loss_base": 0.6679270536237512,
+   "log_loss_rule": 0.4606672237417479
+  },
+  {
+   "season": 2024,
+   "players": 41716,
+   "play_rate": 0.6193307124364752,
+   "log_loss_logistic": 0.3845687733283181,
+   "log_loss_boosting": 0.3582188373720965,
+   "log_loss_base": 0.6760372125967299,
+   "log_loss_rule": 0.4634256316736888
+  },
+  {
+   "season": 2025,
+   "players": 42142,
+   "play_rate": 0.6118599022352997,
+   "log_loss_logistic": 0.39922041735461833,
+   "log_loss_boosting": 0.3726923517928873,
+   "log_loss_base": 0.6809020648392187,
+   "log_loss_rule": 0.476314702120594
+  },
+  {
+   "season": 2026,
+   "players": 41793,
+   "play_rate": 0.6246739884669682,
+   "log_loss_logistic": 0.3953749246435545,
+   "log_loss_boosting": 0.36988303725260663,
+   "log_loss_base": 0.6699517214739201,
+   "log_loss_rule": 0.47056796737854484
+  },
+  {
+   "season": 2027,
+   "players": 10793,
+   "play_rate": 0.5599925877883813,
+   "log_loss_logistic": 0.34507481147751246,
+   "log_loss_boosting": 0.309373882949166,
+   "log_loss_base": 0.7192036640965527,
+   "log_loss_rule": 0.45038441812964447
+  }
+ ],
+ "durability": {
+  "chosen": {
+   "k": 0.3,
+   "b2b_mult": 1.0,
+   "log_loss": 0.3755449492128364
+  },
+  "grid": [
+   {
+    "k": 0.02,
+    "b2b_mult": 0.5,
+    "log_loss": 0.5090645909915095
+   },
+   {
+    "k": 0.02,
+    "b2b_mult": 1.0,
+    "log_loss": 0.5024213008003996
+   },
+   {
+    "k": 0.02,
+    "b2b_mult": 1.5,
+    "log_loss": 0.4968548342316593
+   },
+   {
+    "k": 0.02,
+    "b2b_mult": 2.0,
+    "log_loss": 0.4921141372586875
+   },
+   {
+    "k": 0.02,
+    "b2b_mult": 3.0,
+    "log_loss": 0.4844680145494349
+   },
+   {
+    "k": 0.05,
+    "b2b_mult": 0.5,
+    "log_loss": 0.4569300656070587
+   },
+   {
+    "k": 0.05,
+    "b2b_mult": 1.0,
+    "log_loss": 0.45028464657659656
+   },
+   {
+    "k": 0.05,
+    "b2b_mult": 1.5,
+    "log_loss": 0.4452372643198704
+   },
+   {
+    "k": 0.05,
+    "b2b_mult": 2.0,
+    "log_loss": 0.44136592778811756
+   },
+   {
+    "k": 0.05,
+    "b2b_mult": 3.0,
+    "log_loss": 0.43620918712081663
+   },
+   {
+    "k": 0.1,
+    "b2b_mult": 0.5,
+    "log_loss": 0.4189634766500562
+   },
+   {
+    "k": 0.1,
+    "b2b_mult": 1.0,
+    "log_loss": 0.4126513898925996
+   },
+   {
+    "k": 0.1,
+    "b2b_mult": 1.5,
+    "log_loss": 0.40884912046699035
+   },
+   {
+    "k": 0.1,
+    "b2b_mult": 2.0,
+    "log_loss": 0.40688017474793453
+   },
+   {
+    "k": 0.1,
+    "b2b_mult": 3.0,
+    "log_loss": 0.4070346842491319
+   },
+   {
+    "k": 0.15,
+    "b2b_mult": 0.5,
+    "log_loss": 0.39942831737569423
+   },
+   {
+    "k": 0.15,
+    "b2b_mult": 1.0,
+    "log_loss": 0.3940368450965463
+   },
+   {
+    "k": 0.15,
+    "b2b_mult": 1.5,
+    "log_loss": 0.3919147974404071
+   },
+   {
+    "k": 0.15,
+    "b2b_mult": 2.0,
+    "log_loss": 0.3918975718770873
+   },
+   {
+    "k": 0.15,
+    "b2b_mult": 3.0,
+    "log_loss": 0.3976043591921757
+   },
+   {
+    "k": 0.2,
+    "b2b_mult": 0.5,
+    "log_loss": 0.3882231740843929
+   },
+   {
+    "k": 0.2,
+    "b2b_mult": 1.0,
+    "log_loss": 0.38331810375623643
+   },
+   {
+    "k": 0.2,
+    "b2b_mult": 1.5,
+    "log_loss": 0.3826238712142975
+   },
+   {
+    "k": 0.2,
+    "b2b_mult": 2.0,
+    "log_loss": 0.3851887250284481
+   },
+   {
+    "k": 0.2,
+    "b2b_mult": 3.0,
+    "log_loss": 0.39940553573228993
+   },
+   {
+    "k": 0.3,
+    "b2b_mult": 0.5,
+    "log_loss": 0.3778244670984221
+   },
+   {
+    "k": 0.3,
+    "b2b_mult": 1.0,
+    "log_loss": 0.3755449492128364
+   },
+   {
+    "k": 0.3,
+    "b2b_mult": 1.5,
+    "log_loss": 0.37941944996705035
+   },
+   {
+    "k": 0.3,
+    "b2b_mult": 2.0,
+    "log_loss": 0.3889510906742362
+   },
+   {
+    "k": 0.3,
+    "b2b_mult": 3.0,
+    "log_loss": 0.4378846512784301
+   },
+   {
+    "k": 0.4,
+    "b2b_mult": 0.5,
+    "log_loss": 0.3786878008349815
+   },
+   {
+    "k": 0.4,
+    "b2b_mult": 1.0,
+    "log_loss": 0.37909778561385127
+   },
+   {
+    "k": 0.4,
+    "b2b_mult": 1.5,
+    "log_loss": 0.3884559979587238
+   },
+   {
+    "k": 0.4,
+    "b2b_mult": 2.0,
+    "log_loss": 0.40978041013454675
+   },
+   {
+    "k": 0.4,
+    "b2b_mult": 3.0,
+    "log_loss": 0.45969820060643996
+   },
+   {
+    "k": 0.5,
+    "b2b_mult": 0.5,
+    "log_loss": 0.38645073602423036
+   },
+   {
+    "k": 0.5,
+    "b2b_mult": 1.0,
+    "log_loss": 0.3895931488555983
+   },
+   {
+    "k": 0.5,
+    "b2b_mult": 1.5,
+    "log_loss": 0.4066738101608042
+   },
+   {
+    "k": 0.5,
+    "b2b_mult": 2.0,
+    "log_loss": 0.45721077184361836
+   },
+   {
+    "k": 0.5,
+    "b2b_mult": 3.0,
+    "log_loss": 0.45721077184361836
+   },
+   {
+    "k": 0.65,
+    "b2b_mult": 0.5,
+    "log_loss": 0.4082070913130259
+   },
+   {
+    "k": 0.65,
+    "b2b_mult": 1.0,
+    "log_loss": 0.4157681575375936
+   },
+   {
+    "k": 0.65,
+    "b2b_mult": 1.5,
+    "log_loss": 0.46379079315517263
+   },
+   {
+    "k": 0.65,
+    "b2b_mult": 2.0,
+    "log_loss": 0.46553343813454756
+   },
+   {
+    "k": 0.65,
+    "b2b_mult": 3.0,
+    "log_loss": 0.46553343813454756
+   },
+   {
+    "k": 0.8,
+    "b2b_mult": 0.5,
+    "log_loss": 0.44387221291815765
+   },
+   {
+    "k": 0.8,
+    "b2b_mult": 1.0,
+    "log_loss": 0.4565527429110211
+   },
+   {
+    "k": 0.8,
+    "b2b_mult": 1.5,
+    "log_loss": 0.48877150761876237
+   },
+   {
+    "k": 0.8,
+    "b2b_mult": 2.0,
+    "log_loss": 0.48877150761876237
+   },
+   {
+    "k": 0.8,
+    "b2b_mult": 3.0,
+    "log_loss": 0.48877150761876237
+   }
+  ],
+  "tuned_through_season": 2025,
+  "k": 0.3,
+  "b2b_mult": 1.0
+ },
+ "frame": {
+  "games": 33428,
+  "seasons": 29,
+  "test_games": 1511,
+  "test_by_season": {
+   "2026": 1230,
+   "2027": 281
+  },
+  "elo_engine_test_log_loss": 0.6013596437553493,
+  "features_all_in": 165,
+  "coverage": {
+   "elo": 1.0,
+   "efficiency": 0.958507837740816,
+   "shot_profile": 0.8421682421921742,
+   "shot_quality": 0.8028897929879143,
+   "rebounding": 0.958507837740816,
+   "schedule": 1.0,
+   "roster": 0.47714490845997365,
+   "availability": 0.9999700849587172,
+   "player_value": 0.9998205097523034,
+   "matchup": 0.8422579873160225
+  }
+ }
+}

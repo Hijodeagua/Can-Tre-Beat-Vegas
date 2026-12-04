@@ -1,0 +1,204 @@
+{
+ "elo": {
+  "variant": "separate and difference",
+  "features": [
+   "home_elo",
+   "away_elo",
+   "elo_diff"
+  ],
+  "mean_cv_log_loss": 0.6184149934437122,
+  "runner_up": "full",
+  "runner_up_mean_cv_log_loss": 0.6188162737893621,
+  "toss_up": true,
+  "variants_within_noise": 3,
+  "variants_tested": 5
+ },
+ "efficiency": {
+  "variant": "ratings and pace",
+  "features": [
+   "home_off_rtg_season",
+   "home_def_rtg_season",
+   "home_pace_season",
+   "away_off_rtg_season",
+   "away_def_rtg_season",
+   "away_pace_season",
+   "home_off_rtg_g10",
+   "home_def_rtg_g10",
+   "home_pace_g10",
+   "away_off_rtg_g10",
+   "away_def_rtg_g10",
+   "away_pace_g10"
+  ],
+  "mean_cv_log_loss": 0.6186848369007817,
+  "runner_up": "ratings only",
+  "runner_up_mean_cv_log_loss": 0.6200844606947168,
+  "toss_up": true,
+  "variants_within_noise": 4,
+  "variants_tested": 30
+ },
+ "shot_profile": {
+  "variant": "last 10 / both sides / offence and defence",
+  "features": [
+   "home_fg3_rate_g10",
+   "home_opp_fg3_rate_g10",
+   "home_layups_g10",
+   "home_layup_pct_g10",
+   "home_dunks_g10",
+   "home_opp_layups_g10",
+   "home_opp_dunks_g10",
+   "home_layup_rate_g10",
+   "home_dunk_rate_g10",
+   "home_rim_pct_g10",
+   "home_opp_layup_rate_g10",
+   "home_opp_dunk_rate_g10",
+   "home_opp_rim_pct_g10",
+   "away_fg3_rate_g10",
+   "away_opp_fg3_rate_g10",
+   "away_layups_g10",
+   "away_layup_pct_g10",
+   "away_dunks_g10",
+   "away_opp_layups_g10",
+   "away_opp_dunks_g10",
+   "away_layup_rate_g10",
+   "away_dunk_rate_g10",
+   "away_rim_pct_g10",
+   "away_opp_layup_rate_g10",
+   "away_opp_dunk_rate_g10",
+   "away_opp_rim_pct_g10"
+  ],
+  "mean_cv_log_loss": 0.6330656222899064,
+  "runner_up": "rates only",
+  "runner_up_mean_cv_log_loss": 0.6352153205875558,
+  "toss_up": true,
+  "variants_within_noise": 2,
+  "variants_tested": 30
+ },
+ "shot_quality": {
+  "variant": "full",
+  "features": [
+   "home_xefg_season",
+   "home_sq_gap_season",
+   "home_opp_xefg_season",
+   "home_opp_sq_gap_season",
+   "away_xefg_season",
+   "away_sq_gap_season",
+   "away_opp_xefg_season",
+   "away_opp_sq_gap_season",
+   "home_xefg_g10",
+   "home_sq_gap_g10",
+   "home_opp_xefg_g10",
+   "home_opp_sq_gap_g10",
+   "away_xefg_g10",
+   "away_sq_gap_g10",
+   "away_opp_xefg_g10",
+   "away_opp_sq_gap_g10"
+  ],
+  "mean_cv_log_loss": 0.6264828965486482,
+  "runner_up": "gap only",
+  "runner_up_mean_cv_log_loss": 0.6275029318576525,
+  "toss_up": true,
+  "variants_within_noise": 3,
+  "variants_tested": 29
+ },
+ "rebounding": {
+  "variant": "last 10 / both sides / defence",
+  "features": [
+   "home_opp_oreb_pct_g10",
+   "away_opp_oreb_pct_g10"
+  ],
+  "mean_cv_log_loss": 0.6407214165888151,
+  "runner_up": "last 10 / away / defence",
+  "runner_up_mean_cv_log_loss": 0.6420468729277412,
+  "toss_up": true,
+  "variants_within_noise": 14,
+  "variants_tested": 27
+ },
+ "schedule": {
+  "variant": "back-to-back flags only",
+  "features": [
+   "home_b2b",
+   "away_b2b",
+   "away_b2b_road"
+  ],
+  "mean_cv_log_loss": 0.6406667782412669,
+  "runner_up": "full",
+  "runner_up_mean_cv_log_loss": 0.6408304284167309,
+  "toss_up": true,
+  "variants_within_noise": 6,
+  "variants_tested": 6
+ },
+ "roster": {
+  "variant": "All-Stars only",
+  "features": [
+   "home_all_stars",
+   "away_all_stars"
+  ],
+  "mean_cv_log_loss": 0.6324551377637974,
+  "runner_up": "full",
+  "runner_up_mean_cv_log_loss": 0.6336323411218155,
+  "toss_up": true,
+  "variants_within_noise": 2,
+  "variants_tested": 5
+ },
+ "availability": {
+  "variant": "full",
+  "features": [
+   "home_all_stars_exp",
+   "home_avail",
+   "away_all_stars_exp",
+   "away_avail"
+  ],
+  "mean_cv_log_loss": 0.6212907990298536,
+  "runner_up": "availability only",
+  "runner_up_mean_cv_log_loss": 0.6303518954637316,
+  "toss_up": false,
+  "variants_within_noise": 1,
+  "variants_tested": 5
+ },
+ "player_value": {
+  "variant": "all four, no gaps",
+  "features": [
+   "home_bpm_total",
+   "home_bpm_top5",
+   "home_bpm_top3",
+   "home_bpm_single",
+   "away_bpm_total",
+   "away_bpm_top5",
+   "away_bpm_top3",
+   "away_bpm_single"
+  ],
+  "mean_cv_log_loss": 0.6167085614071683,
+  "runner_up": "total only",
+  "runner_up_mean_cv_log_loss": 0.6186075285393563,
+  "toss_up": true,
+  "variants_within_noise": 5,
+  "variants_tested": 10
+ },
+ "matchup": {
+  "variant": "full",
+  "features": [
+   "m_3pa_home_season",
+   "m_3pa_away_season",
+   "m_orb_home_season",
+   "m_orb_away_season",
+   "m_rim_home_season",
+   "m_rim_away_season",
+   "m_rtg_home_season",
+   "m_rtg_away_season",
+   "m_3pa_home_g10",
+   "m_3pa_away_g10",
+   "m_orb_home_g10",
+   "m_orb_away_g10",
+   "m_rim_home_g10",
+   "m_rim_away_g10",
+   "m_rtg_home_g10",
+   "m_rtg_away_g10"
+  ],
+  "mean_cv_log_loss": 0.6154006820518111,
+  "runner_up": "both windows / both offences / ratings",
+  "runner_up_mean_cv_log_loss": 0.6169951244680657,
+  "toss_up": true,
+  "variants_within_noise": 2,
+  "variants_tested": 27
+ }
+}
