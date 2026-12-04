@@ -44,7 +44,9 @@ SCOPES = {"pooled": (1, 2, 3), "top": (1,), "second": (2,), "third": (3,)}
 EPS = 1e-6
 BOOT = 2000
 VERSION_LABEL = {"report": "Report only", "history": "History only", "full": "Full",
-                 "day_before": "Day before", "full_team": "Full + team label"}
+                 "day_before": "Day before", "full_team": "Full + team label",
+                 "tonight": "Tonight's report, every detail"}
+MAIN = ("report", "history", "full")
 STATUS_LABEL = {"Out": "Out", "Doubtful": "Doubtful", "Questionable": "Questionable",
                 "Probable": "Probable", "Available": "Available", "None": "Not listed"}
 STATUS_ORDER = ["Out", "Doubtful", "Questionable", "Probable", "Available", "None"]
@@ -60,6 +62,8 @@ def version_columns(version: str) -> list[str]:
         return list(SI.HISTORY_INPUTS) + list(SI.PREVIOUS_DAY)
     if version in ("full", "full_team"):
         return list(SI.ALL_INPUTS)
+    if version == "tonight":
+        return list(SI.GROUPS["tonight"])
     raise KeyError(version)
 
 
@@ -134,8 +138,8 @@ def specs(count_study: bool = True) -> list[dict]:
     """Every walk-forward run: versions x learners x scopes, plus the
     injury-report count study (history model with one count at a time)."""
     out = []
-    for version in ("report", "history", "full", "day_before", "full_team"):
-        scopes = ("pooled", "top", "second", "third") if version in ("report", "history", "full") else ("pooled",)
+    for version in ("report", "history", "full", "day_before", "full_team", "tonight"):
+        scopes = ("pooled", "top", "second", "third") if version in MAIN else ("pooled",)
         for kind in KINDS:
             for scope in scopes:
                 out.append({"id": f"{version}/{kind}/{scope}", "version": version, "kind": kind,
@@ -213,6 +217,23 @@ def paired_bootstrap(y: np.ndarray, pa: np.ndarray, pb: np.ndarray, seed: int = 
     return float(d.mean()), float(means.std())
 
 
+def clustered(y: np.ndarray, pa: np.ndarray, pb: np.ndarray, cluster: np.ndarray, seed: int = 1) -> tuple[float, float]:
+    """Log loss of a minus log loss of b, with a standard error from
+    resampling whole players: one player's games are not independent
+    (a long absence is the same fact fifty times)."""
+    def ll(p):
+        p = np.clip(np.asarray(p, float), EPS, 1 - EPS)
+        return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+    d = ll(pa) - ll(pb)
+    if not len(d):
+        return np.nan, np.nan
+    codes, _ = pd.factorize(cluster)
+    total, count = np.bincount(codes, weights=d), np.bincount(codes).astype(float)
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, len(total), size=(BOOT, len(total)))
+    return float(d.mean()), float((total[pick].sum(axis=1) / count[pick].sum(axis=1)).std())
+
+
 def choose_learners(x: pd.DataFrame, preds: dict[str, np.ndarray], versions, scope: str = "pooled") -> dict:
     """Per version, the learner with the lower walk-forward log loss on
     the training seasons. Test rows play no part."""
@@ -283,3 +304,157 @@ def shap_importance(model, xm: np.ndarray, cols: list[str], groups: dict[str, li
     by_group = {g: float(np.abs(values[:, [pos[c] for c in members if c in pos]].sum(axis=1)).mean())
                 for g, members in groups.items() if any(c in pos for c in members)}
     return by_feature, by_group
+
+
+# --------------------------------------------------------------------------
+# everything the report says about the play model
+# --------------------------------------------------------------------------
+RANK_NAME = {"top": "Top player", "second": "Second player", "third": "Third player", "pooled": "All three"}
+
+
+def chosen(x: pd.DataFrame, preds: dict[str, np.ndarray]) -> tuple[dict[str, np.ndarray], dict]:
+    """The pooled model of each version, on the learner the training
+    seasons prefer: ({version: chances}, the choices)."""
+    versions = [v for v in VERSION_LABEL if any(k.startswith(f"{v}/") for k in preds)]
+    choice = choose_learners(x, preds, versions)
+    return {v: preds[f"{v}/{c['kind']}/pooled"] for v, c in choice.items()}, choice
+
+
+def analyse(x: pd.DataFrame, preds: dict[str, np.ndarray], games: set[int]) -> dict:
+    """Scores of every version on the test games (and, walk-forward, on
+    the training seasons): by rank, pooled against rank-specific, by
+    tonight's status, calibration, the team-label arm and the count study."""
+    y = x["played"].to_numpy(float)
+    who = x["athlete_id"].to_numpy()
+    rank = x["rank"].to_numpy()
+    test = test_rows(x, games)
+    train = (x["season"].isin(TRAIN_SEASONS) & x["played"].notna()).to_numpy()
+    p, choice = chosen(x, preds)
+    rank_rows = {"top": rank == 1, "second": rank == 2, "third": rank == 3, "pooled": rank <= 3}
+    out: dict = {"choice": choice, "test_rows": int(test.sum()), "train_rows": int(train.sum()),
+                 "test_games": int(x.loc[test, "game_id"].nunique()),
+                 "weekly_fits": int(x.loc[x["season"] >= min(TRAIN_SEASONS), "week"].nunique())}
+
+    # 1. each version, by whose rows are scored; pooled model against the rank's own model
+    scores, pooling = [], []
+    for v in p:
+        for scope, rows in rank_rows.items():
+            for part, mask in (("test", test), ("training seasons", train)):
+                m = mask & rows & ~np.isnan(p[v])
+                scores.append({"version": v, "label": VERSION_LABEL[v], "model": "pooled", "rows": RANK_NAME[scope],
+                               "part": part, "learner": choice[v]["kind"], **score(y[m], p[v][m])})
+            if v not in MAIN or scope == "pooled":
+                continue
+            own = choose_learners(x, preds, [v], scope)[v]
+            q = preds[f"{v}/{own['kind']}/{scope}"]
+            for part, mask in (("test", test), ("training seasons", train)):
+                m = mask & rows & ~np.isnan(q) & ~np.isnan(p[v])
+                scores.append({"version": v, "label": VERSION_LABEL[v], "model": "rank-specific", "rows": RANK_NAME[scope],
+                               "part": part, "learner": own["kind"], **score(y[m], q[m])})
+                d, se = clustered(y[m], p[v][m], q[m], who[m])
+                pooling.append({"version": v, "rows": RANK_NAME[scope], "part": part, "n": int(m.sum()),
+                                "pooled": log_loss(y[m], p[v][m]), "rank_specific": log_loss(y[m], q[m]),
+                                "pooled_minus_specific": d, "se": se})
+    out["scores"], out["pooling"] = scores, pooling
+
+    # 2. calibration of the three versions, top and second player and all three
+    out["calibration"] = {v: {RANK_NAME[scope]: calibration(y[test & rows], p[v][test & rows])
+                              for scope, rows in rank_rows.items()} for v in MAIN if v in p}
+
+    # 3. by tonight's status
+    status = x["status"].to_numpy()
+    by_status, on_status = [], []
+    for st in STATUS_ORDER:
+        for part, mask in (("test", test), ("training seasons", train)):
+            m = mask & (status == st)
+            if not m.any():
+                continue
+            row = {"status": STATUS_LABEL[st], "part": part, "n": int(m.sum()), "play_rate": float(y[m].mean())}
+            for v in p:
+                row[f"log_loss_{v}"] = log_loss(y[m], p[v][m])
+                row[f"brier_{v}"] = float(np.mean((p[v][m] - y[m]) ** 2))
+                row[f"mean_chance_{v}"] = float(p[v][m].mean())
+            by_status.append(row)
+            for a, b in (("full", "report"), ("full", "tonight"), ("history", "report"), ("full", "history"),
+                         ("tonight", "report"), ("day_before", "history")):
+                if a in p and b in p:
+                    d, se = clustered(y[m], p[a][m], p[b][m], who[m])
+                    on_status.append({"status": STATUS_LABEL[st], "part": part, "n": int(m.sum()), "a": a, "b": b,
+                                      "a_minus_b": d, "se": se})
+    out["by_status"], out["status_differences"] = by_status, on_status
+
+    # 4. version against version on all rows
+    versus = []
+    for a, b in (("full", "report"), ("history", "report"), ("full", "history"), ("full", "tonight"),
+                 ("day_before", "history"), ("full_team", "full")):
+        if a in p and b in p:
+            for scope, rows in rank_rows.items():
+                for part, mask in (("test", test), ("training seasons", train)):
+                    m = mask & rows
+                    d, se = clustered(y[m], p[a][m], p[b][m], who[m])
+                    versus.append({"a": a, "b": b, "rows": RANK_NAME[scope], "part": part, "n": int(m.sum()),
+                                   "a_minus_b": d, "se": se})
+    out["versus"] = versus
+
+    # 5. the injury-report count study: the history model with no count, then one count at a time
+    none = preds.get("counts/none")
+    if none is not None:
+        counts = []
+        for c in SI.COUNT_VARIANTS:
+            q = preds.get(f"counts/{c}")
+            if q is None:
+                continue
+            row = {"count": c, "label": SI.LABELS[c]}
+            for part, mask in (("test", test), ("train", train), ("all", test | train)):
+                d, se = clustered(y[mask], q[mask], none[mask], who[mask])
+                row[f"gain_{part}"], row[f"gain_{part}_se"] = -d, se
+            counts.append(row)
+        full_hist = p.get("history")
+        d, se = clustered(y[test | train], full_hist[test | train], none[test | train], who[test | train])
+        out["counts"] = {"rows": sorted(counts, key=lambda r: -r["gain_all"]),
+                         "no_counts": {"test": log_loss(y[test], none[test]), "train": log_loss(y[train], none[train])},
+                         "all_counts_gain": -d, "all_counts_gain_se": se}
+    return out
+
+
+def importance(x: pd.DataFrame, games: set[int], version: str = "full", kind: str = "boosting") -> dict:
+    """SHAP and shuffle importance of one version, by input and by group.
+    The model is fitted on every labelled row through 2024-25 and
+    explained on the test rows."""
+    cols = version_columns(version)
+    model = fit_final(x, cols, kind)
+    rows = test_rows(x, games)
+    xm, y = design(x, cols)[rows], x["played"].to_numpy(float)[rows]
+    groups = {g: [c for c in members if c in cols] for g, members in SI.GROUPS.items()}
+    groups = {g: m for g, m in groups.items() if m}
+    by_shuffle, group_shuffle = shuffle_importance(model, xm, y, cols, groups)
+    out = {"version": version, "learner": kind, "rows": int(rows.sum()),
+           "base_log_loss": log_loss(y, model.predict_proba(xm)[:, 1])}
+    if kind == "boosting":
+        by_shap, group_shap = shap_importance(model, xm, cols, groups)
+    else:
+        by_shap, group_shap = {c: np.nan for c in cols}, {g: np.nan for g in groups}
+    group_of = {c: g for g, members in SI.GROUPS.items() for c in members}
+    out["features"] = sorted(({"input": c, "label": SI.LABELS[c], "group": SI.GROUP_LABEL[group_of[c]],
+                               "shap": by_shap[c], "shuffle": by_shuffle[c]} for c in cols),
+                             key=lambda r: -(r["shap"] if kind == "boosting" else r["shuffle"]))
+    out["groups"] = sorted(({"group": SI.GROUP_LABEL[g], "inputs": len(groups[g]), "shap": group_shap[g],
+                             "shuffle": group_shuffle[g]} for g in groups), key=lambda r: -r["shuffle"])
+    return out
+
+
+def team_label_check(x: pd.DataFrame, kind: str = "boosting") -> dict:
+    """Does the raw team label overfit? One fit on the seasons through
+    2024-25 with and without it: in-sample log loss against the log loss
+    on the seasons after."""
+    cols = version_columns("full")
+    y = x["played"].to_numpy(float)
+    fit = ((x["season"] <= max(TRAIN_SEASONS)) & x["played"].notna()).to_numpy()
+    later = ((x["season"] > max(TRAIN_SEASONS)) & x["played"].notna()).to_numpy()
+    out = {}
+    for name, team in (("without", False), ("with", True)):
+        xm = design(x, cols, team)
+        model = make_model(kind).fit(xm[fit], y[fit])
+        out[name] = {"in_sample": log_loss(y[fit], model.predict_proba(xm[fit])[:, 1]),
+                     "later_seasons": log_loss(y[later], model.predict_proba(xm[later])[:, 1])}
+    return out

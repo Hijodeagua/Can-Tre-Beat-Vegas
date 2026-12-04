@@ -36,7 +36,7 @@ from . import player_value as PV
 from . import star_data as SD
 from . import star_inputs as SI
 
-DECAYS = (0.5, 0.7, 0.85, 1.0)
+DECAYS = (0.25, 0.5, 0.7, 0.85, 1.0)
 KS = (0.0, 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0)
 FIT_FIRST = 2012                 # first season whose on/off differences are used
 TUNE_SEASONS = list(range(2014, 2026))      # 2013-14 to 2024-25
@@ -229,31 +229,41 @@ def estimate(rows: pd.DataFrame, seg: pd.DataFrame, decay: float, k: float) -> p
 # predicted against actual
 # --------------------------------------------------------------------------
 def by_star(est: pd.DataFrame, games: set[int], names: pd.DataFrame, stars: int = SD.STARS) -> pd.DataFrame:
-    """One row per star over `games`: the swing predicted for him (mean
-    over the games he sat) and the on/off difference those games actually
-    produced, pooled over his team-seasons by their weight."""
-    t = est[est["game_id"].isin(games) & est["valid"] & (est["rank"] <= stars)]
+    """One row per star over `games`: the swing predicted for him and the
+    on/off difference those games then produced.
+
+    `predicted` is the estimate at his FIRST of those games in each
+    team-season, so none of the games behind `actual` are in it. (The
+    estimate keeps updating through a season; `predicted_when_sat` is its
+    mean over the games he sat, the value the game model was fed.)
+    Team-seasons are pooled by the games their difference is worth."""
+    t = est[est["game_id"].isin(games) & est["valid"] & (est["rank"] <= stars)].sort_values("tip")
     key = ["athlete_id", "team", "season"]
-    g = t.assign(y_on=t["adj"] * t["on"], y_off=t["adj"] * (1 - t["on"]), off=1 - t["on"])
+    g = t.assign(y_on=t["adj"] * t["on"], y_off=t["adj"] * (1 - t["on"]), off=1 - t["on"],
+                 swing_off=t["swing"] * (1 - t["on"]))
     cols = {"swing": "predicted", "prior": "predicted_prior", "rating_swing": "predicted_rating", "raw": "predicted_raw"}
-    for c in cols:
-        g[f"{c}_off"] = g[c] * g["off"]
     seg = g.groupby(key).agg(n_on=("on", "sum"), n_off=("off", "sum"), s_on=("y_on", "sum"), s_off=("y_off", "sum"),
-                             rank=("rank", "median"), **{f"{c}_off": (f"{c}_off", "sum") for c in cols}).reset_index()
+                             rank=("rank", "median"), swing_off=("swing_off", "sum"),
+                             **{c: (c, "first") for c in cols}).reset_index()
     seg = seg[(seg["n_on"] > 0) & (seg["n_off"] > 0)].copy()
     seg["actual"] = seg["s_on"] / seg["n_on"] - seg["s_off"] / seg["n_off"]
     seg["weight"] = seg["n_on"] * seg["n_off"] / (seg["n_on"] + seg["n_off"])
     rows = []
     for a, s in seg.groupby("athlete_id"):
-        w, sat = s["weight"].sum(), s["n_off"].sum()
+        w = s["weight"].to_numpy()
         row = {"athlete_id": int(a), "team": s.sort_values("weight")["team"].iloc[-1],
                "rank": int(round(np.average(s["rank"], weights=s["n_on"] + s["n_off"]))),
-               "games_played": int(s["n_on"].sum()), "games_sat": int(sat), "weight": float(w),
-               "actual": float((s["actual"] * s["weight"]).sum() / w)}
+               "games_played": int(s["n_on"].sum()), "games_sat": int(s["n_off"].sum()), "weight": float(w.sum()),
+               "actual": float((s["actual"] * w).sum() / w.sum()),
+               "actual_se": float(np.sqrt(w.sum()) / w.sum()),            # in units of the game-to-game spread
+               "predicted_when_sat": float(s["swing_off"].sum() / s["n_off"].sum())}
         for c, name in cols.items():
-            row[name] = float(s[f"{c}_off"].sum() / sat)
+            row[name] = float((s[c].fillna(0.0) * w).sum() / w.sum())
         rows.append(row)
     out = pd.DataFrame(rows).merge(names, on="athlete_id", how="left")
+    # The spread of one game's adjusted margin around its team-season, play or sit, turns the unit into points.
+    resid = t["adj"] - t.groupby(key + ["on"])["adj"].transform("mean")
+    out["actual_se"] = out["actual_se"] * float(resid.std())
     return out.sort_values("weight", ascending=False).reset_index(drop=True)
 
 
@@ -261,7 +271,7 @@ def by_group(stars: pd.DataFrame, seed: int = 5, draws: int = 2000) -> pd.DataFr
     """Predicted and actual swing by rank group, each star weighted by the
     games his difference is worth; standard errors from resampling stars."""
     rng = np.random.default_rng(seed)
-    cols = ["actual", "predicted", "predicted_prior", "predicted_rating", "predicted_raw"]
+    cols = ["actual", "predicted", "predicted_when_sat", "predicted_prior", "predicted_rating", "predicted_raw"]
     rows = []
     groups = [("Top player", stars["rank"] == 1), ("Second player", stars["rank"] == 2),
               ("Third player", stars["rank"] == 3), ("All three", stars["rank"] <= 3)]

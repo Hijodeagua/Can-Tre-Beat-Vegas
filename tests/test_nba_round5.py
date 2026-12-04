@@ -201,3 +201,167 @@ def test_tonight_group_is_everything_that_reads_tonights_report():
     assert set(SI.ALL_INPUTS) == set(SI.HISTORY_INPUTS) | set(SI.GROUPS["tonight"])
     assert SI.TEAM_LABEL not in SI.ALL_INPUTS                         # the raw team label is its own arm
     assert set(SI.ALL_INPUTS) <= set(SI.LABELS)
+
+
+# ---- the weekly walk-forward loop ----------------------------------------------
+from nba.model import star_play as SP        # noqa: E402
+from nba.model import star_swing as SW       # noqa: E402
+
+
+class _Mean:
+    """A stand-in learner: predicts the play rate it was fitted on."""
+
+    def fit(self, x, y):
+        self.rate = float(np.mean(y))
+        return self
+
+    def predict_proba(self, x):
+        return np.column_stack([np.full(len(x), 1 - self.rate), np.full(len(x), self.rate)])
+
+
+def _weeks(n_weeks=8, per_week=40, seed=0):
+    rng = np.random.default_rng(seed)
+    week = np.repeat(np.arange(n_weeks), per_week)
+    y = (rng.random(len(week)) < 0.3 + 0.05 * week).astype(float)
+    return rng.normal(size=(len(week), 2)), y, week
+
+
+def test_walk_forward_fits_on_earlier_weeks_only():
+    x, y, week = _weeks()
+    fits = []
+    p = SP.walk_forward(x, y, week, range(8), _Mean, on_fit=lambda w, last, n: fits.append((w, last, n)))
+    assert all(last < w for w, last, _ in fits)                       # nothing from the week itself or later
+    assert [n for _, _, n in fits] == sorted(n for _, _, n in fits)   # the training set only grows
+    assert np.isnan(p[week < 2]).all()                                # 40 rows behind week 1: too few to fit
+    for w in range(2, 8):
+        assert np.allclose(p[week == w], y[week < w].mean())
+
+
+def test_walk_forward_ignores_the_labels_it_is_about_to_predict():
+    x, y, week = _weeks()
+    before = SP.walk_forward(x, y, week, range(8), _Mean)
+    changed = y.copy()
+    changed[week >= 5] = 1 - changed[week >= 5]
+    after = SP.walk_forward(x, changed, week, range(8), _Mean)
+    assert np.array_equal(before[week <= 5], after[week <= 5], equal_nan=True)
+    assert not np.array_equal(before[week > 5], after[week > 5])
+
+
+def test_walk_forward_predicts_unlabelled_rows_but_never_trains_on_them():
+    x, y, week = _weeks()
+    y[week == 7] = np.nan                                             # games not played yet
+    y[(week == 3)] = np.nan
+    p = SP.walk_forward(x, y, week, range(8), _Mean)
+    assert not np.isnan(p[week == 7]).any()
+    assert np.allclose(p[week == 5], np.nanmean(y[week < 5]))
+    only = SP.walk_forward(x, y, week, range(8), _Mean, usable=(x[:, 0] > 0))
+    keep = (week < 6) & (x[:, 0] > 0) & ~np.isnan(y)
+    assert np.allclose(only[week == 6], y[keep].mean())
+
+
+def test_boosting_tolerates_an_input_with_no_value_yet():
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(300, 3))
+    x[:, 1] = np.nan
+    y = (x[:, 0] + rng.normal(scale=0.5, size=300) > 0).astype(float)
+    model = SP.make_model("boosting").fit(x, y)
+    p = model.predict_proba(x)[:, 1]
+    assert p.shape == (300,) and SP.log_loss(y, p) < 0.5
+
+
+def test_versions_use_the_right_inputs():
+    assert SP.version_columns("report") == SI.STATUS_ONLY
+    assert not set(SP.version_columns("history")) & set(SI.GROUPS["tonight"])
+    assert set(SP.version_columns("day_before")) - set(SP.version_columns("history")) == set(SI.PREVIOUS_DAY)
+    assert SP.version_columns("full") == SI.ALL_INPUTS
+    ids = [s["id"] for s in SP.specs()]
+    assert len(ids) == len(set(ids))
+    x = pd.DataFrame({"a": [1.0, 2.0], SI.TEAM_LABEL: [0, 29]})
+    assert SP.design(x, ["a"]).shape == (2, 1) and SP.design(x, ["a"], team=True).shape == (2, 31)
+
+
+def test_clustered_bootstrap_is_zero_for_identical_models_and_signed():
+    rng = np.random.default_rng(2)
+    y = (rng.random(400) < 0.7).astype(float)
+    good, bad = np.where(y == 1, 0.8, 0.3), np.full(400, 0.5)
+    who = rng.integers(0, 20, 400)
+    assert SP.clustered(y, good, good, who) == (0.0, 0.0)
+    d, se = SP.clustered(y, good, bad, who)
+    assert d < 0 and se > 0 and abs(d) > 3 * se
+
+
+# ---- the swing and its shrinkage -------------------------------------------------
+def _player_games(on, adj, season=None, team=None):
+    n = len(on)
+    return pd.DataFrame({"athlete_id": 7, "team": team if team is not None else A,
+                         "season": season if season is not None else 2025,
+                         "tip": pd.Timestamp("2024-11-01") + pd.to_timedelta(np.arange(n), unit="D"),
+                         "on": np.asarray(on, float), "adj": np.asarray(adj, float), "valid": True})
+
+
+def test_shrink_is_the_prior_without_games_and_the_raw_swing_without_a_prior():
+    assert SW.shrink(np.nan, 0.0, 3.0, 40.0) == 3.0
+    assert SW.shrink(8.0, 25.0, 3.0, 0.0) == 8.0
+    assert np.isclose(SW.shrink(8.0, 40.0, 3.0, 40.0), 5.5)           # as many games as k: halfway
+    more = [float(SW.shrink(8.0, n, 3.0, 40.0)) for n in (1, 10, 100, 1000)]
+    assert more == sorted(more) and 3.0 < more[0] and more[-1] < 8.0   # more games, closer to the raw swing
+    harder = [float(SW.shrink(8.0, 20.0, 3.0, k)) for k in (0, 10, 40, 160)]
+    assert harder == sorted(harder, reverse=True)                      # a heavier prior pulls further
+
+
+def test_raw_swing_is_on_minus_off_from_earlier_games_only():
+    on = [1, 1, 0, 0, 1, 0, 1, 1]
+    adj = [10, 12, 0, 2, 11, 1, 30, -30]
+    r = SW.raw_swings(_player_games(on, adj), decays=(1.0,))
+    assert np.isnan(r["raw_1.0"].iloc[:3]).all() and (r["n_1.0"].iloc[:3] == 0).all()   # no sit seen yet
+    assert r["raw_1.0"].iloc[3] == 11.0 - 0.0                          # (10+12)/2 - 0
+    assert r["raw_1.0"].iloc[6] == 11.0 - 1.0                          # (10+12+11)/3 - (0+2+1)/3
+    assert np.isclose(r["n_1.0"].iloc[6], 3 * 3 / 6)
+    assert r["sat_before"].tolist() == [0, 0, 0, 1, 2, 2, 3, 3]
+    later = SW.raw_swings(_player_games(on, adj[:6] + [-99, 99]), decays=(1.0,))
+    assert np.array_equal(r["raw_1.0"].iloc[:7], later["raw_1.0"].iloc[:7], equal_nan=True)
+
+
+def test_swing_is_taken_inside_each_team_season_and_older_seasons_fade():
+    on = [1, 0, 1, 0] + [1, 0, 1, 0] + [1]
+    adj = [20, 10, 20, 10] + [4, 0, 4, 0] + [0]       # +10 two seasons ago on a strong team, +4 last season
+    season = [2023] * 4 + [2024] * 4 + [2025]
+    r = SW.raw_swings(_player_games(on, adj, season), decays=(1.0, 0.5))
+    last = r.iloc[-1]
+    assert np.isclose(last["raw_1.0"], 7.0)                            # equal weight: (10 + 4) / 2
+    assert np.isclose(last["raw_0.5"], (0.25 * 10 + 0.5 * 4) / 0.75)   # two seasons ago counts a quarter
+    assert np.isclose(last["n_0.5"], 0.25 * 1 + 0.5 * 1)
+    # The same games as ONE team-season would mix the two teams' levels into the difference.
+    mixed = SW.raw_swings(_player_games(on, adj), decays=(1.0,)).iloc[-1]
+    assert np.isclose(mixed["raw_1.0"], 12.0 - 5.0) and np.isclose(mixed["n_1.0"], 2.0)
+
+
+def test_rating_swing_is_rating_above_replacement_times_share_of_the_game():
+    assert np.isclose(SW.rating_swing(6.0, 36.0), (6.0 - PV.REPLACEMENT) * 0.75)
+    assert SW.rating_swing(PV.REPLACEMENT - 1.0, 30.0) == 0.0          # never a negative cost
+    assert SW.rating_swing(6.0, 0.0) == 0.0
+
+
+def test_team_features_add_up_chance_of_sitting_times_swing():
+    table = pd.DataFrame({"game_id": 1, "team": [A, A, A, B, B, B], "side": ["home"] * 3 + ["away"] * 3,
+                          "athlete_id": [1, 2, 3, 4, 5, 6], "rank": [1, 2, 3, 1, 2, 3],
+                          "share_recent": [1.0, 1.0, 0.0, 1.0, 1.0, 1.0]})
+    p = {"full": np.array([0.0, 0.5, 1.0, 1.0, 1.0, 1.0]), "history": np.full(6, 0.9), "report": np.full(6, 1.0)}
+    swing = pd.DataFrame({"game_id": 1, "team": [A, A, A, B, B, B], "athlete_id": [1, 2, 3, 4, 5, 6],
+                          "swing": [6.0, 4.0, 2.0, 5.0, 3.0, 1.0], "rating_swing": [5.0, 3.0, 1.0, 5.0, 3.0, 1.0]})
+    f = SW.team_features(table, p, swing).iloc[0]
+    assert f["home_p_top1"] == 0.0 and f["home_p_top2"] == 0.5 and f["away_p_top1"] == 1.0
+    assert f["home_epl"] == 1.0 * 6.0 + 0.5 * 4.0 and f["away_epl"] == 0.0
+    assert f["home_epl_rating"] == 2 * (1.0 * 5.0 + 0.5 * 3.0)
+    # Against recent form: stars 1 and 2 have been playing (lost: 6 + 2), star 3 has been out and is back (gained: 2).
+    assert f["home_epl_rel"] == 6.0 * (1.0 - 0.0) + 4.0 * (1.0 - 0.5) + 2.0 * (0.0 - 1.0)
+    assert np.isclose(f["home_epl_history"], 0.1 * 12.0) and f["home_epl_report"] == 0.0
+    assert f["diff_epl"] == f["home_epl"] - f["away_epl"]
+
+
+def test_scale_is_fitted_on_earlier_seasons_only():
+    seg = pd.DataFrame({"season": [2020] * 60 + [2021] * 60, "rank": 1, "weight": 10.0,
+                        "rating_swing": 2.0, "actual": [1.0] * 60 + [9.0] * 60})
+    assert np.isclose(SW.scale_for(seg, 2021), 0.5)                    # 2021's own results are not in it
+    assert np.isclose(SW.scale_for(seg, 2022), 2.5)
+    assert SW.scale_for(seg, 2020) == 1.0                              # nothing earlier: the rating as it is
