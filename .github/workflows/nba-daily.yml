@@ -127,11 +127,21 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # meta.json is written beside slate.json by export_web_json; left
+          # unstaged it makes the helper's `git pull --rebase` refuse to run.
           git add data/nba/predictions/ data/nba/injuries/ web/public/data/nba/latest.json \
                   web/public/data/nba/history/ web/public/data/summary.json web/public/data/slate.json \
-                  reports/nba/ web/public/emails/
+                  web/public/data/meta.json reports/nba/ web/public/emails/
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "NBA daily: ${{ steps.pipeline.outputs.date }}"
+            # Any other tracked file the run touched would block the rebase
+            # the same way: name it loudly and set it aside, so the day's
+            # picks still reach main.
+            LEFT="$(git status --porcelain --untracked-files=no)"
+            if [ -n "$LEFT" ]; then
+              echo "::warning::Tracked files changed by the run but not committed: $(echo "$LEFT" | tr '\n' ' ')"
+              git stash
+            fi
             bash .github/scripts/git-push-retry.sh main
           else
             echo "No changes to commit."
