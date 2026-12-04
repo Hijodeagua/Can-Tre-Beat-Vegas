@@ -134,6 +134,36 @@ def opening_lines(sport: str, game_ids: List[str]) -> Dict[str, Dict[str, Any]]:
     return openers
 
 
+# The odds feed spells one team differently from the NBA pipeline.
+NBA_ODDS_NAMES = {"LA Clippers": "Los Angeles Clippers"}
+
+
+def nba_slate_predictions(directory: Optional[Path] = None) -> list:
+    """The NBA daily pipeline's persisted slates (data/nba/predictions/
+    slate_*.csv, written by `nba.daily.run`) in the prediction-CSV shape
+    `model_pick` reads, so tonight's NBA picks sit beside the odds."""
+    directory = directory or REPO_ROOT / "data" / "nba" / "predictions"
+    frames = []
+    for path in sorted(directory.glob("slate_*.csv"))[-14:]:
+        try:
+            s = pd.read_csv(path)
+        except (pd.errors.ParserError, pd.errors.EmptyDataError, OSError):
+            continue
+        if s.empty:
+            continue
+        frames.append(pd.DataFrame({
+            "Game Date": s["date"], "Prediction Date": s["date"],
+            "Home Team": s["home_team"].replace(NBA_ODDS_NAMES),
+            "Away Team": s["away_team"].replace(NBA_ODDS_NAMES),
+            "Predicted Winner": s["pick"].replace(NBA_ODDS_NAMES),
+            "Win Confidence %": (100 * s["pick_prob"]).round(1),
+            # home spread as the books quote it: negative when the home side is favoured
+            "Pred Spread": -s["model_line"],
+            "Model (Clf)": s["model"].map({"forest": "NBA forest (43 features)", "elo": "NBA Elo"}),
+        }))
+    return frames
+
+
 def load_predictions() -> pd.DataFrame:
     """All model prediction CSVs, latest prediction per (date, home, away)."""
     frames = []
@@ -142,6 +172,7 @@ def load_predictions() -> pd.DataFrame:
             frames.append(pd.read_csv(path))
         except (pd.errors.ParserError, OSError):
             continue
+    frames += nba_slate_predictions()
     if not frames:
         return pd.DataFrame()
     df = pd.concat(frames, ignore_index=True)

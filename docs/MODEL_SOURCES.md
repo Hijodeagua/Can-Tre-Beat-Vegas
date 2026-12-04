@@ -136,45 +136,33 @@ aren't in the ablation at all, because the replay doesn't apply them.
 
 ---
 
-## NBA — a backtested model, not yet on the board
+## NBA: a random forest on the board, Elo as the fallback
 
-`nba/model/` holds an Elo-based game model with schedule, travel, roster
-and player-availability features, scored on 2025-26 and 2026-27
-(`nba/model/README.md`). It has no daily pipeline, picks or grades yet;
-the steps below are what is still needed for that. What else is in the
-repo today:
+`nba/daily/` runs the round 2 best forest from `nba/model/` twice a day
+(`nba/daily/README.md`). It is betting-blind: the closing line is for
+grading and display only.
 
 | Asset | Local file | Upstream | Fetcher |
 |---|---|---|---|
-| Odds snapshots | `data/nba/nba_odds_api_data_*.csv` | The Odds API (free tier), h2h/spreads/totals | `data_jobs/nbaodds.py`, `data_jobs/odds_api/` |
-| Results (optional, manual) | `data/nba/actual_games/*.csv` | Basketball Reference, hand-dropped | none |
+| Schedule, scores, box scores, shots | none (downloaded each run) | SportsDataverse release files (ESPN data) | `nba/model/data.py`, `nba/daily/sources.py` |
+| The last day or two of the above | none | ESPN public scoreboard and game summaries | `nba/daily/sources.py` (`top_up`) |
+| Official injury report | none | SportsDataverse release files (NBA report) | `nba/model/features.py` |
+| Tonight's injuries (live runs) | `data/nba/injuries/{date}_{run}.json` | ESPN public injuries feed | `nba/daily/sources.py` (`espn_injuries`) |
+| Player ratings (box plus-minus stand-in) | none | SportsDataverse `nba_player_impact` | `nba/model/player_value.py` |
+| Odds snapshots (market line, closing line) | `data/nba/nba_odds_api_data_*.csv` | The Odds API (free tier) | `data_jobs/nbaodds.py`, `unified-odds.yml` |
+| Slates and the graded ledger | `data/nba/predictions/` | this pipeline | `nba/daily/predict.py`, `grade.py` |
 
-To stand up an NBA board on the same pattern as the other four, in order:
-
-1. **A game spine.** One row per game: date, teams, scores, neutral flag,
-   rest days. The nflverse-equivalent is **nba_api** (the official stats
-   endpoints, Python client, no key) or **Basketball Reference** monthly
-   pages, which `data/nba/actual_games/` is already shaped for. A spine
-   back to ~2010 is enough to tune on and hold out recent seasons.
-2. **An Elo engine.** Copy `CFB/model/elo.py`'s shape: logistic
-   expectation, home advantage in Elo points, ln-damped MOV with a cap,
-   season regression. The NBA specifics worth tuning from day one are
-   **rest / back-to-backs** (a bigger effect than any other league here)
-   and **travel**, both computable from the spine alone — the MLB
-   `adjustments.py` formulas port directly.
-3. **A daily pipeline.** `predict.py` / `grade.py` / `simulate.py` /
-   `export_site.py` are the same four files in every sport; the CFB set is
-   the closest template since it has no playoff modelling to copy.
-4. **Then** the NBA-specific inputs, in rough order of expected value:
-   rest and schedule density (free), **player availability** — the single
-   biggest signal in basketball and the one the other four sports don't
-   have an equivalent for — then possession-level efficiency (offensive
-   and defensive rating per 100), which nba_api serves directly.
-
-Availability is the one to think about early: injury/rest reports are
-published as free text and change hours before tip-off, so the fetcher is
-the hard part, not the model. It is also why an NBA Elo with no roster
-input will look worse than the NFL one no matter how well it's tuned.
+- **Training window:** every finished game from 2022-23 (the first season
+  with the injury report) to the day before the run, refitted each run.
+- **Measured worth:** on 1,511 backtest games the forest scores 0.590 log
+  loss against 0.610 for Elo alone and 0.557 for the closing line on the
+  games that have one (`nba/model/FINDINGS.md`).
+- **Freshness:** the release files lag by a day or two, so live runs top
+  them up from ESPN. If box scores or injury information are still stale,
+  the forest is off for that run and the pick is Elo, labelled as such.
+- **Not yet in:** DARKO (no free point-in-time archive found); the
+  star-absence sub-model (separate branch, plugs into
+  `nba/daily/availability.py`).
 
 ---
 

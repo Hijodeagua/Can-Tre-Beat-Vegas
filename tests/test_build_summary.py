@@ -61,7 +61,7 @@ def test_mlb_record_ignores_row_order(tmp_path):
 def test_ungraded_model_reports_null_not_zero():
     # The site renders every null as an em dash. A zero here would publish a
     # 0% accuracy for a model that has simply never been graded.
-    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED)
+    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED, nba_grades_csv=UNGRADED)
     nfl = next(m for m in models if m["sport"] == "NFL")
     assert nfl["record"] is None
     assert nfl["accuracy"] is None
@@ -72,7 +72,7 @@ def test_ungraded_model_reports_null_not_zero():
 
 
 def test_roi_is_always_null():
-    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED)
+    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED, nba_grades_csv=UNGRADED)
     assert all(m["roi"] is None for m in models)
     assert build_overall(models)["roi"] is None
 
@@ -93,7 +93,7 @@ def test_overall_is_game_weighted_not_a_mean_of_models():
 
 
 def test_overall_with_nothing_graded_reports_nothing():
-    overall = build_overall(build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED))
+    overall = build_overall(build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED, nba_grades_csv=UNGRADED))
     assert overall["record"] is None
     assert overall["accuracy"] is None
     assert overall["sports_reporting"] == 0
@@ -133,7 +133,7 @@ def test_nfl_in_season_from_the_elo_slate():
 
 
 def test_off_season_model_carries_a_season_start():
-    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED)
+    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED, cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED, nba_grades_csv=UNGRADED)
     nfl = next(m for m in models if m["sport"] == "NFL")
     nba = next(m for m in models if m["sport"] == "NBA")
     assert nfl["season_starts"] == "2026-09"
@@ -150,3 +150,17 @@ def test_odds_sport_games_tolerates_a_missing_sport():
     assert odds_sport_games({"sports": []}, "nfl") == 0
     assert odds_sport_games(None, "nfl") == 0
     assert odds_sport_games({"sports": [{"key": "nfl", "games": None}]}, "nfl") == 0
+
+
+def test_nba_reads_its_own_ledger(tmp_path):
+    # NBA has a model now: its record comes from nba/daily's ledger, and it
+    # is in season from either tonight's model slate or the odds slate.
+    ledger = tmp_path / "grades.csv"
+    ledger.write_text("game_id,date,run,pick_correct,log_loss,brier\n1,2026-07-01,pm,True,0.5,0.2\n"
+                      "2,2026-07-01,am,False,0.9,0.4\n3,2026-06-30,backfill,True,0.1,0.1\n")
+    models = build_models(TODAY, mlb_latest=None, slate=None, grades_csv=UNGRADED, soccer_grades_csv=UNGRADED,
+                          cfb_grades_csv=UNGRADED, nfl_grades_csv=UNGRADED,
+                          nba_latest={"slate": [{"game_id": 3}]}, nba_grades_csv=ledger)
+    nba = next(m for m in models if m["sport"] == "NBA")
+    assert nba["record"] == "1-1" and nba["log_loss"] == 0.7 and nba["slate_games"] == 1
+    assert nba["status"] == "in_season"

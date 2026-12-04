@@ -44,6 +44,14 @@ const SOURCES = [
       'scoreboard fills in the trailing week’s finals.',
   },
   {
+    name: 'NBA FEEDS',
+    what:
+      'SportsDataverse release files (schedules, box scores, shot-by-shot) are the spine of ' +
+      'the NBA model, topped up from ESPN’s public scoreboard for the newest finals and ' +
+      'tonight’s tip times. Injury status comes from the official NBA report in training and ' +
+      'ESPN’s injuries feed on a live run. The closing line is kept for grading only.',
+  },
+  {
     name: 'MLB RESULTS',
     what:
       'Daily scores and season-to-date records feed the Elo ratings and the ' +
@@ -97,6 +105,22 @@ const GLOSSARY: { group: string; terms: { term: string; what: string }[] }[] = [
       { term: 'Pts / xPts / xPos', what: 'Soccer: points already banked, expected final points and expected final table position.' },
       { term: 'Title / UCL / UEL / Rel', what: 'Soccer: chance of finishing 1st, in the Champions League places (top 4), the Europa League places (5th–6th), or relegated (bottom 3).' },
       { term: 'Shield / Cup', what: 'MLS: chance of the best regular-season record (Supporters’ Shield) and of winning MLS Cup.' },
+    ],
+  },
+  {
+    group: 'NBA model',
+    terms: [
+      { term: 'Features', what: 'Five families, 43 columns: Elo, efficiency (offensive rating, defensive rating, pace), availability (who is expected to play), player value (box plus-minus) and matchup products (one side’s shot profile against what the other allows).' },
+      { term: 'Training', what: 'A random forest refit on each run on every finished game since 2022-23. Nothing dated on or after the run date is visible to it.' },
+      { term: 'Model (Forest / Elo)', what: 'Which forecast made the pick. The freshness gate checks the box-score and injury feeds on every run; if either is stale the forest is switched off and the picks fall back to plain Elo.' },
+      { term: 'Model line / Market line', what: 'Expected winning margin in points, written from the favoured side (ATL -3.0). Model line is the model’s own; Market line is the sportsbooks’. The market number is shown beside the pick and never fed to the model.' },
+      { term: 'Market chance', what: 'The market’s win probability for the model’s picked side with the bookmaker’s margin removed (no-vig).' },
+      { term: 'Elo alone', what: 'What plain Elo gives the same side, so every pick can be read against the simpler model.' },
+      { term: 'Closing log-loss / Model minus closing', what: 'The closing line scored as a forecast on the games that had one, and the paired per-game gap to the model. A positive gap means the line was better.' },
+      { term: 'Run / Morning pick', what: 'The NBA pipeline runs twice a day. The morning pick is kept beside any afternoon update; a row marked backfill was predicted after the fact from a backdated run.' },
+      { term: 'Proj W / 10th to 90th / Avg seed', what: 'From 10,000 Elo replays of the remaining schedule: average final wins, the range most seasons land in, and the average conference seed.' },
+      { term: 'Top 6 / Play-in / Playoffs', what: 'Chance of a direct playoff spot, of finishing 7th to 10th, and of reaching the bracket by either route. The simulation plays the play-in and then best-of-seven series.' },
+      { term: 'NBA Cup', what: 'A separate bracket simulator while the Cup is live: chance of reaching the semi-finals, the final and winning it. Semi-finals are at the higher seed’s arena; the final is at a neutral site and does not count in the standings.' },
     ],
   },
   {

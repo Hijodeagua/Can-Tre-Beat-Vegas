@@ -38,6 +38,7 @@ MLB_GRADES_CSV = REPO_ROOT / "data" / "mlb" / "predictions" / "grades.csv"
 SOCCER_GRADES_CSV = REPO_ROOT / "data" / "soccer_clubs" / "predictions" / "grades.csv"
 CFB_GRADES_CSV = REPO_ROOT / "data" / "college_football" / "predictions" / "grades.csv"
 NFL_GRADES_CSV = REPO_ROOT / "data" / "nfl" / "predictions" / "grades.csv"
+NBA_GRADES_CSV = REPO_ROOT / "data" / "nba" / "predictions" / "grades.csv"
 
 # A sport counts as in season while its last graded day is this recent. Longer
 # than an All-Star break, shorter than an off-season.
@@ -52,7 +53,7 @@ SPORTS: List[Dict[str, Any]] = [
     {"key": "soccer", "sport": "Soccer", "emoji": "⚽", "source": "soccer", "start_month": 8},
     {"key": "cfb", "sport": "College Football", "emoji": "\U0001f393", "source": "cfb", "start_month": 8},
     {"key": "nfl", "sport": "NFL", "emoji": "\U0001f3c8", "source": "nfl", "start_month": 9},
-    {"key": "nba", "sport": "NBA", "emoji": "\U0001f3c0", "source": "odds", "start_month": 10},
+    {"key": "nba", "sport": "NBA", "emoji": "\U0001f3c0", "source": "nba", "start_month": 10},
 ]
 
 
@@ -213,6 +214,30 @@ def nfl_record(grades_csv: Path = NFL_GRADES_CSV) -> Dict[str, Any]:
     return game_ledger_record(grades_csv)
 
 
+def nba_record(grades_csv: Path = NBA_GRADES_CSV) -> Dict[str, Any]:
+    """The NBA pipeline's ledger (`nba/daily/grade.py`), same shape as CFB's
+    and NFL's. Rows marked `run = backfill` were predicted after the fact
+    to seed the NBA page and do not count toward the site's track record."""
+    if not grades_csv.exists():
+        return game_ledger_record(grades_csv)
+    with grades_csv.open(encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r.get("run") != "backfill"]
+    if not rows:
+        return game_ledger_record(Path("/nonexistent/grades.csv"))
+    import io
+    import tempfile
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tmp:
+        tmp.write(buf.getvalue())
+    try:
+        return game_ledger_record(Path(tmp.name))
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
+
+
 def odds_sport_games(slate: Optional[Dict[str, Any]], key: str) -> int:
     """How many games this sport has on the current odds slate."""
     for sport in (slate or {}).get("sports", []):
@@ -232,6 +257,8 @@ def build_models(
     cfb_grades_csv: Path = CFB_GRADES_CSV,
     nfl_latest: Optional[Dict[str, Any]] = None,
     nfl_grades_csv: Path = NFL_GRADES_CSV,
+    nba_latest: Optional[Dict[str, Any]] = None,
+    nba_grades_csv: Path = NBA_GRADES_CSV,
 ) -> List[Dict[str, Any]]:
     models: List[Dict[str, Any]] = []
 
@@ -256,6 +283,14 @@ def build_models(
             # Bowl and September it is empty, so the grace window decides.
             record = nfl_record(nfl_grades_csv)
             slate_games = len((nfl_latest or {}).get("slate") or [])
+            since = _days_since(record["last_graded"], today)
+            in_season = slate_games > 0 or (since is not None and since <= IN_SEASON_GRACE_DAYS)
+        elif spec["source"] == "nba":
+            # The model's slate is tonight's games; the odds slate covers the
+            # same games earlier in the day, so either one means "in season".
+            record = nba_record(nba_grades_csv)
+            slate_games = (len((nba_latest or {}).get("slate") or [])
+                           or odds_sport_games(slate, spec["key"]))
             since = _days_since(record["last_graded"], today)
             in_season = slate_games > 0 or (since is not None and since <= IN_SEASON_GRACE_DAYS)
         else:
@@ -341,11 +376,12 @@ def build_summary(
     soccer_latest = _read_json(output_dir / "soccer" / "latest.json")
     cfb_latest = _read_json(output_dir / "cfb" / "latest.json")
     nfl_latest = _read_json(output_dir / "nfl" / "latest.json")
+    nba_latest = _read_json(output_dir / "nba" / "latest.json")
     slate = _read_json(output_dir / "slate.json")
 
     models = build_models(today, mlb_latest, slate, grades_csv,
                           soccer_latest=soccer_latest, cfb_latest=cfb_latest,
-                          nfl_latest=nfl_latest)
+                          nfl_latest=nfl_latest, nba_latest=nba_latest)
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "overall": build_overall(models),

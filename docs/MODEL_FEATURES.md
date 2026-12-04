@@ -213,6 +213,30 @@ a made-up number next to the honest ones.
 
 ---
 
+## Basketball model features: NBA
+
+One random forest on the home margin, turned into a win probability
+(`nba/daily/`, model from `nba/model/`). 43 columns from five families,
+every one built from games before tip:
+
+| Family | Columns | What they are |
+|---|---|---|
+| Elo | 3 | Home Elo, away Elo and their difference (K 20, home edge 70, 75% carried over the summer, margin-weighted) |
+| Efficiency | 12 | Offensive rating, defensive rating and pace per side, season to date and last 10 games |
+| Availability | 4 | Per side: expected All-Stars playing, and the share of the rotation's minutes expected to be available (from the injury report) |
+| Player value | 8 | Per side: rating of the full expected lineup, the top 5, the top 3 and the best player (box plus-minus stand-in for DARKO) |
+| Matchup products | 16 | Each offence against the opposing defence: ratings, three-point rate, offensive rebounding and rim rate, season to date and last 10 |
+
+Families tested and left out because they added nothing: schedule and
+travel, roster (veterans, All-Stars), rebounding, shot profile and shot
+quality (`nba/model/FINDINGS.md`, round 2).
+
+When a feed is stale the forest is off and the pick is Elo alone. The
+season forecast and later NBA Cup rounds always use Elo, because the
+forest's inputs do not exist for future games.
+
+---
+
 ## Baseball model features — MLB
 
 Pick and forecast: `mlb/daily/`. Active model version `v2-sp`.

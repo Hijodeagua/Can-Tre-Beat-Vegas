@@ -1,0 +1,691 @@
+'use client';
+
+/**
+ * Tabbed view of the NBA daily pipeline output, mirroring `NflTabs.tsx`.
+ * All data comes from `public/data/nba/latest.json`.
+ *
+ * Today is the slate with the model's line beside the market's; Grades is
+ * the ledger against Elo alone and the closing line; Power Ratings is the
+ * 30-team Elo board with the season's trend chart; Forecast is the
+ * rest-of-season Monte Carlo; NBA Cup only appears while the export
+ * carries a Cup block.
+ */
+import { useEffect, useState } from 'react';
+import EloTrendChart from '@/app/components/EloTrendChart';
+import SortableThemedTable from '@/app/components/SortableThemedTable';
+import StatTile from '@/app/components/StatTile';
+import ThemedTable from '@/app/components/ThemedTable';
+import { DASH, fmtNum, fmtPct, fmtPctPrecise, missing } from '@/app/lib/format';
+import {
+  abbrFor, cupRoundLabel, fmtTeamLine, fmtTip, forSide, getNbaLatest, modelLabel, sideAbbr,
+  type NbaCupGame, type NbaGradedRow, type NbaPaired, type NbaSlateRow, type NbaWindowStats,
+} from '@/app/lib/nba';
+
+const data = getNbaLatest();
+const HAS_CUP = Boolean(data.cup);
+
+const TABS = [
+  { slug: 'slate', label: 'Today' },
+  { slug: 'grades', label: 'Grades' },
+  { slug: 'ratings', label: 'Power Ratings' },
+  { slug: 'forecast', label: 'Forecast' },
+  ...(HAS_CUP ? [{ slug: 'cup', label: 'NBA Cup' }] : []),
+];
+
+function Empty({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="mt-6 rounded-lg border border-dashed p-8 text-center text-[14px]"
+      style={{
+        borderColor: 'var(--th-border)',
+        background: 'var(--th-card)',
+        color: 'var(--th-muted)',
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function fmtDelta(d: NbaPaired | undefined): string {
+  if (!d || missing(d.mean)) return DASH;
+  const m = d.mean as number;
+  const head = `${m >= 0 ? '+' : ''}${m.toFixed(4)}`;
+  return missing(d.se) ? head : `${head} ± ${(d.se as number).toFixed(4)}`;
+}
+
+function fmtSigned1(v: number | null | undefined): string {
+  if (missing(v)) return DASH;
+  const n = v as number;
+  return `${n > 0 ? '+' : ''}${n.toFixed(1)}`;
+}
+
+function fmtScore(v: number | null | undefined): string {
+  return missing(v) ? DASH : String(Math.round(v as number));
+}
+
+/** A small accent chip marking an NBA Cup game, naming its round. */
+function CupMark({ round }: { round: string | null | undefined }) {
+  const label = cupRoundLabel(round);
+  if (!round) return null;
+  return (
+    <span
+      className="ml-2 rounded-full px-2 py-[1px] text-[11px] font-semibold"
+      style={{ background: 'var(--sport-accent)', color: 'var(--sport-accent-ink)' }}
+      title={round}
+    >
+      🏆 {label || 'Cup'}
+    </span>
+  );
+}
+
+/** Shared pill picker: all 30, or one conference. */
+function ScopePills({ active, onSelect }: { active: string; onSelect: (k: string) => void }) {
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      {['All', 'East', 'West'].map((k) => (
+        <button
+          key={k}
+          onClick={() => onSelect(k)}
+          aria-pressed={active === k}
+          className={`rounded-full px-3 py-1 text-[13px] ${
+            active === k ? 'font-semibold' : 'hover:bg-slate-100'
+          }`}
+          style={
+            active === k
+              ? { background: 'var(--sport-accent)', color: 'var(--sport-accent-ink)' }
+              : { color: 'var(--th-muted)', border: '1px solid var(--th-border)' }
+          }
+        >
+          {k === 'All' ? 'All 30' : k}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function inScope<T extends { conference: string }>(rows: T[], scope: string): T[] {
+  return scope === 'All' ? rows : rows.filter((r) => r.conference === scope);
+}
+
+const SLATE_COLUMNS = [
+  { header: 'Tip (ET)' },
+  { header: 'Matchup', strong: true },
+  { header: 'Pick', strong: true },
+  { header: 'Win chance', numeric: true },
+  { header: 'Model line' },
+  { header: 'Market chance', numeric: true },
+  { header: 'Market line' },
+  { header: 'Model' },
+  { header: 'Elo alone', numeric: true },
+  { header: 'Morning pick' },
+  { header: 'Star status' },
+];
+
+function slateRow(r: NbaSlateRow) {
+  const pickedHome = r.pick === r.home_team;
+  const pick = sideAbbr(r.pick, r);
+  const market = forSide(r.market_p_home, pickedHome);
+  const elo = forSide(r.p_home_elo, pickedHome);
+  const amHome = r.pick_am ? r.pick_am === r.home_team : null;
+  const amProb = amHome === null ? null : forSide(r.p_home_am, amHome);
+  return {
+    key: String(r.game_id),
+    cells: [
+      fmtTip(r.tip_et),
+      <>
+        {r.away_abbr} {r.neutral ? 'vs.' : '@'} {r.home_abbr}
+        <CupMark round={r.cup_round} />
+      </>,
+      pick,
+      fmtPct(r.pick_prob),
+      fmtTeamLine(r.model_line, r.home_abbr, r.away_abbr),
+      market === null ? DASH : `${pick} ${fmtPct(market)}`,
+      fmtTeamLine(r.market_line, r.home_abbr, r.away_abbr),
+      modelLabel(r.model),
+      elo === null ? DASH : `${pick} ${fmtPct(elo)}`,
+      r.pick_am ? `${sideAbbr(r.pick_am, r)} ${fmtPct(amProb)}` : DASH,
+      <>
+        <div>{r.away_abbr}: {r.away_star_status || DASH}</div>
+        <div>{r.home_abbr}: {r.home_star_status || DASH}</div>
+      </>,
+    ],
+    values: [
+      r.tip_et, `${r.away_abbr} @ ${r.home_abbr}`, pick, r.pick_prob, r.model_line,
+      market, r.market_line, r.model, elo, amProb, null,
+    ],
+  };
+}
+
+function SlateTab() {
+  const slate = data.slate ?? [];
+  const fellBack = data.model?.on_slate === 'elo';
+  return (
+    <div className="mt-4">
+      {fellBack && (
+        <div
+          role="status"
+          className="mb-4 rounded-lg border p-4 text-[14px]"
+          style={{
+            borderColor: 'var(--th-border)',
+            borderLeft: '4px solid var(--sport-accent)',
+            background: 'var(--th-card)',
+            color: 'var(--th-ink)',
+          }}
+        >
+          <b>Elo fallback is on for this run.</b>{' '}
+          {data.model?.fallback_reason
+            ?? 'A data feed was stale, so the forest was switched off and the picks are plain Elo.'}
+        </div>
+      )}
+      {slate.length === 0 ? (
+        <Empty>No games today.</Empty>
+      ) : (
+        <>
+          <p className="mb-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+            {slate.length} game{slate.length === 1 ? '' : 's'} on the {data.run_date} slate
+            {data.run ? `, ${data.run === 'pm' ? 'afternoon' : 'morning'} run` : ''}.
+          </p>
+          <SortableThemedTable
+            columns={SLATE_COLUMNS}
+            rows={slate.map(slateRow)}
+            note={
+              <>
+                Model line is the points the model expects the favoured side to win by. Market
+                chance is the no-vig price for the model&apos;s picked side and Market line the
+                market&apos;s own margin; both show a dash until the odds feed has the game, and
+                neither is ever fed to the model. Model says which one made the pick (Forest, or
+                Elo when a feed was stale) and Elo alone is what plain Elo gives the same side.
+                Morning pick is the first run of the day, kept beside any afternoon update. 🏆
+                marks an NBA Cup game. Star status:{' '}
+                {data.availability?.star_status_note
+                  ?? 'placeholder field, not a full injury report'}
+                .
+              </>
+            }
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+const COMPARE_COLUMNS = [
+  { header: 'Forecast', strong: true },
+  { header: 'All games' },
+  { header: 'Accuracy' },
+  { header: 'Log-loss' },
+  { header: 'Games with a line' },
+  { header: 'Accuracy (line games)' },
+  { header: 'Log-loss (line games)' },
+];
+
+const TRACKER_COLUMNS = [
+  { header: 'Window' },
+  { header: 'Record' },
+  { header: 'Accuracy', strong: true },
+  { header: 'Log-loss' },
+  { header: 'Elo log-loss' },
+  { header: 'Closing log-loss' },
+  { header: 'Model minus closing (± SE)' },
+];
+
+const GRADE_COLUMNS = [
+  { header: '' },
+  { header: 'Date' },
+  { header: 'Game' },
+  { header: 'Final' },
+  { header: 'Pick' },
+  { header: 'Model' },
+  { header: 'Run' },
+  { header: 'Log-loss' },
+];
+
+function trackerRow(label: string, s: NbaWindowStats | undefined) {
+  if (!s || !s.graded) {
+    return { key: label, cells: [label, DASH, DASH, DASH, DASH, DASH, DASH] };
+  }
+  const correct = s.correct ?? 0;
+  return {
+    key: label,
+    cells: [
+      label,
+      `${correct}–${s.graded - correct}`,
+      fmtPctPrecise(s.accuracy),
+      fmtNum(s.log_loss, 4),
+      fmtNum(s.elo_log_loss, 4),
+      fmtNum(s.on_line_games?.close_log_loss, 4),
+      fmtDelta(s.vs_close),
+    ],
+  };
+}
+
+function count(v: number | null | undefined): string {
+  return missing(v) ? DASH : (v as number).toLocaleString();
+}
+
+function gradedRow(g: NbaGradedRow) {
+  return {
+    key: String(g.game_id),
+    cells: [
+      g.pick_correct ? '✅' : '❌',
+      g.date,
+      <>
+        {g.away_abbr} @ {g.home_abbr}
+        <CupMark round={g.cup_round} />
+      </>,
+      `${g.away_abbr} ${fmtScore(g.away_score)}, ${g.home_abbr} ${fmtScore(g.home_score)}`,
+      `${sideAbbr(g.pick, g)} (${fmtPct(g.pick_prob)})`,
+      modelLabel(g.model),
+      g.run ?? DASH,
+      fmtNum(g.log_loss, 2),
+    ],
+  };
+}
+
+function GradesTab() {
+  const ledger = data.ledger;
+  if (!ledger || !ledger.graded) {
+    return (
+      <Empty>
+        Nothing graded yet. Grading starts the morning after the first slate&apos;s games are
+        played.
+      </Empty>
+    );
+  }
+  const recent = data.graded_recent ?? [];
+  const correct = recent.filter((g) => g.pick_correct).length;
+  const backfilled = recent.filter((g) => g.run === 'backfill').length;
+  const months = Object.entries(ledger.by_month ?? {});
+  const line = ledger.on_line_games;
+
+  return (
+    <div>
+      <div className="mt-4 grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(120px,1fr))]">
+        <StatTile label="Graded" value={count(ledger.graded)} />
+        <StatTile label="Accuracy" value={fmtPctPrecise(ledger.accuracy)} />
+        <StatTile label="Log-loss" value={fmtNum(ledger.log_loss, 4)} />
+        <StatTile label="Brier" value={fmtNum(ledger.brier, 4)} />
+      </div>
+
+      <h3 className="pixel m-3 mt-8 ml-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+        Model vs Elo vs the closing line
+      </h3>
+      <ThemedTable
+        columns={COMPARE_COLUMNS}
+        rows={[
+          {
+            key: 'model',
+            cells: [
+              'Model', count(ledger.graded), fmtPctPrecise(ledger.accuracy),
+              fmtNum(ledger.log_loss, 4), count(ledger.with_line),
+              fmtPctPrecise(line?.accuracy), fmtNum(line?.log_loss, 4),
+            ],
+          },
+          {
+            key: 'elo',
+            cells: [
+              'Elo alone', count(ledger.graded), fmtPctPrecise(ledger.elo_accuracy),
+              fmtNum(ledger.elo_log_loss, 4), count(ledger.with_line),
+              fmtPctPrecise(line?.elo_accuracy), fmtNum(line?.elo_log_loss, 4),
+            ],
+          },
+          {
+            key: 'close',
+            cells: [
+              'Closing line', DASH, DASH, DASH, count(ledger.with_line),
+              fmtPctPrecise(line?.close_accuracy), fmtNum(line?.close_log_loss, 4),
+            ],
+          },
+        ]}
+        note={
+          <>
+            Every graded game{ledger.first_date ? ` from ${ledger.first_date}` : ''}
+            {ledger.last_date ? ` to ${ledger.last_date}` : ''}. The closing line can only be
+            scored on the {count(ledger.with_line)} games that had one, so the right-hand
+            columns put all three on those same games. Paired per-game log-loss, model minus
+            closing line: {fmtDelta(ledger.vs_close)} (positive means the line was better).
+            Model minus Elo alone: {fmtDelta(ledger.vs_elo)} (negative means the model was
+            better). Lower log-loss is better; 0.693 is a coin flip.
+          </>
+        }
+      />
+
+      <h3 className="pixel m-3 mt-8 ml-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+        By window
+      </h3>
+      <ThemedTable
+        columns={TRACKER_COLUMNS}
+        rows={[
+          trackerRow('Last 7 days', ledger.rolling?.['7d']),
+          trackerRow('Last 30 days', ledger.rolling?.['30d']),
+          trackerRow('Season to date', ledger),
+          ...months.map(([label, s]) => trackerRow(label, s)),
+        ]}
+        note="Closing log-loss and the paired difference cover only that window's games with a closing line. A positive difference means the line was better, ± one standard error."
+      />
+
+      {recent.length > 0 && (
+        <>
+          <p className="mt-6 text-[14px]" style={{ color: 'var(--th-ink)' }}>
+            <b>
+              Recent games: {correct}/{recent.length} correct ({fmtPct(correct / recent.length)})
+            </b>
+          </p>
+          <div className="mt-3">
+            <ThemedTable
+              columns={GRADE_COLUMNS}
+              rows={recent.map(gradedRow)}
+              note={
+                <>
+                  Run is which run of the day made the pick.
+                  {backfilled > 0 && (
+                    <>
+                      {' '}
+                      {backfilled === recent.length ? 'Every row here' : `${backfilled} of these rows`}{' '}
+                      {backfilled === 1 ? 'is' : 'are'} marked backfill: those games were
+                      predicted after the fact from a backdated run that only saw data from
+                      before the game, not picked live that morning.
+                    </>
+                  )}
+                </>
+              }
+            />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const RATINGS_COLUMNS = [
+  { header: '#', numeric: true },
+  { header: 'Team', strong: true },
+  { header: 'Conf' },
+  { header: 'Division' },
+  { header: 'W–L' },
+  { header: 'Elo', strong: true, numeric: true },
+  { header: '7-day change', numeric: true },
+];
+
+function RatingsTab() {
+  const [scope, setScope] = useState('All');
+  const ratings = data.ratings ?? [];
+  if (ratings.length === 0) return <Empty>Awaiting the first daily run.</Empty>;
+  const rows = inScope(ratings, scope);
+  const inChart = new Set(rows.map((r) => r.abbr));
+  const series = Object.entries(data.elo_history ?? {})
+    .filter(([abbr, points]) => inChart.has(abbr) && Array.isArray(points) && points.length > 0)
+    .map(([abbr, points]) => ({ team: abbr, points }));
+
+  return (
+    <div>
+      <ScopePills active={scope} onSelect={setScope} />
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+        {scope === 'All'
+          ? 'All 30 teams by Elo. Pick a conference to narrow the board.'
+          : `${rows.length} teams · # is the league-wide Elo rank.`}
+      </p>
+      <div className="mt-2">
+        <SortableThemedTable
+          columns={RATINGS_COLUMNS}
+          rows={rows.map((r) => ({
+            key: r.abbr,
+            cells: [
+              r.rank,
+              `${r.abbr} · ${r.team}`,
+              r.conference,
+              r.division,
+              `${r.wins}–${r.losses}`,
+              Math.round(r.elo),
+              fmtSigned1(r.elo_change_7d),
+            ],
+            values: [
+              r.rank, r.team, r.conference, r.division, r.wins, r.elo, r.elo_change_7d ?? null,
+            ],
+          }))}
+          note="Elo after every game played through the run date; 1500 is average. Records are this season. 7-day change is the Elo gained or lost over the last week. Click any header to re-sort."
+        />
+      </div>
+
+      {series.length > 0 && (
+        <section className="mt-8">
+          <h3 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+            Elo Trend · {data.season_label ?? data.season} {scope === 'All' ? 'all 30' : scope}
+          </h3>
+          <div className="mt-3">
+            <EloTrendChart series={series} />
+          </div>
+          <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+            Each point is a team&apos;s Elo at that date this season. The chart follows the
+            conference pills above; the best and worst teams on the board are labelled.
+          </p>
+        </section>
+      )}
+    </div>
+  );
+}
+
+const FORECAST_COLUMNS = [
+  { header: '#', numeric: true },
+  { header: 'Team', strong: true },
+  { header: 'Conf' },
+  { header: 'W–L' },
+  { header: 'Proj W', strong: true, numeric: true },
+  { header: '10th to 90th' },
+  { header: 'Avg seed', numeric: true },
+  { header: 'Top 6', numeric: true },
+  { header: 'Play-in', numeric: true },
+  { header: 'Playoffs', numeric: true },
+  { header: '#1 seed', numeric: true },
+  { header: 'Conf. title', numeric: true },
+  { header: 'NBA title', strong: true, numeric: true },
+];
+
+function ForecastTab() {
+  const [scope, setScope] = useState('All');
+  const futures = data.futures ?? {};
+  const teams = futures.teams ?? [];
+  if (teams.length === 0) {
+    return <Empty>No remaining games to simulate.</Empty>;
+  }
+  const rows = inScope(teams, scope);
+  const sims = futures.sims ?? 0;
+
+  return (
+    <div>
+      <ScopePills active={scope} onSelect={setScope} />
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+        {data.season_label ?? futures.season} · {(futures.remaining_games ?? 0).toLocaleString()}{' '}
+        regular-season games left · {sims.toLocaleString()} season simulations, rerun every day.
+      </p>
+      <div className="mt-2">
+        <SortableThemedTable
+          columns={FORECAST_COLUMNS}
+          rows={rows.map((t, i) => ({
+            key: t.abbr,
+            cells: [
+              i + 1,
+              `${t.abbr} · ${t.team}`,
+              t.conference,
+              `${t.wins}–${t.losses}`,
+              fmtNum(t.exp_wins, 1),
+              missing(t.wins_p10) || missing(t.wins_p90) ? DASH : `${t.wins_p10} to ${t.wins_p90}`,
+              fmtNum(t.avg_seed, 1),
+              fmtPct(t.p_top6),
+              fmtPct(t.p_playin),
+              fmtPct(t.p_playoffs),
+              fmtPct(t.p_one_seed),
+              fmtPct(t.p_conf),
+              fmtPct(t.p_title),
+            ],
+            values: [
+              i + 1, t.team, t.conference, t.wins, t.exp_wins, t.wins_p10, t.avg_seed,
+              t.p_top6, t.p_playin, t.p_playoffs, t.p_one_seed, t.p_conf, t.p_title,
+            ],
+          }))}
+          note={
+            <>
+              The remaining {(futures.remaining_games ?? 0).toLocaleString()} regular-season
+              games replayed {sims.toLocaleString()} times on Elo, then the play-in for seeds 7
+              to 10 and best-of-seven series through the Finals. Proj W is the average final win
+              total and 10th to 90th the range most seasons land in. Top 6 is a direct playoff
+              spot, Play-in is finishing 7th to 10th, and Playoffs counts both routes into the
+              bracket.
+              {futures.tiebreakers ? ` Standings ties break on ${futures.tiebreakers}.` : ''}{' '}
+              Click any header to re-sort.
+            </>
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+const CUP_TEAM_COLUMNS = [
+  { header: 'Seed', numeric: true },
+  { header: 'Team', strong: true },
+  { header: 'Conf' },
+  { header: 'Reach semis', numeric: true },
+  { header: 'Reach final', numeric: true },
+  { header: 'Win the Cup', strong: true, numeric: true },
+];
+
+const CUP_BRACKET_COLUMNS = [
+  { header: 'Round', strong: true },
+  { header: 'Conf' },
+  { header: 'Date' },
+  { header: 'Matchup' },
+  { header: 'Home win chance' },
+  { header: 'Model' },
+  { header: 'Result' },
+];
+
+function cupResult(g: NbaCupGame): string {
+  if (!g.final) return 'To play';
+  const score = missing(g.home_score) || missing(g.away_score)
+    ? ''
+    : ` ${abbrFor(g.away)} ${fmtScore(g.away_score)}, ${abbrFor(g.home)} ${fmtScore(g.home_score)}`;
+  return g.winner ? `${abbrFor(g.winner)} won${score ? ` ·${score}` : ''}` : `Final${score}`;
+}
+
+function CupTab() {
+  const cup = data.cup;
+  if (!cup) return <Empty>The NBA Cup is not being played right now.</Empty>;
+  const teams = cup.teams ?? [];
+  const bracket = cup.bracket ?? [];
+  const sims = cup.sims ?? 0;
+
+  return (
+    <div>
+      <p className="mt-4 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+        {cup.champion
+          ? `${cup.champion} won the NBA Cup.`
+          : `Knockout rounds${cup.next_round ? ` · next up: ${cup.next_round}` : ''} · ${sims.toLocaleString()} bracket simulations.`}
+      </p>
+
+      {teams.length > 0 && (
+        <div className="mt-2">
+          <SortableThemedTable
+            columns={CUP_TEAM_COLUMNS}
+            rows={teams.map((t) => ({
+              key: t.abbr,
+              cells: [
+                t.seed,
+                `${t.abbr} · ${t.team}`,
+                t.conference,
+                fmtPct(t.p_semis),
+                fmtPct(t.p_final),
+                fmtPct(t.p_title),
+              ],
+              values: [t.seed, t.team, t.conference, t.p_semis, t.p_final, t.p_title],
+            }))}
+            note="Seeds are within each conference: four teams per side of the knockout bracket. Click any header to re-sort."
+          />
+        </div>
+      )}
+
+      {bracket.length > 0 && (
+        <>
+          <h3 className="pixel m-3 mt-8 ml-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+            Bracket
+          </h3>
+          <ThemedTable
+            columns={CUP_BRACKET_COLUMNS}
+            rows={bracket.map((g, i) => ({
+              key: String(g.game_id ?? `${g.round}-${g.home}-${g.away}-${i}`),
+              cells: [
+                g.round,
+                g.conference || DASH,
+                g.date || DASH,
+                `${abbrFor(g.away)} @ ${abbrFor(g.home)}`,
+                missing(g.p_home) ? DASH : `${abbrFor(g.home)} ${fmtPct(g.p_home)}`,
+                modelLabel(g.model),
+                cupResult(g),
+              ],
+            }))}
+            note={`Semi-finals are at the ${
+              cup.semifinal_site ?? "higher seed's arena"
+            } and the final is at a ${
+              cup.final_site ?? 'neutral'
+            } site. The final does not count in the regular-season standings. Model says which forecast priced the game: the forest when the game is on today's slate, Elo otherwise.`}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function NbaTabs() {
+  const [tab, setTab] = useState(TABS[0].slug);
+
+  // Same `?tab=` convention as the other sport pages: read after mount so
+  // the default tab still server-renders for crawlers and no-JS readers.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('tab');
+    const match = TABS.find((t) => t.slug === requested);
+    if (match) setTab(match.slug);
+  }, []);
+
+  const select = (slug: string) => {
+    setTab(slug);
+    const url = slug === TABS[0].slug ? window.location.pathname : `?tab=${slug}`;
+    window.history.replaceState(null, '', url);
+  };
+
+  return (
+    <div className="mt-6">
+      <div
+        className="flex flex-wrap gap-2 border-b pb-2"
+        style={{ borderColor: 'var(--th-border)' }}
+      >
+        {TABS.map((t) => {
+          const active = tab === t.slug;
+          return (
+            <button
+              key={t.slug}
+              onClick={() => select(t.slug)}
+              aria-pressed={active}
+              className={`rounded-md px-3 py-1.5 text-[14px] ${
+                active ? 'font-semibold' : 'hover:bg-slate-100'
+              }`}
+              style={
+                active
+                  ? { background: 'var(--sport-accent)', color: 'var(--sport-accent-ink)' }
+                  : { color: 'var(--th-muted)' }
+              }
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === 'slate' && <SlateTab />}
+      {tab === 'grades' && <GradesTab />}
+      {tab === 'ratings' && <RatingsTab />}
+      {tab === 'forecast' && <ForecastTab />}
+      {tab === 'cup' && <CupTab />}
+    </div>
+  );
+}

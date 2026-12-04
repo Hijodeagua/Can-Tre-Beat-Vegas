@@ -8,7 +8,7 @@
 import index from '@/public/emails/index.json';
 
 export interface ArchivedEmail {
-  /** League key: mlb, soccer, cfb, nfl, or models (the weekly check). */
+  /** League key: mlb, soccer, cfb, nfl, nba, or models (the weekly check). */
   league: string;
   /** Email type within the league: futures, slate, grade, update, models. */
   type: string;

@@ -11,6 +11,7 @@ import {
 } from '@/app/lib/data';
 import { getCfbLatest, matchupLabel } from '@/app/lib/cfb';
 import { getNflLatest, matchupLabel as nflMatchupLabel } from '@/app/lib/nfl';
+import { fmtTeamLine, fmtTip, getNbaLatest, sideAbbr } from '@/app/lib/nba';
 import {
   fmtNum, fmtPct, fmtPctPrecise, fmtRecord, fmtRoi, fmtSimScore, fmtTimestamp,
 } from '@/app/lib/format';
@@ -30,6 +31,8 @@ const HOME_SOCCER_ROWS = 12;
 const HOME_CFB_ROWS = 12;
 /** An NFL week is at most 16 games, so the whole slate fits. */
 const HOME_NFL_ROWS = 16;
+/** A full NBA night is 15 games, so the whole slate fits. */
+const HOME_NBA_ROWS = 15;
 
 /**
  * The model home: one board for every forecasting model.
@@ -61,7 +64,7 @@ export default function HomePage() {
   const offSeason = models.filter((m) => m.model.status === 'off_season');
   const { overall } = summary;
 
-  // The daily models (MLB, soccer, CFB, NFL) share one section with a sport
+  // The daily models (MLB, soccer, CFB, NFL, NBA) share one section with a sport
   // picker; the odds-feed sports keep a section each when their seasons start.
   const daily = inSeason.filter((m) => m.sport.slateSource !== 'odds');
   const oddsInSeason = inSeason.filter((m) => m.sport.slateSource === 'odds');
@@ -72,7 +75,9 @@ export default function HomePage() {
         ? cfbTab(sport)
         : sport.slateSource === 'nfl'
           ? nflTab(sport)
-          : soccerTab(sport),
+          : sport.slateSource === 'nba'
+            ? nbaTab(sport)
+            : soccerTab(sport),
   );
 
   return (
@@ -230,6 +235,30 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
     };
   }
 
+  if (sport.key === 'nba') {
+    const nba = getNbaLatest();
+    const teams = nba.futures?.teams ?? [];
+    rows.push(favouriteRow('NBA title', teams.map((t) => ({ team: t.team, p: t.p_title }))));
+    for (const conf of ['East', 'West']) {
+      rows.push(favouriteRow(
+        `${conf} champion`,
+        teams.filter((t) => t.conference === conf).map((t) => ({ team: t.team, p: t.p_conf })),
+      ));
+    }
+    const cup = nba.cup?.teams ?? [];
+    rows.push(favouriteRow('NBA Cup', cup.map((t) => ({ team: t.team, p: t.p_title }))));
+    return {
+      ...base,
+      asOf: nba.run_date ? `run ${nba.run_date}` : undefined,
+      rows: rows.filter((r): r is PredictionRow => r !== null),
+      empty: `No season simulation published.${offSeason ? returns : ''}`,
+      links: [
+        ...(cup.length > 0 ? [{ href: '/nba?tab=cup', label: 'NBA Cup →', primary: true }] : []),
+        { href: '/nba?tab=forecast', label: 'All forecasts →' },
+      ],
+    };
+  }
+
   if (sport.key === 'cfb') {
     const cfb = getCfbLatest();
     const teams = cfb.futures.teams ?? [];
@@ -266,9 +295,9 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
     };
   }
 
-  // MLB publishes division and playoff odds but no title odds, and the NBA
-  // model has no season simulation yet: neither has a winner to name, and
-  // inventing one from a ratings table would be a different, weaker claim.
+  // MLB publishes division and playoff odds but no title odds: it has no
+  // winner to name, and inventing one from a ratings table would be a
+  // different, weaker claim.
   return {
     ...base,
     rows: [],
@@ -537,9 +566,66 @@ function nflTab(sport: SportConfig): DailyTab {
   };
 }
 
+/** The NBA tab: today's slate with the model's line + the tracker chips. */
+function nbaTab(sport: SportConfig): DailyTab {
+  const nba = getNbaLatest();
+  const rows = (nba.slate ?? []).map((r) => ({
+    key: String(r.game_id),
+    date: `${r.date} ${fmtTip(r.tip_et)} ET`,
+    matchup: `${r.away_abbr} ${r.neutral ? 'vs.' : '@'} ${r.home_abbr}${r.cup_round ? ' (Cup)' : ''}`,
+    pick: sideAbbr(r.pick, r),
+    pickProb: r.pick_prob,
+    score: fmtTeamLine(r.model_line, r.home_abbr, r.away_abbr),
+  }));
+
+  const ledger = nba.ledger ?? {};
+  const chips = [];
+  if (nba.model?.on_slate === 'elo') {
+    chips.push({ text: 'Elo fallback: a data feed was stale', highlight: true });
+  }
+  const week = ledger.rolling?.['7d'];
+  if (week?.graded) {
+    chips.push({
+      text: `Last 7 days ${fmtPctPrecise(week.accuracy)} (${week.graded} graded)`,
+      highlight: false,
+    });
+  }
+  if (ledger.graded) {
+    chips.push({
+      text: `Running accuracy ${fmtPctPrecise(ledger.accuracy)} · ${ledger.graded} games`,
+      highlight: false,
+    });
+  }
+  const top = nba.ratings?.[0];
+  if (top) {
+    chips.push({ text: `Elo #1 ${top.abbr} (${Math.round(top.elo)})`, highlight: false });
+  }
+  const fav = [...(nba.futures?.teams ?? [])].sort((a, b) => b.p_title - a.p_title)[0];
+  if (fav) {
+    chips.push({ text: `Title favourite ${fav.abbr} ${fmtPct(fav.p_title)}`, highlight: false });
+  }
+
+  return {
+    key: sport.key,
+    name: sport.name,
+    emoji: sport.emoji,
+    accent: sport.accent,
+    accentInk: sport.accentInk,
+    runDate: nba.run_date ?? '',
+    blurb: sport.blurb,
+    detailHref: sport.href ? `${sport.href}?tab=slate` : null,
+    detailLabel: 'Market comparison, grades, ratings and forecasts →',
+    chips,
+    gameSlate: rows.slice(0, HOME_NBA_ROWS),
+    moreCount: Math.max(0, rows.length - HOME_NBA_ROWS),
+    morePage: 'the NBA page',
+    scoreHeader: 'Model line',
+  };
+}
+
 /**
- * One odds-feed model's slate, inline. NFL and NBA reuse this block verbatim
- * in their seasons; the daily models render through DailyModels instead.
+ * One odds-feed model's slate, inline, for a sport with no daily pipeline of
+ * its own; the daily models render through DailyModels instead.
  */
 function InSeasonSection({
   sport,
