@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from CFB.daily.config import SITE_DIR, SITE_HISTORY, SITE_LATEST, TOP_N
+from CFB.daily import playoff
 from CFB.daily.simulate import current_records
 from CFB.daily.state import DailyState, build_state
 from CFB.data.teams import conference_short
@@ -306,6 +307,10 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
         "graded_recent": _records(recent),
         "ledger": ledger,
         "futures": futures or {"season": state.season, "status": "no_games"},
+        # The 12-team playoff under two fields — the committee's ranking
+        # and this model's own — with exact odds for each (playoff.py).
+        "playoff": playoff.build(ratings, futures, state.engine.home_advantage,
+                                 playoff.load_rankings(), state.season),
         # Which forecast the slate carries and how fresh its feed is.
         "second_stage": {
             "on": state.second_stage is not None,

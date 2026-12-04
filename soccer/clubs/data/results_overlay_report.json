@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:22:37+00:00",
+ "generated_at": "2026-12-03T12:26:21+00:00",
  "window_days": 7,
  "precedence": [
   "openfootball",
@@ -17,12 +17,12 @@
    "skipped_league": 0
   },
   "football-data": {
-   "rows": 752,
+   "rows": 823,
    "filled": 0,
    "redated": 0,
-   "agree": 752,
+   "agree": 821,
    "conflicts": 0,
-   "unmatched": 0,
+   "unmatched": 2,
    "skipped_league": 0
   }
  },
@@ -30,7 +30,7 @@
   "ligue_1": {
    "filled": 0,
    "redated": 0,
-   "agree": 4409,
+   "agree": 4418,
    "conflicts": 2,
    "unmatched": 2,
    "newest_filled": null
@@ -38,7 +38,7 @@
   "epl": {
    "filled": 0,
    "redated": 0,
-   "agree": 4692,
+   "agree": 4711,
    "conflicts": 0,
    "unmatched": 66,
    "newest_filled": null
@@ -46,7 +46,7 @@
   "bundesliga": {
    "filled": 0,
    "redated": 0,
-   "agree": 3832,
+   "agree": 3841,
    "conflicts": 1,
    "unmatched": 0,
    "newest_filled": null
@@ -54,15 +54,15 @@
   "la_liga": {
    "filled": 0,
    "redated": 0,
-   "agree": 4794,
+   "agree": 4804,
    "conflicts": 0,
-   "unmatched": 0,
+   "unmatched": 2,
    "newest_filled": null
   },
   "serie_a": {
    "filled": 0,
    "redated": 0,
-   "agree": 4773,
+   "agree": 4783,
    "conflicts": 2,
    "unmatched": 1,
    "newest_filled": null
@@ -70,7 +70,7 @@
   "championship": {
    "filled": 0,
    "redated": 0,
-   "agree": 204,
+   "agree": 216,
    "conflicts": 0,
    "unmatched": 0,
    "newest_filled": null
@@ -1065,8 +1065,34 @@
     0
    ],
    "kind": "no_fixture"
+  },
+  {
+   "source": "football-data",
+   "league": "la_liga",
+   "season": "2026-27",
+   "date": "2026-12-02",
+   "home_team": "FC Barcelona",
+   "away_team": "Club Atlético de Madrid",
+   "source_score": [
+    2,
+    1
+   ],
+   "kind": "no_fixture"
+  },
+  {
+   "source": "football-data",
+   "league": "la_liga",
+   "season": "2026-27",
+   "date": "2026-12-02",
+   "home_team": "Real Sociedad de Fútbol",
+   "away_team": "Real Madrid CF",
+   "source_score": [
+    0,
+    4
+   ],
+   "kind": "no_fixture"
   }
  ],
- "played_before": 59607,
- "played_after": 59607
+ "played_before": 59694,
+ "played_after": 59694
 }

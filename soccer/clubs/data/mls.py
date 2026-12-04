@@ -51,12 +51,23 @@ Final and MLS Cup are single matches hosted by the higher seed. Any
 match level in this format that is drawn in regulation goes straight to
 a shootout — Round One never plays extra time, and the single-elimination
 rounds play extra time first, but either way no match is left drawn.
+
+The playoffs as played
+----------------------
+`playoff_bracket()` reads the real bracket back out of the results log
+once the table is final, so the forecast can keep what has happened and
+simulate only what has not. The log gives it very little to go on — no
+round labels, no seeds, and a drawn match's score with no shootout
+result — so rounds are inferred from who is playing whom and shootouts
+from who plays next; `SHOOTOUT_WINNERS` is the manual override for the
+few days in which that is not yet knowable.
 """
 
 from __future__ import annotations
 
 import collections
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from itertools import product
 
 import pandas as pd
 
@@ -115,6 +126,33 @@ PLAYOFF_SPOTS = 9           # per conference
 WILD_CARD_SEEDS = (8, 9)    # single match at the 8 seed's home
 ROUND_ONE_WINS = 2          # best-of-3: first to 2 wins
 ROUND_ONE_HOSTS = (True, False, True)  # higher seed hosts games 1 and 3
+
+# Bracket shape within a conference, as (higher seed, lower seed) Round One
+# pairings in bracket order: the first two feed one Conference Semifinal,
+# the last two the other. The 8 in "1 v 8" is whoever survives 8 v 9.
+ROUND_ONE_PAIRS = ((1, 8), (4, 5), (2, 7), (3, 6))
+# Round names in the order a club meets them, and where each of a
+# conference's eight ties sits in `PlayoffBracket.ties[conference]`.
+PLAYOFF_ROUNDS = ("wild_card", "round_one", "conf_semi", "conf_final", "cup")
+TIE_WILD_CARD = 0
+TIE_ROUND_ONE = 1           # ..4, in ROUND_ONE_PAIRS order
+TIE_CONF_SEMI = 5           # ..6
+TIE_CONF_FINAL = 7
+TIES_PER_CONFERENCE = 8
+
+# Shootout winners the results log cannot supply, keyed by
+# (date, home, away). The log records a playoff match's score and nothing
+# about penalties; `playoff_bracket` recovers the winner from who plays
+# next, which leaves a gap of a few days after a drawn match in which it
+# is honestly unknown — and, for a drawn second game of a best-of-3, in
+# which it is not even known whether a third will be played. An entry
+# here closes that gap by hand. It is only ever needed until the next
+# round is logged, and a wrong entry is caught there: it would contradict
+# the side that actually played on and the bracket reports `unparsed`.
+SHOOTOUT_WINNERS: dict[tuple[str, str, str], str] = {
+    # 2026 Round One, game 2: 2-2, Dallas on penalties — series over 2-0.
+    ("2026-11-29", "Portland Timbers", "FC Dallas"): "FC Dallas",
+}
 
 # Points for a win / draw. MLS shootout wins in Round One decide the
 # *series*, not the table — the regular season has no shootouts.
@@ -216,6 +254,29 @@ def standings(results: pd.DataFrame, season: str) -> dict[str, Standing]:
         t: Standing(t, d["played"], d["points"], d["wins"], d["gf"], d["ga"])
         for t, d in rec.items()
     }
+
+
+def playoff_results(results: pd.DataFrame, season: str) -> pd.DataFrame:
+    """Played MLS rows for one season that are *not* regular-season
+    matches — the complement of `season_results`, in date order.
+
+    Once every club is on MATCHES_PER_CLUB these are exactly the playoff
+    matches. The log records a playoff match's score after regulation (and
+    extra time, where the round plays it) and nothing about a shootout, so
+    a drawn row here has a winner the row itself does not name; see
+    `playoff_bracket` for how that is recovered.
+    """
+    sub = results[
+        (results["league"] == LEAGUE_KEY)
+        & (results["season"] == season)
+        & results["home_score"].notna()
+        & results["away_score"].notna()
+    ].sort_values("date", kind="stable")
+    reg = season_results(results, season)
+    out = sub.loc[~sub.index.isin(reg.index)].copy()
+    out["home_score"] = out["home_score"].astype(int)
+    out["away_score"] = out["away_score"].astype(int)
+    return out
 
 
 @dataclass(frozen=True)
@@ -326,3 +387,322 @@ def verify_structure(results: pd.DataFrame, season: str) -> list[str]:
             problems.append(
                 f"{label} cross-conference quotas do not balance: {h} vs {a}")
     return problems
+
+
+# --------------------------------------------------------------------------
+# The playoff bracket as actually played
+# --------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class PlayoffGame:
+    """One played playoff match, as the results log carries it."""
+
+    date: str
+    home: str
+    away: str
+    home_score: int
+    away_score: int
+
+    @property
+    def drawn(self) -> bool:
+        return self.home_score == self.away_score
+
+    @property
+    def winner(self) -> str | None:
+        """The side ahead on the logged score. A match level on that
+        score went to a shootout the log does not record: its winner is
+        None unless `SHOOTOUT_WINNERS` names one."""
+        if self.drawn:
+            named = SHOOTOUT_WINNERS.get((self.date, self.home, self.away))
+            return named if named in (self.home, self.away) else None
+        return self.home if self.home_score > self.away_score else self.away
+
+
+@dataclass
+class PlayoffTie:
+    """One tie in the bracket: a single match, or Round One's best-of-3.
+
+    `high` / `low` are the participants once both are known (`high` is
+    the better seed and hosts a single match, or games 1 and 3 of a
+    series). `winner` is set once the tie is decided *and* the log is
+    enough to say for whom.
+
+    `scenarios` is only used by an undecided best-of-3 that has been
+    started: each entry is (probability, high wins, low wins) for one way
+    the games so far can have gone. With every game decisive there is one
+    scenario; a drawn game whose shootout the log cannot resolve leaves
+    two, weighted by the shootout odds.
+    """
+
+    round: str
+    slot: int
+    high: str | None = None
+    low: str | None = None
+    games: list[PlayoffGame] = field(default_factory=list)
+    winner: str | None = None
+    scenarios: list[tuple[float, int, int]] = field(default_factory=list)
+
+    @property
+    def best_of_three(self) -> bool:
+        return self.round == "round_one"
+
+    @property
+    def series(self) -> tuple[int, int] | None:
+        """(high wins, low wins) when the games so far admit one reading."""
+        if not self.best_of_three or len(self.scenarios) != 1:
+            return None
+        return self.scenarios[0][1], self.scenarios[0][2]
+
+
+@dataclass
+class PlayoffBracket:
+    """A season's playoffs so far.
+
+    `status` is one of:
+
+    - ``regular_season`` — matches are still owed, so there is no bracket.
+    - ``not_started`` — the table is final, no playoff match is logged.
+    - ``in_progress`` / ``complete`` — parsed cleanly.
+    - ``unparsed`` — the logged matches do not fit the bracket the final
+      table implies (`problems` says how). The usual cause would be a
+      seed decided by a tiebreaker this module does not carry.
+    """
+
+    season: str
+    status: str
+    seeds: dict[str, list[str]] = field(default_factory=dict)
+    ties: dict[str, list[PlayoffTie]] = field(default_factory=dict)
+    cup: PlayoffTie | None = None
+    problems: list[str] = field(default_factory=list)
+    matches: int = 0
+
+    @property
+    def usable(self) -> bool:
+        """True when the forecast can condition on this bracket."""
+        return self.status in ("not_started", "in_progress", "complete")
+
+    @property
+    def champion(self) -> str | None:
+        return self.cup.winner if self.cup is not None else None
+
+    def all_ties(self) -> list[PlayoffTie]:
+        out = [t for conf in ("East", "West") for t in self.ties.get(conf, [])]
+        return out + ([self.cup] if self.cup is not None else [])
+
+    def eliminated(self) -> set[str]:
+        """Clubs that have lost a decided tie."""
+        out = set()
+        for tie in self.all_ties():
+            if tie.winner:
+                out |= {t for t in (tie.high, tie.low) if t} - {tie.winner}
+        return out
+
+
+def _series_scenarios(tie: PlayoffTie, advanced: str | None,
+                      shootout_home_edge: float) -> list[tuple[float, int, int]]:
+    """Every reading of a best-of-3's games so far that the log allows.
+
+    A decisive game has one winner. A drawn one was settled on penalties
+    the log does not record, so both winners are tried and a reading is
+    kept only if it is consistent with what else is known: the series
+    cannot have been clinched before its last logged game (a game 3 means
+    the first two split), and if one side is known to have advanced it
+    must be the one that clinched.
+    """
+    options = []
+    for g in tie.games:
+        if g.winner is not None:
+            options.append([(g.winner, 1.0)])
+        else:
+            options.append([(g.home, shootout_home_edge),
+                            (g.away, 1.0 - shootout_home_edge)])
+    kept = []
+    for combo in product(*options):
+        wins = {tie.high: 0, tie.low: 0}
+        weight, early = 1.0, False
+        for i, (winner, p) in enumerate(combo):
+            if ROUND_ONE_WINS in wins.values():
+                early = True  # a game was played after the series ended
+                break
+            wins[winner] += 1
+            weight *= p
+        if early or weight <= 0:
+            continue
+        if advanced is not None and wins[advanced] != ROUND_ONE_WINS:
+            continue
+        kept.append((weight, wins[tie.high], wins[tie.low]))
+    total = sum(w for w, _, _ in kept)
+    merged: dict[tuple[int, int], float] = collections.defaultdict(float)
+    for w, hw, lw in kept:
+        merged[(hw, lw)] += w / total
+    return [(p, hw, lw) for (hw, lw), p in sorted(merged.items())]
+
+
+def playoff_bracket(results: pd.DataFrame, season: str,
+                    shootout_home_edge: float = 0.5) -> PlayoffBracket:
+    """Read the season's playoffs off the results log.
+
+    The log has no round labels, no seeds and no shootout results, so all
+    three are reconstructed from the format:
+
+    - **Seeds** are the final table, top `PLAYOFF_SPOTS` per conference.
+    - **Rounds** follow from who is playing. The bracket is a tree, so any
+      two clubs can meet in exactly one round: 8 v 9 is the Wild Card, a
+      `ROUND_ONE_PAIRS` pairing is Round One, two clubs from the same half
+      meet in the Conference Semifinal, two from opposite halves in the
+      Conference Final, and a cross-conference match is MLS Cup.
+    - **Shootouts** are read off what happened next: whichever side shows
+      up in a later round won, and a best-of-3 that reached a third game
+      must have split the first two. Where nothing later has been played
+      yet the winner is left open and the forecast treats it as the coin
+      flip a shootout is. MLS Cup itself has no later round, so a final
+      level on the logged score stays open until someone fixes the log.
+
+    Anything that does not fit — a club outside the top nine, a decided
+    tie whose loser plays on — is reported in `problems` and the bracket
+    comes back ``unparsed`` rather than half-trusted.
+    """
+    if len(remaining_fixtures(results, season)) > 0:
+        return PlayoffBracket(season, "regular_season")
+
+    table = standings(results, season)
+    seeds = {
+        conf: [s.team for s in sorted((table[t] for t in members),
+                                      key=lambda s: (*s.sort_key(), s.team))
+               ][:PLAYOFF_SPOTS]
+        for conf, members in (("East", EAST), ("West", WEST))
+    }
+    seed_of = {t: i + 1 for order in seeds.values() for i, t in enumerate(order)}
+    lo, hi = WILD_CARD_SEEDS
+
+    def round_one_slot(team: str) -> int:
+        s = min(seed_of[team], lo)  # the Wild Card survivor plays as the 8
+        return next(i for i, pair in enumerate(ROUND_ONE_PAIRS) if s in pair)
+
+    ties = {}
+    for conf, order in seeds.items():
+        conf_ties = [PlayoffTie("wild_card", 0, order[lo - 1], order[hi - 1])]
+        conf_ties += [PlayoffTie("round_one", i) for i in range(len(ROUND_ONE_PAIRS))]
+        conf_ties += [PlayoffTie("conf_semi", i) for i in range(2)]
+        conf_ties.append(PlayoffTie("conf_final", 0))
+        ties[conf] = conf_ties
+    cup = PlayoffTie("cup", 0)
+    bracket = PlayoffBracket(season, "not_started", seeds, ties, cup)
+    problems = bracket.problems
+
+    # Pass 1: put every match in its tie, and note how deep each club got.
+    depth: dict[str, int] = {}
+    rows = playoff_results(results, season)
+    bracket.matches = int(len(rows))
+    for r in rows.itertuples():
+        game = PlayoffGame(str(r.date), r.home_team, r.away_team,
+                           int(r.home_score), int(r.away_score))
+        outsiders = [t for t in (game.home, game.away) if t not in seed_of]
+        if outsiders:
+            problems.append(
+                f"{game.date} {game.home} v {game.away}: {outsiders[0]} is "
+                f"not in the top {PLAYOFF_SPOTS} of its conference")
+            continue
+        if conference(game.home) != conference(game.away):
+            tie = cup
+        else:
+            conf_ties = ties[conference(game.home)]
+            a, b = round_one_slot(game.home), round_one_slot(game.away)
+            if {seed_of[game.home], seed_of[game.away]} == {lo, hi}:
+                tie = conf_ties[TIE_WILD_CARD]
+            elif a == b:
+                tie = conf_ties[TIE_ROUND_ONE + a]
+            elif a // 2 == b // 2:
+                tie = conf_ties[TIE_CONF_SEMI + a // 2]
+            else:
+                tie = conf_ties[TIE_CONF_FINAL]
+        tie.games.append(game)
+        level = PLAYOFF_ROUNDS.index(tie.round)
+        for t in (game.home, game.away):
+            depth[t] = max(depth.get(t, -1), level)
+
+    # Pass 2: settle each tie in round order, so a later tie's
+    # participants are the winners of the ones that feed it.
+    def settle(tie: PlayoffTie, label: str) -> None:
+        if not tie.games:
+            return
+        teams = {tie.high, tie.low}
+        if None in teams:
+            problems.append(f"{label}: played before both sides were decided")
+            return
+        for g in tie.games:
+            if {g.home, g.away} != teams:
+                problems.append(
+                    f"{label}: {g.date} {g.home} v {g.away} is not "
+                    f"{tie.high} v {tie.low}")
+                return
+        level = PLAYOFF_ROUNDS.index(tie.round)
+        beyond = [t for t in (tie.high, tie.low) if depth.get(t, -1) > level]
+        if len(beyond) > 1:
+            problems.append(f"{label}: both sides appear in a later round")
+            return
+        advanced = beyond[0] if beyond else None
+        if tie.best_of_three:
+            if len(tie.games) > len(ROUND_ONE_HOSTS):
+                problems.append(f"{label}: {len(tie.games)} games in a best-of-3")
+                return
+            tie.scenarios = _series_scenarios(tie, advanced, shootout_home_edge)
+            if not tie.scenarios:
+                problems.append(f"{label}: the logged games cannot produce the "
+                                f"side that advanced")
+                return
+            clinched = {tie.high if hw == ROUND_ONE_WINS
+                        else tie.low if lw == ROUND_ONE_WINS else None
+                        for _, hw, lw in tie.scenarios}
+            if len(clinched) == 1:
+                tie.winner = clinched.pop()
+            return
+        if len(tie.games) > 1:
+            problems.append(f"{label}: {len(tie.games)} matches in a single tie")
+            return
+        decisive = tie.games[0].winner
+        if advanced and decisive and advanced != decisive:
+            problems.append(f"{label}: {decisive} won but {advanced} played on")
+            return
+        tie.winner = advanced or decisive
+
+    def pair(tie: PlayoffTie, a: str | None, b: str | None, rank) -> None:
+        """Set a tie's sides once both are known, better seed as `high`."""
+        if a and b:
+            tie.high, tie.low = sorted((a, b), key=rank)
+
+    for conf, order in seeds.items():
+        t = ties[conf]
+        settle(t[TIE_WILD_CARD], f"{conf} Wild Card")
+        # The survivor carries the 8 seed from here on, whichever of the
+        # two it was, so everything below ranks it eighth.
+        survivor = t[TIE_WILD_CARD].winner
+        rank = lambda team: lo - 1 if team == survivor else seed_of[team] - 1
+        for i, (h, l) in enumerate(ROUND_ONE_PAIRS):
+            tie = t[TIE_ROUND_ONE + i]
+            tie.high = order[h - 1]
+            tie.low = survivor if l == lo else order[l - 1]
+            settle(tie, f"{conf} Round One {h} v {l}")
+        for i in range(2):
+            tie = t[TIE_CONF_SEMI + i]
+            pair(tie, t[TIE_ROUND_ONE + 2 * i].winner,
+                 t[TIE_ROUND_ONE + 2 * i + 1].winner, rank)
+            settle(tie, f"{conf} Conference Semifinal {i + 1}")
+        pair(t[TIE_CONF_FINAL], t[TIE_CONF_SEMI].winner,
+             t[TIE_CONF_SEMI + 1].winner, rank)
+        settle(t[TIE_CONF_FINAL], f"{conf} Conference Final")
+
+    # MLS Cup is hosted by the finalist with the better regular-season
+    # record, across conferences.
+    pair(cup, ties["East"][TIE_CONF_FINAL].winner,
+         ties["West"][TIE_CONF_FINAL].winner,
+         lambda team: (*table[team].sort_key(), team))
+    settle(cup, "MLS Cup")
+
+    if problems:
+        bracket.status = "unparsed"
+    elif cup.winner:
+        bracket.status = "complete"
+    elif bracket.matches:
+        bracket.status = "in_progress"
+    return bracket

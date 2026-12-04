@@ -42,11 +42,12 @@ from soccer.clubs.daily.config import (
     EMAIL_WEEKDAYS,
     SEASON_SIMS,
 )
-from soccer.clubs.daily.config import MLS_SIMS
+from soccer.clubs.daily.config import MLS_SIMS, UCL_SIMS
 from soccer.clubs.daily.state import build_state, feed_status, results_status
 from soccer.clubs.data import mls as mls_struct
 from soccer.clubs.data.leagues import TIER1, current_season_for
 from soccer.clubs.model import mls_forecast as mls_predict
+from soccer.clubs.model import ucl_forecast as ucl_predict
 
 
 def refresh_data() -> None:
@@ -67,6 +68,10 @@ def refresh_data() -> None:
         "soccer.clubs.data.fd_results",
         "soccer.clubs.data.fetch_results",
         "soccer.clubs.data.fetch_uefa",
+        # This season's Champions League fixtures and results. Its own
+        # file, read only by the UCL forecast, so its place in the order
+        # does not matter to the league data.
+        "soccer.clubs.data.fetch_ucl",
         "soccer.clubs.data.fetch_mls",
         "soccer.clubs.data.results_overlay",
         "soccer.clubs.data.fetch_shots",
@@ -82,6 +87,7 @@ def main() -> None:
     parser.add_argument("--skip-fetch", action="store_true")
     parser.add_argument("--season-sims", type=int, default=SEASON_SIMS)
     parser.add_argument("--mls-sims", type=int, default=MLS_SIMS)
+    parser.add_argument("--ucl-sims", type=int, default=UCL_SIMS)
     parser.add_argument("--force-email", action="store_true",
                         help="mark the update email sendable regardless of weekday")
     args = parser.parse_args()
@@ -189,9 +195,31 @@ def main() -> None:
               f"Shield favorite {shield['team']} {shield['p_shield']:.0%}; "
               f"MLS Cup favorite {top['team']} {top['p_cup']:.0%}")
 
+    # Champions League: league-phase finish and the knockout bracket.
+    # Best-effort — it reads a fixture file the league pipeline does not
+    # depend on, so a problem with it must not cost the day's league run.
+    print("== Champions League forecast")
+    ucl_forecast = None
+    try:
+        ucl_forecast = ucl_predict.forecast(
+            ucl_predict.load_fixtures(), state.engines, state.history,
+            state.score_params, n_sims=args.ucl_sims)
+    except Exception as exc:  # noqa: BLE001 - reported, never fatal
+        print(f"   ! Champions League forecast failed ({exc}); none published")
+    if ucl_forecast and ucl_forecast.get("status"):
+        print(f"   no forecast published: {ucl_forecast['status']}")
+        for p in ucl_forecast.get("problems", []):
+            print(f"     - {p}")
+    elif ucl_forecast:
+        top = ucl_forecast["clubs"][0]
+        print(f"   {ucl_forecast['season']}: {ucl_forecast['remaining_matches']} "
+              f"league-phase matches left; favorite {top['team']} "
+              f"{top['p_title']:.0%}")
+
     print("== Exporting site JSON + ratings artifact")
     export_site.export(state, run_date, slate, futures, ledger, graded,
                        feeds=feeds, mls_forecast=mls_forecast,
+                       ucl_forecast=ucl_forecast,
                        results_freshness=results_fresh)
     from soccer.clubs.model import export_ratings
     export_ratings.export()

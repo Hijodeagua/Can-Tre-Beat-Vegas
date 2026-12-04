@@ -1,15 +1,15 @@
 {
  "model": "nfl",
  "title": "NFL Elo + efficiency",
- "date": "2026-11-25",
+ "date": "2026-12-02",
  "kind": "draft",
- "generated_at": "2026-11-25T02:23:05+00:00",
- "summary": "NFL Elo + efficiency: last pipeline run 2026-11-24, last graded game 2026-11-23, 163 graded this season; second stage on (elo+efficiency:random_forest).",
+ "generated_at": "2026-12-02T15:05:47+00:00",
+ "summary": "NFL Elo + efficiency: last pipeline run 2026-12-02, last graded game 2026-11-30, 179 graded this season; second stage on (elo+efficiency:random_forest).",
  "status": {
   "state": "live",
-  "summary": "NFL Elo + efficiency: last pipeline run 2026-11-24, last graded game 2026-11-23, 163 graded this season; second stage on (elo+efficiency:random_forest).",
+  "summary": "NFL Elo + efficiency: last pipeline run 2026-12-02, last graded game 2026-11-30, 179 graded this season; second stage on (elo+efficiency:random_forest).",
   "source": "web/public/data/nfl/latest.json",
-  "as_of": "2026-11-24",
+  "as_of": "2026-12-02",
   "blocks": [
    {
     "kind": "kv",
@@ -21,15 +21,15 @@
      ],
      [
       "Last pipeline run (site JSON)",
-      "2026-11-24"
+      "2026-12-02"
      ],
      [
       "Last graded game",
-      "2026-11-23"
+      "2026-11-30"
      ],
      [
       "Season / week on the site",
-      "2026 / Week 12"
+      "2026 / Week 13"
      ],
      [
       "Pick model on latest slate",
@@ -37,11 +37,11 @@
      ],
      [
       "Second-stage training rows",
-      6646
+      6662
      ]
     ],
     "source": "web/public/data/nfl/latest.json",
-    "as_of": "2026-11-24"
+    "as_of": "2026-12-02"
    },
    {
     "kind": "table",
@@ -57,20 +57,20 @@
      [
       "nfl-daily.yml",
       "success",
-      "2026-11-24 20:26",
-      "2026-11-24 20:26",
+      "2026-12-02 07:26",
+      "2026-12-02 07:26",
       "0/10"
      ],
      [
       "weekly-nfl-report.yml",
       "success",
-      "2026-11-21 10:44",
-      "2026-11-21 10:44",
+      "2026-11-28 11:27",
+      "2026-11-28 11:27",
       "0/10"
      ]
     ],
     "source": "reports/model_review/_runs/<workflow>.json (gh run list)",
-    "as_of": "2026-11-25"
+    "as_of": "2026-12-02"
    },
    {
     "kind": "table",
@@ -85,14 +85,14 @@
     "rows": [
      [
       "nflverse pbp aggregates (data/nfl/team_games.csv)",
-      "2026-11-23",
+      "2026-11-30",
       0,
       10,
       "fresh"
      ]
     ],
     "source": "web/public/data/nfl/latest.json → feeds",
-    "as_of": "2026-11-24"
+    "as_of": "2026-12-02"
    },
    {
     "kind": "bullets",
@@ -105,7 +105,7 @@
  },
  "features": {
   "source": "docs/MODEL_FEATURES.md and web/public/data/nfl/latest.json",
-  "as_of": "2026-11-25",
+  "as_of": "2026-12-02",
   "blocks": [
    {
     "kind": "kv",
@@ -129,7 +129,7 @@
      ],
      [
       "Tuned Elo parameters",
-      "k=20.0, home_advantage=48.0, season_regression=0.4, playoff_k_mult=1.0, margin_cap=45.0, rest_bonus=20.0, elo_per_point=24.2"
+      "k=20.0, home_advantage=48.0, season_regression=0.4, playoff_k_mult=1.0, margin_cap=45.0, rest_bonus=20.0, elo_per_point=24.1"
      ]
     ]
    },
@@ -191,8 +191,8 @@
   ]
  },
  "findings": {
-  "source": "data/nfl/predictions/grades.csv, web/public/data/nfl/latest.json, web/public/data/nfl/history/2026-11-18.json",
-  "as_of": "2026-11-25",
+  "source": "data/nfl/predictions/grades.csv, web/public/data/nfl/latest.json, web/public/data/nfl/history/2026-11-25.json",
+  "as_of": "2026-12-02",
   "blocks": [
    {
     "kind": "table",
@@ -206,6 +206,14 @@
      "Log loss"
     ],
     "rows": [
+     [
+      "2026-11-26",
+      "PHI @ DAL",
+      "DAL",
+      "78%",
+      "38-39",
+      1.52
+     ],
      [
       "2026-11-15",
       "MIN @ GB",
@@ -237,14 +245,6 @@
       "69%",
       "20-23",
       1.18
-     ],
-     [
-      "2026-11-01",
-      "ARI @ DAL",
-      "DAL",
-      "68%",
-      "30-33",
-      1.15
      ]
     ]
    },
@@ -261,28 +261,12 @@
     ],
     "rows": [
      [
-      "2026-11-01",
-      "MIN @ DET",
-      "DET",
+      "2026-11-29",
+      "NYJ @ MIA",
+      "NYJ",
       "53%",
-      "19-15",
+      "12-23",
       0.64
-     ],
-     [
-      "2026-11-01",
-      "ATL @ TB",
-      "TB",
-      "53%",
-      "16-0",
-      0.63
-     ],
-     [
-      "2026-11-01",
-      "KC @ DEN",
-      "DEN",
-      "55%",
-      "28-24",
-      0.6
      ],
      [
       "2026-11-15",
@@ -293,12 +277,28 @@
       0.6
      ],
      [
-      "2026-10-26",
-      "DAL @ PHI",
-      "DAL",
+      "2026-11-15",
+      "MIA @ IND",
+      "IND",
       "56%",
-      "21-38",
+      "24-22",
       0.58
+     ],
+     [
+      "2026-11-09",
+      "BUF @ MIN",
+      "BUF",
+      "57%",
+      "6-23",
+      0.56
+     ],
+     [
+      "2026-11-08",
+      "CLE @ NO",
+      "NO",
+      "58%",
+      "23-22",
+      0.54
      ]
     ]
    },
@@ -314,57 +314,57 @@
     "rows": [
      [
       "LAC",
-      1376.3,
+      1355.9,
       1522.9,
-      -146.6
-     ],
-     [
-      "PHI",
-      1416.0,
-      1553.0,
-      -137.0
-     ],
-     [
-      "SF",
-      1667.8,
-      1550.5,
-      117.3
-     ],
-     [
-      "CIN",
-      1592.5,
-      1476.4,
-      116.1
+      -167.0
      ],
      [
       "MIA",
-      1351.8,
+      1323.6,
       1458.5,
-      -106.7
+      -134.9
      ],
      [
-      "KC",
-      1595.7,
-      1490.7,
-      105.0
+      "SF",
+      1678.9,
+      1550.5,
+      128.4
      ],
      [
-      "BUF",
-      1696.9,
-      1592.6,
-      104.3
+      "PHI",
+      1424.8,
+      1553.0,
+      -128.2
+     ],
+     [
+      "CIN",
+      1601.0,
+      1476.4,
+      124.6
      ],
      [
       "CHI",
-      1625.5,
+      1643.9,
       1525.3,
-      100.2
+      118.6
+     ],
+     [
+      "BUF",
+      1704.7,
+      1592.6,
+      112.1
+     ],
+     [
+      "IND",
+      1370.1,
+      1471.0,
+      -100.9
      ]
     ]
    },
    {
     "kind": "table",
-    "heading": "Rating movers since 2026-11-18 (site snapshot nearest 7 days back)",
+    "heading": "Rating movers since 2026-11-25 (site snapshot nearest 7 days back)",
     "columns": [
      "Team",
      "Elo now",
@@ -374,66 +374,66 @@
     ],
     "rows": [
      [
-      "MIN",
-      1584.6,
-      1614.7,
-      -30.1,
-      "8 → 11"
-     ],
-     [
-      "SF",
-      1667.8,
-      1637.7,
-      30.1,
-      "3 → 2"
-     ],
-     [
-      "JAX",
-      1620.4,
-      1643.8,
-      -23.4,
-      "2 → 7"
-     ],
-     [
-      "NYG",
-      1490.3,
-      1467.0,
-      23.3,
-      "17 → 16"
-     ],
-     [
-      "LAC",
-      1376.3,
-      1394.3,
-      -18.0,
-      "28 → 28"
-     ],
-     [
-      "NYJ",
-      1352.1,
-      1334.1,
-      18.0,
-      "31 → 30"
-     ],
-     [
-      "PHI",
-      1416.0,
-      1399.0,
-      17.0,
-      "27 → 23"
+      "DEN",
+      1605.0,
+      1642.2,
+      -37.2,
+      "3 → 8"
      ],
      [
       "PIT",
+      1565.7,
       1528.5,
-      1545.4,
-      -16.9,
-      "12 → 14"
+      37.2,
+      "14 → 12"
+     ],
+     [
+      "CAR",
+      1485.1,
+      1449.5,
+      35.6,
+      "21 → 17"
+     ],
+     [
+      "TB",
+      1438.9,
+      1474.5,
+      -35.6,
+      "17 → 21"
+     ],
+     [
+      "NYJ",
+      1380.3,
+      1352.1,
+      28.2,
+      "30 → 27"
+     ],
+     [
+      "MIA",
+      1323.6,
+      1351.8,
+      -28.2,
+      "31 → 31"
+     ],
+     [
+      "WAS",
+      1473.7,
+      1453.2,
+      20.5,
+      "20 → 18"
+     ],
+     [
+      "NE",
+      1547.2,
+      1526.8,
+      20.4,
+      "15 → 13"
      ]
     ]
    },
    {
     "kind": "table",
-    "heading": "Forecast shifts: Playoffs vs 2026-11-18",
+    "heading": "Forecast shifts: Playoffs vs 2026-11-25",
     "columns": [
      "Team",
      "Now",
@@ -443,51 +443,51 @@
     "rows": [
      [
       "CAR",
+      "82.9%",
       "50.4%",
-      "36.8%",
-      "+13.6 pts"
+      "+32.5 pts"
      ],
      [
-      "HOU",
-      "28.4%",
-      "17.5%",
-      "+10.9 pts"
-     ],
-     [
-      "PIT",
-      "66.1%",
-      "76.7%",
-      "-10.6 pts"
+      "CLE",
+      "26.3%",
+      "57.4%",
+      "-31.1 pts"
      ],
      [
       "TB",
+      "8.1%",
       "34.0%",
-      "44.4%",
-      "-10.4 pts"
+      "-25.9 pts"
      ],
      [
-      "NYG",
-      "70.5%",
-      "63.4%",
-      "+7.1 pts"
+      "PIT",
+      "83.9%",
+      "66.1%",
+      "+17.8 pts"
      ],
      [
-      "DAL",
-      "14.0%",
-      "20.3%",
-      "-6.4 pts"
+      "SEA",
+      "34.2%",
+      "50.8%",
+      "-16.6 pts"
      ],
      [
-      "MIN",
-      "87.4%",
-      "93.5%",
-      "-6.2 pts"
+      "LA",
+      "67.9%",
+      "52.1%",
+      "+15.7 pts"
      ],
      [
-      "DET",
-      "92.2%",
-      "86.7%",
-      "+5.5 pts"
+      "NE",
+      "66.1%",
+      "50.9%",
+      "+15.2 pts"
+     ],
+     [
+      "GB",
+      "14.3%",
+      "26.2%",
+      "-12.0 pts"
      ]
     ]
    },
@@ -504,40 +504,40 @@
     "rows": [
      [
       "50-60%",
-      58,
-      9.1,
-      13,
-      13.8
+      62,
+      6.6,
+      12,
+      -5.8
      ],
      [
       "60-70%",
-      52,
-      2.1,
-      23,
-      8.6
+      58,
+      3.7,
+      24,
+      9.7
      ],
      [
       "70-80%",
-      39,
-      -5.1,
-      13,
-      10.8
+      43,
+      -4.8,
+      16,
+      6.7
      ],
      [
       "80-90%",
-      14,
-      15.9,
-      8,
-      16.5
+      16,
+      15.8,
+      7,
+      15.5
      ]
     ]
    }
   ]
  },
  "report_card": {
-  "summary": "Season: 113/163 picks correct (69.3%), log loss 0.6031, Brier 0.207, always-home log loss 0.693, paired delta -0.08992 ± 0.02446 (negative = beating the baseline).",
+  "summary": "Season: 124/179 picks correct (69.3%), log loss 0.5995, Brier 0.2055, always-home log loss 0.6934, paired delta -0.09398 ± 0.02338 (negative = beating the baseline).",
   "source": "data/nfl/predictions/grades.csv",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "blocks": [
    {
     "kind": "table",
@@ -555,33 +555,33 @@
     "rows": [
      [
       "Last 7 days",
-      13,
-      "69.2%",
-      0.5134,
-      0.1724,
-      0.6206,
-      -0.1072,
-      0.1169
+      16,
+      "68.8%",
+      0.5628,
+      0.1903,
+      0.6982,
+      -0.1354,
+      0.0813
      ],
      [
       "Last 30 days",
-      57,
-      "78.9%",
-      0.525,
-      0.1725,
-      0.6908,
-      -0.1659,
-      0.0403
+      59,
+      "74.6%",
+      0.5414,
+      0.1801,
+      0.7013,
+      -0.1599,
+      0.0422
      ],
      [
       "Season to date",
-      163,
+      179,
       "69.3%",
-      0.6031,
-      0.207,
-      0.693,
-      -0.0899,
-      0.0245
+      0.5995,
+      0.2055,
+      0.6934,
+      -0.094,
+      0.0234
      ]
     ],
     "note": "Δ LL is the paired per-game log-loss difference against the fixed always-pick-home forecast (p = 0.55 NFL / 0.632 CFB, coin flip at neutral sites); negative beats it."
@@ -599,31 +599,31 @@
     "rows": [
      [
       "50-60%",
-      58,
+      62,
       "54.7%",
-      "63.8%",
-      9.1
+      "61.3%",
+      6.6
      ],
      [
       "60-70%",
-      52,
+      58,
       "65.2%",
-      "67.3%",
-      2.1
+      "69.0%",
+      3.7
      ],
      [
       "70-80%",
-      39,
-      "74.3%",
-      "69.2%",
-      -5.1
+      43,
+      "74.6%",
+      "69.8%",
+      -4.8
      ],
      [
       "80-90%",
-      14,
-      "84.1%",
+      16,
+      "84.2%",
       "100.0%",
-      15.9
+      15.8
      ],
      [
       "90-100%",
@@ -647,31 +647,31 @@
     "rows": [
      [
       "50-60%",
-      13,
-      "55.4%",
-      "69.2%",
-      13.8
+      12,
+      "55.8%",
+      "50.0%",
+      -5.8
      ],
      [
       "60-70%",
-      23,
+      24,
       "65.3%",
-      "73.9%",
-      8.6
+      "75.0%",
+      9.7
      ],
      [
       "70-80%",
-      13,
-      "73.8%",
-      "84.6%",
-      10.8
+      16,
+      "74.6%",
+      "81.2%",
+      6.7
      ],
      [
       "80-90%",
-      8,
-      "83.5%",
+      7,
+      "84.5%",
       "100.0%",
-      16.5
+      15.5
      ],
      [
       "90-100%",
@@ -695,38 +695,38 @@
     "rows": [
      [
       "Home-side picks",
-      102,
-      "66.7%",
-      0.6027,
-      -0.0619
+      113,
+      "66.4%",
+      0.5994,
+      -0.0658
      ],
      [
       "Away-side picks",
-      61,
-      "73.8%",
-      0.6038,
-      -0.1368
+      66,
+      "74.2%",
+      0.5996,
+      -0.1423
      ],
      [
       "Picks at 50-65%",
-      83,
-      "66.3%",
-      0.6503,
-      -0.056
+      90,
+      "65.6%",
+      0.6494,
+      -0.0597
      ],
      [
       "Picks at 65-80%",
-      66,
-      "66.7%",
-      0.6348,
-      -0.0616
+      73,
+      "67.1%",
+      0.6317,
+      -0.0635
      ],
      [
       "Picks at 80%+",
-      14,
+      16,
       "100.0%",
-      0.1738,
-      -0.4241
+      0.1717,
+      -0.4261
      ],
      [
       "Neutral site",
@@ -836,10 +836,18 @@
       "69.2%",
       0.5134,
       -0.10722
+     ],
+     [
+      "Week 12",
+      16,
+      11,
+      "68.8%",
+      0.5628,
+      -0.13539
      ]
     ],
     "source": "web/public/data/nfl/latest.json → ledger.by_week",
-    "as_of": "2026-11-24"
+    "as_of": "2026-12-02"
    }
   ]
  },
@@ -849,7 +857,7 @@
    {
     "kind": "bullets",
     "items": [
-     "Calibration: picks quoted at 50-60% hit 63.8% (n=58, mean quote 54.7%), 9 points under-confident. Candidate: a calibration layer on the pick probability, measured on held-out weeks first."
+     "Calibration: picks quoted at 80-90% hit 100.0% (n=16, mean quote 84.2%), 16 points under-confident. Candidate: a calibration layer on the pick probability, measured on held-out weeks first."
     ]
    }
   ]

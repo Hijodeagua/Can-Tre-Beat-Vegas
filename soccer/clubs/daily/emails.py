@@ -364,9 +364,10 @@ def _mls_section(forecast: dict | None) -> str:
             # A club that can no longer be caught or can no longer catch
             # up is still shown — the point of the table is the whole
             # conference, not just the bubble.
+            star = "&#9733; " if c.get("tracked") else ""
             rows.append(
                 f"<tr><td style='{STYLE_TD}'>{c['exp_conf_seed']:.1f}</td>"
-                f"<td style='{STYLE_TD}'><b>{c['team']}</b></td>"
+                f"<td style='{STYLE_TD}'><b>{star}{c['team']}</b></td>"
                 f"<td style='{STYLE_TD}'>{c['points']}</td>"
                 f"<td style='{STYLE_TD}'>{c['exp_points']:.1f}</td>"
                 f"<td style='{STYLE_TD}'>{_pct(c['p_playoffs'])}</td>"
@@ -385,6 +386,24 @@ def _mls_section(forecast: dict | None) -> str:
                 rows,
             )
         )
+    playoffs = forecast.get("playoffs") or {}
+    if playoffs.get("conferences"):
+        # The table is final, so the run-in paragraph below would be a
+        # description of nothing: say what the odds now are instead.
+        state = (f"{playoffs['champion']} won MLS Cup."
+                 if playoffs.get("champion") else
+                 f"{playoffs['matches_played']} playoff matches played.")
+        parts.append(
+            f"<p style='color:#666;font-size:12px;'>Regular season complete. "
+            f"{state} Every playoff result already in is kept as it went and "
+            f"only the matches still to come are simulated, "
+            f"{forecast['sims']:,} times. Conf = reaching MLS Cup; Shield = "
+            f"best record in the league. The results feed does not record "
+            f"shootouts, so a drawn playoff match is resolved by who plays "
+            f"next and is an even-odds open question until then."
+            f"{' &#9733; = followed club.' if forecast.get('tracked') else ''}</p>"
+        )
+        return "".join(parts)
     sched = forecast["schedule"]
     parts.append(
         f"<p style='color:#666;font-size:12px;'>"

@@ -40,6 +40,19 @@ because that is what the evidence supports and pretending otherwise
 would quietly hand home sides a second edge on top of the one already in
 the ratings.
 
+**Once the playoffs start, the bracket is conditioned on what happened.**
+When the regular season is complete the seeds are fixed, and every
+playoff match already in the results log is read into its place in the
+bracket (`mls.playoff_bracket`) instead of being re-simulated: a decided
+tie returns its real winner, a best-of-3 in progress resumes from its
+real series score, and only the matches still to be played are sampled.
+The log does not record shootouts, so a drawn match is resolved by who
+played on afterwards and, until that is known, by the same coin flip the
+sim uses. The live ratings already include the playoff matches, so
+nothing is double-counted. If the logged matches ever fail to fit the
+bracket the table implies, the forecast says so in `playoffs.status` and
+falls back to simulating the whole bracket rather than guessing.
+
 Deliberately absent: the Elo projection block the European sim exports.
 That block plots each club's rating at checkpoint *dates*, and the
 reconstructed schedule has no dates — MLS publishes them, the results log
@@ -55,6 +68,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from math import factorial
 from pathlib import Path
@@ -102,6 +116,14 @@ PROJECTION_SAMPLES = 3
 SEED_CANDIDATES = 3
 # How many distinct MLS Cup matchups to report.
 FINAL_MATCHUPS = 5
+# How many clubs to name as possible winners of a tie whose sides are not
+# both known yet.
+TIE_CANDIDATES = 4
+# Clubs the site and the email star wherever they appear. Display only —
+# a tracked club is simulated exactly like every other one.
+TRACKED_CLUBS = ("Charlotte FC",)
+# Index of MLS Cup in the per-tie win tally: East's ties, West's, then it.
+CUP_TIE = 2 * mls.TIES_PER_CONFERENCE
 
 
 # --------------------------------------------------------------------------
@@ -185,6 +207,15 @@ def _history_by_matches(history: pd.DataFrame, season: str,
     Point i is the club's rating going into its (i+1)-th match of the
     season; the series closes on its current live rating at its current
     match count.
+
+    The series runs through the playoffs. A playoff match moves a club's
+    rating exactly like a league one, and the closing point is the live
+    rating, which already includes them — so stopping the line at the end
+    of the regular season would either drop the matches that explain the
+    last point or leave it floating off the end of the line. A club's
+    series is therefore `played + playoff_played + 1` points long, with
+    everything past `mls.MATCHES_PER_CLUB` being playoff matches; the
+    payload carries both counts so a reader can tell where one ends.
     """
     sub = history[(history["league"] == mls.LEAGUE_KEY)
                   & (history["season"] == season)].sort_values("date",
@@ -378,6 +409,24 @@ def forecast(results: pd.DataFrame, season: str, *, engine=None,
     east_idx = [index[c] for c in EAST]
     west_idx = [index[c] for c in WEST]
 
+    # The playoffs as actually played so far. Usable only once the table
+    # is final and the logged matches fit the bracket it implies; then the
+    # seeds are pinned to the ones the bracket was read with (instead of
+    # re-breaking a dead-level tie at random per sim) and every tie the
+    # log has settled is replayed as it went.
+    bracket = mls.playoff_bracket(results, season, SHOOTOUT_HOME_EDGE)
+    fixed_order = known_ties = None
+    known_cup = None
+    if bracket.usable:
+        fixed_order, known_ties = [], []
+        for conf, members in (("East", EAST), ("West", WEST)):
+            rest = sorted((c for c in members if c not in bracket.seeds[conf]),
+                          key=lambda c: (*table[c].sort_key(), c))
+            fixed_order.append([index[c] for c in bracket.seeds[conf] + rest])
+            known_ties.append([_known(t, index) for t in bracket.ties[conf]])
+        known_cup = _known(bracket.cup, index)
+    tie_wins = np.zeros((CUP_TIE + 1, n), dtype=np.int64)
+
     home_adv = engine.home_advantage
     k = engine.k
     start = np.array([engine.rating_for(c, mls.LEAGUE_KEY) for c in clubs],
@@ -481,8 +530,9 @@ def forecast(results: pd.DataFrame, season: str, *, engine=None,
         overall_rank = {c: r for r, c in enumerate(overall)}
 
         champions = []
-        for conf in (east_idx, west_idx):
-            order = _seed_order(conf, pts, wins, gf, ga, rng)
+        for side, conf in enumerate((east_idx, west_idx)):
+            order = (fixed_order[side] if fixed_order is not None
+                     else _seed_order(conf, pts, wins, gf, ga, rng))
             for pos, c in enumerate(order):
                 seed_sum[c] += pos + 1
                 if pos < mls.PLAYOFF_SPOTS:
@@ -493,19 +543,16 @@ def forecast(results: pd.DataFrame, season: str, *, engine=None,
             for c in qualified:
                 counters["playoffs"][c] += 1
             counters["top_seed"][order[0]] += 1
-            champions.append(_run_bracket(qualified, ratings, rng, play,
-                                          counters))
+            champions.append(_run_bracket(
+                qualified, ratings, rng, play, counters,
+                known=known_ties[side] if known_ties is not None else None,
+                tie_wins=tie_wins, base=side * mls.TIES_PER_CONFERENCE))
 
         home, away = (champions if overall_rank[champions[0]]
                       < overall_rank[champions[1]] else champions[::-1])
-        hs, as_, _ = play(home, away, ratings, float(rng.random()))
-        if hs > as_:
-            winner = home
-        elif hs < as_:
-            winner = away
-        else:
-            winner = home if rng.random() < SHOOTOUT_HOME_EDGE else away
+        winner = _knockout(home, away, ratings, rng, play, known_cup)
         counters["cup"][winner] += 1
+        tie_wins[CUP_TIE, winner] += 1
         pair = (clubs[champions[0]], clubs[champions[1]])
         finals[pair] = finals.get(pair, 0) + 1
 
@@ -515,12 +562,62 @@ def forecast(results: pd.DataFrame, season: str, *, engine=None,
                     projection=_projection_block(snaps, clubs, index,
                                                  checkpoints, start),
                     bracket=_bracket_block(seed_hist, clubs, index, counters,
-                                           finals, n_sims))
+                                           finals, n_sims),
+                    playoffs=_playoffs_block(bracket, tie_wins, clubs, index,
+                                             n_sims),
+                    playoff_played=_playoff_played(results, season),
+                    playoff_status=_playoff_status(bracket))
 
 
-def _knockout(high: int, low: int, ratings, rng, play) -> int:
+@dataclass(frozen=True)
+class _Known:
+    """What the results log already says about one tie, in club indices.
+
+    `winner` is a decided tie. `shootout` is a single match that was
+    played and finished level with nothing later to say who went through:
+    (home, away), settled by the shootout coin flip. `scenarios` is a
+    best-of-3 in progress: cumulative probability, higher seed's wins,
+    lower seed's wins, and the number of games already played.
+    """
+
+    winner: int | None = None
+    shootout: tuple[int, int] | None = None
+    scenarios: tuple[tuple[float, int, int], ...] = ()
+    games: int = 0
+
+
+def _known(tie: mls.PlayoffTie | None, index: dict) -> _Known | None:
+    """A parsed tie as the sim reads it; None when nothing is played."""
+    if tie is None:
+        return None
+    if tie.winner:
+        return _Known(winner=index[tie.winner])
+    if not tie.games:
+        return None
+    if tie.best_of_three:
+        cum, acc = [], 0.0
+        for p, hw, lw in tie.scenarios:
+            acc += p
+            cum.append((acc, hw, lw))
+        return _Known(scenarios=tuple(cum), games=len(tie.games))
+    g = tie.games[0]
+    return _Known(shootout=(index[g.home], index[g.away]))
+
+
+def _knockout(high: int, low: int, ratings, rng, play,
+              known: _Known | None = None) -> int:
     """A single-elimination match hosted by the higher seed; a draw after
-    90 (and, in the real thing, extra time) goes to a shootout."""
+    90 (and, in the real thing, extra time) goes to a shootout.
+
+    With `known`, a match that has really been played is not replayed:
+    its winner is returned, or — for one that finished level with the
+    shootout still unrecorded — only the shootout is sampled."""
+    if known is not None:
+        if known.winner is not None:
+            return known.winner
+        if known.shootout is not None:
+            h, a = known.shootout
+            return h if rng.random() < SHOOTOUT_HOME_EDGE else a
     hs, as_, _ = play(high, low, ratings, float(rng.random()))
     if hs > as_:
         return high
@@ -529,12 +626,29 @@ def _knockout(high: int, low: int, ratings, rng, play) -> int:
     return high if rng.random() < SHOOTOUT_HOME_EDGE else low
 
 
-def _series(high: int, low: int, ratings, rng, play) -> int:
+def _series(high: int, low: int, ratings, rng, play,
+            known: _Known | None = None) -> int:
     """Round One's best-of-3: higher seed hosts games 1 and 3, a drawn
     game is decided on penalties and counts as a win in the series, and
-    game 3 is only played if the first two split."""
-    high_wins = low_wins = 0
-    for home_is_high in mls.ROUND_ONE_HOSTS:
+    game 3 is only played if the first two split.
+
+    With `known`, the series resumes from the games really played: the
+    series score is taken from the log (one of its possible readings is
+    drawn when a shootout is unrecorded) and only the games left are
+    sampled, at the venue the format gives each one."""
+    high_wins = low_wins = start = 0
+    if known is not None:
+        if known.winner is not None:
+            return known.winner
+        if known.scenarios:
+            u = rng.random()
+            _, high_wins, low_wins = next(
+                (sc for sc in known.scenarios if u < sc[0]),
+                known.scenarios[-1])
+            start = known.games
+    for home_is_high in mls.ROUND_ONE_HOSTS[start:]:
+        if high_wins == mls.ROUND_ONE_WINS or low_wins == mls.ROUND_ONE_WINS:
+            break
         h, a = (high, low) if home_is_high else (low, high)
         hs, as_, _ = play(h, a, ratings, float(rng.random()))
         if hs > as_:
@@ -547,47 +661,148 @@ def _series(high: int, low: int, ratings, rng, play) -> int:
             high_wins += 1
         else:
             low_wins += 1
-        if high_wins == mls.ROUND_ONE_WINS or low_wins == mls.ROUND_ONE_WINS:
-            break
     return high if high_wins > low_wins else low
 
 
-def _run_bracket(qualified: list[int], ratings, rng, play, counters) -> int:
+def _run_bracket(qualified: list[int], ratings, rng, play, counters,
+                 known: list | None = None, tie_wins=None,
+                 base: int = 0) -> int:
     """One conference's playoffs; returns its MLS Cup finalist.
 
     `qualified` is seeds 1-9 in order. The 8/9 Wild Card match is played
     first and its winner takes the 8 seed into Round One, so the bracket
     below it is always 1v8, 4v5, 2v7, 3v6.
-    """
-    lo, hi = mls.WILD_CARD_SEEDS
-    eight = _knockout(qualified[lo - 1], qualified[hi - 1], ratings, rng, play)
-    seeds = qualified[:lo - 1] + [eight]
 
-    # (1v8, 4v5) meet in one semifinal, (2v7, 3v6) in the other.
-    halves = (((0, 7), (3, 4)), ((1, 6), (2, 5)))
+    `known` is the conference's ties as already played (`_Known` or None
+    each, in `mls.TIE_*` order); `tie_wins` tallies who won each tie,
+    offset by `base` so both conferences share one array.
+    """
+    known = known or [None] * mls.TIES_PER_CONFERENCE
+
+    def won(tie: int, club: int) -> int:
+        if tie_wins is not None:
+            tie_wins[base + tie, club] += 1
+        return club
+
+    lo, hi = mls.WILD_CARD_SEEDS
+    eight = won(mls.TIE_WILD_CARD, _knockout(
+        qualified[lo - 1], qualified[hi - 1], ratings, rng, play,
+        known[mls.TIE_WILD_CARD]))
+    seeds = qualified[:lo - 1] + [eight]
+    # `seeds` is in seed order, so the earlier index is the better seed
+    # and hosts every single match from the semifinal on.
+    rank = {seeds[i]: i for i in range(len(seeds))}
+
     finalists = []
-    for half in halves:
-        winners = [_series(seeds[h], seeds[l], ratings, rng, play)
-                   for h, l in half]
+    for half in range(2):
+        winners = []
+        for slot in (2 * half, 2 * half + 1):
+            h, l = mls.ROUND_ONE_PAIRS[slot]
+            winners.append(won(mls.TIE_ROUND_ONE + slot, _series(
+                seeds[h - 1], seeds[l - 1], ratings, rng, play,
+                known[mls.TIE_ROUND_ONE + slot])))
         for w in winners:
             counters["conf_semi"][w] += 1
-        # The higher seed of the two hosts the semifinal; `seeds` is in
-        # seed order, so the earlier index is the better seed.
-        rank = {seeds[i]: i for i in range(len(seeds))}
         a, b = sorted(winners, key=lambda c: rank[c])
-        finalists.append(_knockout(a, b, ratings, rng, play))
+        finalists.append(won(mls.TIE_CONF_SEMI + half, _knockout(
+            a, b, ratings, rng, play, known[mls.TIE_CONF_SEMI + half])))
     for f in finalists:
         counters["conf_final"][f] += 1
-    rank = {seeds[i]: i for i in range(len(seeds))}
     a, b = sorted(finalists, key=lambda c: rank[c])
-    champ = _knockout(a, b, ratings, rng, play)
+    champ = won(mls.TIE_CONF_FINAL, _knockout(
+        a, b, ratings, rng, play, known[mls.TIE_CONF_FINAL]))
     counters["conf_title"][champ] += 1
     return champ
 
 
+def _playoff_played(results: pd.DataFrame, season: str) -> dict[str, int]:
+    """Playoff matches each club has played, from the results log."""
+    rows = mls.playoff_results(results, season)
+    counts = pd.concat([rows["home_team"], rows["away_team"]]).value_counts()
+    return {str(t): int(c) for t, c in counts.items()}
+
+
+def _playoff_status(bracket: mls.PlayoffBracket) -> dict[str, str]:
+    """Where each club stands in the real bracket: champion, alive,
+    eliminated, or missed. Empty until the bracket exists."""
+    if not bracket.usable:
+        return {}
+    out = {c: "missed" for c in mls.CONFERENCE}
+    for order in bracket.seeds.values():
+        out.update({c: "alive" for c in order})
+    out.update({c: "eliminated" for c in bracket.eliminated()})
+    if bracket.champion:
+        out[bracket.champion] = "champion"
+    return out
+
+
+def _playoffs_block(bracket: mls.PlayoffBracket, tie_wins: np.ndarray,
+                    clubs: list[str], index: dict, n_sims: int) -> dict:
+    """The real bracket for the site: seeds, every tie with the matches
+    played in it, and who the sims send through each one.
+
+    This is the half of the picture `_bracket_block` cannot give. That
+    block is the distribution over seeds, which is the whole story in
+    July and a column of 100%s in November; this one is the bracket as
+    it actually stands, with each undecided tie carrying the share of
+    simulations each club wins it in.
+    """
+    if not bracket.usable:
+        out = {"status": bracket.status}
+        if bracket.problems:
+            out["problems"] = bracket.problems
+        return out
+
+    seed_no = {t: i + 1 for order in bracket.seeds.values()
+               for i, t in enumerate(order)}
+
+    def tie_block(tie: mls.PlayoffTie, row: int) -> dict:
+        advance = sorted(
+            ((float(tie_wins[row, index[c]]) / n_sims, c) for c in clubs
+             if tie_wins[row, index[c]] > 0),
+            key=lambda pc: (-pc[0], pc[1]))[:TIE_CANDIDATES]
+        teams = [t for t in (tie.high, tie.low) if t]
+        return {
+            "round": tie.round,
+            "slot": tie.slot,
+            "format": "best_of_3" if tie.best_of_three else "single",
+            # Both sides, better seed first — who hosts a single match
+            # and games 1 and 3 of a series. Empty until both are known.
+            "teams": [{"team": t, "seed": seed_no[t]} for t in teams],
+            "games": [{
+                "date": g.date, "home": g.home, "away": g.away,
+                "home_score": g.home_score, "away_score": g.away_score,
+                # A level score went to a shootout the log does not
+                # record; the tie's `winner` says who came through once
+                # a later match makes it knowable.
+                "shootout": g.drawn,
+            } for g in tie.games],
+            # [higher seed's wins, lower seed's wins]; null while a
+            # shootout that decides the count is still unrecorded.
+            "series": list(tie.series) if tie.series else None,
+            "winner": tie.winner,
+            "advance": [{"team": c, "p": round(p, 4)} for p, c in advance],
+        }
+
+    conferences = {}
+    for side, conf in enumerate(("East", "West")):
+        conferences[conf] = {
+            "seeds": bracket.seeds[conf],
+            "ties": [tie_block(t, side * mls.TIES_PER_CONFERENCE + i)
+                     for i, t in enumerate(bracket.ties[conf])],
+        }
+    return {
+        "status": bracket.status,
+        "matches_played": bracket.matches,
+        "champion": bracket.champion,
+        "conferences": conferences,
+        "cup": tie_block(bracket.cup, CUP_TIE),
+    }
+
+
 def _payload(clubs, table, rem, start, counters, pts_sum, seed_sum,
              seed_hist, n_sims, season, engine, *, elo_history, projection,
-             bracket) -> dict:
+             bracket, playoffs, playoff_played, playoff_status) -> dict:
     rows = []
     for i, c in enumerate(clubs):
         s: Standing = table[c]
@@ -596,6 +811,13 @@ def _payload(clubs, table, rem, start, counters, pts_sum, seed_sum,
             "conference": mls.conference(c),
             "elo": round(float(start[i]), 1),
             "played": s.played,
+            # Playoff matches on top of `played`; the chart's history for
+            # this club is played + playoff_played + 1 points long.
+            "playoff_played": playoff_played.get(c, 0),
+            # champion / alive / eliminated / missed once the bracket
+            # exists, None while the regular season is still running.
+            "playoff_status": playoff_status.get(c),
+            "tracked": c in TRACKED_CLUBS,
             "points": s.points,
             "wins": s.wins,
             "goal_diff": s.goal_diff,
@@ -647,6 +869,10 @@ def _payload(clubs, table, rem, start, counters, pts_sum, seed_sum,
             "mls_cup": "single match, hosted by the finalist with the better regular-season record",
         },
         "bracket": bracket,
+        # The bracket as actually played, which the odds above are
+        # conditioned on once the regular season is over.
+        "playoffs": playoffs,
+        "tracked": [c for c in TRACKED_CLUBS if c in mls.CONFERENCE],
         # Chart data for the site, on a matches-played x axis rather than
         # a date one: MLS publishes no machine-readable fixture list, so
         # the remaining matches have no dates to plot against, and clubs
@@ -655,6 +881,8 @@ def _payload(clubs, table, rem, start, counters, pts_sum, seed_sum,
         "chart": {
             "x_axis": "matches_played",
             "season_matches": mls.MATCHES_PER_CLUB,
+            # History runs on past `season_matches` once the playoffs
+            # start: x > season_matches is a playoff match.
             "history": elo_history,
             "projection": projection,
         },

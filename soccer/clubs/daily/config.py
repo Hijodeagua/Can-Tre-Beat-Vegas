@@ -46,6 +46,9 @@ PROJECTION_SAMPLES = 3
 # it publishes are coarser: a Cup probability quoted to the nearest point
 # is already finer than a six-match bracket can support.
 MLS_SIMS = 20000
+# Champions League forecast sims (`soccer/clubs/model/ucl_forecast.py`):
+# 54 league-phase matches and a 45-match knockout bracket per replay.
+UCL_SIMS = 10000
 MIN_LAMBDA = 0.2
 RELEGATION_SPOTS = 3     # bottom-3 = drop zone (incl. any playoff spot)
 UCL_SPOTS = 4

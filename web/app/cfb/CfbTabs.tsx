@@ -10,6 +10,8 @@
  * every conference on one Elo scale with its ceiling / middle / floor,
  * then the highest- and lowest-rated programs across all of FBS. Top 25
  * is the board itself, with each program's preseason rank alongside.
+ * Playoff is the 12-team bracket under two fields — the committee's
+ * ranking and this model's own (see `PlayoffTab.tsx`).
  * Forecasts is the rest-of-season Monte Carlo:
  * expected wins, bowl / undefeated odds and the conference title races,
  * plus the daily-updating Elo trend chart for the top 25.
@@ -19,6 +21,7 @@
 import { useEffect, useState } from 'react';
 import EloTrendChart from '@/app/components/EloTrendChart';
 import InterconferenceTab from './InterconferenceTab';
+import PlayoffTab from './PlayoffTab';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
@@ -33,6 +36,7 @@ const TABS = [
   { slug: 'conferences', label: 'Conference Rankings' },
   { slug: 'top25', label: 'Top 25' },
   { slug: 'forecast', label: 'Forecasts' },
+  { slug: 'playoff', label: 'Playoff' },
   { slug: 'slate', label: 'This Week' },
   { slug: 'grades', label: 'Grades' },
   { slug: 'interconference', label: 'Interconference' },
@@ -572,6 +576,11 @@ export default function CfbTabs() {
       {tab === 'conferences' && <ConferencesTab />}
       {tab === 'top25' && <Top25Tab />}
       {tab === 'forecast' && <ForecastTab />}
+      {tab === 'playoff' && (
+        data.playoff && Object.keys(data.playoff.brackets).length > 0
+          ? <PlayoffTab playoff={data.playoff} />
+          : <Empty>No playoff bracket yet — it is drawn once the season simulation has run.</Empty>
+      )}
       {tab === 'slate' && <SlateTab />}
       {tab === 'grades' && <GradesTab />}
       {tab === 'interconference' && <InterconferenceTab />}

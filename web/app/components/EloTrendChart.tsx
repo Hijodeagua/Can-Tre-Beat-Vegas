@@ -112,6 +112,8 @@ export default function EloTrendChart({
   highlight = 5,
   xLabel = String,
   nowLabel = 'today',
+  pinned,
+  marker,
 }: {
   series: EloSeries[];
   projection?: EloProjectionSeries[];
@@ -123,6 +125,14 @@ export default function EloTrendChart({
    * for a date axis; MLS says "played" because its divider is a match
    * count, not a moment. */
   nowLabel?: string;
+  /** Teams that always get a coloured, labelled line (starred in the
+   * label), wherever they rank — for a club the page follows. A pinned
+   * team outside the top and bottom groups takes the first palette slot
+   * neither group is using. */
+  pinned?: string[];
+  /** A labelled vertical rule at one x, drawn only when it falls inside
+   * the plotted range. MLS uses it for where the playoffs begin. */
+  marker?: { x: EloX; label: string };
 }) {
   const [hover, setHover] = useState<Hover | null>(null);
   const [mode, setMode] = useState<Mode>('actual');
@@ -149,16 +159,22 @@ export default function EloTrendChart({
     // series list can't put one team in both groups.
     const band = Math.max(0, Math.min(highlight, Math.floor(withFinal.length / 2)));
 
+    const pins = new Set(pinned ?? []);
+    let spare = band; // palette slots the two groups leave unused
     const ranked = withFinal.map((s, rank) => {
       const inTop = rank < band;
       const inBottom = rank >= withFinal.length - band;
       const slot = inTop ? rank : rank - (withFinal.length - band);
       const proj = showProjection ? projected.get(s.team) : undefined;
+      const isPinned = pins.has(s.team);
+      const pinColor = isPinned && !inTop && !inBottom && spare < SERIES_COLORS.length
+        ? SERIES_COLORS[spare++] : null;
       return {
         team: s.team,
         rank,
-        group: inTop ? 'top' : inBottom ? 'bottom' : null,
-        color: inTop || inBottom ? SERIES_COLORS[slot] : null,
+        pinned: isPinned,
+        group: inTop ? 'top' : inBottom ? 'bottom' : pinColor ? 'pinned' : null,
+        color: inTop || inBottom ? SERIES_COLORS[slot] : pinColor,
         points: s.points,
         proj: proj?.points,
         samples: proj?.samples ?? [],
@@ -221,7 +237,7 @@ export default function EloTrendChart({
           (s.projPts.length ? s.projPts : s.pts).length - 1];
         return {
           team: s.team,
-          label: `${s.rank + 1} ${shortName(s.team)}`,
+          label: `${s.pinned ? '★ ' : ''}${s.rank + 1} ${shortName(s.team)}`,
           color: s.color!,
           group: s.group!,
           x: end.px,
@@ -258,11 +274,12 @@ export default function EloTrendChart({
       x,
       y,
       firstDate: actualDates[0],
+      markerX: marker && ms(marker.x) > t0 && ms(marker.x) < t1 ? x(marker.x) : null,
       today,
       dense: drawn.length > 40,
       lastDate: projDates.length ? projDates[projDates.length - 1] : today,
     };
-  }, [series, projected, showProjection, highlight]);
+  }, [series, projected, showProjection, highlight, pinned, marker]);
 
   if (!model) return null;
 
@@ -391,6 +408,30 @@ export default function EloTrendChart({
           {xLabel(model.lastDate)}
         </text>
 
+        {model.markerX !== null && marker && (
+          <>
+            <line
+              x1={model.markerX}
+              x2={model.markerX}
+              y1={M.top}
+              y2={H - M.bottom}
+              stroke="var(--th-border)"
+              strokeWidth={1}
+              strokeDasharray="3 3"
+            />
+            <text
+              x={model.markerX}
+              y={M.top + 9}
+              dx={-4}
+              textAnchor="end"
+              fontSize={10}
+              fill="var(--th-faint)"
+            >
+              {marker.label}
+            </text>
+          </>
+        )}
+
         {/* Muted pack first, then the highlighted bands, then their lines. */}
         {pack.map((s) => (
           <g key={s.team}>
@@ -477,9 +518,9 @@ export default function EloTrendChart({
                 cx={p.px}
                 cy={p.py}
                 r={3.5}
-                fill={s.group === 'top' ? s.color! : 'var(--th-card)'}
-                stroke={s.group === 'top' ? 'var(--th-card)' : s.color!}
-                strokeWidth={s.group === 'top' ? 1.5 : 2}
+                fill={s.group !== 'bottom' ? s.color! : 'var(--th-card)'}
+                stroke={s.group !== 'bottom' ? 'var(--th-card)' : s.color!}
+                strokeWidth={s.group !== 'bottom' ? 1.5 : 2}
               />
             ))}
           </g>
@@ -499,9 +540,9 @@ export default function EloTrendChart({
               cx={l.x + 11}
               cy={l.y}
               r={3.5}
-              fill={l.group === 'top' ? l.color : 'var(--th-card)'}
+              fill={l.group !== 'bottom' ? l.color : 'var(--th-card)'}
               stroke={l.color}
-              strokeWidth={l.group === 'top' ? 0 : 2}
+              strokeWidth={l.group !== 'bottom' ? 0 : 2}
             />
             <text
               x={l.x + 18}
@@ -552,6 +593,7 @@ export default function EloTrendChart({
         bottom {model.labels.filter((l) => l.group === 'bottom').length} by current Elo, numbered
         by rank — filled markers at the top of the table, ringed at the bottom; grey is the rest
         of the pack{showProjection ? ', which stops at today — hover any grey line to project it' : ''}.
+        {model.labels.some((l) => l.label.startsWith('★')) ? ' ★ is a followed club, always labelled.' : ''}
         {showProjection
           ? ' Right of the “today” rule every line is a simulated season, never an average of them: the dashes are each side’s median run — the one season that finished mid-distribution, picked per side — and the thin lines are three whole seasons shared across sides, so those crossings are one coherent league. An average would be flat, since each game’s expected Elo change is about zero. Hovering a projected point washes in that line’s 10th–90th percentile band and prints the range.'
           : ''}{' '}
