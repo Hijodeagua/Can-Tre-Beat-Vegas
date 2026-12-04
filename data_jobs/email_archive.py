@@ -48,6 +48,7 @@ LEAGUES = {
     "soccer": {"name": "Soccer", "reports": "reports/soccer", "emoji": "⚽"},
     "cfb": {"name": "College Football", "reports": "reports/cfb", "emoji": "🎓"},
     "nfl": {"name": "NFL", "reports": "reports/nfl", "emoji": "🏈"},
+    "nba": {"name": "NBA", "reports": "reports/nba", "emoji": "🏀"},
     "models": {"name": "Models check", "reports": "reports/models_check", "emoji": "📊"},
 }
 # Report-file stem -> email type, for the backfill.
