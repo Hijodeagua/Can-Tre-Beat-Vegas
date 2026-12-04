@@ -15,12 +15,12 @@ Test set: the same 1,511 games as rounds 1 to 4 (1,230 from 2025-26, 281 from 20
 | All three | 9,066 | 0.1554 | 0.0390 | 0.3205 | 0.0949 | 0.0744 | 0.0214 |
 
 1. **Play model.** On all three stars the full model's log loss is 0.0744 against 0.1554 for the report alone (-0.0809 ± 0.0187) and 0.3205 for history alone. The full model's worst calibration gap in any bucket of 100 or more rows is 6.4% (report only 9.8%, history only 6.5%). One pooled model for ranks 1 to 3 was at least as good as a model per rank for the full and history versions and made no difference for the report-only version, so pooling is kept.
-2. **By tonight's status.** Out and Doubtful rows are settled by the report alone. On Questionable rows the full model beats the report alone by -0.0286 ± 0.0188, and the history inputs' own share of that (full against a model with every detail of tonight's report and no history) is -0.0186 ± 0.0185 on the test rows and -0.0084 ± 0.0096 on the training seasons: **history inputs do not clearly earn their place on Questionable rows.** They earn it on Not listed rows (-0.1267 ± 0.0277), but most of that is the model learning which low-minute players the rating rule calls stars are healthy scratches (see finding 7).
-3. **Inputs.** The five most important inputs of the full model are: Tonight: Out, Minutes, last 7 days, Status the day before, Share of season games played, Tonight: Questionable. By group: Tonight's report (4.42), Recent workload (0.80), Injury-report history (0.14), Team and incentives (0.11), Player (0.07), Schedule (0.01) (mean absolute SHAP). None of the 18 injury-report count variations matters: the best one added alone to the history model (Listed Questionable, last 30 days) lowers the log loss by 0.00013 ± 0.00016 and all 18 together raises the log loss by 0.00015 ± 0.00032. What carries the report history is the status for the last game and the days since he was last listed, not any count.
-4. **Swing.** Predicted against actual on the test seasons: top player 2.8 against 3.1 ± 0.9, second 2.0 against 2.0 ± 1.0, third 1.4 against 1.7 ± 1.0. The half-size problem was never in the rating: a point of rating swing has been worth 0.81 points of real swing, so doubling it overshoots. It was in how little the forest moved. Round 4's check, repeated: when a top-24 star sits the round 2 forest expects 1.7 points, the new model 2.6, and the actual swing is 3.7 ± 0.8. About half of the shortfall is fixed.
+2. **By tonight's status.** Out and Doubtful rows are settled by the report alone. On Questionable rows the full model beats the report alone by -0.0286 ± 0.0188, and the history inputs' own share of that (full against a model with every detail of tonight's report and no history) is -0.0186 ± 0.0185 on the test rows and -0.0084 ± 0.0096 on the training seasons: **history inputs do not clearly earn their place on Questionable rows.** They earn it on Not listed rows (-0.1267 ± 0.0277), but 71% of that gain is on players who average under 20 minutes or have already missed three games in a row without being listed: it is about who is in the rotation, not about who is hurt (see finding 7).
+3. **Inputs.** The five most important inputs of the full model are: Tonight: Out, Minutes, last 7 days, Status the day before, Share of season games played, Tonight: Questionable. By group: Tonight's report (4.42), Recent workload (0.80), Injury-report history (0.14), Team and incentives (0.11), Player (0.07), Schedule (0.01) (mean absolute SHAP). None of the 18 injury-report count variations matters: the best one added alone to the history model (Listed Questionable, last 30 days) lowers the log loss by 0.00013 ± 0.00016 and all 18 together raise the log loss by 0.00015 ± 0.00032. What carries the report history is the status for the last game and the days since he was last listed, not any count.
+4. **Swing.** Predicted against actual on the test seasons: top player 2.8 against 3.1 ± 0.9, second 2.0 against 2.0 ± 1.0, third 1.4 against 1.7 ± 1.0. The half-size problem was never in the rating: a point of rating swing has been worth 0.81 points of real swing, so doubling it overshoots. It was in how little the forest moved. Round 4's check, repeated: when a top-24 star sits the round 2 forest expects 1.7 points, the new model 2.6, and the actual swing is 3.7 ± 0.8: 46% of the shortfall is closed.
 5. **Game model.** The arm with the best training-season score is "Round 2 margin, corrected for points lost" (an addition of mine); the best of the brief's own arms is "+ expected points lost". Test log loss 0.5882 against 0.5899 for round 2 best (-0.0017 ± 0.0015); on the lined games 0.5729 against 0.5741 and 0.5571 for the closing line (+0.0158 ± 0.0052 behind it). Replacing the availability family instead of adding to it is worse (+0.0015 ± 0.0016).
 6. **Star-out gap.** With any star out (406 lined games) the log loss is 0.5924 for round 2 best, 0.5897 for the new model and 0.5693 for the line; winners picked 68.0%, 67.7% and 69.0%. The new model's change there is -0.0027 ± 0.0037. The gain is concentrated in the 46 games with stars out on both sides (-0.0260 ± 0.0095). Worth knowing: the line's lead is 0.0139 even with no star out, so the extra lead in star-out games accounts for only about 0.003 of the 0.017 overall gap. Star absences were never most of the gap.
-7. **A flaw in the star rule, flagged.** With the box plus-minus stand-in as the rating, "top three by rating" picks low-minute players with good per-minute numbers: 13.6% of test star rows belong to players averaging under 20 minutes over their last ten games. They sit as coach's decisions without ever being listed, which is why "Not listed" stars play only 94.6% of the time and why the history inputs look so useful there. A side run that ranks stars by rating times minutes is in the section "Side run".
+7. **A flaw in the star rule, flagged.** With the box plus-minus stand-in as the rating, "top three by rating" picks low-minute players with good per-minute numbers: 13.6% of test star rows belong to players averaging under 20 minutes over their last ten games. They sit as coach's decisions without ever being listed, which is why "Not listed" stars play only 94.6% of the time and why the history inputs look so useful there. A side run that ranks stars by rating times minutes (section 7) cuts that share to 9.0% and tells the same story: full play model 0.0591, and the same game-model arm changes the test log loss by -0.0007 ± 0.0017.
 
 ## 1. Checks before building
 
@@ -80,6 +80,7 @@ Things found on the way, each of which changes how the numbers should be read:
 1. **Low-minute "stars".** 13.6% of test star rows belong to players averaging under 20 minutes over their last ten games (7.3% of top-player rows, 14.0% of second, 19.5% of third). Box plus-minus is a per-minute rate, so a backup centre with a good one outranks a 34-minute starter. The brief's rule is kept as the main run; a side run ranks by rating times minutes.
 2. **October ratings in the earlier rounds are a season stale.** Earlier rounds date the stand-in at opening night, and the as-of-the-first-of-the-month rule then cannot see it until November: October games use the rating from two seasons back, and October 2022 has none at all (every player at replacement level). For the star rows here the rating is dated the day after the regular season it was measured in ended, which fixes it. Earlier rounds' code and features are untouched.
 3. **Ghost rows.** A player who is waived and signs nowhere stays on his old roster for up to ten games, and ESPN box scores sometimes carry a departed player as a DNP. They are a small share of rows and they sit without being listed, which the history inputs pick up.
+4. **Most absences are long ones.** 28.5% of test star rows are listed Out (36.4% of top-player rows), and 40.1% of those Out rows belong to a player who had already missed ten or more games in a row (65.3% three or more). Under the brief's rule a star does not stop being a star because he is hurt, so a player out for the season is his team's top player all season. Those games are easy for the play model and mostly old news to the game model, whose Elo and efficiency numbers have long since absorbed the absence.
 
 ## 3. Part B: inputs
 
@@ -271,14 +272,14 @@ Paired differences in log loss on Questionable rows only (negative = the first i
 
 Almost all of the full model's advantage over the report is on stars who are **not listed**. Splitting those test rows by whether he is a regular (20 or more minutes a game over his last ten) and whether he has already missed three or more team games in a row:
 
-| Not-listed star | Rows | Played | Did not play | Report only | Full |
-|---|---|---|---|---|---|
-| Regular, playing lately | 4,691 | 99.0% | 47 | 0.0790 | 0.0345 |
-| Regular, out for 3+ games | 119 | 52.1% | 57 | 1.4777 | 0.3906 |
-| Under 20 minutes a game, playing lately | 790 | 85.7% | 113 | 0.4767 | 0.2720 |
-| Under 20 minutes a game, out for 3+ games | 116 | 19.8% | 93 | 2.4499 | 0.5167 |
+| Not-listed star | Rows | Played | Did not play | Report only | Full | Share of the full model's gain |
+|---|---|---|---|---|---|---|
+| Regular, playing lately | 4,691 | 99.0% | 47 | 0.0790 | 0.0345 | 29% |
+| Regular, out for 3+ games | 119 | 52.1% | 57 | 1.4777 | 0.3906 | 18% |
+| Under 20 minutes a game, playing lately | 790 | 85.7% | 113 | 0.4767 | 0.2720 | 22% |
+| Under 20 minutes a game, out for 3+ games | 116 | 19.8% | 93 | 2.4499 | 0.5167 | 31% |
 
-A regular who has been playing and is not on the report plays 99.0% of the time, and no input improves much on that. The gain is in the other three rows: players who have already been out without being listed (a long absence the team stopped reporting, a player who has left) and low-minute players who are simply not in the rotation. Those are facts about who the rule calls a star, not forecasts of injury. On regulars only, the full model's edge over the report shrinks to -0.0445 ± 0.0082 (0.0473 against 0.0919).
+A regular who has been playing and is not on the report plays 99.0% of the time, and no input improves much on that. 71% of the gain is in the other three rows: players who have already been out without being listed (a long absence the team stopped reporting, a player who has left) and low-minute players who are simply not in the rotation. Those are facts about who the rule calls a star, not forecasts of injury. On regulars only, the full model's edge over the report shrinks to -0.0445 ± 0.0082 (0.0473 against 0.0919).
 
 ### Which inputs matter
 
@@ -578,11 +579,82 @@ Round 4's check, with its own method and players: for each player, the model's e
 
 ![What the game model expects when a player sits](artifacts/round5_implied_swing.png)
 
-For the 24 best ratings in the league, round 2 best expects a swing of 1.7 points (round 4 reported 1.7) and the new model 2.6, against 3.7 ± 0.8 actual. The new model now expects 72% of the actual swing instead of 47%. The half-size problem is about half fixed, and what remains is inside one to two standard errors of the actual. For other starters the model still expects under half.
+For the 24 best ratings in the league, round 2 best expects a swing of 1.7 points (round 4 reported 1.7) and the new model 2.6, against 3.7 ± 0.8 actual. The new model now expects 72% of the actual swing instead of 47%, which closes 46% of the shortfall; what remains is 1.3 standard errors of the actual. For other starters the model still expects 48% of the actual swing.
 
 ## 7. Side run: stars ranked by rating times minutes (mine)
 
-Not run.
+The brief's rule ranks by the rating alone, and with a per-minute rating that lets low-minute players in (section 2). The side run changes one thing: players are ranked by **(rating − replacement level) × last season's minutes per game ÷ 48**, the points the rating says the team loses without him. It is still fixed at the start of each month. Rows, inputs, the weekly loop, the swing and the game-model arms are then rerun unchanged (pooled play models only; no rank-specific models, count study or importance).
+
+| On the test games | Top three by rating (main run) | Top three by rating × minutes (side run) |
+|---|---|---|
+| Star rows on the test games | 9,066 | 9,066 |
+| Same player picked by both rules | — | 85.4% |
+| Averaging under 20 minutes over the last ten games | 13.6% | 9.0% |
+| Average minutes over the last ten games | 28.1 | 29.1 |
+| Share who played | 67.1% | 67.1% |
+| Not listed: rows, share who played | 5,716, 94.6% | 5,597, 96.3% |
+| Questionable: rows, share who played | 222, 72.5% | 231, 71.4% |
+| Out: rows, share who played | 2,580, 0.0% | 2,678, 0.0% |
+
+![Stars averaging under 20 minutes a game](artifacts/round5_side_low_minutes.png)
+
+Share of star rows that belong to a player averaging under 20 minutes lately, by rank, under the two rules. Weighting by minutes removes about 34% of them (13.6% down to 9.0%), and unevenly: the top player's rows go from 7.3% to 0.5% and the second player's from 14.0% to 4.6%, but the third player's go from 19.5% to 21.7%. The rule uses last season's minutes, so a player whose role shrank this season still gets through, and on a thin roster the third-best is a bench player under any rule. The two rules pick the same player on 85.4% of rows. Not-listed stars play 96.3% of the time instead of 94.6%.
+
+### Play model
+
+The rows differ between the two runs (different players), so these are side by side, not paired.
+
+| Rows scored | Main run: report only | history only | full | Side run: report only | history only | full |
+|---|---|---|---|---|---|---|
+| Top player | 0.0941 | 0.3033 | 0.0500 | 0.0793 | 0.2846 | 0.0374 |
+| Second player | 0.1862 | 0.3157 | 0.0794 | 0.0887 | 0.3027 | 0.0477 |
+| Third player | 0.1858 | 0.3424 | 0.0939 | 0.1916 | 0.3523 | 0.0921 |
+| All three | 0.1554 | 0.3205 | 0.0744 | 0.1199 | 0.3132 | 0.0591 |
+
+![Full play model under the two star rules](artifacts/round5_side_play_log_loss.png)
+
+Log loss of the full model by rank under each rule. With these stars the report alone is a better baseline (0.1199 against 0.1554), most of all on the second player, and every version scores better. The full model's edge over the report is -0.0608 ± 0.0137 here against -0.0809 ± 0.0187 in the main run, and on Not listed rows -0.0962 ± 0.0210 against -0.1267 ± 0.0277: smaller, and still the bulk of what the full model adds.
+
+**Questionable rows, side run** (231 test rows): full against the report alone -0.0412 ± 0.0195; the history inputs' own share (full against every detail of tonight's report) -0.0198 ± 0.0170 on the test rows and -0.0178 ± 0.0101 on the training seasons, which is better, but by less than two standard errors on the test rows.
+
+### Swing
+
+| Group | Main run: stars | games sat | actual | predicted | Side run: stars | games sat | actual | predicted |
+|---|---|---|---|---|---|---|---|---|
+| Top player | 35 | 953 | 3.14 ± 0.94 | 2.79 | 32 | 897 | 2.57 ± 0.96 | 2.83 |
+| Second player | 38 | 776 | 1.98 ± 1.02 | 2.04 | 42 | 845 | 3.66 ± 0.93 | 1.99 |
+| Third player | 49 | 881 | 1.71 ± 0.99 | 1.41 | 45 | 788 | 1.28 ± 0.84 | 1.45 |
+| All three | 122 | 2610 | 2.29 ± 0.55 | 2.08 | 119 | 2530 | 2.53 ± 0.54 | 2.07 |
+
+![Swing by rank, side run](artifacts/round5_side_swing_groups.png)
+
+Predicted and actual swing by rank with the side run's stars. The shrinkage was chosen the same way and lands on decay 0.25, k = 20 (loss 22.642; the main run's decay 0.5, k = 40 scores 22.652 here: the surface is as flat as before). Over all three ranks: predicted 2.07, actual 2.53 ± 0.54. Rank by rank the actual numbers move around by a point or more between the two runs while the predictions barely change, which is the size of the noise in a season and a bit of on/off data.
+
+### Game model
+
+| Arm | Side run: training-season log loss | test log loss | vs round 2 best | lined games | Main run: test log loss | vs round 2 best |
+|---|---|---|---|---|---|---|
+| Round 2 best, refitted here | 0.6032 | 0.5899 | +0.0000 ± 0.0000 | 0.5741 | 0.5899 | +0.0000 ± 0.0000 |
+| + play chances | 0.6025 | 0.5889 | -0.0010 ± 0.0013 | 0.5728 | 0.5901 | +0.0002 ± 0.0012 |
+| + expected points lost | 0.6022 | 0.5882 | -0.0017 ± 0.0011 | 0.5723 | 0.5882 | -0.0018 ± 0.0010 |
+| + play chances and points lost | 0.6019 | 0.5875 | -0.0025 ± 0.0016 | 0.5714 | 0.5885 | -0.0014 ± 0.0014 |
+| Both, replacing the availability family | 0.6041 | 0.5923 | +0.0024 ± 0.0016 | 0.5764 | 0.5914 | +0.0015 ± 0.0016 |
+| + points lost from doubled rating swing | 0.6021 | 0.5881 | -0.0018 ± 0.0011 | 0.5721 | 0.5874 | -0.0025 ± 0.0011 |
+| + play chances and doubled-rating points lost | 0.6019 | 0.5869 | -0.0030 ± 0.0017 | 0.5703 | 0.5883 | -0.0016 ± 0.0014 |
+| + points lost against recent form | 0.6025 | 0.5896 | -0.0003 ± 0.0011 | 0.5735 | 0.5886 | -0.0013 ± 0.0011 |
+| + play chances, points lost, and against recent form | 0.6024 | 0.5881 | -0.0019 ± 0.0016 | 0.5720 | 0.5876 | -0.0024 ± 0.0016 |
+| + home-minus-away play chances and points lost | 0.6016 | 0.5888 | -0.0011 ± 0.0018 | 0.5723 | 0.5879 | -0.0021 ± 0.0016 |
+| + both, from the history-only play model | 0.6027 | 0.5885 | -0.0014 ± 0.0012 | 0.5721 | 0.5887 | -0.0012 ± 0.0010 |
+| + points lost, from the report-only play model | 0.6024 | 0.5892 | -0.0007 ± 0.0011 | 0.5734 | 0.5888 | -0.0011 ± 0.0010 |
+| Round 2 margin, corrected for points lost **(chosen)** | 0.6012 | 0.5892 | -0.0007 ± 0.0017 | 0.5740 | 0.5882 | -0.0017 ± 0.0015 |
+| Round 2 margin, corrected for points lost against recent form | 0.6022 | 0.5897 | -0.0003 ± 0.0014 | 0.5745 | 0.5888 | -0.0011 ± 0.0014 |
+| Round 2 margin, corrected for both | 0.6023 | 0.5892 | -0.0007 ± 0.0017 | 0.5740 | 0.5881 | -0.0018 ± 0.0016 |
+
+![Game model with the side run's stars](artifacts/round5_side_game_log_loss.png)
+
+Every arm on the test games with the side run's stars. The training seasons choose "Round 2 margin, corrected for points lost" again; its test log loss is 0.5892 (-0.0007 ± 0.0017 against round 2 best), against 0.5882 (-0.0017 ± 0.0015) for the main run's new model. Looking at the test column after the fact, the best of the brief's arms under this rule is "+ play chances and doubled-rating points lost" at 0.5869 (-0.0030 ± 0.0017). With any star out the chosen arm's change against round 2 best is -0.0020 ± 0.0040 (main run -0.0027 ± 0.0037), and when a top-24 star sits it expects 2.7 points (main run 2.6, actual 3.7 ± 0.8).
+
+**Read together**, the two runs agree on the size and disagree on the arm. Every arm that carries expected points lost improves on round 2 best by between 0.0003 and 0.0030 under this rule, each within about two standard errors of zero; replacing the availability family is worse under both rules; and which arm comes out on top on the test games changes with the star rule. The gain from the sub-model is real-looking but small, one to three thousandths of log loss, and no single arm should be read as the winner.
 
 ## 8. Leak checks and tests
 
@@ -595,11 +667,11 @@ All run on the real data (`python -m nba.model.round5 leak`); the verdict is **c
 
 | Game | Date | Star-out group | Result hidden | Inputs changed | Swing columns changed | Largest move in a play chance | Game features changed |
 |---|---|---|---|---|---|---|---|
-| 401810845 | 2026-03-16 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of — |
-| 401810681 | 2026-02-22 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of — |
-| 401810847 | 2026-03-17 | No star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of — |
-| 401909924 | 2026-11-04 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of — |
-| 401909903 | 2026-11-01 | No star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of — |
+| 401810845 | 2026-03-16 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of 27 |
+| 401810681 | 2026-02-22 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of 27 |
+| 401810847 | 2026-03-17 | No star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of 27 |
+| 401909924 | 2026-11-04 | Home star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of 27 |
+| 401909903 | 2026-11-01 | No star out | yes | 0 of 111 | 0 of 7 | 0.0e+00 | 0 of 27 |
 
 * **Hide everything from a date on.** Stronger: every game on or after a date is removed, and every star row up to and including that date must be unchanged. This catches an input that reads a later game, which hiding one game cannot.
 
@@ -610,6 +682,8 @@ All run on the real data (`python -m nba.model.round5 leak`); the verdict is **c
 
 * **The 43 round 2 features** are the earlier rounds' and were leak-tested there; they are read from round 2's frame unchanged.
 * **The closing line** is used only to score. It is not a column of any model here.
+
+**Tests.** `tests/test_nba_round5.py` has 23 tests (23 passed in 2.16s): the star selection rule (top three by rating, fixed at the month start, replacement level for the unrated, ties), the roster evidence window, the report cut-off, reason and body-part parsing, the injury-report counts (windows, stints, blanks before the files begin), the weekly walk-forward loop (order, skipped weeks, unlabelled rows), the paired bootstrap, the swing (earlier games only, team-season weights, decay, shrinkage, scale from earlier seasons only) and the team features. The full suite: 717 passed, 1 skipped, 22 warnings in 77.44s (0:01:17).
 
 ## 9. Choices, changes and what is not built
 
@@ -647,7 +721,7 @@ All run on the real data (`python -m nba.model.round5 leak`); the verdict is **c
 
 * **DARKO ratings**: no export in the repository, and nothing was downloaded.
 * **Stars beyond the top three**: the third player's rows are built, scored and used in the expected points lost, but ranks four and five were not added.
-* **A "no report submitted yet" input**: only 12.2% of team-games have no report before the cut-off, too few to matter.
+* **A "no report submitted yet" input**: 25 of the 3,022 team-games on the test set (0.8%) had not submitted a report by the cut-off, too few to matter.
 * **Rank-specific models, the count study and importance for the side run**: the side run uses pooled models only.
 * **Earlier rounds were not refitted or changed.** The October rating date is a finding, not a fix, outside the star rows.
 
@@ -683,6 +757,8 @@ Everything below is in `nba/model/artifacts/` and comes from the run described h
 | `round5_game.json` | Part E: every arm, references, seeds, what each model expects when a star sits. |
 | `round5_verify.json` | The checks before building. |
 | `round5_leak.json` | The leak checks. |
+| `round5_side_run.json` | The side run's results. |
+| `round5_tests.json` | Test counts from the run behind this report. |
 
 | Chart | File |
 |---|---|
@@ -711,6 +787,10 @@ Everything below is in `nba/model/artifacts/` and comes from the run described h
 | Play-model log loss by rank | `round5_play_log_loss.png` |
 | Pooled against rank-specific | `round5_pooling.png` |
 | Log loss on Questionable rows | `round5_questionable.png` |
+| Side run: game model arms | `round5_side_game_log_loss.png` |
+| Side run: low-minute stars by rule | `round5_side_low_minutes.png` |
+| Side run: full play model by rule | `round5_side_play_log_loss.png` |
+| Side run: swing by rank | `round5_side_swing_groups.png` |
 | Swing: predicted against actual, one dot per star | `round5_swing.png` |
 | Swing by rank on the team | `round5_swing_groups.png` |
 | Choosing the shrinkage | `round5_swing_tuning.png` |

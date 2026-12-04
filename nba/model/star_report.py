@@ -204,7 +204,8 @@ def chart_swing(stars: pd.DataFrame, out: Path, shown: int = 45) -> str:
     return f"{PREFIX}swing.png"
 
 
-def chart_swing_groups(groups: pd.DataFrame, out: Path, name: str = "swing_groups") -> str:
+def chart_swing_groups(groups: pd.DataFrame, out: Path, name: str = "swing_groups",
+                       title: str = "Swing when a star sits, by rank on the team") -> str:
     plt = _plt()
     g = groups.set_index("group").reindex(RANKS + ["All three"]).reset_index()
     fig, ax = plt.subplots(figsize=(7.5, 4))
@@ -212,7 +213,7 @@ def chart_swing_groups(groups: pd.DataFrame, out: Path, name: str = "swing_group
     ax.bar(x - 0.2, g["predicted"], 0.38, color=SWING_COLOR, label="Predicted")
     ax.bar(x + 0.2, g["actual"], 0.38, color=ACTUAL_COLOR, yerr=g["actual_se"], capsize=3, ecolor=MUTED, label="Actual")
     ax.set_xticks(x, g["group"]); ax.axhline(0, color=AXIS, lw=1)
-    ax.set_ylabel("swing in team margin (points)"); ax.set_title("Swing when a star sits, by rank on the team")
+    ax.set_ylabel("swing in team margin (points)"); ax.set_title(title)
     _legend(ax, 2); _clean(ax)
     return _save(fig, out, name)
 
@@ -327,7 +328,14 @@ def load(cache: Path, out: Path, rule: str = "rating") -> dict:
          "game": json.loads((p["game"] / "results.json").read_text()),
          "star_out": pd.read_csv(p["game"] / "star_out.csv"),
          "game_preds": pd.read_parquet(p["game"] / "predictions.parquet"),
-         "names": R5.load_base(cache)["names"]}
+         }
+    base = R5.load_base(cache)
+    d["names"] = base["names"]
+    _, teams = SD.game_reports(base["reports"], base["tg"])
+    tg = base["tg"][base["tg"]["game_id"].isin(set(d["games"]["game_id"]))][["game_id", "team"]]
+    seen = tg.merge(teams[["game_id", "team", "final_submitted"]], on=["game_id", "team"], how="left")
+    d["no_report"] = {"team_games": int(len(seen)),
+                      "without_a_report": int((~seen["final_submitted"].fillna(False).astype(bool)).sum())}
     leak = p["rule"] / "leak.json"
     d["leak"] = json.loads(leak.read_text()) if leak.exists() else None
     d["verify"] = json.loads((p["rule"] / "verify.json").read_text())
@@ -594,9 +602,10 @@ def _img(name: str, alt: str) -> list[str]:
     return [f"![{alt}](artifacts/{name})", ""]
 
 
-def _gain(x: float, se: float, d: int = 5) -> str:
+def _gain(x: float, se: float, d: int = 5, plural: bool = False) -> str:
     """A drop in log loss, in words (positive = the log loss fell)."""
-    return f"{'lowers' if x > 0 else 'raises'} the log loss by {abs(x):.{d}f} ± {se:.{d}f}"
+    verb = ("lower" if x > 0 else "raise") + ("" if plural else "s")
+    return f"{verb} the log loss by {abs(x):.{d}f} ± {se:.{d}f}"
 
 
 def _reading(d: float, se: float) -> str:
@@ -729,11 +738,12 @@ def make_charts(d: dict, out: Path) -> dict:
                                         "Full play model: log loss under the two star rules", "log loss",
                                         versions=("main", "side"), labels=rule_label,
                                         colors={"main": PLAY_COLOR["full"], "side": "#9de3d3"})
-        c["side_swing_groups"] = chart_swing_groups(side["swing_groups"], out, "side_swing_groups")
+        c["side_swing_groups"] = chart_swing_groups(side["swing_groups"], out, "side_swing_groups",
+                                                    "Side run: swing when a star sits, by rank")
         srows = pd.DataFrame(game_rows({"game": side["game"]}))
         srows["key"] = np.where(srows["model"] == side["game"]["new_model"], "new", srows["model"])
         c["side_game"] = chart_arms(srows[srows["model"] != "closing"], "test_log_loss", out, "side_game_log_loss",
-                                    "Game model with the side run's stars: log loss on the test games", "log loss")
+                                    "Side run: game-model log loss on the test games", "log loss")
     return c
 
 
@@ -751,6 +761,12 @@ def _game_row(d: dict, model: str) -> dict:
 def _so(d: dict, group: str, model: str) -> pd.Series:
     t = d["star_out"]
     return t[(t["group"] == group) & (t["model"] == model)].iloc[0]
+
+
+def _not_listed_gain(play: dict) -> list[float]:
+    """Each not-listed cell's share of the full model's gain over the report on not-listed rows."""
+    gain = [r["n"] * (r["log_loss_report"] - r["log_loss_full"]) for r in play["not_listed"]]
+    return [g / sum(gain) for g in gain]
 
 
 def _cal_gap(d: dict, version: str, rows: str, floor: int = 100) -> float:
@@ -812,13 +828,14 @@ def section_summary(d: dict) -> list[str]:
         f"share of that (full against a model with every detail of tonight's report and no history) is "
         f"{_pm(q_hist['a_minus_b'], q_hist['se'])} on the test rows and {_pm(q_hist_tr['a_minus_b'], q_hist_tr['se'])} "
         f"on the training seasons: **history inputs do not clearly earn their place on Questionable rows.** They earn "
-        f"it on Not listed rows ({_pm(nl['a_minus_b'], nl['se'])}), but most of that is the model learning which "
-        "low-minute players the rating rule calls stars are healthy scratches (see finding 7).",
+        f"it on Not listed rows ({_pm(nl['a_minus_b'], nl['se'])}), but {_pct(1 - _not_listed_gain(play)[0], 0)} of that "
+        "gain is on players who average under 20 minutes or have already missed three games in a row without being "
+        "listed: it is about who is in the rotation, not about who is hurt (see finding 7).",
         f"3. **Inputs.** The five most important inputs of the full model are: {', '.join(top_inputs)}. By group: "
         + ", ".join(f"{r['group']} ({_f(r['shap'], 2)})" for r in play["importance"]["full"]["groups"])
         + f" (mean absolute SHAP). None of the 18 injury-report count variations matters: the best one added alone "
         f"to the history model ({best_count['label']}) {_gain(best_count['gain_all'], best_count['gain_all_se'])} "
-        f"and all 18 together {_gain(counts['all_counts_gain'], counts['all_counts_gain_se'])}. What carries the report history is the status for the last game "
+        f"and all 18 together {_gain(counts['all_counts_gain'], counts['all_counts_gain_se'], plural=True)}. What carries the report history is the status for the last game "
         "and the days since he was last listed, not any count.",
         f"4. **Swing.** Predicted against actual on the test seasons: top player {_f(grp.loc['Top player', 'predicted'], 1)} "
         f"against {_f(grp.loc['Top player', 'actual'], 1)} ± {_f(grp.loc['Top player', 'actual_se'], 1)}, second "
@@ -828,7 +845,8 @@ def section_summary(d: dict) -> list[str]:
         f"problem was never in the rating: a point of rating swing has been worth {_f(scale, 2)} points of real swing, "
         "so doubling it overshoots. It was in how little the forest moved. Round 4's check, repeated: when a top-24 "
         f"star sits the round 2 forest expects {_f(imp['r2_refit'], 1)} points, the new model {_f(imp[g['new_model']], 1)}, "
-        f"and the actual swing is {_f(imp['actual'], 1)} ± {_f(imp['actual_se'], 1)}. About half of the shortfall is fixed.",
+        f"and the actual swing is {_f(imp['actual'], 1)} ± {_f(imp['actual_se'], 1)}: "
+        f"{_pct((imp[g['new_model']] - imp['r2_refit']) / (imp['actual'] - imp['r2_refit']), 0)} of the shortfall is closed.",
         f"5. **Game model.** The arm with the best training-season score is \"{new['label']}\" (an addition of mine); "
         f"the best of the brief's own arms is \"{_game_row(d, g['new_model_brief'])['label']}\". Test log loss "
         f"{_f(new['test_log_loss'])} against {_f(r2['test_log_loss'])} for round 2 best ({_pm(new['vs_round2'], new['vs_round2_se'])}); "
@@ -849,9 +867,19 @@ def section_summary(d: dict) -> list[str]:
         "star rows belong to players averaging under 20 minutes over their last ten games. They sit as coach's decisions "
         "without ever being listed, which is why \"Not listed\" stars play only "
         f"{_pct(next(r['play_rate'] for r in play['by_status'] if r['status'] == 'Not listed' and r['part'] == 'test'))} "
-        "of the time and why the history inputs look so useful there. A side run that ranks stars by rating times "
-        "minutes is in the section \"Side run\".", ""]
+        "of the time and why the history inputs look so useful there."
+        + (_side_line(d) if d.get("side") else ""), ""]
     return out
+
+
+def _side_line(d: dict) -> str:
+    side = d["side"]
+    g = side["game"]
+    same = next(r for r in g["rows"] if r["model"] == d["game"]["new_model"])
+    full = _score({"play": side["play"]}, "full", "All three")
+    return (f" A side run that ranks stars by rating times minutes (section 7) cuts that share to "
+            f"{_pct(side['side']['fringe'])} and tells the same story: full play model {_f(full['log_loss'])}, and the same "
+            f"game-model arm changes the test log loss by {_pm(same['vs_round2'], same['vs_round2_se'])}.")
 
 
 def section_verify(d: dict) -> list[str]:
@@ -923,8 +951,21 @@ def section_rows(d: dict) -> list[str]:
         "Earlier rounds' code and features are untouched.",
         "3. **Ghost rows.** A player who is waived and signs nowhere stays on his old roster for up to ten games, and "
         "ESPN box scores sometimes carry a departed player as a DNP. They are a small share of rows and they sit "
-        "without being listed, which the history inputs pick up.", ""]
+        "without being listed, which the history inputs pick up.",
+        _long_absences(d), ""]
     return out
+
+
+def _long_absences(d: dict) -> str:
+    t = d["table"][d["test"]]
+    out = t[t["status"] == "Out"]
+    by_rank = t.groupby("rank")["status"].apply(lambda s: float((s == "Out").mean()))
+    return (f"4. **Most absences are long ones.** {_pct(len(out) / len(t))} of test star rows are listed Out "
+            f"({_pct(by_rank[1])} of top-player rows), and {_pct(float((out['missed_row'] >= 10).mean()))} of those Out rows "
+            f"belong to a player who had already missed ten or more games in a row ({_pct(float((out['missed_row'] >= 3).mean()))} "
+            "three or more). Under the brief's rule a star does not stop being a star because he is hurt, so a player "
+            "out for the season is his team's top player all season. Those games are easy for the play model and "
+            "mostly old news to the game model, whose Elo and efficiency numbers have long since absorbed the absence.")
 
 
 def section_inputs(d: dict) -> list[str]:
@@ -1097,12 +1138,14 @@ def section_play(d: dict, c: dict) -> list[str]:
             "Almost all of the full model's advantage over the report is on stars who are **not listed**. Splitting those "
             "test rows by whether he is a regular (20 or more minutes a game over his last ten) and whether he has already "
             "missed three or more team games in a row:", ""]
-    out += _table(["Not-listed star", "Rows", "Played", "Did not play", "Report only", "Full"],
-                  [[r["who"], f"{r['n']:,}", _pct(r["play_rate"]), r["sat"], _f(r["log_loss_report"]), _f(r["log_loss_full"])]
-                   for r in nl])
+    share = _not_listed_gain(play)
+    out += _table(["Not-listed star", "Rows", "Played", "Did not play", "Report only", "Full", "Share of the full model's gain"],
+                  [[r["who"], f"{r['n']:,}", _pct(r["play_rate"]), r["sat"], _f(r["log_loss_report"]), _f(r["log_loss_full"]),
+                    _pct(sh, 0)] for r, sh in zip(nl, share)])
     rt = reg["test"]["full_minus_report"]
     out += [f"A regular who has been playing and is not on the report plays {_pct(nl[0]['play_rate'])} of the time, and no "
-            "input improves much on that. The gain is in the other three rows: players who have already been out without "
+            f"input improves much on that. {_pct(1 - share[0], 0)} of the gain is in the other three rows: players who "
+            "have already been out without "
             "being listed (a long absence the team stopped reporting, a player who has left) and low-minute players who "
             "are simply not in the rotation. Those are facts about who the rule calls a star, not forecasts of injury. "
             f"On regulars only, the full model's edge over the report shrinks to {_pm(rt[0], rt[1])} "
@@ -1403,8 +1446,10 @@ def section_game(d: dict, c: dict) -> list[str]:
     out += [f"For the 24 best ratings in the league, round 2 best expects a swing of {_f(s['r2_refit'], 1)} points (round 4 "
             f"reported 1.7) and the new model {_f(s[g['new_model']], 1)}, against {_f(s['actual'], 1)} ± {_f(s['actual_se'], 1)} "
             f"actual. The new model now expects {_pct(s[g['new_model']] / s['actual'], 0)} of the actual swing instead of "
-            f"{_pct(s['r2_refit'] / s['actual'], 0)}. The half-size problem is about half fixed, and what remains is inside "
-            "one to two standard errors of the actual. For other starters the model still expects under half.", ""]
+            f"{_pct(s['r2_refit'] / s['actual'], 0)}, which closes "
+            f"{_pct((s[g['new_model']] - s['r2_refit']) / (s['actual'] - s['r2_refit']), 0)} of the shortfall; what remains is "
+            f"{_f((s['actual'] - s[g['new_model']]) / s['actual_se'], 1)} standard errors of the actual. For other starters "
+            f"the model still expects {_pct(imp.iloc[1][g['new_model']] / imp.iloc[1]['actual'], 0)} of the actual swing.", ""]
     return out
 
 
@@ -1433,9 +1478,14 @@ def section_side(d: dict, c: dict) -> list[str]:
     out += _table(["On the test games", "Top three by rating (main run)", "Top three by rating × minutes (side run)"], rows)
     out += _img(c["side_fringe"], "Stars averaging under 20 minutes a game")
     out += [f"Share of star rows that belong to a player averaging under 20 minutes lately, by rank, under the two rules. "
-            f"The side run's stars are who a fan would name: {_pct(b['fringe'])} low-minute rows against {_pct(a['fringe'])}, "
-            f"and not-listed stars play {_pct(b['status']['None']['play_rate'])} of the time instead of "
-            f"{_pct(a['status']['None']['play_rate'])}.", "",
+            f"Weighting by minutes removes about {_pct(1 - b['fringe'] / a['fringe'], 0)} of them ({_pct(a['fringe'])} down to "
+            f"{_pct(b['fringe'])}), and unevenly: the top player's rows go from {_pct(a['fringe_by_rank']['1'])} to "
+            f"{_pct(b['fringe_by_rank']['1'])} and the second player's from {_pct(a['fringe_by_rank']['2'])} to "
+            f"{_pct(b['fringe_by_rank']['2'])}, but the third player's go from {_pct(a['fringe_by_rank']['3'])} to "
+            f"{_pct(b['fringe_by_rank']['3'])}. The rule uses last season's minutes, so a player whose role shrank this "
+            f"season still gets through, and on a thin roster the third-best is a bench player under any rule. The two "
+            f"rules pick the same player on {_pct(side['same_player'])} of rows. Not-listed stars play "
+            f"{_pct(b['status']['None']['play_rate'])} of the time instead of {_pct(a['status']['None']['play_rate'])}.", "",
             "### Play model", "",
             "The rows differ between the two runs (different players), so these are side by side, not paired.", ""]
     rows = []
@@ -1454,11 +1504,12 @@ def section_side(d: dict, c: dict) -> list[str]:
     nl_main = _diff(d, "status_differences", status="Not listed", part="test", a="full", b="report")
     fr = _diff(sp, "versus", a="full", b="report", rows="All three", part="test")
     fr_main = _diff(d, "versus", a="full", b="report", rows="All three", part="test")
-    out += [f"Log loss of the full model by rank under each rule. With real stars the report alone is a much better "
-            f"baseline, and the full model's edge over it shrinks from {_pm(fr_main['a_minus_b'], fr_main['se'])} to "
-            f"{_pm(fr['a_minus_b'], fr['se'])}. On Not listed rows the full model's gain over the report goes from "
-            f"{_pm(nl_main['a_minus_b'], nl_main['se'])} to {_pm(nl['a_minus_b'], nl['se'])}: most of what history "
-            "bought in the main run was spotting healthy scratches among the low-minute stars.", "",
+    out += [f"Log loss of the full model by rank under each rule. With these stars the report alone is a better baseline "
+            f"({_f(_score(sp, 'report', 'All three')['log_loss'])} against {_f(_score(d, 'report', 'All three')['log_loss'])}), "
+            f"most of all on the second player, and every version scores better. The full model's edge over the report is "
+            f"{_pm(fr['a_minus_b'], fr['se'])} here against {_pm(fr_main['a_minus_b'], fr_main['se'])} in the main run, and "
+            f"on Not listed rows {_pm(nl['a_minus_b'], nl['se'])} against {_pm(nl_main['a_minus_b'], nl_main['se'])}: "
+            "smaller, and still the bulk of what the full model adds.", "",
             f"**Questionable rows, side run** ({q.get('n', 0)} test rows): full against the report alone "
             f"{_pm(q_rep['a_minus_b'], q_rep['se'])}; the history inputs' own share (full against every detail of tonight's "
             f"report) {_pm(q['a_minus_b'], q['se'])} on the test rows and {_pm(q_tr['a_minus_b'], q_tr['se'])} on the "
@@ -1472,9 +1523,15 @@ def section_side(d: dict, c: dict) -> list[str]:
                               for t in (ga, gb) if g in t.index), []) for g in RANKS + ["All three"]])
     out += _img(c["side_swing_groups"], "Swing by rank, side run")
     st = side["tuned"]
-    out += [f"Predicted and actual swing by rank with the side run's stars (shrinkage chosen the same way: decay "
-            f"{st['decay']:g}, k = {st['k']:g}). Over all three ranks: predicted {_f(gb.loc['All three', 'predicted'], 2)}, "
-            f"actual {_f(gb.loc['All three', 'actual'], 2)} ± {_f(gb.loc['All three', 'actual_se'], 2)}.", "",
+    out += [f"Predicted and actual swing by rank with the side run's stars. The shrinkage was chosen the same way and "
+            f"lands on decay {st['decay']:g}, k = {st['k']:g} (loss {_f(st['loss'], 3)}; the main run's decay "
+            f"{d['tuned']['decay']:g}, k = {d['tuned']['k']:g} scores "
+            f"{_f(next(r['loss'] for r in st['grid'] if r['decay'] == d['tuned']['decay'] and r['k'] == d['tuned']['k']), 3)} "
+            f"here: the surface is as flat as before). Over all three ranks: predicted "
+            f"{_f(gb.loc['All three', 'predicted'], 2)}, actual {_f(gb.loc['All three', 'actual'], 2)} ± "
+            f"{_f(gb.loc['All three', 'actual_se'], 2)}. Rank by rank the actual numbers move around by a point or more "
+            "between the two runs while the predictions barely change, which is the size of the noise in a season and a "
+            "bit of on/off data.", "",
             "### Game model", ""]
     rows = []
     for r in sg["rows"]:
@@ -1491,14 +1548,26 @@ def section_side(d: dict, c: dict) -> list[str]:
     any_side = so[(so["group"] == "any star out") & (so["model"] == "new")].iloc[0]
     any_main = _so(d, "any star out", "new")
     imp_side, imp_main = pd.DataFrame(sg["implied_swing"]).iloc[0], pd.DataFrame(d["game"]["implied_swing"]).iloc[0]
-    out += [f"Every arm on the test games with the side run's stars. The training seasons choose \"{new['label']}\" here; its "
-            f"test log loss is {_f(new['test_log_loss'])} ({_pm(new['vs_round2'], new['vs_round2_se'])} against round 2 best), "
-            f"against {_f(main_new['test_log_loss'])} ({_pm(main_new['vs_round2'], main_new['vs_round2_se'])}) for the main "
-            f"run's new model. With any star out the change against round 2 best is "
+    brief_ids = [r["model"] for r in d["game"]["rows"] if r["source"] == "brief"]
+    best_brief = min((r for r in sg["rows"] if r["model"] in brief_ids), key=lambda r: r["test_log_loss"])
+    gains = [r["vs_round2"] for r in sg["rows"] if r["model"] not in ("r2_refit", "replace", "play")]
+    out += [f"Every arm on the test games with the side run's stars. The training seasons choose \"{new['label']}\" "
+            f"{'again' if sg['new_model'] == d['game']['new_model'] else 'here'}; its test log loss is {_f(new['test_log_loss'])} "
+            f"({_pm(new['vs_round2'], new['vs_round2_se'])} against round 2 best), against {_f(main_new['test_log_loss'])} "
+            f"({_pm(main_new['vs_round2'], main_new['vs_round2_se'])}) for the main run's new model. Looking at the test "
+            f"column after the fact, the best of the brief's arms under this rule is \"{best_brief['label']}\" at "
+            f"{_f(best_brief['test_log_loss'])} ({_pm(best_brief['vs_round2'], best_brief['vs_round2_se'])}). With any star out "
+            f"the chosen arm's change against round 2 best is "
             f"{_pm(any_side['log_loss_vs_round2'], any_side['log_loss_vs_round2_se'])} (main run "
-            f"{_pm(any_main['log_loss_vs_round2'], any_main['log_loss_vs_round2_se'])}), and when a top-24 star sits this "
-            f"model expects {_f(imp_side[sg['new_model']], 1)} points (main run {_f(imp_main[d['game']['new_model']], 1)}, "
-            f"actual {_f(imp_side['actual'], 1)} ± {_f(imp_side['actual_se'], 1)}).", ""]
+            f"{_pm(any_main['log_loss_vs_round2'], any_main['log_loss_vs_round2_se'])}), and when a top-24 star sits it "
+            f"expects {_f(imp_side[sg['new_model']], 1)} points (main run {_f(imp_main[d['game']['new_model']], 1)}, "
+            f"actual {_f(imp_side['actual'], 1)} ± {_f(imp_side['actual_se'], 1)}).", "",
+            f"**Read together**, the two runs agree on the size and disagree on the arm. Every arm that carries expected "
+            f"points lost improves on round 2 best by between {_f(-max(gains), 4)} and {_f(-min(gains), 4)} under this rule, "
+            "each within about two standard errors of zero; replacing the availability family is worse under both rules; "
+            "and which arm comes out on top on the test games changes with the star rule. The gain from the sub-model is "
+            "real-looking but small, one to three thousandths of log loss, and no single arm should be read as the winner.",
+            ""]
     return out
 
 
@@ -1605,9 +1674,10 @@ def section_notes(d: dict) -> list[str]:
            "* **DARKO ratings**: no export in the repository, and nothing was downloaded.",
            "* **Stars beyond the top three**: the third player's rows are built, scored and used in the expected points "
            "lost, but ranks four and five were not added.",
-           "* **A \"no report submitted yet\" input**: only "
-           f"{_pct(1 - d['leak']['cutoff']['team_games_with_a_report'] / (2 * len(d['table']['game_id'].unique()))) if d.get('leak') else 'a small share'} "
-           "of team-games have no report before the cut-off, too few to matter.",
+           f"* **A \"no report submitted yet\" input**: {d['no_report']['without_a_report']} of the "
+           f"{d['no_report']['team_games']:,} team-games on the test set "
+           f"({_pct(d['no_report']['without_a_report'] / d['no_report']['team_games'])}) had not submitted a report by "
+           "the cut-off, too few to matter.",
            "* **Rank-specific models, the count study and importance for the side run**: the side run uses pooled models only.",
            "* **Earlier rounds were not refitted or changed.** The October rating date is a finding, not a fix, outside "
            "the star rows.", "",
