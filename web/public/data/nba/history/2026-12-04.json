@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T07:20:56+00:00",
+ "generated_at": "2026-12-04T18:37:24+00:00",
  "run_date": "2026-12-04",
- "run": "am",
+ "run": "pm",
  "season": 2027,
  "season_label": "2026-27",
  "model": {
@@ -61,7 +61,7 @@
   ],
   "train_games": 5245,
   "fallback_reason": null,
-  "injury_source": "ESPN injuries feed",
+  "injury_source": "official report",
   "backtest": {
    "games": 1511,
    "log_loss": 0.5899,
@@ -426,20 +426,20 @@
    "away_abbr": "PHI",
    "neutral": false,
    "cup_round": "NBA Cup - Quarterfinals",
-   "run": "am",
+   "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1571.9,
    "away_elo": 1554.4,
-   "p_home": 0.5937,
+   "p_home": 0.5733,
    "p_home_elo": 0.6029,
    "pick": "Atlanta Hawks",
-   "pick_prob": 0.5937,
-   "model_line": 3.0,
+   "pick_prob": 0.5733,
+   "model_line": 2.4,
    "elo_line": 2.8,
-   "market_p_home": 0.4672,
-   "market_line": -2.07,
-   "market_pulled": "2026-12-03 16:21",
+   "market_p_home": 0.6237,
+   "market_line": -1.5,
+   "market_pulled": "2026-12-04 05:56",
    "home_avail": 0.858,
    "away_avail": 0.741,
    "home_star_status": "CJ McCollum (Out)",
@@ -460,22 +460,22 @@
    "away_abbr": "SAS",
    "neutral": false,
    "cup_round": "NBA Cup - Quarterfinals",
-   "run": "am",
+   "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1466.2,
    "away_elo": 1674.6,
-   "p_home": 0.2228,
+   "p_home": 0.2225,
    "p_home_elo": 0.2925,
    "pick": "San Antonio Spurs",
-   "pick_prob": 0.7772,
+   "pick_prob": 0.7775,
    "model_line": -9.3,
    "elo_line": -7.8,
-   "market_p_home": 0.2533,
-   "market_line": -8.83,
-   "market_pulled": "2026-12-03 16:21",
+   "market_p_home": 0.2577,
+   "market_line": -8.56,
+   "market_pulled": "2026-12-04 05:56",
    "home_avail": 0.833,
-   "away_avail": 0.864,
+   "away_avail": 0.956,
    "home_star_status": "Caleb Martin (Doubtful)",
    "away_star_status": "No top player listed",
    "star_status_placeholder": true,
@@ -3175,9 +3175,9 @@
     "conference": "West",
     "seed": 4,
     "elo": 1674.6,
-    "p_semis": 0.7747,
-    "p_final": 0.4495,
-    "p_title": 0.2694
+    "p_semis": 0.775,
+    "p_final": 0.4498,
+    "p_title": 0.2695
    },
    {
     "team": "Detroit Pistons",
@@ -3196,7 +3196,7 @@
     "seed": 2,
     "elo": 1582.3,
     "p_semis": 0.6985,
-    "p_final": 0.3362,
+    "p_final": 0.3359,
     "p_title": 0.1569
    },
    {
@@ -3206,7 +3206,7 @@
     "seed": 4,
     "elo": 1639.3,
     "p_semis": 0.4327,
-    "p_final": 0.2262,
+    "p_final": 0.2264,
     "p_title": 0.1221
    },
    {
@@ -3215,9 +3215,9 @@
     "conference": "East",
     "seed": 2,
     "elo": 1571.9,
-    "p_semis": 0.5784,
-    "p_final": 0.2339,
-    "p_title": 0.1021
+    "p_semis": 0.5598,
+    "p_final": 0.2265,
+    "p_title": 0.0982
    },
    {
     "team": "Philadelphia 76ers",
@@ -3225,9 +3225,9 @@
     "conference": "East",
     "seed": 3,
     "elo": 1554.4,
-    "p_semis": 0.4216,
-    "p_final": 0.1547,
-    "p_title": 0.0673
+    "p_semis": 0.4402,
+    "p_final": 0.1619,
+    "p_title": 0.0711
    },
    {
     "team": "Memphis Grizzlies",
@@ -3245,7 +3245,7 @@
     "conference": "West",
     "seed": 1,
     "elo": 1466.2,
-    "p_semis": 0.2253,
+    "p_semis": 0.225,
     "p_final": 0.1012,
     "p_title": 0.0333
    }
@@ -3270,7 +3270,7 @@
     "final": false,
     "date": "2026-12-04",
     "game_id": 401909450,
-    "p_home": 0.5784,
+    "p_home": 0.5598,
     "model": "forest"
    },
    {
@@ -3281,7 +3281,7 @@
     "final": false,
     "date": "2026-12-04",
     "game_id": 401909451,
-    "p_home": 0.2253,
+    "p_home": 0.225,
     "model": "forest"
    },
    {
@@ -3312,11 +3312,11 @@
    "fresh": true
   },
   "injuries": {
-   "source": "injuries (ESPN injuries feed)",
+   "source": "injuries (official report)",
    "newest": "2026-12-04",
    "age_days": 0,
-   "tolerance_days": 1,
-   "rows": 101,
+   "tolerance_days": 0,
+   "rows": 75,
    "fresh": true
   }
  },
