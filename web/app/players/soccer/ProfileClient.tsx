@@ -15,8 +15,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ageDate, ageOn, fmtStat, fold, GROUP_LABEL, headshotUrl, isTop5, LEAGUE_BADGE, loadBios,
-  loadIndex, loadSeason, MIN_POOL, minutesFloor, ordinal, pctColor, PCT_INK, peerPool, percentile,
-  PROFILE_STATS, sectionsFor, similarPlayers, STATS, statValue,
+  loadIndex, loadSeason, MIN_POOL, MIN_PROFILE_STATS, minutesFloor, ordinal, pctColor, PCT_INK,
+  peerPool, percentile, PROFILE_STATS, seasonOptionLabel, sectionsFor, similarPlayers, sourceOf,
+  STATS, statValue,
   type BioFile, type MinutesRule, type Mode, type PlayerBio, type PlayerIndex, type PlayerSeason,
   type StatDef,
 } from '@/app/lib/players';
@@ -25,8 +26,20 @@ import {
 const MAX_PLAYERS = 5;
 const MAX_COMPARE = MAX_PLAYERS - 1;
 const MINUTES_OPTIONS: MinutesRule[] = ['auto', 300, 600, 900, 1500];
-/** Shown when the page is opened with no player in the URL. */
-const DEFAULT_SUBJECT = '2025:epl:8260';
+/**
+ * Shown when the page is opened with no player in the URL: this player's
+ * row in the newest season, so the page always lands on the current
+ * season rather than on whichever one was current when this was written.
+ * If he has no row there, the season's top scorer stands in.
+ */
+const DEFAULT_PLAYER = { league: 'epl', id: '8260' };
+
+function defaultSubject(rows: PlayerSeason[]): PlayerSeason | null {
+  const named = rows.find((p) => p.league === DEFAULT_PLAYER.league && p.id === DEFAULT_PLAYER.id);
+  if (named) return named;
+  return rows.reduce<PlayerSeason | null>(
+    (best, p) => (best === null || (p.goals ?? 0) > (best.goals ?? 0) ? p : best), null);
+}
 const DASH = '—';
 
 function readUrl(): { subject: string | null; compare: string[] } {
@@ -177,7 +190,7 @@ function PlayerSearch({
         style={{ borderColor: 'var(--th-border)', background: 'var(--th-card)', color: 'var(--th-ink)' }}
       >
         {index.seasons.map((s) => (
-          <option key={s.key} value={s.key}>{s.label}</option>
+          <option key={s.key} value={s.key}>{seasonOptionLabel(s)}</option>
         ))}
       </select>
 
@@ -428,7 +441,8 @@ function ProfileHeader({
     : [
       { label: 'Apps', value: player.games == null ? DASH : String(player.games) },
       { label: 'Minutes', value: player.min.toLocaleString() },
-      ...['goals', 'assists', 'xg', 'xa'].map((k) => ({
+      // A box-score season has no xG: show what it does have.
+      ...['goals', 'assists', ...(player.xg == null ? ['shots', 'sot'] : ['xg', 'xa'])].map((k) => ({
         label: stat(k).label, value: fmtStat(stat(k), statValue(stat(k), player, 'total'), 'total'),
       })),
     ];
@@ -605,6 +619,7 @@ export default function ProfileClient() {
   const [bioFile, setBioFile] = useState<BioFile>({ bios: {}, careers: {} });
   const [error, setError] = useState<string | null>(null);
   const [subjectKey, setSubjectKey] = useState<string | null>(null);
+  const [needsDefault, setNeedsDefault] = useState(false);
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [seasons, setSeasons] = useState<Record<number, PlayerSeason[]>>({});
   const [mode, setMode] = useState<Mode>('p90');
@@ -614,12 +629,31 @@ export default function ProfileClient() {
 
   useEffect(() => {
     const url = readUrl();
-    setSubjectKey(url.subject ?? DEFAULT_SUBJECT);
+    setSubjectKey(url.subject);
+    setNeedsDefault(url.subject === null);
     setCompareKeys(url.compare);
     setCompareOpen(url.compare.length > 0);
     loadIndex().then(setIndex, (e: Error) => setError(e.message));
     loadBios().then(setBioFile);
   }, []);
+
+  // No player in the URL: open the default one in the newest season.
+  useEffect(() => {
+    if (!needsDefault || !index || index.seasons.length === 0) return;
+    let live = true;
+    loadSeason(index.seasons[0]).then(
+      (rows) => {
+        if (!live) return;
+        const pick = defaultSubject(rows);
+        if (pick) setSubjectKey((prev) => prev ?? pick.key);
+        setNeedsDefault(false);
+      },
+      (e: Error) => live && setError(e.message),
+    );
+    return () => {
+      live = false;
+    };
+  }, [needsDefault, index]);
 
   useEffect(() => {
     if (subjectKey) writeUrl(subjectKey, compareKeys);
@@ -702,12 +736,16 @@ export default function ProfileClient() {
   };
   const taken = new Set(wantedKeys);
   const subjectSeasonKnown = subjectKey !== null && index.seasons.some((s) => s.key === seasonOf(subjectKey));
-  const subjectLoading = subjectKey !== null && subjectSeasonKnown && !seasons[seasonOf(subjectKey)];
+  const subjectLoading = needsDefault ||
+    (subjectKey !== null && subjectSeasonKnown && !seasons[seasonOf(subjectKey)]);
   const currentSeason = (league: string) =>
     Math.max(...index.seasons.filter((s) => s.leagues.includes(league)).map((s) => s.key));
   const profileCols = similar
     ? PROFILE_STATS.map((_, i) => i).filter((i) => similar.subject[i] !== null)
     : [];
+  const thinProfile = similar !== null && profileCols.length < MIN_PROFILE_STATS;
+  const boxScore = subject !== null &&
+    sourceOf(index, subject.player.season, subject.player.league) === 'espn';
   const border = { borderColor: 'var(--th-border)' };
 
   return (
@@ -772,15 +810,40 @@ export default function ProfileClient() {
             <p className="mb-3 mt-1 text-[13px]" style={{ color: 'var(--th-muted)' }}>
               Ranked {poolLine(subject, leagueName)}
               {subject.player.min < subject.floor ? ' · he is under the minutes cutoff, so treat it as a small sample' : ''}.
-              Red is low, yellow is middle, green is high; for cards and goals conceded the scale
-              is flipped, so green is always good.
+              Red is low, yellow is middle, green is high; for cards, fouls and goals conceded the
+              scale is flipped, so green is always good.
             </p>
+            {boxScore && (
+              <p
+                className="mb-3 mt-0 rounded-md border px-3 py-2 text-[13px] leading-normal"
+                style={{ ...border, background: 'var(--th-inset)', color: 'var(--th-muted)' }}
+              >
+                <b style={{ color: 'var(--th-ink)' }}>
+                  {leagueName(subject.player.league)} {subject.player.seasonLabel} is box scores only.
+                </b>{' '}
+                Understat, the xG source for this league, is not publishing right now, so this
+                season is added up from ESPN match reports: appearances, minutes, goals, shots,
+                assists, cards, fouls and saves. xG and key passes return when it does.
+              </p>
+            )}
 
             <PercentileTable subject={subject} mode={mode} />
           </section>
 
           {/* D. similar players */}
-          {similar && similar.similar.length > 0 && subject.player.group && (
+          {thinProfile && subject.player.group && (
+            <section className="mt-8" aria-label="Similar players">
+              <h3 className="pixel m-0 text-[10px] leading-[1.6]" style={{ color: 'var(--th-ink)' }}>
+                MOST SIMILAR {GROUP_LABEL[subject.player.group].toUpperCase()}
+              </h3>
+              <p className="mt-2 text-[13px] leading-normal" style={{ color: 'var(--th-muted)' }}>
+                Not shown for this season: matching playing styles needs xG, chance creation and
+                defending numbers, and {leagueName(subject.player.league)} {subject.player.seasonLabel}{' '}
+                has box-score numbers only. Pick an earlier season above to see who he plays like.
+              </p>
+            </section>
+          )}
+          {similar && !thinProfile && similar.similar.length > 0 && subject.player.group && (
             <section className="mt-8" aria-label="Similar players">
               <h3 className="pixel m-0 text-[10px] leading-[1.6]" style={{ color: 'var(--th-ink)' }}>
                 MOST SIMILAR {GROUP_LABEL[subject.player.group].toUpperCase()}
@@ -889,18 +952,21 @@ export default function ProfileClient() {
 
           <p className="mt-6 text-[12px] leading-normal" style={{ color: 'var(--th-muted)' }}>
             Top-5 players are ranked against the top 5 leagues; MLS players against MLS only
-            (regular season, primary assists only). Defending and goalkeeping numbers come from
-            FotMob for the top 5 from 2016-17 and cover the players with the most minutes;
-            pressures are StatsBomb’s, 2017-18 to 2021-22 only. MLS has keeper numbers but no
-            defending. Rows with no number are hidden. xG comes from a different model in each
-            source, so compare it inside a league and season. Weight is published for MLS only;
-            shirt numbers are missing for MLS and the current Premier League season.
+            (regular season, primary assists only). MLS numbers are American Soccer Analysis’s,
+            including passing and goals added (g+); MLS cards and fouls are ESPN’s, for the
+            current season. Defending and goalkeeping numbers come from FotMob for the top 5
+            from 2016-17 to 2025-26 and cover the players with the most minutes; pressures are
+            StatsBomb’s, 2017-18 to 2021-22 only. For 2026-27 the Premier League is Opta and the
+            other four leagues are ESPN box scores with no xG. Rows with no number are hidden.
+            xG comes from a different model in each source, so compare it inside a league and
+            season. Weight is published by ASA and ESPN, so it is missing for most earlier
+            top-5 players; shirt numbers are missing for MLS before 2026.
           </p>
         </>
       )}
 
       <p className="mt-6 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-        Data: {index.source} · bios from Transfermarkt, FotMob and American Soccer Analysis ·
+        Data: {index.source} · bios from Transfermarkt, FotMob, ESPN and American Soccer Analysis ·
         updated {index.generated_at.slice(0, 10)}.
       </p>
     </div>

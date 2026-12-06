@@ -53,7 +53,8 @@ LEAGUE_NAMES = {
 
 # Row layout of every season file. The page reads rows by these names
 # (the file carries the list), so appending a column is safe; reordering
-# is too, as long as the names stay.
+# is too, as long as the names stay. A row may be shorter than the list:
+# trailing blanks are not written.
 COLUMNS = [
     "id", "name", "team", "league", "pos", "group",
     "games", "min", "goals", "assists", "shots", "key_passes",
@@ -63,7 +64,49 @@ COLUMNS = [
     "tackles", "interceptions", "clearances", "blocks", "recoveries",
     "pressures", "pressures_won", "pressures_att3",
     "saves", "ga", "goals_prevented",
+    # Shots on target, fouls and passing: ESPN box scores, Opta and ASA.
+    "sot", "fouls", "fouled", "passes", "pass_cmp", "pass_oe",
+    # ASA goals added above average (MLS only): the total, then by action.
+    "gplus", "gp_shoot", "gp_receive", "gp_pass", "gp_dribble",
+    "gp_interrupt", "gp_foul",
 ]
+
+# Where a league-season's rows came from. Each season file carries a
+# {league: key} map so the page can say what a season's numbers are (an
+# ESPN box-score season has no xG) and so one exporter knows whether it
+# is replacing its own rows or another source's.
+SOURCE_LABELS = {
+    "understat": "Understat",
+    "opta": "Opta via oladeeayo/pl-catalogue",
+    "espn": "ESPN box scores",
+    "asa": "American Soccer Analysis",
+}
+# The credit line the page prints under every profile.
+SOURCE = ("Understat (top 5 leagues, 2014-15 to 2025-26), Opta via oladeeayo/pl-catalogue "
+          "(Premier League 2026-27), ESPN box scores (the other four leagues, 2026-27), "
+          "American Soccer Analysis (MLS); defending and keeping from FotMob, "
+          "pressures from FBref/StatsBomb (2017-22)")
+
+
+def default_source(league: str | None) -> str:
+    """The source of a league's rows in a file written before files
+    carried a `sources` map."""
+    return "asa" if league == "mls" else "understat"
+
+
+def read_season(season: int, out_dir: Path | None = None) -> tuple[list[dict], dict[str, str]]:
+    """(rows as dicts, {league: source key}) of a committed season file;
+    two empties when there is none."""
+    path = (out_dir or OUT_DIR) / season_file(season)
+    if not path.exists():
+        return [], {}
+    body = json.loads(path.read_text(encoding="utf-8"))
+    cols = body.get("columns", [])
+    rows = [dict(zip(cols, values)) for values in body.get("rows", [])]
+    sources = dict(body.get("sources") or {})
+    for league in {r.get("league") for r in rows}:
+        sources.setdefault(league, default_source(league))
+    return rows, sources
 
 # our column -> Understat field
 _INT_FIELDS = {
@@ -138,38 +181,56 @@ def season_file(season: int) -> str:
     return f"{season}.json"
 
 
+def _trimmed(values: list) -> list:
+    """A row without its trailing blanks. Most columns past the Understat
+    ones are empty for most players (an MLS-only number on a Serie A row),
+    and a reader that zips a short row against the column list gets the
+    same "no value" for them either way."""
+    end = len(values)
+    while end and values[end - 1] is None:
+        end -= 1
+    return values[:end]
+
+
 def write_season(season: int, rows_by_league: dict[str, list[dict]],
-                 out_dir: Path = OUT_DIR) -> int:
+                 out_dir: Path = OUT_DIR,
+                 source: str | dict[str, str] = "understat") -> int:
     """Write one season file, replacing only the leagues fetched this run:
     a league whose request failed keeps the rows already committed for it
-    rather than vanishing from the page."""
+    rather than vanishing from the page. `source` (one key, or one per
+    league) is recorded against the leagues written."""
     path = out_dir / season_file(season)
-    kept: list[dict] = []
-    replaced: dict[tuple, dict] = {}
-    if path.exists():
-        old = json.loads(path.read_text(encoding="utf-8"))
-        cols = old.get("columns", [])
-        for values in old.get("rows", []):
-            row = dict(zip(cols, values))
-            if row.get("league") not in rows_by_league:
-                kept.append(row)
-            else:
-                replaced[(row.get("league"), row.get("id"))] = row
+    old_rows, sources = read_season(season, out_dir)
+    new_source = {league: (source.get(league, default_source(league))
+                           if isinstance(source, dict) else source)
+                  for league in rows_by_league}
+    kept = [r for r in old_rows if r.get("league") not in rows_by_league]
+    replaced = {(r.get("league"), r.get("id")): r for r in old_rows
+                if r.get("league") in rows_by_league}
     rows = kept + [r for league_rows in rows_by_league.values() for r in league_rows]
     # A fetcher that does not know a column (Understat has no tackles)
-    # must not blank what another source wrote for the same player.
+    # must not blank what another run of the same source wrote for the
+    # same player. Rows taking over from a *different* source start clean:
+    # an ESPN shot count next to a later Understat one is two feeds on two
+    # dates.
     for r in rows:
-        before = replaced.get((r.get("league"), r.get("id")))
+        league = r.get("league")
+        if league not in new_source or sources.get(league) != new_source[league]:
+            continue
+        before = replaced.get((league, r.get("id")))
         if before:
             for c in COLUMNS:
                 if c not in r:
                     r[c] = before.get(c)
+    sources.update(new_source)
+    live = {r.get("league") for r in rows}
     rows.sort(key=lambda r: (-(r.get("min") or 0), r.get("name") or ""))
     out_dir.mkdir(parents=True, exist_ok=True)
     body = {
         "season": u.season_label(season),
+        "sources": {k: v for k, v in sorted(sources.items()) if k in live},
         "columns": COLUMNS,
-        "rows": [[r.get(c) for c in COLUMNS] for r in rows],
+        "rows": [_trimmed([r.get(c) for c in COLUMNS]) for r in rows],
     }
     path.write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")),
                     encoding="utf-8")
@@ -177,7 +238,7 @@ def write_season(season: int, rows_by_league: dict[str, list[dict]],
 
 
 def write_index(out_dir: Path = OUT_DIR, now: datetime | None = None,
-                source: str = "Understat") -> dict:
+                source: str = SOURCE) -> dict:
     """Rebuild index.json from the season files on disk, newest first."""
     seasons = []
     for path in sorted(out_dir.glob("[0-9][0-9][0-9][0-9].json"), reverse=True):
@@ -186,12 +247,14 @@ def write_index(out_dir: Path = OUT_DIR, now: datetime | None = None,
         li = cols.index("league") if "league" in cols else None
         leagues = sorted({r[li] for r in body.get("rows", [])} if li is not None else [],
                          key=lambda k: list(LEAGUE_NAMES).index(k) if k in LEAGUE_NAMES else 99)
+        file_sources = body.get("sources") or {}
         seasons.append({
             "key": int(path.stem),
             "label": body.get("season") or u.season_label(int(path.stem)),
             "file": path.name,
             "players": len(body.get("rows", [])),
             "leagues": leagues,
+            "sources": {k: file_sources.get(k, default_source(k)) for k in leagues},
         })
     index = {
         "generated_at": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),

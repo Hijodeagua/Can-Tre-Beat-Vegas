@@ -115,11 +115,42 @@ jobs:
             echo "update_send=$(jq -r '.emails.update.send // false' $MANIFEST)"
           } >> "$GITHUB_OUTPUT"
 
-      # Player seasons for /soccer/compare, from the same Understat league
-      # payloads the pipeline's fetch just cached (so normally no extra
-      # requests). A backfill run exports every season. Never fatal: the
-      # page keeps whatever season files are already committed.
-      - name: Export player seasons
+      # Player seasons for /players/soccer, one step per source so that a
+      # source being down costs only its own leagues. None is fatal: the
+      # page keeps whatever is already committed for a league that fails.
+      #
+      #   Premier League  - Opta totals from the public pl-catalogue repo.
+      #   La Liga, Bundesliga, Serie A, Ligue 1 - ESPN box scores (no xG),
+      #       added up match by match into the ledgers under
+      #       data/soccer_clubs/espn_players/; only matches the ledger has
+      #       not seen are fetched. The same step keeps the MLS ledger the
+      #       ASA step takes cards and fouls from.
+      #   MLS             - American Soccer Analysis's API.
+      #   Understat       - last, from the league payloads the pipeline's
+      #       fetch just cached. While it serves its maintenance page this
+      #       writes nothing; when it answers it replaces the box-score
+      #       rows, and the ESPN step then leaves those leagues alone.
+      - name: "Player seasons: Premier League (Opta mirror)"
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/player-src"
+          mkdir -p "$SRC"
+          git clone -q --depth 1 https://github.com/oladeeayo/pl-catalogue "$SRC/pl-catalogue"
+          python -m soccer.clubs.data.players_from_mirrors --pl-catalogue "$SRC/pl-catalogue"
+
+      - name: "Player seasons: ESPN box scores"
+        continue-on-error: true
+        shell: bash
+        run: python -m soccer.clubs.data.espn_players
+
+      - name: "Player seasons: MLS (American Soccer Analysis)"
+        continue-on-error: true
+        shell: bash
+        run: python -m soccer.clubs.data.asa_players
+
+      - name: "Player seasons: Understat"
         continue-on-error: true
         shell: bash
         run: |
@@ -138,12 +169,13 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          SRC="$RUNNER_TEMP/player-bio"
+          SRC="$RUNNER_TEMP/player-src"
           mkdir -p "$SRC"
           ARGS=()
           git clone -q --depth 1 https://github.com/ade-olu/footyseasons "$SRC/footyseasons" \
             && ARGS+=(--footyseasons "$SRC/footyseasons")
-          git clone -q --depth 1 https://github.com/oladeeayo/pl-catalogue "$SRC/pl-catalogue" \
+          { [ -d "$SRC/pl-catalogue/data" ] \
+              || git clone -q --depth 1 https://github.com/oladeeayo/pl-catalogue "$SRC/pl-catalogue"; } \
             && ARGS+=(--pl-catalogue "$SRC/pl-catalogue")
           curl -fsSL --retry 2 -o "$SRC/players.csv.gz" \
             https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz \
@@ -151,6 +183,8 @@ jobs:
           curl -fsSL --retry 2 -o "$SRC/asa_players.json" \
             https://app.americansocceranalysis.com/api/v1/mls/players \
             && ARGS+=(--asa-players "$SRC/asa_players.json")
+          [ -d data/soccer_clubs/espn_players ] \
+            && ARGS+=(--espn-ledgers data/soccer_clubs/espn_players)
           if [ "${#ARGS[@]}" -eq 0 ]; then
             echo "::warning::No bio source reachable; bio.json left as committed."
             exit 0

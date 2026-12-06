@@ -22,9 +22,10 @@ of three public repos instead, through the same `write_season` /
 * MLS, 2013 .. now (regular season)  - `--asa`
   gavinhughes11/Hughes-Soccer-Analytics-Engine, `data/player_xgoals_mls_
   <year>_regular.parquet`: American Soccer Analysis xGoals tables.
-  Assists are primary assists only (ASA does not count secondary ones);
-  no appearances, npxG, chains or cards. A traded player's clubs are
-  listed most minutes first, not in date order.
+  Superseded: `asa_players.py` asks ASA's own API, runs daily and fills
+  appearances, npxG, passing and goals added, which this cache does not
+  have. Kept for a day the API is down; it leaves those columns as the
+  last API run wrote them.
 
 Defending, pressing and goalkeeping (Understat has none of it):
 
@@ -51,8 +52,9 @@ MLS runs on the calendar year. Year Y is stored in the file for season Y
 MLS out of the "top 5 leagues" pool and labels it by its year.
 
 Nothing here has the other four leagues' current season: no public
-mirror carried it when this was written. `understat_players.py` fills
-it in (same file, other leagues' rows kept) once Understat answers.
+mirror carries it. `espn_players.py` builds those rows from ESPN box
+scores (no xG) and `understat_players.py` replaces them once Understat
+answers again.
 
     python -m soccer.clubs.data.players_from_mirrors \\
         --footyseasons /path/footyseasons \\
@@ -73,11 +75,6 @@ from collections import defaultdict
 from pathlib import Path
 
 from soccer.clubs.data import understat_players as up
-
-SOURCE = ("Understat via ade-olu/footyseasons (top 5 leagues to 2025-26), "
-          "Opta via oladeeayo/pl-catalogue (Premier League 2026-27), "
-          "American Soccer Analysis (MLS); defending and keeping from FotMob, "
-          "pressures from FBref/StatsBomb (2017-22)")
 
 # football-data.org competition code -> our league key
 _FD_LEAGUE = {"PL": "epl", "PD": "la_liga", "BL1": "bundesliga", "SA": "serie_a", "FL1": "ligue_1"}
@@ -208,6 +205,11 @@ def pl_catalogue_seasons(root: Path, after: int) -> dict[int, list[dict]]:
                     "clearances": _int(p.get("opta_clearances")),
                     "blocks": _int(p.get("opta_blocks")),
                     "recoveries": _int(p.get("opta_recoveries")),
+                    "sot": _int(p.get("opta_shots_on_target")),
+                    "fouls": _int(first("opta_fouls_commited", "fbref_fouls")),
+                    "fouled": _int(p.get("fbref_fouled")),
+                    "passes": _int(p.get("opta_passes")),
+                    "pass_cmp": _int(p.get("opta_successful_passes")),
                 })
                 if pos == "GK":
                     rows[-1].update({
@@ -251,13 +253,11 @@ def mls_seasons(root: Path) -> dict[int, list[dict]]:
                 "id": f"asa{pid}", "name": str(main["player_name"]).strip(),
                 "team": ", ".join(dict.fromkeys(str(t) for t in g["team_name"])),
                 "league": "mls", "pos": pos, "group": _ASA_GROUP.get(pos),
-                "games": None, "min": minutes,
+                "min": minutes,
                 "goals": int(g["goals"].sum()), "assists": int(g["primary_assists"].sum()),
                 "shots": int(g["shots"].sum()), "key_passes": int(g["key_passes"].sum()),
                 "xg": round(float(g["xgoals"].sum()), 3),
                 "xa": round(float(g["xassists"].sum()), 3),
-                "npg": None, "npxg": None, "xgchain": None, "xgbuildup": None,
-                "yellow": None, "red": None,
             })
             k = keepers.get(pid)
             if k:
@@ -357,26 +357,34 @@ def main() -> int:
         ap.error("give at least one source")
 
     by_season: dict[int, dict[str, list[dict]]] = defaultdict(dict)
+    sources: dict[int, dict[str, str]] = defaultdict(dict)
     last_understat = 0
     if args.footyseasons:
         for season, leagues in understat_seasons(args.footyseasons).items():
             by_season[season].update(leagues)
+            sources[season].update({league: "understat" for league in leagues})
         last_understat = max(by_season)
     if args.worldfootballr and args.footyseasons:
         for season, share in sorted(add_pressures(args.worldfootballr, by_season).items()):
             print(f"  pressures {up.u.season_label(season)}: {share:.1%} of FBref minutes matched")
     if args.pl_catalogue:
-        for season, rows in pl_catalogue_seasons(args.pl_catalogue, last_understat).items():
+        # Without the Understat mirror in the same run, only the current
+        # season is the catalogue's to write: earlier ones are Understat's.
+        after = last_understat or up.u.current_understat_season() - 1
+        for season, rows in pl_catalogue_seasons(args.pl_catalogue, after).items():
             by_season[season]["epl"] = rows
+            sources[season]["epl"] = "opta"
     if args.asa:
         for season, rows in mls_seasons(args.asa).items():
             by_season[season]["mls"] = rows
+            sources[season]["mls"] = "asa"
 
     for season in sorted(by_season):
-        total = up.write_season(season, by_season[season], args.out_dir)
+        total = up.write_season(season, by_season[season], args.out_dir,
+                                source=sources[season])
         parts = ", ".join(f"{k} {len(v)}" for k, v in by_season[season].items())
         print(f"  {up.u.season_label(season)}: {total} rows ({parts})")
-    index = up.write_index(args.out_dir, source=SOURCE)
+    index = up.write_index(args.out_dir)
     print(f"index: {len(index['seasons'])} season file(s) in {args.out_dir}")
     return 0
 

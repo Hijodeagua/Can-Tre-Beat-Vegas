@@ -77,11 +77,25 @@ class TestWrite:
         assert up.write_season(2024, {"epl": rows}, tmp_path) == 4
         body = json.loads((tmp_path / "2024.json").read_text())
         assert body["season"] == "2024-25" and body["columns"] == up.COLUMNS
-        assert len(body["rows"]) == 4 and len(body["rows"][0]) == len(up.COLUMNS)
+        assert body["sources"] == {"epl": "understat"}
+        assert len(body["rows"]) == 4
+        # A row stops at its last known value: Understat fills nothing
+        # past the cards, so the blanks after them are not written.
+        assert len(body["rows"][0]) == up.COLUMNS.index("red") + 1
+        assert all(r[-1] is not None for r in body["rows"])
 
         index = up.write_index(tmp_path)
         assert index["seasons"] == [{"key": 2024, "label": "2024-25", "file": "2024.json",
-                                     "players": 4, "leagues": ["epl"]}]
+                                     "players": 4, "leagues": ["epl"],
+                                     "sources": {"epl": "understat"}}]
+        assert index["source"] == up.SOURCE
+
+    def test_short_rows_read_back_as_blanks(self, tmp_path):
+        up.write_season(2024, {"epl": up.build_rows("epl", _players())}, tmp_path)
+        rows, sources = up.read_season(2024, tmp_path)
+        assert sources == {"epl": "understat"}
+        assert rows[0]["goals"] == 0 and rows[0].get("gplus") is None
+        assert up.read_season(1999, tmp_path) == ([], {})
 
     def test_failed_league_keeps_its_committed_rows(self, tmp_path):
         epl = up.build_rows("epl", _players())
@@ -110,3 +124,34 @@ class TestCarriedColumns:
         body = json.loads((tmp_path / "2025.json").read_text(encoding="utf-8"))
         row = dict(zip(body["columns"], body["rows"][0]))
         assert row["min"] == 990 and row["tackles"] == 40
+
+
+class TestSources:
+    BASE = {"id": "1", "name": "A", "team": "T", "league": "la_liga", "min": 900}
+
+    def test_each_league_keeps_its_own_source(self, tmp_path):
+        up.write_season(2026, {"la_liga": [dict(self.BASE)]}, tmp_path, source="espn")
+        up.write_season(2026, {"mls": [dict(self.BASE, league="mls")]}, tmp_path, source="asa")
+        up.write_season(2026, {"epl": [dict(self.BASE, league="epl")]}, tmp_path,
+                        source={"epl": "opta"})
+        _, sources = up.read_season(2026, tmp_path)
+        assert sources == {"la_liga": "espn", "mls": "asa", "epl": "opta"}
+        assert up.write_index(tmp_path)["seasons"][0]["sources"] == sources
+
+    def test_a_new_source_starts_clean(self, tmp_path):
+        """Understat taking a league back from the box scores must not
+        keep the box-score shots-on-target next to its own shot count."""
+        up.write_season(2026, {"la_liga": [dict(self.BASE, sot=12, shots=30)]}, tmp_path,
+                        source="espn")
+        up.write_season(2026, {"la_liga": [dict(self.BASE, shots=31, xg=4.2)]}, tmp_path)
+        rows, sources = up.read_season(2026, tmp_path)
+        assert sources["la_liga"] == "understat"
+        assert rows[0]["shots"] == 31 and rows[0]["xg"] == 4.2 and rows[0].get("sot") is None
+
+    def test_files_from_before_the_map_get_a_default(self, tmp_path):
+        old = {"season": "2024-25", "columns": ["id", "name", "league", "min"],
+               "rows": [["1", "A", "epl", 900], ["asa9", "B", "mls", 800]]}
+        (tmp_path / "2024.json").write_text(json.dumps(old))
+        assert up.read_season(2024, tmp_path)[1] == {"epl": "understat", "mls": "asa"}
+        assert up.write_index(tmp_path)["seasons"][0]["sources"] == {
+            "epl": "understat", "mls": "asa"}
