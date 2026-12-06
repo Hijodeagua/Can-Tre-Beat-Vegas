@@ -1,0 +1,6989 @@
+{
+ "generated_at": "2026-12-06T18:27:30+00:00",
+ "run_date": "2026-12-06",
+ "season": 2026,
+ "week": 13,
+ "week_label": "Week 13",
+ "params": {
+  "k": 20.0,
+  "home_advantage": 48.0,
+  "season_regression": 0.4,
+  "playoff_k_mult": 1.0,
+  "margin_cap": 45.0,
+  "rest_bonus": 20.0,
+  "elo_per_point": 24.1
+ },
+ "ratings": [
+  {
+   "team": "BUF",
+   "name": "Buffalo Bills",
+   "conference": "AFC",
+   "division": "AFC East",
+   "elo": 1704.7,
+   "wins": 10,
+   "losses": 1,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": 108,
+   "games": 464,
+   "preseason_elo": 1592.6,
+   "preseason_rank": 4,
+   "rank": 1
+  },
+  {
+   "team": "SF",
+   "name": "San Francisco 49ers",
+   "conference": "NFC",
+   "division": "NFC West",
+   "elo": 1678.9,
+   "wins": 10,
+   "losses": 1,
+   "ties": 0,
+   "div_wins": 4,
+   "div_losses": 0,
+   "pts_diff": 113,
+   "games": 473,
+   "preseason_elo": 1550.5,
+   "preseason_rank": 9,
+   "rank": 2
+  },
+  {
+   "team": "CHI",
+   "name": "Chicago Bears",
+   "conference": "NFC",
+   "division": "NFC North",
+   "elo": 1643.9,
+   "wins": 9,
+   "losses": 2,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 2,
+   "pts_diff": 69,
+   "games": 459,
+   "preseason_elo": 1525.3,
+   "preseason_rank": 13,
+   "rank": 3
+  },
+  {
+   "team": "JAX",
+   "name": "Jacksonville Jaguars",
+   "conference": "AFC",
+   "division": "AFC South",
+   "elo": 1625.4,
+   "wins": 8,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 137,
+   "games": 459,
+   "preseason_elo": 1560.3,
+   "preseason_rank": 7,
+   "rank": 4
+  },
+  {
+   "team": "SEA",
+   "name": "Seattle Seahawks",
+   "conference": "NFC",
+   "division": "NFC West",
+   "elo": 1623.4,
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 2,
+   "pts_diff": 45,
+   "games": 480,
+   "preseason_elo": 1652.0,
+   "preseason_rank": 1,
+   "rank": 5
+  },
+  {
+   "team": "KC",
+   "name": "Kansas City Chiefs",
+   "conference": "AFC",
+   "division": "AFC West",
+   "elo": 1614.1,
+   "wins": 9,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 112,
+   "games": 478,
+   "preseason_elo": 1490.7,
+   "preseason_rank": 17,
+   "rank": 6
+  },
+  {
+   "team": "DET",
+   "name": "Detroit Lions",
+   "conference": "NFC",
+   "division": "NFC North",
+   "elo": 1609.3,
+   "wins": 8,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": 64,
+   "games": 456,
+   "preseason_elo": 1544.6,
+   "preseason_rank": 10,
+   "rank": 7
+  },
+  {
+   "team": "DEN",
+   "name": "Denver Broncos",
+   "conference": "AFC",
+   "division": "AFC West",
+   "elo": 1605.0,
+   "wins": 8,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 4,
+   "games": 466,
+   "preseason_elo": 1593.6,
+   "preseason_rank": 3,
+   "rank": 8
+  },
+  {
+   "team": "LA",
+   "name": "Los Angeles Rams",
+   "conference": "NFC",
+   "division": "NFC West",
+   "elo": 1604.7,
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 2,
+   "pts_diff": 67,
+   "games": 475,
+   "preseason_elo": 1595.9,
+   "preseason_rank": 2,
+   "rank": 9
+  },
+  {
+   "team": "CIN",
+   "name": "Cincinnati Bengals",
+   "conference": "AFC",
+   "division": "AFC North",
+   "elo": 1601.0,
+   "wins": 8,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": 93,
+   "games": 461,
+   "preseason_elo": 1476.4,
+   "preseason_rank": 19,
+   "rank": 10
+  },
+  {
+   "team": "MIN",
+   "name": "Minnesota Vikings",
+   "conference": "NFC",
+   "division": "NFC North",
+   "elo": 1596.5,
+   "wins": 8,
+   "losses": 3,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 39,
+   "games": 465,
+   "preseason_elo": 1542.5,
+   "preseason_rank": 11,
+   "rank": 11
+  },
+  {
+   "team": "PIT",
+   "name": "Pittsburgh Steelers",
+   "conference": "AFC",
+   "division": "AFC North",
+   "elo": 1565.7,
+   "wins": 7,
+   "losses": 4,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 2,
+   "pts_diff": 35,
+   "games": 478,
+   "preseason_elo": 1508.3,
+   "preseason_rank": 16,
+   "rank": 12
+  },
+  {
+   "team": "NE",
+   "name": "New England Patriots",
+   "conference": "AFC",
+   "division": "AFC East",
+   "elo": 1547.2,
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 0,
+   "pts_diff": 4,
+   "games": 494,
+   "preseason_elo": 1584.0,
+   "preseason_rank": 6,
+   "rank": 13
+  },
+  {
+   "team": "HOU",
+   "name": "Houston Texans",
+   "conference": "AFC",
+   "division": "AFC South",
+   "elo": 1541.0,
+   "wins": 5,
+   "losses": 6,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 40,
+   "games": 416,
+   "preseason_elo": 1591.0,
+   "preseason_rank": 5,
+   "rank": 14
+  },
+  {
+   "team": "GB",
+   "name": "Green Bay Packers",
+   "conference": "NFC",
+   "division": "NFC North",
+   "elo": 1523.4,
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 3,
+   "pts_diff": -8,
+   "games": 481,
+   "preseason_elo": 1522.6,
+   "preseason_rank": 15,
+   "rank": 15
+  },
+  {
+   "team": "NYG",
+   "name": "New York Giants",
+   "conference": "NFC",
+   "division": "NFC East",
+   "elo": 1504.4,
+   "wins": 7,
+   "losses": 3,
+   "ties": 1,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": 16,
+   "games": 466,
+   "preseason_elo": 1429.8,
+   "preseason_rank": 27,
+   "rank": 16
+  },
+  {
+   "team": "CAR",
+   "name": "Carolina Panthers",
+   "conference": "NFC",
+   "division": "NFC South",
+   "elo": 1485.1,
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 3,
+   "div_losses": 1,
+   "pts_diff": 3,
+   "games": 464,
+   "preseason_elo": 1438.5,
+   "preseason_rank": 26,
+   "rank": 17
+  },
+  {
+   "team": "WAS",
+   "name": "Washington Commanders",
+   "conference": "NFC",
+   "division": "NFC East",
+   "elo": 1473.7,
+   "wins": 5,
+   "losses": 5,
+   "ties": 1,
+   "div_wins": 2,
+   "div_losses": 2,
+   "pts_diff": -15,
+   "games": 459,
+   "preseason_elo": 1459.3,
+   "preseason_rank": 22,
+   "rank": 18
+  },
+  {
+   "team": "DAL",
+   "name": "Dallas Cowboys",
+   "conference": "NFC",
+   "division": "NFC East",
+   "elo": 1456.5,
+   "wins": 5,
+   "losses": 7,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 2,
+   "pts_diff": 24,
+   "games": 464,
+   "preseason_elo": 1459.1,
+   "preseason_rank": 23,
+   "rank": 19
+  },
+  {
+   "team": "CLE",
+   "name": "Cleveland Browns",
+   "conference": "AFC",
+   "division": "AFC North",
+   "elo": 1439.7,
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": -35,
+   "games": 452,
+   "preseason_elo": 1429.0,
+   "preseason_rank": 28,
+   "rank": 20
+  },
+  {
+   "team": "TB",
+   "name": "Tampa Bay Buccaneers",
+   "conference": "NFC",
+   "division": "NFC South",
+   "elo": 1438.9,
+   "wins": 3,
+   "losses": 8,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 1,
+   "pts_diff": -4,
+   "games": 467,
+   "preseason_elo": 1480.9,
+   "preseason_rank": 18,
+   "rank": 21
+  },
+  {
+   "team": "BAL",
+   "name": "Baltimore Ravens",
+   "conference": "AFC",
+   "division": "AFC North",
+   "elo": 1437.5,
+   "wins": 4,
+   "losses": 8,
+   "ties": 0,
+   "div_wins": 0,
+   "div_losses": 2,
+   "pts_diff": -55,
+   "games": 481,
+   "preseason_elo": 1535.1,
+   "preseason_rank": 12,
+   "rank": 22
+  },
+  {
+   "team": "PHI",
+   "name": "Philadelphia Eagles",
+   "conference": "NFC",
+   "division": "NFC East",
+   "elo": 1424.8,
+   "wins": 4,
+   "losses": 7,
+   "ties": 0,
+   "div_wins": 2,
+   "div_losses": 3,
+   "pts_diff": -69,
+   "games": 484,
+   "preseason_elo": 1553.0,
+   "preseason_rank": 8,
+   "rank": 23
+  },
+  {
+   "team": "LV",
+   "name": "Las Vegas Raiders",
+   "conference": "AFC",
+   "division": "AFC West",
+   "elo": 1412.5,
+   "wins": 5,
+   "losses": 7,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 2,
+   "pts_diff": -49,
+   "games": 458,
+   "preseason_elo": 1366.7,
+   "preseason_rank": 32,
+   "rank": 24
+  },
+  {
+   "team": "ATL",
+   "name": "Atlanta Falcons",
+   "conference": "NFC",
+   "division": "NFC South",
+   "elo": 1401.1,
+   "wins": 3,
+   "losses": 8,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 2,
+   "pts_diff": -71,
+   "games": 462,
+   "preseason_elo": 1473.8,
+   "preseason_rank": 20,
+   "rank": 25
+  },
+  {
+   "team": "NO",
+   "name": "New Orleans Saints",
+   "conference": "NFC",
+   "division": "NFC South",
+   "elo": 1388.3,
+   "wins": 3,
+   "losses": 8,
+   "ties": 0,
+   "div_wins": 0,
+   "div_losses": 2,
+   "pts_diff": -52,
+   "games": 467,
+   "preseason_elo": 1443.9,
+   "preseason_rank": 25,
+   "rank": 26
+  },
+  {
+   "team": "NYJ",
+   "name": "New York Jets",
+   "conference": "AFC",
+   "division": "AFC East",
+   "elo": 1380.3,
+   "wins": 4,
+   "losses": 8,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 3,
+   "pts_diff": -46,
+   "games": 461,
+   "preseason_elo": 1374.7,
+   "preseason_rank": 30,
+   "rank": 27
+  },
+  {
+   "team": "IND",
+   "name": "Indianapolis Colts",
+   "conference": "AFC",
+   "division": "AFC South",
+   "elo": 1370.1,
+   "wins": 3,
+   "losses": 9,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 3,
+   "pts_diff": -90,
+   "games": 477,
+   "preseason_elo": 1471.0,
+   "preseason_rank": 21,
+   "rank": 28
+  },
+  {
+   "team": "LAC",
+   "name": "Los Angeles Chargers",
+   "conference": "AFC",
+   "division": "AFC West",
+   "elo": 1355.9,
+   "wins": 1,
+   "losses": 10,
+   "ties": 0,
+   "div_wins": 0,
+   "div_losses": 3,
+   "pts_diff": -123,
+   "games": 463,
+   "preseason_elo": 1522.9,
+   "preseason_rank": 14,
+   "rank": 29
+  },
+  {
+   "team": "ARI",
+   "name": "Arizona Cardinals",
+   "conference": "NFC",
+   "division": "NFC West",
+   "elo": 1339.3,
+   "wins": 3,
+   "losses": 9,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 4,
+   "pts_diff": -142,
+   "games": 459,
+   "preseason_elo": 1402.9,
+   "preseason_rank": 29,
+   "rank": 30
+  },
+  {
+   "team": "MIA",
+   "name": "Miami Dolphins",
+   "conference": "AFC",
+   "division": "AFC East",
+   "elo": 1323.6,
+   "wins": 1,
+   "losses": 10,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 3,
+   "pts_diff": -104,
+   "games": 457,
+   "preseason_elo": 1458.5,
+   "preseason_rank": 24,
+   "rank": 31
+  },
+  {
+   "team": "TEN",
+   "name": "Tennessee Titans",
+   "conference": "AFC",
+   "division": "AFC South",
+   "elo": 1284.0,
+   "wins": 1,
+   "losses": 10,
+   "ties": 0,
+   "div_wins": 1,
+   "div_losses": 3,
+   "pts_diff": -110,
+   "games": 466,
+   "preseason_elo": 1370.6,
+   "preseason_rank": 31,
+   "rank": 32
+  }
+ ],
+ "divisions": {
+  "AFC East": {
+   "name": "AFC East",
+   "conference": "AFC",
+   "teams": 4,
+   "avgElo": 1488.9,
+   "preseasonAvgElo": 1502.5,
+   "top10": 1,
+   "bestTeam": "BUF",
+   "bestElo": 1704.7,
+   "worstTeam": "MIA",
+   "worstElo": 1323.6
+  },
+  "AFC North": {
+   "name": "AFC North",
+   "conference": "AFC",
+   "teams": 4,
+   "avgElo": 1511.0,
+   "preseasonAvgElo": 1487.2,
+   "top10": 1,
+   "bestTeam": "CIN",
+   "bestElo": 1601.0,
+   "worstTeam": "BAL",
+   "worstElo": 1437.5
+  },
+  "AFC South": {
+   "name": "AFC South",
+   "conference": "AFC",
+   "teams": 4,
+   "avgElo": 1455.1,
+   "preseasonAvgElo": 1498.2,
+   "top10": 1,
+   "bestTeam": "JAX",
+   "bestElo": 1625.4,
+   "worstTeam": "TEN",
+   "worstElo": 1284.0
+  },
+  "AFC West": {
+   "name": "AFC West",
+   "conference": "AFC",
+   "teams": 4,
+   "avgElo": 1496.9,
+   "preseasonAvgElo": 1493.5,
+   "top10": 2,
+   "bestTeam": "KC",
+   "bestElo": 1614.1,
+   "worstTeam": "LAC",
+   "worstElo": 1355.9
+  },
+  "NFC East": {
+   "name": "NFC East",
+   "conference": "NFC",
+   "teams": 4,
+   "avgElo": 1464.9,
+   "preseasonAvgElo": 1475.3,
+   "top10": 0,
+   "bestTeam": "NYG",
+   "bestElo": 1504.4,
+   "worstTeam": "PHI",
+   "worstElo": 1424.8
+  },
+  "NFC North": {
+   "name": "NFC North",
+   "conference": "NFC",
+   "teams": 4,
+   "avgElo": 1593.3,
+   "preseasonAvgElo": 1533.8,
+   "top10": 2,
+   "bestTeam": "CHI",
+   "bestElo": 1643.9,
+   "worstTeam": "GB",
+   "worstElo": 1523.4
+  },
+  "NFC South": {
+   "name": "NFC South",
+   "conference": "NFC",
+   "teams": 4,
+   "avgElo": 1428.4,
+   "preseasonAvgElo": 1459.3,
+   "top10": 0,
+   "bestTeam": "CAR",
+   "bestElo": 1485.1,
+   "worstTeam": "NO",
+   "worstElo": 1388.3
+  },
+  "NFC West": {
+   "name": "NFC West",
+   "conference": "NFC",
+   "teams": 4,
+   "avgElo": 1561.6,
+   "preseasonAvgElo": 1550.3,
+   "top10": 3,
+   "bestTeam": "SF",
+   "bestElo": 1678.9,
+   "worstTeam": "ARI",
+   "worstElo": 1339.3
+  }
+ },
+ "slate": [
+  {
+   "game_id": "2026_13_DET_ATL",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "ATL",
+   "away_team": "DET",
+   "home_name": "Atlanta Falcons",
+   "away_name": "Detroit Lions",
+   "home_division": "NFC South",
+   "away_division": "NFC North",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 10.0,
+   "elo_home_pre": 1401.1,
+   "elo_away_pre": 1609.3,
+   "p_home": 0.2756,
+   "p_home_elo": 0.2616,
+   "model": "elo+efficiency:random_forest",
+   "pick": "DET",
+   "pick_prob": 0.7244,
+   "elo_spread": -7.8,
+   "pred_home_score": 21.0,
+   "pred_away_score": 28.8,
+   "pred_total": 49.8
+  },
+  {
+   "game_id": "2026_13_JAX_CHI",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "CHI",
+   "away_team": "JAX",
+   "home_name": "Chicago Bears",
+   "away_name": "Jacksonville Jaguars",
+   "home_division": "NFC North",
+   "away_division": "AFC South",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 10.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1643.9,
+   "elo_away_pre": 1625.4,
+   "p_home": 0.5245,
+   "p_home_elo": 0.6219,
+   "model": "elo+efficiency:random_forest",
+   "pick": "CHI",
+   "pick_prob": 0.5245,
+   "elo_spread": 3.2,
+   "pred_home_score": 25.8,
+   "pred_away_score": 22.6,
+   "pred_total": 48.4
+  },
+  {
+   "game_id": "2026_13_CIN_CLE",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "CLE",
+   "away_team": "CIN",
+   "home_name": "Cleveland Browns",
+   "away_name": "Cincinnati Bengals",
+   "home_division": "AFC North",
+   "away_division": "AFC North",
+   "div_game": true,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1439.7,
+   "elo_away_pre": 1601.0,
+   "p_home": 0.3097,
+   "p_home_elo": 0.3425,
+   "model": "elo+efficiency:random_forest",
+   "pick": "CIN",
+   "pick_prob": 0.6903,
+   "elo_spread": -5.1,
+   "pred_home_score": 19.7,
+   "pred_away_score": 24.7,
+   "pred_total": 44.4
+  },
+  {
+   "game_id": "2026_13_GB_NO",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "NO",
+   "away_team": "GB",
+   "home_name": "New Orleans Saints",
+   "away_name": "Green Bay Packers",
+   "home_division": "NFC South",
+   "away_division": "NFC North",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 11.0,
+   "elo_home_pre": 1388.3,
+   "elo_away_pre": 1523.4,
+   "p_home": 0.4075,
+   "p_home_elo": 0.3505,
+   "model": "elo+efficiency:random_forest",
+   "pick": "GB",
+   "pick_prob": 0.5925,
+   "elo_spread": -4.8,
+   "pred_home_score": 19.0,
+   "pred_away_score": 23.8,
+   "pred_total": 42.9
+  },
+  {
+   "game_id": "2026_13_SF_NYG",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "NYG",
+   "away_team": "SF",
+   "home_name": "New York Giants",
+   "away_name": "San Francisco 49ers",
+   "home_division": "NFC East",
+   "away_division": "NFC West",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1504.4,
+   "elo_away_pre": 1678.9,
+   "p_home": 0.265,
+   "p_home_elo": 0.3256,
+   "model": "elo+efficiency:random_forest",
+   "pick": "SF",
+   "pick_prob": 0.735,
+   "elo_spread": -5.6,
+   "pred_home_score": 21.7,
+   "pred_away_score": 27.3,
+   "pred_total": 49.1
+  },
+  {
+   "game_id": "2026_13_LAC_TB",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "TB",
+   "away_team": "LAC",
+   "home_name": "Tampa Bay Buccaneers",
+   "away_name": "Los Angeles Chargers",
+   "home_division": "NFC South",
+   "away_division": "AFC West",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 6.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1438.9,
+   "elo_away_pre": 1355.9,
+   "p_home": 0.7298,
+   "p_home_elo": 0.6801,
+   "model": "elo+efficiency:random_forest",
+   "pick": "TB",
+   "pick_prob": 0.7298,
+   "elo_spread": 5.1,
+   "pred_home_score": 24.3,
+   "pred_away_score": 19.2,
+   "pred_total": 43.5
+  },
+  {
+   "game_id": "2026_13_WAS_TEN",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "13:00",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "TEN",
+   "away_team": "WAS",
+   "home_name": "Tennessee Titans",
+   "away_name": "Washington Commanders",
+   "home_division": "AFC South",
+   "away_division": "NFC East",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1284.0,
+   "elo_away_pre": 1473.7,
+   "p_home": 0.296,
+   "p_home_elo": 0.3067,
+   "model": "elo+efficiency:random_forest",
+   "pick": "WAS",
+   "pick_prob": 0.704,
+   "elo_spread": -6.2,
+   "pred_home_score": 21.2,
+   "pred_away_score": 27.5,
+   "pred_total": 48.7
+  },
+  {
+   "game_id": "2026_13_PHI_ARI",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "16:05",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "ARI",
+   "away_team": "PHI",
+   "home_name": "Arizona Cardinals",
+   "away_name": "Philadelphia Eagles",
+   "home_division": "NFC West",
+   "away_division": "NFC East",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 10.0,
+   "elo_home_pre": 1339.3,
+   "elo_away_pre": 1424.8,
+   "p_home": 0.4637,
+   "p_home_elo": 0.418,
+   "model": "elo+efficiency:random_forest",
+   "pick": "PHI",
+   "pick_prob": 0.5363,
+   "elo_spread": -2.8,
+   "pred_home_score": 21.2,
+   "pred_away_score": 23.9,
+   "pred_total": 45.1
+  },
+  {
+   "game_id": "2026_13_MIA_DEN",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "16:05",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "DEN",
+   "away_team": "MIA",
+   "home_name": "Denver Broncos",
+   "away_name": "Miami Dolphins",
+   "home_division": "AFC West",
+   "away_division": "AFC East",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 9.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1605.0,
+   "elo_away_pre": 1323.6,
+   "p_home": 0.8052,
+   "p_home_elo": 0.8695,
+   "model": "elo+efficiency:random_forest",
+   "pick": "DEN",
+   "pick_prob": 0.8052,
+   "elo_spread": 13.3,
+   "pred_home_score": 27.6,
+   "pred_away_score": 14.3,
+   "pred_total": 41.9
+  },
+  {
+   "game_id": "2026_13_CAR_MIN",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "16:25",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "MIN",
+   "away_team": "CAR",
+   "home_name": "Minnesota Vikings",
+   "away_name": "Carolina Panthers",
+   "home_division": "NFC North",
+   "away_division": "NFC South",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 6.0,
+   "elo_home_pre": 1596.5,
+   "elo_away_pre": 1485.1,
+   "p_home": 0.5432,
+   "p_home_elo": 0.7146,
+   "model": "elo+efficiency:random_forest",
+   "pick": "MIN",
+   "pick_prob": 0.5432,
+   "elo_spread": 6.2,
+   "pred_home_score": 24.3,
+   "pred_away_score": 18.1,
+   "pred_total": 42.4
+  },
+  {
+   "game_id": "2026_13_BUF_NE",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "16:25",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "NE",
+   "away_team": "BUF",
+   "home_name": "New England Patriots",
+   "away_name": "Buffalo Bills",
+   "home_division": "AFC East",
+   "away_division": "AFC East",
+   "div_game": true,
+   "neutral": false,
+   "home_rest": 7.0,
+   "away_rest": 10.0,
+   "elo_home_pre": 1547.2,
+   "elo_away_pre": 1704.7,
+   "p_home": 0.3995,
+   "p_home_elo": 0.3219,
+   "model": "elo+efficiency:random_forest",
+   "pick": "BUF",
+   "pick_prob": 0.6005,
+   "elo_spread": -5.7,
+   "pred_home_score": 20.5,
+   "pred_away_score": 26.3,
+   "pred_total": 46.8
+  },
+  {
+   "game_id": "2026_13_HOU_PIT",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "gametime": "20:20",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "PIT",
+   "away_team": "HOU",
+   "home_name": "Pittsburgh Steelers",
+   "away_name": "Houston Texans",
+   "home_division": "AFC North",
+   "away_division": "AFC South",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 9.0,
+   "away_rest": 7.0,
+   "elo_home_pre": 1565.7,
+   "elo_away_pre": 1541.0,
+   "p_home": 0.5314,
+   "p_home_elo": 0.6031,
+   "model": "elo+efficiency:random_forest",
+   "pick": "PIT",
+   "pick_prob": 0.5314,
+   "elo_spread": 2.6,
+   "pred_home_score": 23.0,
+   "pred_away_score": 20.3,
+   "pred_total": 43.3
+  },
+  {
+   "game_id": "2026_13_DAL_SEA",
+   "date": "2026-12-07",
+   "weekday": "Monday",
+   "gametime": "20:15",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "SEA",
+   "away_team": "DAL",
+   "home_name": "Seattle Seahawks",
+   "away_name": "Dallas Cowboys",
+   "home_division": "NFC West",
+   "away_division": "NFC East",
+   "div_game": false,
+   "neutral": false,
+   "home_rest": 8.0,
+   "away_rest": 11.0,
+   "elo_home_pre": 1623.4,
+   "elo_away_pre": 1456.5,
+   "p_home": 0.5721,
+   "p_home_elo": 0.7544,
+   "model": "elo+efficiency:random_forest",
+   "pick": "SEA",
+   "pick_prob": 0.5721,
+   "elo_spread": 7.7,
+   "pred_home_score": 29.4,
+   "pred_away_score": 21.7,
+   "pred_total": 51.0
+  }
+ ],
+ "graded_today": [],
+ "graded_recent": [
+  {
+   "game_id": "2026_12_WAS_ARI",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "ARI",
+   "away_team": "WAS",
+   "neutral": false,
+   "pick": "WAS",
+   "p_home": 0.3685,
+   "pick_prob": 0.6315,
+   "elo_spread": -2.2,
+   "pred_home_score": 22.3,
+   "pred_away_score": 24.5,
+   "home_score": 17.0,
+   "away_score": 27.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.4597,
+   "brier": 0.1358,
+   "home_log_loss": 0.7985,
+   "d_ll": -0.3389,
+   "margin_err": 7.8,
+   "total_err": 2.8,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_NO_CIN",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "CIN",
+   "away_team": "NO",
+   "neutral": false,
+   "pick": "CIN",
+   "p_home": 0.8405,
+   "pick_prob": 0.8405,
+   "elo_spread": 9.7,
+   "pred_home_score": 28.9,
+   "pred_away_score": 19.1,
+   "home_score": 19.0,
+   "away_score": 9.0,
+   "home_win": 1.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.1738,
+   "brier": 0.0254,
+   "home_log_loss": 0.5978,
+   "d_ll": -0.4241,
+   "margin_err": 0.2,
+   "total_err": 20.0,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_LV_CLE",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "CLE",
+   "away_team": "LV",
+   "neutral": false,
+   "pick": "CLE",
+   "p_home": 0.5956,
+   "pick_prob": 0.5956,
+   "elo_spread": 5.2,
+   "pred_home_score": 24.6,
+   "pred_away_score": 19.5,
+   "home_score": 13.0,
+   "away_score": 16.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": false,
+   "log_loss": 0.9054,
+   "brier": 0.3547,
+   "home_log_loss": 0.7985,
+   "d_ll": 0.1068,
+   "margin_err": 8.1,
+   "total_err": 15.1,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_BAL_HOU",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "HOU",
+   "away_team": "BAL",
+   "neutral": false,
+   "pick": "HOU",
+   "p_home": 0.7727,
+   "pick_prob": 0.7727,
+   "elo_spread": 6.1,
+   "pred_home_score": 26.7,
+   "pred_away_score": 20.6,
+   "home_score": 26.0,
+   "away_score": 23.0,
+   "home_win": 1.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.2579,
+   "brier": 0.0517,
+   "home_log_loss": 0.5978,
+   "d_ll": -0.34,
+   "margin_err": 3.1,
+   "total_err": 1.7,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_NYG_IND",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "IND",
+   "away_team": "NYG",
+   "neutral": false,
+   "pick": "NYG",
+   "p_home": 0.3597,
+   "pick_prob": 0.6403,
+   "elo_spread": -1.9,
+   "pred_home_score": 22.1,
+   "pred_away_score": 24.1,
+   "home_score": 30.0,
+   "away_score": 34.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.4458,
+   "brier": 0.1294,
+   "home_log_loss": 0.7985,
+   "d_ll": -0.3527,
+   "margin_err": 2.0,
+   "total_err": 17.8,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_TEN_JAX",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "JAX",
+   "away_team": "TEN",
+   "neutral": false,
+   "pick": "JAX",
+   "p_home": 0.8685,
+   "pick_prob": 0.8685,
+   "elo_spread": 15.4,
+   "pred_home_score": 32.5,
+   "pred_away_score": 17.2,
+   "home_score": 37.0,
+   "away_score": 20.0,
+   "home_win": 1.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.141,
+   "brier": 0.0173,
+   "home_log_loss": 0.5978,
+   "d_ll": -0.4568,
+   "margin_err": 1.7,
+   "total_err": 7.3,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_NE_LAC",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "LAC",
+   "away_team": "NE",
+   "neutral": false,
+   "pick": "NE",
+   "p_home": 0.316,
+   "pick_prob": 0.684,
+   "elo_spread": -5.4,
+   "pred_home_score": 19.1,
+   "pred_away_score": 24.5,
+   "home_score": 10.0,
+   "away_score": 35.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.3798,
+   "brier": 0.0999,
+   "home_log_loss": 0.7985,
+   "d_ll": -0.4187,
+   "margin_err": 19.6,
+   "total_err": 1.4,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_NYJ_MIA",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "MIA",
+   "away_team": "NYJ",
+   "neutral": false,
+   "pick": "NYJ",
+   "p_home": 0.4749,
+   "pick_prob": 0.5251,
+   "elo_spread": 1.6,
+   "pred_home_score": 22.6,
+   "pred_away_score": 21.0,
+   "home_score": 12.0,
+   "away_score": 23.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.6442,
+   "brier": 0.2255,
+   "home_log_loss": 0.7985,
+   "d_ll": -0.1543,
+   "margin_err": 12.6,
+   "total_err": 8.6,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_ATL_MIN",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "MIN",
+   "away_team": "ATL",
+   "neutral": false,
+   "pick": "MIN",
+   "p_home": 0.6688,
+   "pick_prob": 0.6688,
+   "elo_spread": 7.9,
+   "pred_home_score": 24.1,
+   "pred_away_score": 16.2,
+   "home_score": 28.0,
+   "away_score": 14.0,
+   "home_win": 1.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.4023,
+   "brier": 0.1097,
+   "home_log_loss": 0.5978,
+   "d_ll": -0.1956,
+   "margin_err": 6.1,
+   "total_err": 1.7,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_SEA_SF",
+   "date": "2026-11-29",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "SF",
+   "away_team": "SEA",
+   "neutral": false,
+   "pick": "SF",
+   "p_home": 0.7542,
+   "pick_prob": 0.7542,
+   "elo_spread": 2.2,
+   "pred_home_score": 24.1,
+   "pred_away_score": 21.9,
+   "home_score": 20.0,
+   "away_score": 17.0,
+   "home_win": 1.0,
+   "tie": false,
+   "pick_correct": true,
+   "log_loss": 0.2821,
+   "brier": 0.0604,
+   "home_log_loss": 0.5978,
+   "d_ll": -0.3157,
+   "margin_err": 0.8,
+   "total_err": 9.0,
+   "graded_on": "2026-11-30"
+  },
+  {
+   "game_id": "2026_12_CAR_TB",
+   "date": "2026-11-30",
+   "season": 2026,
+   "week": 12,
+   "game_type": "REG",
+   "week_label": "Week 12",
+   "home_team": "TB",
+   "away_team": "CAR",
+   "neutral": false,
+   "pick": "TB",
+   "p_home": 0.5277,
+   "pick_prob": 0.5277,
+   "elo_spread": 2.7,
+   "pred_home_score": 24.6,
+   "pred_away_score": 21.9,
+   "home_score": 20.0,
+   "away_score": 38.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": false,
+   "log_loss": 0.7501,
+   "brier": 0.2785,
+   "home_log_loss": 0.7985,
+   "d_ll": -0.0484,
+   "margin_err": 20.7,
+   "total_err": 11.5,
+   "graded_on": "2026-12-02"
+  },
+  {
+   "game_id": "2026_13_KC_LA",
+   "date": "2026-12-03",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "week_label": "Week 13",
+   "home_team": "LA",
+   "away_team": "KC",
+   "neutral": false,
+   "pick": "LA",
+   "p_home": 0.6097,
+   "pick_prob": 0.6097,
+   "elo_spread": 3.4,
+   "pred_home_score": 22.8,
+   "pred_away_score": 19.4,
+   "home_score": 10.0,
+   "away_score": 17.0,
+   "home_win": 0.0,
+   "tie": false,
+   "pick_correct": false,
+   "log_loss": 0.9408,
+   "brier": 0.3717,
+   "home_log_loss": 0.7985,
+   "d_ll": 0.1423,
+   "margin_err": 10.4,
+   "total_err": 15.2,
+   "graded_on": "2026-12-04"
+  }
+ ],
+ "ledger": {
+  "graded": 180,
+  "correct": 124,
+  "ties": 1,
+  "accuracy": 0.6889,
+  "log_loss": 0.6014,
+  "brier": 0.2064,
+  "home_log_loss": 0.694,
+  "avg_margin_err": 9.5,
+  "avg_total_err": 11.1,
+  "d_ll_mean": -0.09267,
+  "d_ll_se": 0.02329,
+  "first_date": "2026-09-09",
+  "last_date": "2026-12-03",
+  "by_week": {
+   "Week 1": {
+    "graded": 16,
+    "correct": 10,
+    "ties": 0,
+    "accuracy": 0.625,
+    "log_loss": 0.6479,
+    "brier": 0.2281,
+    "home_log_loss": 0.6665,
+    "avg_margin_err": 12.2,
+    "avg_total_err": 12.6,
+    "d_ll_mean": -0.01859,
+    "d_ll_se": 0.05406
+   },
+   "Week 2": {
+    "graded": 16,
+    "correct": 10,
+    "ties": 0,
+    "accuracy": 0.625,
+    "log_loss": 0.6591,
+    "brier": 0.2344,
+    "home_log_loss": 0.7107,
+    "avg_margin_err": 11.8,
+    "avg_total_err": 11.1,
+    "d_ll_mean": -0.05161,
+    "d_ll_se": 0.07662
+   },
+   "Week 3": {
+    "graded": 16,
+    "correct": 10,
+    "ties": 0,
+    "accuracy": 0.625,
+    "log_loss": 0.6381,
+    "brier": 0.2262,
+    "home_log_loss": 0.6539,
+    "avg_margin_err": 8.1,
+    "avg_total_err": 10.8,
+    "d_ll_mean": -0.01591,
+    "d_ll_se": 0.08276
+   },
+   "Week 4": {
+    "graded": 16,
+    "correct": 12,
+    "ties": 0,
+    "accuracy": 0.75,
+    "log_loss": 0.5272,
+    "brier": 0.1755,
+    "home_log_loss": 0.6916,
+    "avg_margin_err": 6.9,
+    "avg_total_err": 11.4,
+    "d_ll_mean": -0.16436,
+    "d_ll_se": 0.05758
+   },
+   "Week 5": {
+    "graded": 15,
+    "correct": 9,
+    "ties": 1,
+    "accuracy": 0.6,
+    "log_loss": 0.6035,
+    "brier": 0.1915,
+    "home_log_loss": 0.7249,
+    "avg_margin_err": 9.5,
+    "avg_total_err": 10.1,
+    "d_ll_mean": -0.12143,
+    "d_ll_se": 0.06019
+   },
+   "Week 6": {
+    "graded": 14,
+    "correct": 9,
+    "ties": 0,
+    "accuracy": 0.6429,
+    "log_loss": 0.7351,
+    "brier": 0.2698,
+    "home_log_loss": 0.705,
+    "avg_margin_err": 7.6,
+    "avg_total_err": 11.2,
+    "d_ll_mean": 0.03009,
+    "d_ll_se": 0.11748
+   },
+   "Week 7": {
+    "graded": 14,
+    "correct": 9,
+    "ties": 0,
+    "accuracy": 0.6429,
+    "log_loss": 0.7187,
+    "brier": 0.2591,
+    "home_log_loss": 0.7193,
+    "avg_margin_err": 10.9,
+    "avg_total_err": 9.8,
+    "d_ll_mean": -0.00057,
+    "d_ll_se": 0.10158
+   },
+   "Week 8": {
+    "graded": 14,
+    "correct": 11,
+    "ties": 0,
+    "accuracy": 0.7857,
+    "log_loss": 0.5131,
+    "brier": 0.1679,
+    "home_log_loss": 0.6551,
+    "avg_margin_err": 10.6,
+    "avg_total_err": 11.7,
+    "d_ll_mean": -0.14213,
+    "d_ll_se": 0.06181
+   },
+   "Week 9": {
+    "graded": 15,
+    "correct": 14,
+    "ties": 0,
+    "accuracy": 0.9333,
+    "log_loss": 0.4446,
+    "brier": 0.1328,
+    "home_log_loss": 0.7246,
+    "avg_margin_err": 9.2,
+    "avg_total_err": 11.9,
+    "d_ll_mean": -0.27993,
+    "d_ll_se": 0.04628
+   },
+   "Week 10": {
+    "graded": 14,
+    "correct": 10,
+    "ties": 0,
+    "accuracy": 0.7143,
+    "log_loss": 0.6295,
+    "brier": 0.2181,
+    "home_log_loss": 0.748,
+    "avg_margin_err": 10.3,
+    "avg_total_err": 8.2,
+    "d_ll_mean": -0.11846,
+    "d_ll_se": 0.09427
+   },
+   "Week 11": {
+    "graded": 13,
+    "correct": 9,
+    "ties": 0,
+    "accuracy": 0.6923,
+    "log_loss": 0.5134,
+    "brier": 0.1724,
+    "home_log_loss": 0.6206,
+    "avg_margin_err": 8.7,
+    "avg_total_err": 11.6,
+    "d_ll_mean": -0.10722,
+    "d_ll_se": 0.11694
+   },
+   "Week 12": {
+    "graded": 16,
+    "correct": 11,
+    "ties": 0,
+    "accuracy": 0.6875,
+    "log_loss": 0.5628,
+    "brier": 0.1903,
+    "home_log_loss": 0.6982,
+    "avg_margin_err": 8.1,
+    "avg_total_err": 11.8,
+    "d_ll_mean": -0.13539,
+    "d_ll_se": 0.0813
+   },
+   "Week 13": {
+    "graded": 1,
+    "correct": 0,
+    "ties": 0,
+    "accuracy": 0.0,
+    "log_loss": 0.9408,
+    "brier": 0.3717,
+    "home_log_loss": 0.7985,
+    "avg_margin_err": 10.4,
+    "avg_total_err": 15.2,
+    "d_ll_mean": 0.1423,
+    "d_ll_se": null
+   }
+  },
+  "rolling": {
+   "7d": {
+    "graded": 12,
+    "correct": 9,
+    "ties": 0,
+    "accuracy": 0.75,
+    "log_loss": 0.4819,
+    "brier": 0.155,
+    "home_log_loss": 0.7149,
+    "avg_margin_err": 7.8,
+    "avg_total_err": 9.3,
+    "d_ll_mean": -0.23301,
+    "d_ll_se": 0.05922
+   },
+   "30d": {
+    "graded": 58,
+    "correct": 43,
+    "ties": 0,
+    "accuracy": 0.7414,
+    "log_loss": 0.5463,
+    "brier": 0.1825,
+    "home_log_loss": 0.6996,
+    "avg_margin_err": 8.9,
+    "avg_total_err": 11.1,
+    "d_ll_mean": -0.15336,
+    "d_ll_se": 0.043
+   }
+  }
+ },
+ "futures": {
+  "season": 2026,
+  "sims": 10000,
+  "remaining_games": 92,
+  "teams": [
+   {
+    "team": "BUF",
+    "name": "Buffalo Bills",
+    "conference": "AFC",
+    "division": "AFC East",
+    "elo": 1704.7,
+    "wins": 10,
+    "losses": 1,
+    "ties": 0,
+    "pts_diff": 108,
+    "games_left": 6,
+    "exp_wins": 14.3,
+    "exp_losses": 2.7,
+    "p_division": 0.9926,
+    "p_playoffs": 0.9998,
+    "p_top_seed": 0.7415,
+    "p_conf": 0.4172,
+    "p_sb": 0.2306
+   },
+   {
+    "team": "SF",
+    "name": "San Francisco 49ers",
+    "conference": "NFC",
+    "division": "NFC West",
+    "elo": 1678.9,
+    "wins": 10,
+    "losses": 1,
+    "ties": 0,
+    "pts_diff": 113,
+    "games_left": 6,
+    "exp_wins": 14.4,
+    "exp_losses": 2.6,
+    "p_division": 0.9936,
+    "p_playoffs": 0.9998,
+    "p_top_seed": 0.757,
+    "p_conf": 0.3797,
+    "p_sb": 0.1985
+   },
+   {
+    "team": "CHI",
+    "name": "Chicago Bears",
+    "conference": "NFC",
+    "division": "NFC North",
+    "elo": 1643.9,
+    "wins": 9,
+    "losses": 2,
+    "ties": 0,
+    "pts_diff": 69,
+    "games_left": 6,
+    "exp_wins": 12.6,
+    "exp_losses": 4.4,
+    "p_division": 0.4305,
+    "p_playoffs": 0.9787,
+    "p_top_seed": 0.1256,
+    "p_conf": 0.1846,
+    "p_sb": 0.0943
+   },
+   {
+    "team": "JAX",
+    "name": "Jacksonville Jaguars",
+    "conference": "AFC",
+    "division": "AFC South",
+    "elo": 1625.4,
+    "wins": 8,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 137,
+    "games_left": 6,
+    "exp_wins": 11.8,
+    "exp_losses": 5.2,
+    "p_division": 0.9276,
+    "p_playoffs": 0.9747,
+    "p_top_seed": 0.0503,
+    "p_conf": 0.1376,
+    "p_sb": 0.0669
+   },
+   {
+    "team": "KC",
+    "name": "Kansas City Chiefs",
+    "conference": "AFC",
+    "division": "AFC West",
+    "elo": 1614.1,
+    "wins": 9,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 112,
+    "games_left": 5,
+    "exp_wins": 12.1,
+    "exp_losses": 4.9,
+    "p_division": 0.5057,
+    "p_playoffs": 0.9844,
+    "p_top_seed": 0.0597,
+    "p_conf": 0.1205,
+    "p_sb": 0.0587
+   },
+   {
+    "team": "CIN",
+    "name": "Cincinnati Bengals",
+    "conference": "AFC",
+    "division": "AFC North",
+    "elo": 1601.0,
+    "wins": 8,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 93,
+    "games_left": 6,
+    "exp_wins": 12.1,
+    "exp_losses": 4.9,
+    "p_division": 0.7717,
+    "p_playoffs": 0.9664,
+    "p_top_seed": 0.0642,
+    "p_conf": 0.118,
+    "p_sb": 0.0577
+   },
+   {
+    "team": "DET",
+    "name": "Detroit Lions",
+    "conference": "NFC",
+    "division": "NFC North",
+    "elo": 1609.3,
+    "wins": 8,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 64,
+    "games_left": 6,
+    "exp_wins": 11.7,
+    "exp_losses": 5.3,
+    "p_division": 0.2436,
+    "p_playoffs": 0.9064,
+    "p_top_seed": 0.049,
+    "p_conf": 0.1108,
+    "p_sb": 0.0538
+   },
+   {
+    "team": "DEN",
+    "name": "Denver Broncos",
+    "conference": "AFC",
+    "division": "AFC West",
+    "elo": 1605.0,
+    "wins": 8,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 4,
+    "games_left": 6,
+    "exp_wins": 12.1,
+    "exp_losses": 4.9,
+    "p_division": 0.4924,
+    "p_playoffs": 0.9711,
+    "p_top_seed": 0.0806,
+    "p_conf": 0.11,
+    "p_sb": 0.0535
+   },
+   {
+    "team": "MIN",
+    "name": "Minnesota Vikings",
+    "conference": "NFC",
+    "division": "NFC North",
+    "elo": 1596.5,
+    "wins": 8,
+    "losses": 3,
+    "ties": 0,
+    "pts_diff": 39,
+    "games_left": 6,
+    "exp_wins": 11.7,
+    "exp_losses": 5.3,
+    "p_division": 0.3224,
+    "p_playoffs": 0.9277,
+    "p_top_seed": 0.0624,
+    "p_conf": 0.114,
+    "p_sb": 0.05
+   },
+   {
+    "team": "SEA",
+    "name": "Seattle Seahawks",
+    "conference": "NFC",
+    "division": "NFC West",
+    "elo": 1623.4,
+    "wins": 6,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": 45,
+    "games_left": 6,
+    "exp_wins": 9.9,
+    "exp_losses": 7.1,
+    "p_division": 0.0019,
+    "p_playoffs": 0.4293,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0549,
+    "p_sb": 0.0296
+   },
+   {
+    "team": "LA",
+    "name": "Los Angeles Rams",
+    "conference": "NFC",
+    "division": "NFC West",
+    "elo": 1604.7,
+    "wins": 7,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": 67,
+    "games_left": 5,
+    "exp_wins": 9.7,
+    "exp_losses": 7.3,
+    "p_division": 0.0045,
+    "p_playoffs": 0.5156,
+    "p_top_seed": 0.0007,
+    "p_conf": 0.0567,
+    "p_sb": 0.0284
+   },
+   {
+    "team": "PIT",
+    "name": "Pittsburgh Steelers",
+    "conference": "AFC",
+    "division": "AFC North",
+    "elo": 1565.7,
+    "wins": 7,
+    "losses": 4,
+    "ties": 0,
+    "pts_diff": 35,
+    "games_left": 6,
+    "exp_wins": 10.7,
+    "exp_losses": 6.3,
+    "p_division": 0.179,
+    "p_playoffs": 0.8398,
+    "p_top_seed": 0.0026,
+    "p_conf": 0.0492,
+    "p_sb": 0.0203
+   },
+   {
+    "team": "NYG",
+    "name": "New York Giants",
+    "conference": "NFC",
+    "division": "NFC East",
+    "elo": 1504.4,
+    "wins": 7,
+    "losses": 3,
+    "ties": 1,
+    "pts_diff": 16,
+    "games_left": 6,
+    "exp_wins": 9.7,
+    "exp_losses": 6.3,
+    "p_division": 0.7993,
+    "p_playoffs": 0.8139,
+    "p_top_seed": 0.0053,
+    "p_conf": 0.0408,
+    "p_sb": 0.0149
+   },
+   {
+    "team": "NE",
+    "name": "New England Patriots",
+    "conference": "AFC",
+    "division": "AFC East",
+    "elo": 1547.2,
+    "wins": 6,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": 4,
+    "games_left": 6,
+    "exp_wins": 9.2,
+    "exp_losses": 7.8,
+    "p_division": 0.0074,
+    "p_playoffs": 0.6413,
+    "p_top_seed": 0.0011,
+    "p_conf": 0.0275,
+    "p_sb": 0.0131
+   },
+   {
+    "team": "CAR",
+    "name": "Carolina Panthers",
+    "conference": "NFC",
+    "division": "NFC South",
+    "elo": 1485.1,
+    "wins": 6,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": 3,
+    "games_left": 6,
+    "exp_wins": 8.8,
+    "exp_losses": 8.2,
+    "p_division": 0.8305,
+    "p_playoffs": 0.8311,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0296,
+    "p_sb": 0.0102
+   },
+   {
+    "team": "HOU",
+    "name": "Houston Texans",
+    "conference": "AFC",
+    "division": "AFC South",
+    "elo": 1541.0,
+    "wins": 5,
+    "losses": 6,
+    "ties": 0,
+    "pts_diff": 40,
+    "games_left": 6,
+    "exp_wins": 8.3,
+    "exp_losses": 8.7,
+    "p_division": 0.0724,
+    "p_playoffs": 0.2761,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0142,
+    "p_sb": 0.0061
+   },
+   {
+    "team": "GB",
+    "name": "Green Bay Packers",
+    "conference": "NFC",
+    "division": "NFC North",
+    "elo": 1523.4,
+    "wins": 6,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": -8,
+    "games_left": 6,
+    "exp_wins": 9.1,
+    "exp_losses": 7.9,
+    "p_division": 0.0035,
+    "p_playoffs": 0.1718,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0106,
+    "p_sb": 0.0046
+   },
+   {
+    "team": "WAS",
+    "name": "Washington Commanders",
+    "conference": "NFC",
+    "division": "NFC East",
+    "elo": 1473.7,
+    "wins": 5,
+    "losses": 5,
+    "ties": 1,
+    "pts_diff": -15,
+    "games_left": 6,
+    "exp_wins": 7.9,
+    "exp_losses": 8.1,
+    "p_division": 0.1596,
+    "p_playoffs": 0.2102,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0091,
+    "p_sb": 0.0028
+   },
+   {
+    "team": "CLE",
+    "name": "Cleveland Browns",
+    "conference": "AFC",
+    "division": "AFC North",
+    "elo": 1439.7,
+    "wins": 6,
+    "losses": 5,
+    "ties": 0,
+    "pts_diff": -35,
+    "games_left": 6,
+    "exp_wins": 8.6,
+    "exp_losses": 8.4,
+    "p_division": 0.0492,
+    "p_playoffs": 0.2676,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0044,
+    "p_sb": 0.0018
+   },
+   {
+    "team": "TB",
+    "name": "Tampa Bay Buccaneers",
+    "conference": "NFC",
+    "division": "NFC South",
+    "elo": 1438.9,
+    "wins": 3,
+    "losses": 8,
+    "ties": 0,
+    "pts_diff": -4,
+    "games_left": 6,
+    "exp_wins": 6.0,
+    "exp_losses": 11.0,
+    "p_division": 0.0788,
+    "p_playoffs": 0.0794,
+    "p_top_seed": 0.0,
+    "p_conf": 0.004,
+    "p_sb": 0.0015
+   },
+   {
+    "team": "DAL",
+    "name": "Dallas Cowboys",
+    "conference": "NFC",
+    "division": "NFC East",
+    "elo": 1456.5,
+    "wins": 5,
+    "losses": 7,
+    "ties": 0,
+    "pts_diff": 24,
+    "games_left": 5,
+    "exp_wins": 6.8,
+    "exp_losses": 10.2,
+    "p_division": 0.0256,
+    "p_playoffs": 0.0284,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0017,
+    "p_sb": 0.0008
+   },
+   {
+    "team": "NO",
+    "name": "New Orleans Saints",
+    "conference": "NFC",
+    "division": "NFC South",
+    "elo": 1388.3,
+    "wins": 3,
+    "losses": 8,
+    "ties": 0,
+    "pts_diff": -52,
+    "games_left": 6,
+    "exp_wins": 5.6,
+    "exp_losses": 11.4,
+    "p_division": 0.0437,
+    "p_playoffs": 0.0437,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0011,
+    "p_sb": 0.0007
+   },
+   {
+    "team": "LV",
+    "name": "Las Vegas Raiders",
+    "conference": "AFC",
+    "division": "AFC West",
+    "elo": 1412.5,
+    "wins": 5,
+    "losses": 7,
+    "ties": 0,
+    "pts_diff": -49,
+    "games_left": 5,
+    "exp_wins": 7.4,
+    "exp_losses": 9.6,
+    "p_division": 0.0019,
+    "p_playoffs": 0.0682,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0011,
+    "p_sb": 0.0004
+   },
+   {
+    "team": "ATL",
+    "name": "Atlanta Falcons",
+    "conference": "NFC",
+    "division": "NFC South",
+    "elo": 1401.1,
+    "wins": 3,
+    "losses": 8,
+    "ties": 0,
+    "pts_diff": -71,
+    "games_left": 6,
+    "exp_wins": 5.4,
+    "exp_losses": 11.6,
+    "p_division": 0.047,
+    "p_playoffs": 0.0474,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0015,
+    "p_sb": 0.0004
+   },
+   {
+    "team": "PHI",
+    "name": "Philadelphia Eagles",
+    "conference": "NFC",
+    "division": "NFC East",
+    "elo": 1424.8,
+    "wins": 4,
+    "losses": 7,
+    "ties": 0,
+    "pts_diff": -69,
+    "games_left": 6,
+    "exp_wins": 6.4,
+    "exp_losses": 10.6,
+    "p_division": 0.0155,
+    "p_playoffs": 0.0166,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0009,
+    "p_sb": 0.0003
+   },
+   {
+    "team": "BAL",
+    "name": "Baltimore Ravens",
+    "conference": "AFC",
+    "division": "AFC North",
+    "elo": 1437.5,
+    "wins": 4,
+    "losses": 8,
+    "ties": 0,
+    "pts_diff": -55,
+    "games_left": 5,
+    "exp_wins": 6.1,
+    "exp_losses": 10.9,
+    "p_division": 0.0001,
+    "p_playoffs": 0.0073,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0003,
+    "p_sb": 0.0001
+   },
+   {
+    "team": "NYJ",
+    "name": "New York Jets",
+    "conference": "AFC",
+    "division": "AFC East",
+    "elo": 1380.3,
+    "wins": 4,
+    "losses": 8,
+    "ties": 0,
+    "pts_diff": -46,
+    "games_left": 5,
+    "exp_wins": 5.5,
+    "exp_losses": 11.5,
+    "p_division": 0.0,
+    "p_playoffs": 0.003,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   },
+   {
+    "team": "ARI",
+    "name": "Arizona Cardinals",
+    "conference": "NFC",
+    "division": "NFC West",
+    "elo": 1339.3,
+    "wins": 3,
+    "losses": 9,
+    "ties": 0,
+    "pts_diff": -142,
+    "games_left": 5,
+    "exp_wins": 4.9,
+    "exp_losses": 12.1,
+    "p_division": 0.0,
+    "p_playoffs": 0.0,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   },
+   {
+    "team": "IND",
+    "name": "Indianapolis Colts",
+    "conference": "AFC",
+    "division": "AFC South",
+    "elo": 1370.1,
+    "wins": 3,
+    "losses": 9,
+    "ties": 0,
+    "pts_diff": -90,
+    "games_left": 5,
+    "exp_wins": 4.8,
+    "exp_losses": 12.2,
+    "p_division": 0.0,
+    "p_playoffs": 0.0003,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   },
+   {
+    "team": "LAC",
+    "name": "Los Angeles Chargers",
+    "conference": "AFC",
+    "division": "AFC West",
+    "elo": 1355.9,
+    "wins": 1,
+    "losses": 10,
+    "ties": 0,
+    "pts_diff": -123,
+    "games_left": 6,
+    "exp_wins": 2.7,
+    "exp_losses": 14.3,
+    "p_division": 0.0,
+    "p_playoffs": 0.0,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   },
+   {
+    "team": "TEN",
+    "name": "Tennessee Titans",
+    "conference": "AFC",
+    "division": "AFC South",
+    "elo": 1284.0,
+    "wins": 1,
+    "losses": 10,
+    "ties": 0,
+    "pts_diff": -110,
+    "games_left": 6,
+    "exp_wins": 2.5,
+    "exp_losses": 14.5,
+    "p_division": 0.0,
+    "p_playoffs": 0.0,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   },
+   {
+    "team": "MIA",
+    "name": "Miami Dolphins",
+    "conference": "AFC",
+    "division": "AFC East",
+    "elo": 1323.6,
+    "wins": 1,
+    "losses": 10,
+    "ties": 0,
+    "pts_diff": -104,
+    "games_left": 6,
+    "exp_wins": 2.3,
+    "exp_losses": 14.7,
+    "p_division": 0.0,
+    "p_playoffs": 0.0,
+    "p_top_seed": 0.0,
+    "p_conf": 0.0,
+    "p_sb": 0.0
+   }
+  ]
+ },
+ "second_stage": {
+  "on": true,
+  "model": "elo+efficiency:random_forest",
+  "features": [
+   "elo_logit",
+   "elo_home_pre",
+   "elo_away_pre",
+   "home_off_epa_adj",
+   "away_off_epa_adj",
+   "home_def_epa_adj",
+   "away_def_epa_adj",
+   "epa_matchup_net",
+   "home_off_success_adj",
+   "away_off_success_adj",
+   "home_def_success_adj",
+   "away_def_success_adj",
+   "success_matchup_net",
+   "db_epa_matchup_net",
+   "rush_epa_matchup_net",
+   "early_epa_matchup_net",
+   "home_off_proe_ewm",
+   "away_off_proe_ewm",
+   "explosive_matchup_net",
+   "points_per_drive_matchup_net",
+   "epa_per_drive_matchup_net",
+   "home_off_drives_ewm",
+   "away_off_drives_ewm",
+   "home_off_plays_per_drive_ewm",
+   "away_off_plays_per_drive_ewm",
+   "home_off_yards_per_drive_ewm",
+   "away_off_yards_per_drive_ewm",
+   "home_off_series_success_ewm",
+   "away_off_series_success_ewm",
+   "rz_td_matchup_net",
+   "third_conv_matchup_net",
+   "home_off_rz_epa_ewm",
+   "away_off_rz_epa_ewm",
+   "home_off_third_epa_ewm",
+   "away_off_third_epa_ewm",
+   "home_off_third_dist_ewm",
+   "away_off_third_dist_ewm",
+   "home_off_neutral_pace_ewm",
+   "away_off_neutral_pace_ewm",
+   "home_st_epa_net_ewm",
+   "away_st_epa_net_ewm",
+   "home_off_sack_rate_ewm",
+   "away_off_sack_rate_ewm",
+   "home_def_sack_rate_ewm",
+   "away_def_sack_rate_ewm",
+   "home_off_epa_ewm",
+   "away_off_epa_ewm",
+   "home_def_epa_ewm",
+   "away_def_epa_ewm"
+  ],
+  "n_train": 6663
+ },
+ "feeds": {
+  "pbp_aggregates": {
+   "source": "nflverse pbp aggregates (data/nfl/team_games.csv)",
+   "newest": "2026-12-03",
+   "age_days": 0,
+   "tolerance_days": 10,
+   "rows": 13358,
+   "fresh": true
+  }
+ },
+ "elo_history": {
+  "season": 2026,
+  "teams": {
+   "ARI": [
+    [
+     "2026-09-09",
+     1402.9
+    ],
+    [
+     "2026-09-13",
+     1402.9
+    ],
+    [
+     "2026-09-20",
+     1440.1
+    ],
+    [
+     "2026-09-27",
+     1425.4
+    ],
+    [
+     "2026-10-04",
+     1417.6
+    ],
+    [
+     "2026-10-11",
+     1398.1
+    ],
+    [
+     "2026-10-18",
+     1373.5
+    ],
+    [
+     "2026-10-25",
+     1391.0
+    ],
+    [
+     "2026-11-01",
+     1378.0
+    ],
+    [
+     "2026-11-08",
+     1397.0
+    ],
+    [
+     "2026-11-15",
+     1388.4
+    ],
+    [
+     "2026-11-22",
+     1370.5
+    ],
+    [
+     "2026-11-29",
+     1359.7
+    ],
+    [
+     "2026-12-06",
+     1339.3
+    ]
+   ],
+   "ATL": [
+    [
+     "2026-09-09",
+     1473.8
+    ],
+    [
+     "2026-09-13",
+     1473.8
+    ],
+    [
+     "2026-09-20",
+     1458.4
+    ],
+    [
+     "2026-09-24",
+     1414.5
+    ],
+    [
+     "2026-10-05",
+     1457.6
+    ],
+    [
+     "2026-10-11",
+     1489.7
+    ],
+    [
+     "2026-10-18",
+     1469.7
+    ],
+    [
+     "2026-10-25",
+     1449.0
+    ],
+    [
+     "2026-11-01",
+     1481.4
+    ],
+    [
+     "2026-11-08",
+     1456.4
+    ],
+    [
+     "2026-11-15",
+     1436.8
+    ],
+    [
+     "2026-11-29",
+     1413.0
+    ],
+    [
+     "2026-12-06",
+     1401.1
+    ]
+   ],
+   "BAL": [
+    [
+     "2026-09-09",
+     1535.1
+    ],
+    [
+     "2026-09-13",
+     1535.1
+    ],
+    [
+     "2026-09-20",
+     1563.0
+    ],
+    [
+     "2026-09-27",
+     1532.7
+    ],
+    [
+     "2026-10-04",
+     1543.6
+    ],
+    [
+     "2026-10-11",
+     1549.6
+    ],
+    [
+     "2026-10-18",
+     1569.6
+    ],
+    [
+     "2026-10-25",
+     1552.6
+    ],
+    [
+     "2026-11-01",
+     1515.5
+    ],
+    [
+     "2026-11-05",
+     1500.5
+    ],
+    [
+     "2026-11-16",
+     1474.9
+    ],
+    [
+     "2026-11-22",
+     1454.8
+    ],
+    [
+     "2026-11-29",
+     1445.0
+    ],
+    [
+     "2026-12-06",
+     1437.5
+    ]
+   ],
+   "BUF": [
+    [
+     "2026-09-09",
+     1592.6
+    ],
+    [
+     "2026-09-13",
+     1592.6
+    ],
+    [
+     "2026-09-17",
+     1612.9
+    ],
+    [
+     "2026-09-27",
+     1628.5
+    ],
+    [
+     "2026-10-04",
+     1636.3
+    ],
+    [
+     "2026-10-12",
+     1617.7
+    ],
+    [
+     "2026-10-18",
+     1631.9
+    ],
+    [
+     "2026-11-01",
+     1639.6
+    ],
+    [
+     "2026-11-09",
+     1654.6
+    ],
+    [
+     "2026-11-15",
+     1683.8
+    ],
+    [
+     "2026-11-22",
+     1692.0
+    ],
+    [
+     "2026-11-26",
+     1696.9
+    ],
+    [
+     "2026-12-06",
+     1704.7
+    ]
+   ],
+   "CAR": [
+    [
+     "2026-09-09",
+     1438.5
+    ],
+    [
+     "2026-09-13",
+     1438.5
+    ],
+    [
+     "2026-09-20",
+     1411.1
+    ],
+    [
+     "2026-09-27",
+     1455.0
+    ],
+    [
+     "2026-10-04",
+     1442.4
+    ],
+    [
+     "2026-10-18",
+     1464.7
+    ],
+    [
+     "2026-10-25",
+     1494.9
+    ],
+    [
+     "2026-10-29",
+     1449.3
+    ],
+    [
+     "2026-11-08",
+     1435.5
+    ],
+    [
+     "2026-11-15",
+     1424.2
+    ],
+    [
+     "2026-11-22",
+     1439.7
+    ],
+    [
+     "2026-11-30",
+     1449.5
+    ],
+    [
+     "2026-12-06",
+     1485.1
+    ]
+   ],
+   "CHI": [
+    [
+     "2026-09-09",
+     1525.3
+    ],
+    [
+     "2026-09-13",
+     1525.3
+    ],
+    [
+     "2026-09-20",
+     1552.7
+    ],
+    [
+     "2026-09-28",
+     1531.3
+    ],
+    [
+     "2026-10-04",
+     1560.5
+    ],
+    [
+     "2026-10-11",
+     1570.2
+    ],
+    [
+     "2026-10-18",
+     1534.3
+    ],
+    [
+     "2026-10-22",
+     1555.1
+    ],
+    [
+     "2026-11-02",
+     1574.5
+    ],
+    [
+     "2026-11-08",
+     1611.9
+    ],
+    [
+     "2026-11-22",
+     1619.1
+    ],
+    [
+     "2026-11-26",
+     1625.5
+    ],
+    [
+     "2026-12-06",
+     1643.9
+    ]
+   ],
+   "CIN": [
+    [
+     "2026-09-09",
+     1476.4
+    ],
+    [
+     "2026-09-13",
+     1476.4
+    ],
+    [
+     "2026-09-20",
+     1493.1
+    ],
+    [
+     "2026-09-27",
+     1529.6
+    ],
+    [
+     "2026-10-04",
+     1516.8
+    ],
+    [
+     "2026-10-11",
+     1500.4
+    ],
+    [
+     "2026-10-25",
+     1516.9
+    ],
+    [
+     "2026-11-01",
+     1553.9
+    ],
+    [
+     "2026-11-08",
+     1559.9
+    ],
+    [
+     "2026-11-15",
+     1579.6
+    ],
+    [
+     "2026-11-23",
+     1606.5
+    ],
+    [
+     "2026-11-29",
+     1592.5
+    ],
+    [
+     "2026-12-06",
+     1601.0
+    ]
+   ],
+   "CLE": [
+    [
+     "2026-09-09",
+     1429.0
+    ],
+    [
+     "2026-09-13",
+     1429.0
+    ],
+    [
+     "2026-09-20",
+     1413.4
+    ],
+    [
+     "2026-09-27",
+     1433.9
+    ],
+    [
+     "2026-10-01",
+     1446.6
+    ],
+    [
+     "2026-10-11",
+     1461.4
+    ],
+    [
+     "2026-10-18",
+     1440.4
+    ],
+    [
+     "2026-10-25",
+     1457.5
+    ],
+    [
+     "2026-11-01",
+     1467.8
+    ],
+    [
+     "2026-11-08",
+     1449.3
+    ],
+    [
+     "2026-11-15",
+     1443.1
+    ],
+    [
+     "2026-11-29",
+     1458.6
+    ],
+    [
+     "2026-12-06",
+     1439.7
+    ]
+   ],
+   "DAL": [
+    [
+     "2026-09-09",
+     1459.1
+    ],
+    [
+     "2026-09-13",
+     1459.1
+    ],
+    [
+     "2026-09-20",
+     1438.5
+    ],
+    [
+     "2026-09-27",
+     1464.3
+    ],
+    [
+     "2026-10-04",
+     1453.4
+    ],
+    [
+     "2026-10-08",
+     1474.7
+    ],
+    [
+     "2026-10-18",
+     1446.2
+    ],
+    [
+     "2026-10-26",
+     1429.6
+    ],
+    [
+     "2026-11-01",
+     1466.7
+    ],
+    [
+     "2026-11-08",
+     1447.7
+    ],
+    [
+     "2026-11-15",
+     1464.2
+    ],
+    [
+     "2026-11-22",
+     1451.5
+    ],
+    [
+     "2026-11-26",
+     1465.3
+    ],
+    [
+     "2026-12-06",
+     1456.5
+    ]
+   ],
+   "DEN": [
+    [
+     "2026-09-09",
+     1593.6
+    ],
+    [
+     "2026-09-14",
+     1593.6
+    ],
+    [
+     "2026-09-20",
+     1557.8
+    ],
+    [
+     "2026-09-27",
+     1576.6
+    ],
+    [
+     "2026-10-04",
+     1590.2
+    ],
+    [
+     "2026-10-11",
+     1571.0
+    ],
+    [
+     "2026-10-15",
+     1585.2
+    ],
+    [
+     "2026-10-25",
+     1599.6
+    ],
+    [
+     "2026-11-01",
+     1612.7
+    ],
+    [
+     "2026-11-08",
+     1623.8
+    ],
+    [
+     "2026-11-22",
+     1635.1
+    ],
+    [
+     "2026-11-27",
+     1642.2
+    ],
+    [
+     "2026-12-06",
+     1605.0
+    ]
+   ],
+   "DET": [
+    [
+     "2026-09-09",
+     1544.6
+    ],
+    [
+     "2026-09-13",
+     1544.6
+    ],
+    [
+     "2026-09-17",
+     1548.4
+    ],
+    [
+     "2026-09-27",
+     1532.8
+    ],
+    [
+     "2026-10-04",
+     1541.6
+    ],
+    [
+     "2026-10-11",
+     1519.3
+    ],
+    [
+     "2026-10-25",
+     1544.0
+    ],
+    [
+     "2026-11-01",
+     1554.4
+    ],
+    [
+     "2026-11-08",
+     1571.6
+    ],
+    [
+     "2026-11-15",
+     1585.3
+    ],
+    [
+     "2026-11-22",
+     1614.7
+    ],
+    [
+     "2026-11-26",
+     1627.7
+    ],
+    [
+     "2026-12-06",
+     1609.3
+    ]
+   ],
+   "GB": [
+    [
+     "2026-09-09",
+     1522.6
+    ],
+    [
+     "2026-09-13",
+     1522.6
+    ],
+    [
+     "2026-09-20",
+     1500.0
+    ],
+    [
+     "2026-09-24",
+     1511.7
+    ],
+    [
+     "2026-10-04",
+     1468.6
+    ],
+    [
+     "2026-10-11",
+     1481.9
+    ],
+    [
+     "2026-10-18",
+     1517.8
+    ],
+    [
+     "2026-10-25",
+     1534.4
+    ],
+    [
+     "2026-10-29",
+     1523.9
+    ],
+    [
+     "2026-11-08",
+     1537.7
+    ],
+    [
+     "2026-11-15",
+     1574.0
+    ],
+    [
+     "2026-11-25",
+     1539.9
+    ],
+    [
+     "2026-12-06",
+     1523.4
+    ]
+   ],
+   "HOU": [
+    [
+     "2026-09-09",
+     1591.0
+    ],
+    [
+     "2026-09-13",
+     1591.0
+    ],
+    [
+     "2026-09-20",
+     1570.7
+    ],
+    [
+     "2026-09-27",
+     1534.3
+    ],
+    [
+     "2026-10-04",
+     1521.7
+    ],
+    [
+     "2026-10-11",
+     1500.4
+    ],
+    [
+     "2026-10-18",
+     1519.2
+    ],
+    [
+     "2026-10-25",
+     1536.7
+    ],
+    [
+     "2026-11-08",
+     1509.5
+    ],
+    [
+     "2026-11-15",
+     1532.5
+    ],
+    [
+     "2026-11-19",
+     1517.0
+    ],
+    [
+     "2026-11-29",
+     1533.5
+    ],
+    [
+     "2026-12-06",
+     1541.0
+    ]
+   ],
+   "IND": [
+    [
+     "2026-09-09",
+     1471.0
+    ],
+    [
+     "2026-09-13",
+     1471.0
+    ],
+    [
+     "2026-09-20",
+     1443.1
+    ],
+    [
+     "2026-09-27",
+     1434.8
+    ],
+    [
+     "2026-10-04",
+     1447.4
+    ],
+    [
+     "2026-10-11",
+     1475.9
+    ],
+    [
+     "2026-10-18",
+     1457.9
+    ],
+    [
+     "2026-10-25",
+     1428.1
+    ],
+    [
+     "2026-11-01",
+     1421.7
+    ],
+    [
+     "2026-11-08",
+     1408.9
+    ],
+    [
+     "2026-11-15",
+     1392.4
+    ],
+    [
+     "2026-11-19",
+     1400.8
+    ],
+    [
+     "2026-11-29",
+     1384.2
+    ],
+    [
+     "2026-12-06",
+     1370.1
+    ]
+   ],
+   "JAX": [
+    [
+     "2026-09-09",
+     1560.3
+    ],
+    [
+     "2026-09-13",
+     1560.3
+    ],
+    [
+     "2026-09-20",
+     1575.9
+    ],
+    [
+     "2026-09-27",
+     1557.1
+    ],
+    [
+     "2026-10-04",
+     1589.8
+    ],
+    [
+     "2026-10-11",
+     1606.3
+    ],
+    [
+     "2026-10-18",
+     1614.3
+    ],
+    [
+     "2026-11-01",
+     1596.7
+    ],
+    [
+     "2026-11-05",
+     1609.5
+    ],
+    [
+     "2026-11-15",
+     1635.1
+    ],
+    [
+     "2026-11-22",
+     1643.8
+    ],
+    [
+     "2026-11-29",
+     1620.4
+    ],
+    [
+     "2026-12-06",
+     1625.4
+    ]
+   ],
+   "KC": [
+    [
+     "2026-09-09",
+     1490.7
+    ],
+    [
+     "2026-09-14",
+     1490.7
+    ],
+    [
+     "2026-09-20",
+     1526.5
+    ],
+    [
+     "2026-09-27",
+     1534.9
+    ],
+    [
+     "2026-10-04",
+     1555.8
+    ],
+    [
+     "2026-10-18",
+     1567.5
+    ],
+    [
+     "2026-10-25",
+     1579.2
+    ],
+    [
+     "2026-11-01",
+     1561.1
+    ],
+    [
+     "2026-11-08",
+     1550.0
+    ],
+    [
+     "2026-11-15",
+     1561.2
+    ],
+    [
+     "2026-11-22",
+     1585.0
+    ],
+    [
+     "2026-11-26",
+     1595.7
+    ],
+    [
+     "2026-12-03",
+     1588.0
+    ],
+    [
+     "2026-12-06",
+     1614.1
+    ]
+   ],
+   "LA": [
+    [
+     "2026-09-09",
+     1595.9
+    ],
+    [
+     "2026-09-10",
+     1595.9
+    ],
+    [
+     "2026-09-21",
+     1561.5
+    ],
+    [
+     "2026-09-27",
+     1576.7
+    ],
+    [
+     "2026-10-04",
+     1563.1
+    ],
+    [
+     "2026-10-12",
+     1580.3
+    ],
+    [
+     "2026-10-18",
+     1566.0
+    ],
+    [
+     "2026-10-25",
+     1548.4
+    ],
+    [
+     "2026-11-01",
+     1568.9
+    ],
+    [
+     "2026-11-08",
+     1581.9
+    ],
+    [
+     "2026-11-15",
+     1596.3
+    ],
+    [
+     "2026-11-25",
+     1614.2
+    ],
+    [
+     "2026-12-03",
+     1630.8
+    ],
+    [
+     "2026-12-06",
+     1604.7
+    ]
+   ],
+   "LAC": [
+    [
+     "2026-09-09",
+     1522.9
+    ],
+    [
+     "2026-09-13",
+     1522.9
+    ],
+    [
+     "2026-09-20",
+     1485.7
+    ],
+    [
+     "2026-09-27",
+     1450.5
+    ],
+    [
+     "2026-10-04",
+     1442.7
+    ],
+    [
+     "2026-10-11",
+     1436.1
+    ],
+    [
+     "2026-10-18",
+     1422.0
+    ],
+    [
+     "2026-11-01",
+     1410.3
+    ],
+    [
+     "2026-11-08",
+     1397.3
+    ],
+    [
+     "2026-11-16",
+     1374.2
+    ],
+    [
+     "2026-11-22",
+     1394.3
+    ],
+    [
+     "2026-11-29",
+     1376.3
+    ],
+    [
+     "2026-12-06",
+     1355.9
+    ]
+   ],
+   "LV": [
+    [
+     "2026-09-09",
+     1366.7
+    ],
+    [
+     "2026-09-13",
+     1366.7
+    ],
+    [
+     "2026-09-20",
+     1397.2
+    ],
+    [
+     "2026-09-27",
+     1432.4
+    ],
+    [
+     "2026-10-04",
+     1459.7
+    ],
+    [
+     "2026-10-11",
+     1448.0
+    ],
+    [
+     "2026-10-18",
+     1431.7
+    ],
+    [
+     "2026-10-25",
+     1424.0
+    ],
+    [
+     "2026-11-01",
+     1403.5
+    ],
+    [
+     "2026-11-08",
+     1422.3
+    ],
+    [
+     "2026-11-15",
+     1412.2
+    ],
+    [
+     "2026-11-22",
+     1400.7
+    ],
+    [
+     "2026-11-29",
+     1393.6
+    ],
+    [
+     "2026-12-06",
+     1412.5
+    ]
+   ],
+   "MIA": [
+    [
+     "2026-09-09",
+     1458.5
+    ],
+    [
+     "2026-09-13",
+     1458.5
+    ],
+    [
+     "2026-09-20",
+     1428.0
+    ],
+    [
+     "2026-09-27",
+     1415.8
+    ],
+    [
+     "2026-10-04",
+     1394.8
+    ],
+    [
+     "2026-10-11",
+     1388.8
+    ],
+    [
+     "2026-10-25",
+     1372.2
+    ],
+    [
+     "2026-11-01",
+     1387.8
+    ],
+    [
+     "2026-11-08",
+     1378.7
+    ],
+    [
+     "2026-11-15",
+     1365.0
+    ],
+    [
+     "2026-11-22",
+     1356.7
+    ],
+    [
+     "2026-11-29",
+     1351.8
+    ],
+    [
+     "2026-12-06",
+     1323.6
+    ]
+   ],
+   "MIN": [
+    [
+     "2026-09-09",
+     1542.5
+    ],
+    [
+     "2026-09-13",
+     1542.5
+    ],
+    [
+     "2026-09-20",
+     1565.1
+    ],
+    [
+     "2026-09-27",
+     1586.6
+    ],
+    [
+     "2026-10-04",
+     1601.2
+    ],
+    [
+     "2026-10-11",
+     1607.2
+    ],
+    [
+     "2026-10-25",
+     1620.7
+    ],
+    [
+     "2026-11-01",
+     1627.0
+    ],
+    [
+     "2026-11-09",
+     1609.8
+    ],
+    [
+     "2026-11-15",
+     1580.6
+    ],
+    [
+     "2026-11-22",
+     1614.7
+    ],
+    [
+     "2026-11-29",
+     1584.6
+    ],
+    [
+     "2026-12-06",
+     1596.5
+    ]
+   ],
+   "NE": [
+    [
+     "2026-09-09",
+     1584.0
+    ],
+    [
+     "2026-09-20",
+     1575.1
+    ],
+    [
+     "2026-09-27",
+     1593.4
+    ],
+    [
+     "2026-10-04",
+     1560.7
+    ],
+    [
+     "2026-10-11",
+     1579.3
+    ],
+    [
+     "2026-10-18",
+     1595.7
+    ],
+    [
+     "2026-10-22",
+     1602.9
+    ],
+    [
+     "2026-11-01",
+     1583.4
+    ],
+    [
+     "2026-11-08",
+     1592.6
+    ],
+    [
+     "2026-11-15",
+     1556.3
+    ],
+    [
+     "2026-11-29",
+     1526.8
+    ],
+    [
+     "2026-12-06",
+     1547.2
+    ]
+   ],
+   "NO": [
+    [
+     "2026-09-09",
+     1443.9
+    ],
+    [
+     "2026-09-13",
+     1443.9
+    ],
+    [
+     "2026-09-20",
+     1440.1
+    ],
+    [
+     "2026-09-27",
+     1470.3
+    ],
+    [
+     "2026-10-05",
+     1443.0
+    ],
+    [
+     "2026-10-11",
+     1410.9
+    ],
+    [
+     "2026-10-18",
+     1397.5
+    ],
+    [
+     "2026-10-25",
+     1425.0
+    ],
+    [
+     "2026-11-08",
+     1412.4
+    ],
+    [
+     "2026-11-15",
+     1418.7
+    ],
+    [
+     "2026-11-22",
+     1403.1
+    ],
+    [
+     "2026-11-29",
+     1396.8
+    ],
+    [
+     "2026-12-06",
+     1388.3
+    ]
+   ],
+   "NYG": [
+    [
+     "2026-09-09",
+     1429.8
+    ],
+    [
+     "2026-09-13",
+     1429.8
+    ],
+    [
+     "2026-09-21",
+     1450.4
+    ],
+    [
+     "2026-09-27",
+     1435.2
+    ],
+    [
+     "2026-10-04",
+     1445.1
+    ],
+    [
+     "2026-10-11",
+     1464.6
+    ],
+    [
+     "2026-10-18",
+     1464.6
+    ],
+    [
+     "2026-10-25",
+     1437.1
+    ],
+    [
+     "2026-11-08",
+     1464.4
+    ],
+    [
+     "2026-11-12",
+     1485.2
+    ],
+    [
+     "2026-11-22",
+     1467.0
+    ],
+    [
+     "2026-11-29",
+     1490.3
+    ],
+    [
+     "2026-12-06",
+     1504.4
+    ]
+   ],
+   "NYJ": [
+    [
+     "2026-09-09",
+     1374.7
+    ],
+    [
+     "2026-09-13",
+     1374.7
+    ],
+    [
+     "2026-09-20",
+     1404.4
+    ],
+    [
+     "2026-09-27",
+     1392.7
+    ],
+    [
+     "2026-10-04",
+     1383.9
+    ],
+    [
+     "2026-10-11",
+     1374.2
+    ],
+    [
+     "2026-10-18",
+     1395.1
+    ],
+    [
+     "2026-10-25",
+     1387.9
+    ],
+    [
+     "2026-11-01",
+     1372.3
+    ],
+    [
+     "2026-11-08",
+     1353.5
+    ],
+    [
+     "2026-11-15",
+     1342.3
+    ],
+    [
+     "2026-11-22",
+     1334.1
+    ],
+    [
+     "2026-11-29",
+     1352.1
+    ],
+    [
+     "2026-12-06",
+     1380.3
+    ]
+   ],
+   "PHI": [
+    [
+     "2026-09-09",
+     1553.0
+    ],
+    [
+     "2026-09-13",
+     1553.0
+    ],
+    [
+     "2026-09-20",
+     1559.3
+    ],
+    [
+     "2026-09-28",
+     1567.5
+    ],
+    [
+     "2026-10-04",
+     1538.2
+    ],
+    [
+     "2026-10-11",
+     1521.1
+    ],
+    [
+     "2026-10-18",
+     1513.0
+    ],
+    [
+     "2026-10-26",
+     1482.8
+    ],
+    [
+     "2026-11-01",
+     1445.7
+    ],
+    [
+     "2026-11-08",
+     1419.8
+    ],
+    [
+     "2026-11-22",
+     1399.0
+    ],
+    [
+     "2026-11-26",
+     1416.0
+    ],
+    [
+     "2026-12-06",
+     1424.8
+    ]
+   ],
+   "PIT": [
+    [
+     "2026-09-09",
+     1508.3
+    ],
+    [
+     "2026-09-13",
+     1508.3
+    ],
+    [
+     "2026-09-20",
+     1523.6
+    ],
+    [
+     "2026-09-27",
+     1505.3
+    ],
+    [
+     "2026-10-01",
+     1518.1
+    ],
+    [
+     "2026-10-11",
+     1503.3
+    ],
+    [
+     "2026-10-18",
+     1521.3
+    ],
+    [
+     "2026-10-25",
+     1541.4
+    ],
+    [
+     "2026-11-01",
+     1554.0
+    ],
+    [
+     "2026-11-15",
+     1572.4
+    ],
+    [
+     "2026-11-22",
+     1545.4
+    ],
+    [
+     "2026-11-27",
+     1528.5
+    ],
+    [
+     "2026-12-06",
+     1565.7
+    ]
+   ],
+   "SEA": [
+    [
+     "2026-09-09",
+     1652.0
+    ],
+    [
+     "2026-09-20",
+     1661.0
+    ],
+    [
+     "2026-09-27",
+     1675.6
+    ],
+    [
+     "2026-10-04",
+     1658.9
+    ],
+    [
+     "2026-10-11",
+     1665.6
+    ],
+    [
+     "2026-10-15",
+     1648.2
+    ],
+    [
+     "2026-10-25",
+     1633.8
+    ],
+    [
+     "2026-11-02",
+     1651.9
+    ],
+    [
+     "2026-11-08",
+     1614.5
+    ],
+    [
+     "2026-11-15",
+     1623.1
+    ],
+    [
+     "2026-11-29",
+     1634.6
+    ],
+    [
+     "2026-12-06",
+     1623.4
+    ]
+   ],
+   "SF": [
+    [
+     "2026-09-09",
+     1550.5
+    ],
+    [
+     "2026-09-10",
+     1550.5
+    ],
+    [
+     "2026-09-20",
+     1584.9
+    ],
+    [
+     "2026-09-27",
+     1597.1
+    ],
+    [
+     "2026-10-04",
+     1604.9
+    ],
+    [
+     "2026-10-11",
+     1624.0
+    ],
+    [
+     "2026-10-19",
+     1641.4
+    ],
+    [
+     "2026-10-25",
+     1647.3
+    ],
+    [
+     "2026-11-08",
+     1614.9
+    ],
+    [
+     "2026-11-15",
+     1625.0
+    ],
+    [
+     "2026-11-22",
+     1637.7
+    ],
+    [
+     "2026-11-29",
+     1667.8
+    ],
+    [
+     "2026-12-06",
+     1678.9
+    ]
+   ],
+   "TB": [
+    [
+     "2026-09-09",
+     1480.9
+    ],
+    [
+     "2026-09-13",
+     1480.9
+    ],
+    [
+     "2026-09-20",
+     1464.2
+    ],
+    [
+     "2026-09-27",
+     1443.6
+    ],
+    [
+     "2026-10-04",
+     1429.0
+    ],
+    [
+     "2026-10-08",
+     1415.7
+    ],
+    [
+     "2026-10-18",
+     1444.2
+    ],
+    [
+     "2026-10-25",
+     1424.0
+    ],
+    [
+     "2026-11-01",
+     1469.7
+    ],
+    [
+     "2026-11-08",
+     1494.7
+    ],
+    [
+     "2026-11-22",
+     1487.5
+    ],
+    [
+     "2026-11-30",
+     1474.5
+    ],
+    [
+     "2026-12-06",
+     1438.9
+    ]
+   ],
+   "TEN": [
+    [
+     "2026-09-09",
+     1370.6
+    ],
+    [
+     "2026-09-13",
+     1370.6
+    ],
+    [
+     "2026-09-20",
+     1340.9
+    ],
+    [
+     "2026-09-27",
+     1332.8
+    ],
+    [
+     "2026-10-04",
+     1322.8
+    ],
+    [
+     "2026-10-11",
+     1316.7
+    ],
+    [
+     "2026-10-18",
+     1297.9
+    ],
+    [
+     "2026-10-25",
+     1327.8
+    ],
+    [
+     "2026-11-01",
+     1317.5
+    ],
+    [
+     "2026-11-15",
+     1311.5
+    ],
+    [
+     "2026-11-22",
+     1302.8
+    ],
+    [
+     "2026-11-29",
+     1289.0
+    ],
+    [
+     "2026-12-06",
+     1284.0
+    ]
+   ],
+   "WAS": [
+    [
+     "2026-09-09",
+     1459.3
+    ],
+    [
+     "2026-09-13",
+     1459.3
+    ],
+    [
+     "2026-09-20",
+     1453.0
+    ],
+    [
+     "2026-09-27",
+     1427.3
+    ],
+    [
+     "2026-10-04",
+     1444.0
+    ],
+    [
+     "2026-10-11",
+     1415.4
+    ],
+    [
+     "2026-10-19",
+     1415.4
+    ],
+    [
+     "2026-11-01",
+     1409.5
+    ],
+    [
+     "2026-11-08",
+     1435.4
+    ],
+    [
+     "2026-11-12",
+     1421.0
+    ],
+    [
+     "2026-11-23",
+     1439.2
+    ],
+    [
+     "2026-11-29",
+     1453.2
+    ],
+    [
+     "2026-12-06",
+     1473.7
+    ]
+   ]
+  }
+ },
+ "elo_projection": {
+  "season": 2026,
+  "sims": 10000,
+  "from_date": "2026-12-06",
+  "teams": {
+   "ARI": [
+    [
+     "2026-12-06",
+     1339.3,
+     1339.3,
+     1339.3
+    ],
+    [
+     "2026-12-07",
+     1364.3,
+     1321.4,
+     1364.3
+    ],
+    [
+     "2026-12-13",
+     1364.3,
+     1321.4,
+     1364.3
+    ],
+    [
+     "2026-12-17",
+     1364.3,
+     1321.4,
+     1364.3
+    ],
+    [
+     "2026-12-20",
+     1338.9,
+     1298.6,
+     1381.8
+    ],
+    [
+     "2026-12-25",
+     1338.9,
+     1298.6,
+     1381.8
+    ],
+    [
+     "2026-12-28",
+     1323.4,
+     1285.4,
+     1403.9
+    ],
+    [
+     "2027-01-03",
+     1348.2,
+     1271.7,
+     1390.4
+    ],
+    [
+     "2027-01-10",
+     1340.2,
+     1269.3,
+     1390.1
+    ]
+   ],
+   "ATL": [
+    [
+     "2026-12-06",
+     1401.1,
+     1401.1,
+     1401.1
+    ],
+    [
+     "2026-12-07",
+     1389.9,
+     1389.9,
+     1432.8
+    ],
+    [
+     "2026-12-13",
+     1375.9,
+     1373.5,
+     1456.7
+    ],
+    [
+     "2026-12-17",
+     1375.9,
+     1373.5,
+     1456.7
+    ],
+    [
+     "2026-12-20",
+     1362.5,
+     1360.3,
+     1443.9
+    ],
+    [
+     "2026-12-25",
+     1362.5,
+     1360.3,
+     1443.9
+    ],
+    [
+     "2026-12-28",
+     1383.6,
+     1343.1,
+     1460.2
+    ],
+    [
+     "2027-01-03",
+     1360.4,
+     1352.0,
+     1470.8
+    ],
+    [
+     "2027-01-10",
+     1391.5,
+     1344.4,
+     1464.2
+    ]
+   ],
+   "BAL": [
+    [
+     "2026-12-06",
+     1437.5,
+     1437.5,
+     1437.5
+    ],
+    [
+     "2026-12-07",
+     1437.5,
+     1437.5,
+     1437.5
+    ],
+    [
+     "2026-12-13",
+     1453.2,
+     1410.3,
+     1455.7
+    ],
+    [
+     "2026-12-17",
+     1453.2,
+     1410.3,
+     1455.7
+    ],
+    [
+     "2026-12-20",
+     1441.1,
+     1400.6,
+     1484.3
+    ],
+    [
+     "2026-12-25",
+     1441.1,
+     1400.6,
+     1484.3
+    ],
+    [
+     "2026-12-28",
+     1418.4,
+     1381.2,
+     1497.1
+    ],
+    [
+     "2027-01-03",
+     1411.5,
+     1374.4,
+     1491.7
+    ],
+    [
+     "2027-01-10",
+     1435.2,
+     1389.7,
+     1505.0
+    ]
+   ],
+   "BUF": [
+    [
+     "2026-12-06",
+     1704.7,
+     1704.7,
+     1704.7
+    ],
+    [
+     "2026-12-07",
+     1675.6,
+     1675.6,
+     1718.5
+    ],
+    [
+     "2026-12-13",
+     1648.7,
+     1648.7,
+     1732.1
+    ],
+    [
+     "2026-12-17",
+     1648.7,
+     1648.7,
+     1732.1
+    ],
+    [
+     "2026-12-20",
+     1668.3,
+     1661.4,
+     1746.8
+    ],
+    [
+     "2026-12-25",
+     1688.1,
+     1643.1,
+     1760.4
+    ],
+    [
+     "2026-12-28",
+     1688.1,
+     1643.1,
+     1760.4
+    ],
+    [
+     "2027-01-03",
+     1694.1,
+     1646.8,
+     1764.5
+    ],
+    [
+     "2027-01-10",
+     1697.7,
+     1648.9,
+     1767.8
+    ]
+   ],
+   "CAR": [
+    [
+     "2026-12-06",
+     1485.1,
+     1485.1,
+     1485.1
+    ],
+    [
+     "2026-12-07",
+     1515.7,
+     1472.8,
+     1515.7
+    ],
+    [
+     "2026-12-13",
+     1526.5,
+     1442.8,
+     1526.5
+    ],
+    [
+     "2026-12-17",
+     1526.5,
+     1442.8,
+     1526.5
+    ],
+    [
+     "2026-12-20",
+     1506.3,
+     1429.8,
+     1515.4
+    ],
+    [
+     "2026-12-25",
+     1506.3,
+     1429.8,
+     1515.4
+    ],
+    [
+     "2026-12-28",
+     1492.0,
+     1421.0,
+     1537.2
+    ],
+    [
+     "2027-01-03",
+     1476.1,
+     1437.3,
+     1554.3
+    ],
+    [
+     "2027-01-10",
+     1490.0,
+     1419.0,
+     1542.5
+    ]
+   ],
+   "CHI": [
+    [
+     "2026-12-06",
+     1643.9,
+     1643.9,
+     1643.9
+    ],
+    [
+     "2026-12-07",
+     1660.1,
+     1617.2,
+     1660.1
+    ],
+    [
+     "2026-12-13",
+     1623.9,
+     1623.9,
+     1666.8
+    ],
+    [
+     "2026-12-17",
+     1623.9,
+     1623.9,
+     1666.8
+    ],
+    [
+     "2026-12-20",
+     1654.4,
+     1609.3,
+     1692.7
+    ],
+    [
+     "2026-12-25",
+     1666.2,
+     1583.9,
+     1702.4
+    ],
+    [
+     "2026-12-28",
+     1666.2,
+     1583.9,
+     1702.4
+    ],
+    [
+     "2027-01-03",
+     1679.6,
+     1594.3,
+     1710.0
+    ],
+    [
+     "2027-01-10",
+     1652.9,
+     1580.0,
+     1699.1
+    ]
+   ],
+   "CIN": [
+    [
+     "2026-12-06",
+     1601.0,
+     1601.0,
+     1601.0
+    ],
+    [
+     "2026-12-07",
+     1615.7,
+     1572.8,
+     1615.7
+    ],
+    [
+     "2026-12-13",
+     1592.4,
+     1552.1,
+     1635.3
+    ],
+    [
+     "2026-12-17",
+     1592.4,
+     1552.1,
+     1635.3
+    ],
+    [
+     "2026-12-20",
+     1567.4,
+     1565.0,
+     1650.7
+    ],
+    [
+     "2026-12-25",
+     1567.4,
+     1565.0,
+     1650.7
+    ],
+    [
+     "2026-12-28",
+     1580.3,
+     1542.1,
+     1659.6
+    ],
+    [
+     "2027-01-03",
+     1592.1,
+     1547.2,
+     1666.0
+    ],
+    [
+     "2027-01-10",
+     1600.9,
+     1529.7,
+     1671.3
+    ]
+   ],
+   "CLE": [
+    [
+     "2026-12-06",
+     1439.7,
+     1439.7,
+     1439.7
+    ],
+    [
+     "2026-12-07",
+     1467.9,
+     1425.0,
+     1467.9
+    ],
+    [
+     "2026-12-13",
+     1439.0,
+     1398.5,
+     1481.9
+    ],
+    [
+     "2026-12-17",
+     1439.0,
+     1398.5,
+     1481.9
+    ],
+    [
+     "2026-12-20",
+     1468.0,
+     1386.9,
+     1472.8
+    ],
+    [
+     "2026-12-25",
+     1468.0,
+     1386.9,
+     1472.8
+    ],
+    [
+     "2026-12-28",
+     1445.4,
+     1373.8,
+     1491.0
+    ],
+    [
+     "2027-01-03",
+     1457.1,
+     1382.8,
+     1501.7
+    ],
+    [
+     "2027-01-10",
+     1446.7,
+     1377.6,
+     1498.1
+    ]
+   ],
+   "DAL": [
+    [
+     "2026-12-06",
+     1456.5,
+     1456.5,
+     1456.5
+    ],
+    [
+     "2026-12-07",
+     1488.9,
+     1446.0,
+     1488.9
+    ],
+    [
+     "2026-12-13",
+     1488.9,
+     1446.0,
+     1488.9
+    ],
+    [
+     "2026-12-17",
+     1488.9,
+     1446.0,
+     1488.9
+    ],
+    [
+     "2026-12-20",
+     1475.0,
+     1434.2,
+     1479.2
+    ],
+    [
+     "2026-12-25",
+     1475.0,
+     1434.2,
+     1479.2
+    ],
+    [
+     "2026-12-28",
+     1458.3,
+     1420.0,
+     1503.6
+    ],
+    [
+     "2027-01-03",
+     1475.5,
+     1402.3,
+     1518.4
+    ],
+    [
+     "2027-01-10",
+     1461.2,
+     1390.5,
+     1509.9
+    ]
+   ],
+   "DEN": [
+    [
+     "2026-12-06",
+     1605.0,
+     1605.0,
+     1605.0
+    ],
+    [
+     "2026-12-07",
+     1610.6,
+     1567.7,
+     1610.6
+    ],
+    [
+     "2026-12-13",
+     1579.8,
+     1579.8,
+     1622.7
+    ],
+    [
+     "2026-12-17",
+     1579.8,
+     1579.8,
+     1622.7
+    ],
+    [
+     "2026-12-20",
+     1592.7,
+     1552.1,
+     1635.5
+    ],
+    [
+     "2026-12-25",
+     1618.0,
+     1541.3,
+     1658.2
+    ],
+    [
+     "2026-12-28",
+     1618.0,
+     1541.3,
+     1658.2
+    ],
+    [
+     "2027-01-03",
+     1593.3,
+     1554.6,
+     1673.2
+    ],
+    [
+     "2027-01-10",
+     1604.0,
+     1551.3,
+     1676.2
+    ]
+   ],
+   "DET": [
+    [
+     "2026-12-06",
+     1609.3,
+     1609.3,
+     1609.3
+    ],
+    [
+     "2026-12-07",
+     1620.6,
+     1577.7,
+     1620.6
+    ],
+    [
+     "2026-12-13",
+     1624.5,
+     1582.6,
+     1625.5
+    ],
+    [
+     "2026-12-17",
+     1624.5,
+     1582.6,
+     1625.5
+    ],
+    [
+     "2026-12-20",
+     1647.9,
+     1565.6,
+     1650.3
+    ],
+    [
+     "2026-12-25",
+     1647.9,
+     1565.6,
+     1650.3
+    ],
+    [
+     "2026-12-28",
+     1617.1,
+     1573.2,
+     1659.7
+    ],
+    [
+     "2027-01-03",
+     1642.0,
+     1561.1,
+     1676.1
+    ],
+    [
+     "2027-01-10",
+     1617.0,
+     1545.3,
+     1663.4
+    ]
+   ],
+   "GB": [
+    [
+     "2026-12-06",
+     1523.4,
+     1523.4,
+     1523.4
+    ],
+    [
+     "2026-12-07",
+     1495.5,
+     1495.5,
+     1538.4
+    ],
+    [
+     "2026-12-13",
+     1524.8,
+     1484.1,
+     1567.7
+    ],
+    [
+     "2026-12-17",
+     1524.8,
+     1484.1,
+     1567.7
+    ],
+    [
+     "2026-12-20",
+     1489.6,
+     1489.6,
+     1574.0
+    ],
+    [
+     "2026-12-25",
+     1520.6,
+     1479.8,
+     1563.8
+    ],
+    [
+     "2026-12-28",
+     1520.6,
+     1479.8,
+     1563.8
+    ],
+    [
+     "2027-01-03",
+     1520.6,
+     1479.8,
+     1563.8
+    ],
+    [
+     "2027-01-10",
+     1522.5,
+     1452.1,
+     1594.6
+    ]
+   ],
+   "HOU": [
+    [
+     "2026-12-06",
+     1541.0,
+     1541.0,
+     1541.0
+    ],
+    [
+     "2026-12-07",
+     1524.0,
+     1524.0,
+     1566.9
+    ],
+    [
+     "2026-12-13",
+     1503.2,
+     1503.2,
+     1586.4
+    ],
+    [
+     "2026-12-17",
+     1503.2,
+     1503.2,
+     1586.4
+    ],
+    [
+     "2026-12-20",
+     1531.5,
+     1486.3,
+     1604.5
+    ],
+    [
+     "2026-12-25",
+     1505.4,
+     1498.1,
+     1586.3
+    ],
+    [
+     "2026-12-28",
+     1505.4,
+     1498.1,
+     1586.3
+    ],
+    [
+     "2027-01-03",
+     1505.4,
+     1498.1,
+     1586.3
+    ],
+    [
+     "2027-01-10",
+     1535.5,
+     1484.4,
+     1606.5
+    ]
+   ],
+   "IND": [
+    [
+     "2026-12-06",
+     1370.1,
+     1370.1,
+     1370.1
+    ],
+    [
+     "2026-12-07",
+     1370.1,
+     1370.1,
+     1370.1
+    ],
+    [
+     "2026-12-13",
+     1397.6,
+     1352.2,
+     1397.6
+    ],
+    [
+     "2026-12-17",
+     1397.6,
+     1352.2,
+     1397.6
+    ],
+    [
+     "2026-12-20",
+     1419.1,
+     1330.8,
+     1414.1
+    ],
+    [
+     "2026-12-25",
+     1419.1,
+     1330.8,
+     1414.1
+    ],
+    [
+     "2026-12-28",
+     1408.1,
+     1321.7,
+     1406.2
+    ],
+    [
+     "2027-01-03",
+     1392.3,
+     1310.5,
+     1428.1
+    ],
+    [
+     "2027-01-10",
+     1374.9,
+     1304.3,
+     1422.1
+    ]
+   ],
+   "JAX": [
+    [
+     "2026-12-06",
+     1625.4,
+     1625.4,
+     1625.4
+    ],
+    [
+     "2026-12-07",
+     1609.2,
+     1609.2,
+     1652.1
+    ],
+    [
+     "2026-12-13",
+     1609.2,
+     1609.2,
+     1652.1
+    ],
+    [
+     "2026-12-17",
+     1626.1,
+     1583.2,
+     1666.6
+    ],
+    [
+     "2026-12-20",
+     1645.6,
+     1562.4,
+     1681.3
+    ],
+    [
+     "2026-12-25",
+     1645.6,
+     1562.4,
+     1681.3
+    ],
+    [
+     "2026-12-28",
+     1657.8,
+     1574.1,
+     1691.6
+    ],
+    [
+     "2027-01-03",
+     1623.5,
+     1553.5,
+     1670.1
+    ],
+    [
+     "2027-01-10",
+     1632.5,
+     1558.7,
+     1676.9
+    ]
+   ],
+   "KC": [
+    [
+     "2026-12-06",
+     1614.1,
+     1614.1,
+     1614.1
+    ],
+    [
+     "2026-12-07",
+     1614.1,
+     1614.1,
+     1614.1
+    ],
+    [
+     "2026-12-13",
+     1591.8,
+     1591.8,
+     1637.4
+    ],
+    [
+     "2026-12-17",
+     1591.8,
+     1591.8,
+     1637.4
+    ],
+    [
+     "2026-12-20",
+     1591.8,
+     1591.8,
+     1637.4
+    ],
+    [
+     "2026-12-25",
+     1568.8,
+     1568.7,
+     1652.2
+    ],
+    [
+     "2026-12-28",
+     1592.6,
+     1554.4,
+     1671.0
+    ],
+    [
+     "2027-01-03",
+     1604.6,
+     1560.2,
+     1677.5
+    ],
+    [
+     "2027-01-10",
+     1611.5,
+     1564.5,
+     1681.8
+    ]
+   ],
+   "LA": [
+    [
+     "2026-12-06",
+     1604.7,
+     1604.7,
+     1604.7
+    ],
+    [
+     "2026-12-07",
+     1604.7,
+     1604.7,
+     1604.7
+    ],
+    [
+     "2026-12-13",
+     1587.7,
+     1587.7,
+     1633.0
+    ],
+    [
+     "2026-12-17",
+     1587.7,
+     1587.7,
+     1633.0
+    ],
+    [
+     "2026-12-20",
+     1599.4,
+     1558.8,
+     1642.7
+    ],
+    [
+     "2026-12-25",
+     1624.9,
+     1545.9,
+     1663.3
+    ],
+    [
+     "2026-12-28",
+     1624.9,
+     1545.9,
+     1663.3
+    ],
+    [
+     "2027-01-03",
+     1638.2,
+     1556.5,
+     1644.4
+    ],
+    [
+     "2027-01-10",
+     1612.2,
+     1541.3,
+     1658.6
+    ]
+   ],
+   "LAC": [
+    [
+     "2026-12-06",
+     1355.9,
+     1355.9,
+     1355.9
+    ],
+    [
+     "2026-12-07",
+     1385.1,
+     1342.2,
+     1385.1
+    ],
+    [
+     "2026-12-13",
+     1369.4,
+     1328.8,
+     1412.3
+    ],
+    [
+     "2026-12-17",
+     1361.1,
+     1322.0,
+     1403.9
+    ],
+    [
+     "2026-12-20",
+     1361.1,
+     1322.0,
+     1403.9
+    ],
+    [
+     "2026-12-25",
+     1361.1,
+     1322.0,
+     1403.9
+    ],
+    [
+     "2026-12-28",
+     1383.4,
+     1302.3,
+     1419.4
+    ],
+    [
+     "2027-01-03",
+     1368.9,
+     1295.3,
+     1413.3
+    ],
+    [
+     "2027-01-10",
+     1361.5,
+     1291.0,
+     1410.1
+    ]
+   ],
+   "LV": [
+    [
+     "2026-12-06",
+     1412.5,
+     1412.5,
+     1412.5
+    ],
+    [
+     "2026-12-07",
+     1412.5,
+     1412.5,
+     1412.5
+    ],
+    [
+     "2026-12-13",
+     1383.0,
+     1383.0,
+     1428.2
+    ],
+    [
+     "2026-12-17",
+     1383.0,
+     1383.0,
+     1428.2
+    ],
+    [
+     "2026-12-20",
+     1372.3,
+     1372.3,
+     1456.0
+    ],
+    [
+     "2026-12-25",
+     1372.3,
+     1372.3,
+     1456.0
+    ],
+    [
+     "2026-12-28",
+     1383.9,
+     1379.8,
+     1464.1
+    ],
+    [
+     "2027-01-03",
+     1407.3,
+     1361.8,
+     1453.7
+    ],
+    [
+     "2027-01-10",
+     1401.6,
+     1356.0,
+     1472.2
+    ]
+   ],
+   "MIA": [
+    [
+     "2026-12-06",
+     1323.6,
+     1323.6,
+     1323.6
+    ],
+    [
+     "2026-12-07",
+     1318.0,
+     1318.0,
+     1360.9
+    ],
+    [
+     "2026-12-13",
+     1311.3,
+     1309.8,
+     1354.2
+    ],
+    [
+     "2026-12-17",
+     1311.3,
+     1309.8,
+     1354.2
+    ],
+    [
+     "2026-12-20",
+     1301.9,
+     1301.9,
+     1347.8
+    ],
+    [
+     "2026-12-25",
+     1301.9,
+     1301.9,
+     1347.8
+    ],
+    [
+     "2026-12-28",
+     1282.3,
+     1281.5,
+     1365.9
+    ],
+    [
+     "2027-01-03",
+     1277.2,
+     1277.5,
+     1363.3
+    ],
+    [
+     "2027-01-10",
+     1313.8,
+     1271.9,
+     1386.1
+    ]
+   ],
+   "MIN": [
+    [
+     "2026-12-06",
+     1596.5,
+     1596.5,
+     1596.5
+    ],
+    [
+     "2026-12-07",
+     1608.8,
+     1565.9,
+     1608.8
+    ],
+    [
+     "2026-12-13",
+     1585.6,
+     1547.7,
+     1631.2
+    ],
+    [
+     "2026-12-17",
+     1585.6,
+     1547.7,
+     1631.2
+    ],
+    [
+     "2026-12-20",
+     1605.3,
+     1559.9,
+     1645.6
+    ],
+    [
+     "2026-12-25",
+     1605.3,
+     1559.9,
+     1645.6
+    ],
+    [
+     "2026-12-28",
+     1618.9,
+     1537.8,
+     1655.0
+    ],
+    [
+     "2027-01-03",
+     1629.7,
+     1543.8,
+     1662.6
+    ],
+    [
+     "2027-01-10",
+     1603.3,
+     1529.7,
+     1650.8
+    ]
+   ],
+   "NE": [
+    [
+     "2026-12-06",
+     1547.2,
+     1547.2,
+     1547.2
+    ],
+    [
+     "2026-12-07",
+     1533.4,
+     1533.4,
+     1576.3
+    ],
+    [
+     "2026-12-13",
+     1513.6,
+     1513.6,
+     1596.8
+    ],
+    [
+     "2026-12-17",
+     1513.6,
+     1513.6,
+     1596.8
+    ],
+    [
+     "2026-12-20",
+     1513.6,
+     1513.6,
+     1596.8
+    ],
+    [
+     "2026-12-25",
+     1498.7,
+     1498.7,
+     1584.4
+    ],
+    [
+     "2026-12-28",
+     1516.3,
+     1507.0,
+     1595.1
+    ],
+    [
+     "2027-01-03",
+     1536.2,
+     1493.5,
+     1610.5
+    ],
+    [
+     "2027-01-10",
+     1544.0,
+     1490.1,
+     1614.9
+    ]
+   ],
+   "NO": [
+    [
+     "2026-12-06",
+     1388.3,
+     1388.3,
+     1388.3
+    ],
+    [
+     "2026-12-07",
+     1416.1,
+     1373.2,
+     1416.1
+    ],
+    [
+     "2026-12-13",
+     1446.2,
+     1360.4,
+     1443.8
+    ],
+    [
+     "2026-12-17",
+     1446.2,
+     1360.4,
+     1443.8
+    ],
+    [
+     "2026-12-20",
+     1469.9,
+     1346.2,
+     1429.7
+    ],
+    [
+     "2026-12-25",
+     1469.9,
+     1346.2,
+     1429.7
+    ],
+    [
+     "2026-12-28",
+     1438.4,
+     1323.9,
+     1442.8
+    ],
+    [
+     "2027-01-03",
+     1418.3,
+     1340.0,
+     1459.0
+    ],
+    [
+     "2027-01-10",
+     1394.1,
+     1326.7,
+     1450.1
+    ]
+   ],
+   "NYG": [
+    [
+     "2026-12-06",
+     1504.4,
+     1504.4,
+     1504.4
+    ],
+    [
+     "2026-12-07",
+     1490.4,
+     1490.4,
+     1533.3
+    ],
+    [
+     "2026-12-13",
+     1477.6,
+     1477.6,
+     1561.1
+    ],
+    [
+     "2026-12-17",
+     1477.6,
+     1477.6,
+     1561.1
+    ],
+    [
+     "2026-12-20",
+     1491.7,
+     1453.1,
+     1536.8
+    ],
+    [
+     "2026-12-25",
+     1491.7,
+     1453.1,
+     1536.8
+    ],
+    [
+     "2026-12-28",
+     1520.4,
+     1443.3,
+     1561.0
+    ],
+    [
+     "2027-01-03",
+     1543.7,
+     1457.7,
+     1574.3
+    ],
+    [
+     "2027-01-10",
+     1510.7,
+     1438.4,
+     1559.5
+    ]
+   ],
+   "NYJ": [
+    [
+     "2026-12-06",
+     1380.3,
+     1380.3,
+     1380.3
+    ],
+    [
+     "2026-12-07",
+     1380.3,
+     1380.3,
+     1380.3
+    ],
+    [
+     "2026-12-13",
+     1368.2,
+     1368.2,
+     1411.1
+    ],
+    [
+     "2026-12-17",
+     1368.2,
+     1368.2,
+     1411.1
+    ],
+    [
+     "2026-12-20",
+     1348.1,
+     1348.1,
+     1431.3
+    ],
+    [
+     "2026-12-25",
+     1348.1,
+     1348.1,
+     1431.3
+    ],
+    [
+     "2026-12-28",
+     1335.1,
+     1335.1,
+     1420.7
+    ],
+    [
+     "2027-01-03",
+     1368.8,
+     1326.3,
+     1442.0
+    ],
+    [
+     "2027-01-10",
+     1365.8,
+     1323.1,
+     1440.2
+    ]
+   ],
+   "PHI": [
+    [
+     "2026-12-06",
+     1424.8,
+     1424.8,
+     1424.8
+    ],
+    [
+     "2026-12-07",
+     1399.8,
+     1399.8,
+     1442.7
+    ],
+    [
+     "2026-12-13",
+     1417.8,
+     1374.9,
+     1458.1
+    ],
+    [
+     "2026-12-17",
+     1417.8,
+     1374.9,
+     1458.1
+    ],
+    [
+     "2026-12-20",
+     1406.6,
+     1365.5,
+     1485.4
+    ],
+    [
+     "2026-12-25",
+     1392.0,
+     1384.7,
+     1470.9
+    ],
+    [
+     "2026-12-28",
+     1392.0,
+     1384.7,
+     1470.9
+    ],
+    [
+     "2027-01-03",
+     1426.4,
+     1379.2,
+     1494.8
+    ],
+    [
+     "2027-01-10",
+     1414.5,
+     1369.3,
+     1487.6
+    ]
+   ],
+   "PIT": [
+    [
+     "2026-12-06",
+     1565.7,
+     1565.7,
+     1565.7
+    ],
+    [
+     "2026-12-07",
+     1582.7,
+     1539.8,
+     1582.7
+    ],
+    [
+     "2026-12-13",
+     1582.7,
+     1539.8,
+     1582.7
+    ],
+    [
+     "2026-12-17",
+     1565.8,
+     1525.4,
+     1608.7
+    ],
+    [
+     "2026-12-20",
+     1578.0,
+     1533.2,
+     1619.0
+    ],
+    [
+     "2026-12-25",
+     1578.0,
+     1533.2,
+     1619.0
+    ],
+    [
+     "2026-12-28",
+     1547.8,
+     1511.2,
+     1627.8
+    ],
+    [
+     "2027-01-03",
+     1555.5,
+     1516.0,
+     1633.0
+    ],
+    [
+     "2027-01-10",
+     1572.2,
+     1499.5,
+     1618.2
+    ]
+   ],
+   "SEA": [
+    [
+     "2026-12-06",
+     1623.4,
+     1623.4,
+     1623.4
+    ],
+    [
+     "2026-12-07",
+     1634.0,
+     1591.1,
+     1634.0
+    ],
+    [
+     "2026-12-13",
+     1601.8,
+     1601.8,
+     1646.8
+    ],
+    [
+     "2026-12-17",
+     1601.8,
+     1601.8,
+     1646.8
+    ],
+    [
+     "2026-12-20",
+     1615.2,
+     1574.6,
+     1658.0
+    ],
+    [
+     "2026-12-25",
+     1635.4,
+     1559.1,
+     1673.1
+    ],
+    [
+     "2026-12-28",
+     1635.4,
+     1559.1,
+     1673.1
+    ],
+    [
+     "2027-01-03",
+     1649.1,
+     1566.7,
+     1684.9
+    ],
+    [
+     "2027-01-10",
+     1627.0,
+     1555.5,
+     1676.9
+    ]
+   ],
+   "SF": [
+    [
+     "2026-12-06",
+     1678.9,
+     1678.9,
+     1678.9
+    ],
+    [
+     "2026-12-07",
+     1650.0,
+     1650.0,
+     1692.9
+    ],
+    [
+     "2026-12-13",
+     1624.1,
+     1624.1,
+     1707.4
+    ],
+    [
+     "2026-12-17",
+     1636.1,
+     1632.4,
+     1714.3
+    ],
+    [
+     "2026-12-20",
+     1636.1,
+     1632.4,
+     1714.3
+    ],
+    [
+     "2026-12-25",
+     1636.1,
+     1632.4,
+     1714.3
+    ],
+    [
+     "2026-12-28",
+     1660.3,
+     1614.9,
+     1731.1
+    ],
+    [
+     "2027-01-03",
+     1665.8,
+     1619.4,
+     1736.6
+    ],
+    [
+     "2027-01-10",
+     1674.6,
+     1622.6,
+     1741.1
+    ]
+   ],
+   "TB": [
+    [
+     "2026-12-06",
+     1438.9,
+     1438.9,
+     1438.9
+    ],
+    [
+     "2026-12-07",
+     1409.8,
+     1409.8,
+     1452.7
+    ],
+    [
+     "2026-12-13",
+     1437.0,
+     1394.1,
+     1477.3
+    ],
+    [
+     "2026-12-17",
+     1437.0,
+     1394.1,
+     1477.3
+    ],
+    [
+     "2026-12-20",
+     1408.3,
+     1405.8,
+     1489.4
+    ],
+    [
+     "2026-12-25",
+     1408.3,
+     1405.8,
+     1489.4
+    ],
+    [
+     "2026-12-28",
+     1432.4,
+     1389.0,
+     1506.0
+    ],
+    [
+     "2027-01-03",
+     1417.1,
+     1378.4,
+     1497.2
+    ],
+    [
+     "2027-01-10",
+     1437.0,
+     1366.2,
+     1509.0
+    ]
+   ],
+   "TEN": [
+    [
+     "2026-12-06",
+     1284.0,
+     1284.0,
+     1284.0
+    ],
+    [
+     "2026-12-07",
+     1270.8,
+     1270.8,
+     1313.7
+    ],
+    [
+     "2026-12-13",
+     1266.9,
+     1265.9,
+     1308.8
+    ],
+    [
+     "2026-12-17",
+     1266.9,
+     1265.9,
+     1308.8
+    ],
+    [
+     "2026-12-20",
+     1290.8,
+     1247.7,
+     1330.1
+    ],
+    [
+     "2026-12-25",
+     1290.8,
+     1247.7,
+     1330.1
+    ],
+    [
+     "2026-12-28",
+     1281.1,
+     1238.2,
+     1322.9
+    ],
+    [
+     "2027-01-03",
+     1273.4,
+     1231.3,
+     1346.9
+    ],
+    [
+     "2027-01-10",
+     1269.1,
+     1226.6,
+     1343.2
+    ]
+   ],
+   "WAS": [
+    [
+     "2026-12-06",
+     1473.7,
+     1473.7,
+     1473.7
+    ],
+    [
+     "2026-12-07",
+     1486.8,
+     1443.9,
+     1486.8
+    ],
+    [
+     "2026-12-13",
+     1507.6,
+     1427.0,
+     1510.2
+    ],
+    [
+     "2026-12-17",
+     1507.6,
+     1427.0,
+     1510.2
+    ],
+    [
+     "2026-12-20",
+     1478.1,
+     1437.1,
+     1521.3
+    ],
+    [
+     "2026-12-25",
+     1478.1,
+     1437.1,
+     1521.3
+    ],
+    [
+     "2026-12-28",
+     1468.5,
+     1427.3,
+     1513.9
+    ],
+    [
+     "2027-01-03",
+     1459.7,
+     1419.4,
+     1537.4
+    ],
+    [
+     "2027-01-10",
+     1475.0,
+     1403.6,
+     1546.5
+    ]
+   ]
+  },
+  "samples": {
+   "ARI": [
+    [
+     1339.3,
+     1364.3,
+     1364.3,
+     1364.3,
+     1338.9,
+     1338.9,
+     1320.8,
+     1302.9,
+     1297.8
+    ],
+    [
+     1339.3,
+     1321.4,
+     1321.4,
+     1321.4,
+     1298.6,
+     1298.6,
+     1285.3,
+     1269.4,
+     1307.9
+    ],
+    [
+     1339.3,
+     1364.3,
+     1364.3,
+     1364.3,
+     1381.8,
+     1381.8,
+     1363.8,
+     1343.1,
+     1336.9
+    ]
+   ],
+   "ATL": [
+    [
+     1401.1,
+     1389.9,
+     1373.5,
+     1373.5,
+     1360.3,
+     1360.3,
+     1384.2,
+     1401.5,
+     1389.9
+    ],
+    [
+     1401.1,
+     1389.9,
+     1418.8,
+     1418.8,
+     1443.5,
+     1443.5,
+     1459.8,
+     1474.9,
+     1456.6
+    ],
+    [
+     1401.1,
+     1389.9,
+     1375.9,
+     1375.9,
+     1364.7,
+     1364.7,
+     1348.1,
+     1370.2,
+     1398.8
+    ]
+   ],
+   "BAL": [
+    [
+     1437.5,
+     1437.5,
+     1455.7,
+     1455.7,
+     1441.3,
+     1441.3,
+     1458.8,
+     1449.0,
+     1470.7
+    ],
+    [
+     1437.5,
+     1437.5,
+     1455.7,
+     1455.7,
+     1486.3,
+     1486.3,
+     1460.7,
+     1489.9,
+     1508.9
+    ],
+    [
+     1437.5,
+     1437.5,
+     1412.8,
+     1412.8,
+     1445.7,
+     1445.7,
+     1465.5,
+     1455.3,
+     1476.5
+    ]
+   ],
+   "BUF": [
+    [
+     1704.7,
+     1718.5,
+     1689.2,
+     1689.2,
+     1663.5,
+     1640.5,
+     1640.5,
+     1605.2,
+     1615.4
+    ],
+    [
+     1704.7,
+     1718.5,
+     1689.2,
+     1689.2,
+     1661.0,
+     1683.9,
+     1683.9,
+     1691.3,
+     1698.0
+    ],
+    [
+     1704.7,
+     1718.5,
+     1689.2,
+     1689.2,
+     1704.0,
+     1681.3,
+     1681.3,
+     1686.3,
+     1690.9
+    ]
+   ],
+   "CAR": [
+    [
+     1485.1,
+     1472.8,
+     1485.7,
+     1485.7,
+     1467.8,
+     1467.8,
+     1496.4,
+     1525.2,
+     1536.9
+    ],
+    [
+     1485.1,
+     1472.8,
+     1485.7,
+     1485.7,
+     1508.3,
+     1508.3,
+     1491.4,
+     1477.8,
+     1496.1
+    ],
+    [
+     1485.1,
+     1472.8,
+     1442.8,
+     1442.8,
+     1427.6,
+     1427.6,
+     1458.2,
+     1442.1,
+     1413.6
+    ]
+   ],
+   "CHI": [
+    [
+     1643.9,
+     1660.1,
+     1666.8,
+     1666.8,
+     1692.5,
+     1702.4,
+     1702.4,
+     1673.2,
+     1651.7
+    ],
+    [
+     1643.9,
+     1660.1,
+     1623.9,
+     1623.9,
+     1652.1,
+     1623.2,
+     1623.2,
+     1601.1,
+     1624.2
+    ],
+    [
+     1643.9,
+     1617.2,
+     1625.4,
+     1625.4,
+     1610.6,
+     1626.9,
+     1626.9,
+     1645.3,
+     1625.5
+    ]
+   ],
+   "CIN": [
+    [
+     1601.0,
+     1615.7,
+     1592.4,
+     1592.4,
+     1610.3,
+     1610.3,
+     1620.9,
+     1630.7,
+     1638.0
+    ],
+    [
+     1601.0,
+     1572.8,
+     1552.1,
+     1552.1,
+     1529.5,
+     1529.5,
+     1544.7,
+     1515.5,
+     1529.6
+    ],
+    [
+     1601.0,
+     1572.8,
+     1595.0,
+     1595.0,
+     1610.2,
+     1610.2,
+     1619.1,
+     1629.3,
+     1636.5
+    ]
+   ],
+   "CLE": [
+    [
+     1439.7,
+     1425.0,
+     1441.4,
+     1441.4,
+     1425.2,
+     1425.2,
+     1407.7,
+     1423.2,
+     1415.9
+    ],
+    [
+     1439.7,
+     1467.9,
+     1439.0,
+     1439.0,
+     1465.8,
+     1465.8,
+     1491.4,
+     1459.9,
+     1445.7
+    ],
+    [
+     1439.7,
+     1467.9,
+     1481.9,
+     1481.9,
+     1468.0,
+     1468.0,
+     1448.1,
+     1416.6,
+     1409.5
+    ]
+   ],
+   "DAL": [
+    [
+     1456.5,
+     1446.0,
+     1446.0,
+     1446.0,
+     1434.4,
+     1434.4,
+     1422.3,
+     1401.7,
+     1429.6
+    ],
+    [
+     1456.5,
+     1446.0,
+     1446.0,
+     1446.0,
+     1434.4,
+     1434.4,
+     1420.0,
+     1397.1,
+     1423.3
+    ],
+    [
+     1456.5,
+     1488.9,
+     1488.9,
+     1488.9,
+     1517.8,
+     1517.8,
+     1541.3,
+     1560.8,
+     1540.8
+    ]
+   ],
+   "DEN": [
+    [
+     1605.0,
+     1610.6,
+     1622.7,
+     1622.7,
+     1590.5,
+     1613.5,
+     1613.5,
+     1629.5,
+     1637.5
+    ],
+    [
+     1605.0,
+     1610.6,
+     1622.7,
+     1622.7,
+     1635.5,
+     1612.7,
+     1612.7,
+     1628.7,
+     1633.1
+    ],
+    [
+     1605.0,
+     1610.6,
+     1622.7,
+     1622.7,
+     1635.5,
+     1658.2,
+     1658.2,
+     1671.5,
+     1676.7
+    ]
+   ],
+   "DET": [
+    [
+     1609.3,
+     1620.6,
+     1624.5,
+     1624.5,
+     1607.4,
+     1607.4,
+     1619.7,
+     1648.8,
+     1621.2
+    ],
+    [
+     1609.3,
+     1620.6,
+     1625.5,
+     1625.5,
+     1651.3,
+     1651.3,
+     1659.6,
+     1681.8,
+     1702.5
+    ],
+    [
+     1609.3,
+     1620.6,
+     1624.5,
+     1624.5,
+     1607.4,
+     1607.4,
+     1624.0,
+     1605.7,
+     1628.2
+    ]
+   ],
+   "GB": [
+    [
+     1523.4,
+     1538.4,
+     1567.7,
+     1567.7,
+     1531.1,
+     1521.2,
+     1521.2,
+     1521.2,
+     1525.2
+    ],
+    [
+     1523.4,
+     1538.4,
+     1567.7,
+     1567.7,
+     1575.5,
+     1604.3,
+     1604.3,
+     1604.3,
+     1600.9
+    ],
+    [
+     1523.4,
+     1538.4,
+     1567.7,
+     1567.7,
+     1574.0,
+     1557.6,
+     1557.6,
+     1557.6,
+     1552.5
+    ]
+   ],
+   "HOU": [
+    [
+     1541.0,
+     1566.9,
+     1586.4,
+     1586.4,
+     1564.3,
+     1534.0,
+     1534.0,
+     1534.0,
+     1563.1
+    ],
+    [
+     1541.0,
+     1524.0,
+     1543.5,
+     1543.5,
+     1567.0,
+     1584.0,
+     1584.0,
+     1584.0,
+     1530.1
+    ],
+    [
+     1541.0,
+     1566.9,
+     1543.5,
+     1543.5,
+     1566.8,
+     1538.4,
+     1538.4,
+     1538.4,
+     1484.6
+    ]
+   ],
+   "IND": [
+    [
+     1370.1,
+     1370.1,
+     1395.1,
+     1395.1,
+     1368.8,
+     1368.8,
+     1358.2,
+     1342.6,
+     1335.3
+    ],
+    [
+     1370.1,
+     1370.1,
+     1354.7,
+     1354.7,
+     1376.3,
+     1376.3,
+     1361.1,
+     1392.7,
+     1422.4
+    ],
+    [
+     1370.1,
+     1370.1,
+     1352.2,
+     1352.2,
+     1328.4,
+     1328.4,
+     1319.6,
+     1351.1,
+     1340.5
+    ]
+   ],
+   "JAX": [
+    [
+     1625.4,
+     1609.2,
+     1609.2,
+     1623.7,
+     1645.8,
+     1645.8,
+     1657.8,
+     1666.6,
+     1673.9
+    ],
+    [
+     1625.4,
+     1609.2,
+     1609.2,
+     1626.1,
+     1602.5,
+     1602.5,
+     1616.9,
+     1581.3,
+     1551.6
+    ],
+    [
+     1625.4,
+     1652.1,
+     1652.1,
+     1621.4,
+     1598.1,
+     1598.1,
+     1574.7,
+     1591.9,
+     1602.5
+    ]
+   ],
+   "KC": [
+    [
+     1614.1,
+     1614.1,
+     1637.4,
+     1637.4,
+     1637.4,
+     1650.0,
+     1673.7,
+     1639.5,
+     1648.0
+    ],
+    [
+     1614.1,
+     1614.1,
+     1634.7,
+     1634.7,
+     1634.7,
+     1647.5,
+     1671.3,
+     1677.2,
+     1641.3
+    ],
+    [
+     1614.1,
+     1614.1,
+     1591.8,
+     1591.8,
+     1591.8,
+     1606.9,
+     1587.9,
+     1555.5,
+     1567.8
+    ]
+   ],
+   "LA": [
+    [
+     1604.7,
+     1604.7,
+     1590.1,
+     1590.1,
+     1601.8,
+     1586.3,
+     1586.3,
+     1558.1,
+     1581.7
+    ],
+    [
+     1604.7,
+     1604.7,
+     1590.1,
+     1590.1,
+     1601.8,
+     1586.6,
+     1586.6,
+     1599.3,
+     1580.3
+    ],
+    [
+     1604.7,
+     1604.7,
+     1587.7,
+     1587.7,
+     1558.7,
+     1541.4,
+     1541.4,
+     1563.8,
+     1585.3
+    ]
+   ],
+   "LAC": [
+    [
+     1355.9,
+     1342.2,
+     1371.7,
+     1364.9,
+     1364.9,
+     1364.9,
+     1387.0,
+     1421.2,
+     1413.2
+    ],
+    [
+     1355.9,
+     1342.2,
+     1328.8,
+     1323.3,
+     1323.3,
+     1323.3,
+     1304.9,
+     1299.0,
+     1294.6
+    ],
+    [
+     1355.9,
+     1342.2,
+     1328.8,
+     1322.0,
+     1322.0,
+     1322.0,
+     1344.1,
+     1376.5,
+     1371.2
+    ]
+   ],
+   "LV": [
+    [
+     1412.5,
+     1412.5,
+     1383.0,
+     1383.0,
+     1415.2,
+     1415.2,
+     1426.9,
+     1444.8,
+     1436.3
+    ],
+    [
+     1412.5,
+     1412.5,
+     1425.9,
+     1425.9,
+     1413.1,
+     1413.1,
+     1424.6,
+     1440.6,
+     1476.5
+    ],
+    [
+     1412.5,
+     1412.5,
+     1425.9,
+     1425.9,
+     1413.1,
+     1413.1,
+     1424.8,
+     1445.4,
+     1433.1
+    ]
+   ],
+   "MIA": [
+    [
+     1323.6,
+     1318.0,
+     1311.3,
+     1311.3,
+     1347.9,
+     1347.9,
+     1325.7,
+     1361.0,
+     1391.0
+    ],
+    [
+     1323.6,
+     1318.0,
+     1354.2,
+     1354.2,
+     1346.4,
+     1346.4,
+     1364.7,
+     1357.3,
+     1387.5
+    ],
+    [
+     1323.6,
+     1318.0,
+     1309.8,
+     1309.8,
+     1303.5,
+     1303.5,
+     1281.5,
+     1276.5,
+     1310.3
+    ]
+   ],
+   "MIN": [
+    [
+     1596.5,
+     1608.8,
+     1628.5,
+     1628.5,
+     1645.6,
+     1645.6,
+     1655.3,
+     1623.2,
+     1644.8
+    ],
+    [
+     1596.5,
+     1608.8,
+     1628.5,
+     1628.5,
+     1602.7,
+     1602.7,
+     1610.9,
+     1580.9,
+     1557.8
+    ],
+    [
+     1596.5,
+     1608.8,
+     1628.5,
+     1628.5,
+     1645.6,
+     1645.6,
+     1614.3,
+     1625.1,
+     1644.9
+    ]
+   ],
+   "NE": [
+    [
+     1547.2,
+     1533.4,
+     1513.6,
+     1513.6,
+     1513.6,
+     1501.0,
+     1475.9,
+     1459.9,
+     1429.9
+    ],
+    [
+     1547.2,
+     1533.4,
+     1513.6,
+     1513.6,
+     1513.6,
+     1500.9,
+     1475.6,
+     1459.6,
+     1429.4
+    ],
+    [
+     1547.2,
+     1533.4,
+     1513.6,
+     1513.6,
+     1513.6,
+     1498.5,
+     1471.1,
+     1457.8,
+     1423.9
+    ]
+   ],
+   "NO": [
+    [
+     1388.3,
+     1373.2,
+     1360.4,
+     1360.4,
+     1346.2,
+     1346.2,
+     1364.2,
+     1346.9,
+     1371.9
+    ],
+    [
+     1388.3,
+     1373.2,
+     1360.4,
+     1360.4,
+     1389.1,
+     1389.1,
+     1402.4,
+     1387.2,
+     1405.1
+    ],
+    [
+     1388.3,
+     1373.2,
+     1403.3,
+     1403.3,
+     1389.1,
+     1389.1,
+     1407.1,
+     1385.0,
+     1366.8
+    ]
+   ],
+   "NYG": [
+    [
+     1504.4,
+     1490.4,
+     1479.7,
+     1479.7,
+     1496.0,
+     1496.0,
+     1483.7,
+     1504.4,
+     1516.5
+    ],
+    [
+     1504.4,
+     1490.4,
+     1479.7,
+     1479.7,
+     1452.9,
+     1452.9,
+     1444.6,
+     1467.5,
+     1440.3
+    ],
+    [
+     1504.4,
+     1533.3,
+     1561.1,
+     1561.1,
+     1575.1,
+     1575.1,
+     1558.5,
+     1538.9,
+     1508.1
+    ]
+   ],
+   "NYJ": [
+    [
+     1380.3,
+     1380.3,
+     1368.2,
+     1368.2,
+     1393.6,
+     1393.6,
+     1418.7,
+     1450.8,
+     1440.6
+    ],
+    [
+     1380.3,
+     1380.3,
+     1368.2,
+     1368.2,
+     1391.0,
+     1391.0,
+     1416.2,
+     1446.2,
+     1439.5
+    ],
+    [
+     1380.3,
+     1380.3,
+     1368.2,
+     1368.2,
+     1350.7,
+     1350.7,
+     1378.2,
+     1367.3,
+     1362.7
+    ]
+   ],
+   "PHI": [
+    [
+     1424.8,
+     1399.8,
+     1374.9,
+     1374.9,
+     1365.5,
+     1395.7,
+     1395.7,
+     1389.9,
+     1377.8
+    ],
+    [
+     1424.8,
+     1442.7,
+     1458.1,
+     1458.1,
+     1444.8,
+     1427.9,
+     1427.9,
+     1421.1,
+     1448.2
+    ],
+    [
+     1424.8,
+     1399.8,
+     1417.8,
+     1417.8,
+     1402.2,
+     1430.6,
+     1430.6,
+     1423.8,
+     1454.6
+    ]
+   ],
+   "PIT": [
+    [
+     1565.7,
+     1539.8,
+     1539.8,
+     1525.4,
+     1539.8,
+     1539.8,
+     1511.2,
+     1522.4,
+     1500.6
+    ],
+    [
+     1565.7,
+     1582.7,
+     1582.7,
+     1565.8,
+     1535.2,
+     1535.2,
+     1552.1,
+     1518.3,
+     1499.3
+    ],
+    [
+     1565.7,
+     1539.8,
+     1539.8,
+     1570.5,
+     1537.7,
+     1537.7,
+     1507.1,
+     1518.3,
+     1497.2
+    ]
+   ],
+   "SEA": [
+    [
+     1623.4,
+     1634.0,
+     1644.7,
+     1644.7,
+     1654.0,
+     1669.5,
+     1669.5,
+     1640.6,
+     1617.0
+    ],
+    [
+     1623.4,
+     1634.0,
+     1644.7,
+     1644.7,
+     1658.0,
+     1673.2,
+     1673.2,
+     1686.8,
+     1705.8
+    ],
+    [
+     1623.4,
+     1591.1,
+     1563.3,
+     1563.3,
+     1578.9,
+     1596.2,
+     1596.2,
+     1612.2,
+     1590.7
+    ]
+   ],
+   "SF": [
+    [
+     1678.9,
+     1692.9,
+     1707.4,
+     1714.3,
+     1714.3,
+     1714.3,
+     1690.6,
+     1696.4,
+     1701.6
+    ],
+    [
+     1678.9,
+     1692.9,
+     1707.4,
+     1713.0,
+     1713.0,
+     1713.0,
+     1689.2,
+     1696.1,
+     1657.5
+    ],
+    [
+     1678.9,
+     1650.0,
+     1667.0,
+     1673.8,
+     1673.8,
+     1673.8,
+     1692.9,
+     1699.6,
+     1705.9
+    ]
+   ],
+   "TB": [
+    [
+     1438.9,
+     1452.7,
+     1434.4,
+     1434.4,
+     1448.7,
+     1448.7,
+     1424.7,
+     1453.0,
+     1427.9
+    ],
+    [
+     1438.9,
+     1452.7,
+     1434.4,
+     1434.4,
+     1405.8,
+     1405.8,
+     1389.5,
+     1376.7,
+     1358.8
+    ],
+    [
+     1438.9,
+     1452.7,
+     1477.3,
+     1477.3,
+     1491.6,
+     1491.6,
+     1508.2,
+     1485.9,
+     1504.1
+    ]
+   ],
+   "TEN": [
+    [
+     1284.0,
+     1270.8,
+     1266.9,
+     1266.9,
+     1293.2,
+     1293.2,
+     1281.5,
+     1270.3,
+     1264.9
+    ],
+    [
+     1284.0,
+     1313.7,
+     1308.8,
+     1308.8,
+     1287.2,
+     1287.2,
+     1275.7,
+     1309.5,
+     1346.1
+    ],
+    [
+     1284.0,
+     1270.8,
+     1266.9,
+     1266.9,
+     1290.6,
+     1290.6,
+     1278.9,
+     1267.7,
+     1304.2
+    ]
+   ],
+   "WAS": [
+    [
+     1473.7,
+     1486.8,
+     1467.3,
+     1467.3,
+     1480.5,
+     1480.5,
+     1470.8,
+     1461.9,
+     1434.0
+    ],
+    [
+     1473.7,
+     1443.9,
+     1424.4,
+     1424.4,
+     1399.7,
+     1399.7,
+     1391.5,
+     1427.1,
+     1400.9
+    ],
+    [
+     1473.7,
+     1486.8,
+     1510.2,
+     1510.2,
+     1521.4,
+     1521.4,
+     1552.7,
+     1535.5,
+     1555.5
+    ]
+   ]
+  }
+ }
+}
