@@ -76,8 +76,11 @@ which refuses an old or missing draft.
   position, height, foot, nationality, shirt number, headshot), a percentile
   table against positional peers on a red-yellow-green scale, the ten most
   similar players, and an optional side-by-side comparison. Season stats are
-  exported by `soccer/clubs/data/understat_players.py` and
-  `players_from_mirrors.py`; bios by `soccer/clubs/data/player_bio.py`. The tab
+  refreshed by the daily soccer workflow from one exporter per source in
+  `soccer/clubs/data/`: `understat_players.py` (top-5 xG, and the file
+  format), `players_from_mirrors.py` (Premier League, Opta), `espn_players.py`
+  (box scores for the leagues with no xG feed this season) and
+  `asa_players.py` (MLS, American Soccer Analysis); bios by `player_bio.py`. The tab
   is driven by `web/app/lib/playerPages.ts`, so another sport is one entry
   there plus its route
 - **Player comparisons for the NFL, NBA and college football** — `/players/nfl`,

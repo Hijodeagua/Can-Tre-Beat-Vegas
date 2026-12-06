@@ -190,3 +190,33 @@ class TestWrite:
         body = json.loads((tmp_path / "bio.json").read_text())
         assert body["career_leagues"] == ["epl", "mls"]
         assert body["careers"] == {"8260": [20240, 20250], "asavzqowm7qap": [20251]}
+
+
+class TestEspnLedgers:
+    @staticmethod
+    def _ledger(tmp_path, league, ids):
+        body = {"league": league, "season": 2026, "ids": ids, "players": {},
+                "bios": {"11": {"dob": "2007-07-13", "height_cm": 178, "weight_kg": 76,
+                                "nation": "Spain", "shirt": 10},
+                         "12": {"dob": "2004-02-02", "shirt": 31},
+                         "13": {}}}
+        (tmp_path / f"{league}_2026.json").write_text(json.dumps(body))
+
+    def test_filed_under_the_id_the_ledger_matched(self, tmp_path):
+        self._ledger(tmp_path, "la_liga", {"11": "11527"})
+        bios = pb.espn_bios(tmp_path)
+        assert bios["11527"] == {"dob": "2007-07-13", "height_cm": 178, "weight_kg": 76,
+                                 "nation": "Spain", "shirts": {"2026": 10}}
+        assert bios["espn12"]["shirts"] == {"2026": 31}       # nobody we knew: his own id
+
+    def test_mls_only_describes_players_asa_has(self, tmp_path):
+        self._ledger(tmp_path, "mls", {"11": "asaabc"})
+        assert set(pb.espn_bios(tmp_path)) == {"asaabc"}
+
+    def test_fills_blanks_only(self, footy, tm_csv, tmp_path):
+        self._ledger(tmp_path, "la_liga", {"11": "8260"})
+        bios = pb.build(["8260", "espn12"], footy=pb.footyseasons_bios(footy),
+                        tm=pb.transfermarkt_bios(tm_csv), espn=pb.espn_bios(tmp_path))
+        assert bios["8260"]["dob"] == "2000-07-21"            # the earlier source wins
+        assert bios["8260"]["weight_kg"] == 76                # nobody else had one
+        assert bios["espn12"] == {"dob": "2004-02-02", "shirts": {"2026": 31}}

@@ -24,14 +24,21 @@ one of our season sources uses:
   tables do not know (ids `fpl<code>`) and gaps for those they do.
 * MLS - `--asa-players`, the American Soccer Analysis players endpoint
   saved as JSON: birth date, nationality, height and weight. Ids `asa<id>`.
+* Current season, the leagues built from ESPN box scores, and MLS -
+  `--espn-ledgers`, the ledgers `espn_players.py` keeps: date of birth,
+  height, weight, nationality and this season's shirt number from ESPN's
+  club rosters. Filed under the id the ledger gave the player - an
+  Understat or ASA id where it found him, `espn<id>` otherwise. Last in
+  line: it only fills what the sources above left blank.
 
 What no source has stays out of the entry and the page prints a dash:
-weight outside MLS, shirt numbers for MLS and for the current Premier
-League season, headshots for MLS.
+weight for most players outside MLS, shirt numbers for MLS before the
+ESPN ledger, headshots for MLS and for players only ESPN knows.
 
     python -m soccer.clubs.data.player_bio \\
         --footyseasons /path/footyseasons --pl-catalogue /path/pl-catalogue \\
-        --tm-players /path/players.csv.gz --asa-players /path/asa_players.json
+        --tm-players /path/players.csv.gz --asa-players /path/asa_players.json \\
+        --espn-ledgers data/soccer_clubs/espn_players
 """
 
 from __future__ import annotations
@@ -237,6 +244,33 @@ def asa_bios(path: Path) -> dict[str, dict]:
     return out
 
 
+def espn_bios(ledger_dir: Path) -> dict[str, dict]:
+    """{our id: bio} from every ESPN ledger in a directory. A player the
+    ledger matched to an existing id is filed under it; in a league whose
+    rows this project builds from ESPN an unmatched one is `espn<id>`; in
+    a ledger-only league (MLS) an unmatched one has no row to describe."""
+    out: dict[str, dict] = {}
+    for path in sorted(ledger_dir.glob("*_[0-9][0-9][0-9][0-9].json")):
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+        season, ids = str(ledger.get("season")), ledger.get("ids") or {}
+        own_rows = ledger.get("league") != "mls"
+        for pid, b in (ledger.get("bios") or {}).items():
+            our = ids.get(pid) or (f"espn{pid}" if own_rows else None)
+            if not our:
+                continue
+            bio = {
+                "dob": _date(b.get("dob")),
+                "height_cm": _pos_int(b.get("height_cm")),
+                "weight_kg": _pos_int(b.get("weight_kg")),
+                "nation": _text(b.get("nation")),
+            }
+            number = _pos_int(b.get("shirt"))
+            if number is not None:
+                bio["shirts"] = {season: number}
+            _merge(out.setdefault(our, {}), bio)
+    return out
+
+
 # --------------------------------------------------------------------------
 # build / write
 # --------------------------------------------------------------------------
@@ -268,14 +302,14 @@ def season_ids(out_dir: Path = up.OUT_DIR) -> dict[str, dict[str, int]]:
     return seen
 
 
-def build(wanted, *, footy=None, tm=None, pl=None, asa=None) -> dict[str, dict]:
+def build(wanted, *, footy=None, tm=None, pl=None, asa=None, espn=None) -> dict[str, dict]:
     """One bio per wanted id, filled in source-priority order: the
     Understat-keyed profile first, then the Premier League catalogue, then
-    the Transfermarkt row behind either's Transfermarkt id, then ASA.
-    An id no source knows gets no entry at all."""
+    the Transfermarkt row behind either's Transfermarkt id, then ASA, then
+    ESPN's rosters. An id no source knows gets no entry at all."""
     footy_bios, footy_tm = footy or ({}, {})
     pl_bios, pl_tm = pl or ({}, {})
-    tm, asa = tm or {}, asa or {}
+    tm, asa, espn = tm or {}, asa or {}, espn or {}
     out = {}
     for pid in wanted:
         bio: dict = {}
@@ -285,6 +319,7 @@ def build(wanted, *, footy=None, tm=None, pl=None, asa=None) -> dict[str, dict]:
         if tm_id:
             _merge(bio, tm.get(tm_id, {}))
         _merge(bio, asa.get(pid, {}))
+        _merge(bio, espn.get(pid, {}))
         if any(v not in (None, {}) for v in bio.values()):
             out[pid] = bio
     return out
@@ -337,9 +372,12 @@ def main() -> int:
     parser.add_argument("--pl-catalogue", type=Path)
     parser.add_argument("--tm-players", type=Path, help="transfermarkt-datasets players.csv(.gz)")
     parser.add_argument("--asa-players", type=Path, help="ASA /api/v1/mls/players saved as JSON")
+    parser.add_argument("--espn-ledgers", type=Path,
+                        help="directory of espn_players.py ledgers")
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
-    if not any((args.footyseasons, args.pl_catalogue, args.tm_players, args.asa_players)):
+    if not any((args.footyseasons, args.pl_catalogue, args.tm_players, args.asa_players,
+                args.espn_ledgers)):
         parser.error("give at least one source")
 
     wanted = season_ids(args.out.parent)
@@ -352,6 +390,7 @@ def main() -> int:
         tm=transfermarkt_bios(args.tm_players) if args.tm_players else None,
         pl=pl_catalogue_bios(args.pl_catalogue) if args.pl_catalogue else None,
         asa=asa_bios(args.asa_players) if args.asa_players else None,
+        espn=espn_bios(args.espn_ledgers) if args.espn_ledgers else None,
     )
     # A partial run (one source down) must not blank what an earlier run had.
     if args.out.exists():

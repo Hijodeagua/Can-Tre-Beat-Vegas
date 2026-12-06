@@ -1,9 +1,12 @@
 /**
  * Player-comparison data and maths.
  *
- * The files under `public/data/soccer/players/` are written by
- * `soccer/clubs/data/understat_players.py`: an `index.json` listing the
- * seasons and one `<year>.json` per season, each a column list plus rows.
+ * The files under `public/data/soccer/players/` are written by the
+ * exporters in `soccer/clubs/data/` (`understat_players.py` owns the
+ * format; `espn_players.py`, `asa_players.py` and `players_from_mirrors.py`
+ * fill it): an `index.json` listing the seasons and one `<year>.json` per
+ * season, each a column list plus rows. A row may be shorter than the
+ * column list - trailing blanks are not written.
  * Unlike every other data file on the site these are fetched in the
  * browser rather than imported at build time - a season is a few hundred
  * kB and the page only ever needs the seasons someone actually picks.
@@ -58,7 +61,26 @@ export interface PlayerSeason {
   saves?: number | null;
   ga?: number | null;
   goals_prevented?: number | null;
+  /* Shots on target, fouls and passing: ESPN box scores, Opta and ASA. */
+  sot?: number | null;
+  fouls?: number | null;
+  fouled?: number | null;
+  passes?: number | null;
+  pass_cmp?: number | null;
+  /** Passes completed over what ASA's xPass model expected (MLS only). */
+  pass_oe?: number | null;
+  /* ASA goals added above the positional average (MLS only). */
+  gplus?: number | null;
+  gp_shoot?: number | null;
+  gp_receive?: number | null;
+  gp_pass?: number | null;
+  gp_dribble?: number | null;
+  gp_interrupt?: number | null;
+  gp_foul?: number | null;
 }
+
+/** Where a league-season's rows came from (understat_players.SOURCE_LABELS). */
+export type SourceKey = 'understat' | 'opta' | 'espn' | 'asa';
 
 export interface SeasonEntry {
   key: number;
@@ -66,6 +88,22 @@ export interface SeasonEntry {
   file: string;
   players: number;
   leagues: string[];
+  /** League -> source of its rows in this season file. */
+  sources?: Record<string, SourceKey>;
+}
+
+/** The source of one league's rows in one season, when the index says. */
+export function sourceOf(index: PlayerIndex, season: number, league: string): SourceKey | null {
+  return index.seasons.find((s) => s.key === season)?.sources?.[league] ?? null;
+}
+
+/**
+ * How a season reads in a picker. MLS plays a calendar year, so the file
+ * for 2026-27 also holds MLS 2026 - say so, or an MLS reader has no way
+ * to know which entry is "this season".
+ */
+export function seasonOptionLabel(s: SeasonEntry): string {
+  return s.leagues.includes('mls') ? `${s.label} · MLS ${s.key}` : s.label;
 }
 
 export interface PlayerIndex {
@@ -96,8 +134,9 @@ export function loadSeason(entry: SeasonEntry): Promise<PlayerSeason[]> {
       .then((body: { columns: string[]; rows: unknown[][] }) =>
         body.rows.map((values) => {
           const row: Record<string, unknown> = {};
+          // A row stops at its last known value; the rest are blanks.
           body.columns.forEach((c, i) => {
-            row[c] = values[i];
+            row[c] = values[i] ?? null;
           });
           return {
             ...(row as unknown as PlayerSeason),
@@ -129,8 +168,8 @@ export interface StatDef {
   /** Longer explanation, shown as the row's tooltip. */
   hint?: string;
   section:
-    | 'Playing time' | 'Shooting' | 'Creation' | 'Possession chains'
-    | 'Defending' | 'Pressing' | 'Goalkeeping' | 'Discipline';
+    | 'Playing time' | 'Shooting' | 'Creation' | 'Passing' | 'Possession chains'
+    | 'Goals added' | 'Defending' | 'Pressing' | 'Goalkeeping' | 'Discipline';
   /**
    * `count` divides by 90s in per-90 mode; `raw` is shown as-is in both
    * (minutes, appearances, and ratios that are already rates).
@@ -171,6 +210,11 @@ export const STATS: StatDef[] = [
     kind: 'count', value: (p) => p.npxg, digits: { p90: 2, total: 1 } },
   { key: 'shots', label: 'Shots', section: 'Shooting', kind: 'count',
     value: (p) => p.shots, digits: { p90: 2, total: 0 } },
+  { key: 'sot', short: 'SoT', label: 'Shots on target', section: 'Shooting', kind: 'count',
+    value: (p) => p.sot ?? null, digits: { p90: 2, total: 0 }, noSimilarity: true },
+  { key: 'sot_pct', short: 'SoT%', label: 'Shot accuracy %',
+    hint: 'Shots on target as a share of all shots', section: 'Shooting', kind: 'raw',
+    value: (p) => pctOf(p.sot, p.shots), digits: { p90: 1, total: 1 }, noSimilarity: true },
   { key: 'npxg_shot', short: 'npxG/Sh', label: 'npxG per shot',
     hint: 'Average chance quality. Uses all shots, so penalty takers read slightly low.',
     section: 'Shooting', kind: 'raw', value: (p) => ratio(p.npxg, p.shots),
@@ -189,6 +233,16 @@ export const STATS: StatDef[] = [
   { key: 'npxg_xa', label: 'npxG + xA', section: 'Creation', kind: 'count',
     value: (p) => sum(p.npxg, p.xa), digits: { p90: 2, total: 1 }, noSimilarity: true },
 
+  { key: 'passes', short: 'Pass', label: 'Passes attempted', section: 'Passing', kind: 'count',
+    value: (p) => p.passes ?? null, digits: { p90: 1, total: 0 } },
+  { key: 'pass_pct', short: 'Pass%', label: 'Pass completion %', section: 'Passing', kind: 'raw',
+    value: (p) => pctOf(p.pass_cmp, p.passes), digits: { p90: 1, total: 1 } },
+  { key: 'pass_oe', short: 'Pass+', label: 'Passes over expected per 100',
+    hint: 'Completed passes beyond what American Soccer Analysis’s xPass model expected of '
+      + 'the passes he tried, per 100 attempts. Credits hard passes, not safe ones.',
+    section: 'Passing', kind: 'raw', value: (p) => pctOf(p.pass_oe, p.passes),
+    digits: { p90: 2, total: 2 } },
+
   { key: 'xgchain', label: 'xGChain',
     hint: 'xG of every possession the player touched that ended in a shot',
     section: 'Possession chains', kind: 'count', value: (p) => p.xgchain,
@@ -197,6 +251,28 @@ export const STATS: StatDef[] = [
     hint: 'xGChain without the shot and the key pass: involvement earlier in the move',
     section: 'Possession chains', kind: 'count', value: (p) => p.xgbuildup,
     digits: { p90: 2, total: 1 } },
+
+  { key: 'gplus', short: 'g+', label: 'Goals added (g+)',
+    hint: 'American Soccer Analysis: how much every touch changed his team’s chance of '
+      + 'scoring and conceding, above the average player at his position',
+    section: 'Goals added', kind: 'count', value: (p) => p.gplus ?? null,
+    digits: { p90: 2, total: 2 }, noSimilarity: true },
+  { key: 'gp_shoot', short: 'g+ Sh', label: 'g+ shooting', section: 'Goals added', kind: 'count',
+    value: (p) => p.gp_shoot ?? null, digits: { p90: 2, total: 2 } },
+  { key: 'gp_receive', short: 'g+ Rec', label: 'g+ receiving',
+    hint: 'Getting on the ball in dangerous places', section: 'Goals added', kind: 'count',
+    value: (p) => p.gp_receive ?? null, digits: { p90: 2, total: 2 } },
+  { key: 'gp_pass', short: 'g+ Pas', label: 'g+ passing', section: 'Goals added', kind: 'count',
+    value: (p) => p.gp_pass ?? null, digits: { p90: 2, total: 2 } },
+  { key: 'gp_dribble', short: 'g+ Dri', label: 'g+ dribbling', section: 'Goals added',
+    kind: 'count', value: (p) => p.gp_dribble ?? null, digits: { p90: 2, total: 2 } },
+  { key: 'gp_interrupt', short: 'g+ Def', label: 'g+ interrupting',
+    hint: 'Tackles, interceptions, blocks, clearances and recoveries: ASA’s defending',
+    section: 'Goals added', kind: 'count', value: (p) => p.gp_interrupt ?? null,
+    digits: { p90: 2, total: 2 } },
+  { key: 'gp_foul', short: 'g+ Foul', label: 'g+ fouling',
+    hint: 'Fouls won minus fouls given away, in goals', section: 'Goals added', kind: 'count',
+    value: (p) => p.gp_foul ?? null, digits: { p90: 2, total: 2 } },
 
   { key: 'tackles', label: 'Tackles', section: 'Defending', kind: 'count',
     value: (p) => p.tackles ?? null, digits: { p90: 2, total: 0 } },
@@ -246,6 +322,11 @@ export const STATS: StatDef[] = [
     value: (p) => p.yellow, digits: { p90: 2, total: 0 }, lowerBetter: true, noSimilarity: true },
   { key: 'red', label: 'Red cards', section: 'Discipline', kind: 'count',
     value: (p) => p.red, digits: { p90: 2, total: 0 }, lowerBetter: true, noSimilarity: true },
+  { key: 'fouls', label: 'Fouls committed', section: 'Discipline', kind: 'count',
+    value: (p) => p.fouls ?? null, digits: { p90: 2, total: 0 }, lowerBetter: true,
+    noSimilarity: true },
+  { key: 'fouled', label: 'Fouls drawn', section: 'Discipline', kind: 'count',
+    value: (p) => p.fouled ?? null, digits: { p90: 2, total: 0 } },
 ];
 
 /** A stat's value for a player in the chosen display mode; null when unknown. */
@@ -256,13 +337,19 @@ export function statValue(stat: StatDef, p: PlayerSeason, mode: Mode): number | 
   return p.min > 0 ? (v * 90) / p.min : null;
 }
 
+/** Stats that are a difference from a baseline: a positive one reads better with its plus. */
+const SIGNED: ReadonlySet<string> = new Set([
+  'g_minus_xg', 'goals_prevented', 'pass_oe', 'gplus', 'gp_shoot', 'gp_receive', 'gp_pass',
+  'gp_dribble', 'gp_interrupt', 'gp_foul',
+]);
+
 export function fmtStat(stat: StatDef, value: number | null, mode: Mode): string {
   if (value === null) return '—';
   const digits = stat.kind === 'raw' ? stat.digits.total : stat.digits[mode];
   const s = value.toFixed(digits);
   // "-0.00" is a zero; and a signed stat reads better with its plus.
   const clean = Number(s) === 0 ? (0).toFixed(digits) : s;
-  return (stat.key === 'g_minus_xg' || stat.key === 'goals_prevented') && Number(clean) > 0 ? `+${clean}` : clean;
+  return SIGNED.has(stat.key) && Number(clean) > 0 ? `+${clean}` : clean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -375,6 +462,12 @@ export interface SimilarPlayer {
 const GK_IGNORED_SECTIONS: ReadonlySet<string> = new Set(['Shooting', 'Creation', 'Pressing']);
 /** Share of the subject's profile stats a candidate must also have to be matched. */
 const MIN_PROFILE_OVERLAP = 0.75;
+/**
+ * Fewer profile stats than this and "most similar" is not shown: a
+ * box-score season (goals, shots, fouls drawn) says who shoots as often,
+ * not who plays alike.
+ */
+export const MIN_PROFILE_STATS = 5;
 
 export function similarPlayers(
   subject: PlayerSeason,
