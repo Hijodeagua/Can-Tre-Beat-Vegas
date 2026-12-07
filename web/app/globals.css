@@ -137,3 +137,101 @@ body {
     font-weight: 400;
   }
 }
+
+/*
+ * The bracket tree (app/components/Bracket.tsx).
+ *
+ * One grid: a header row, then `--bk-rows` equal rows, one per game in
+ * the widest round. A game in a later round spans the rows of the games
+ * that feed it and sits in the middle of them, so the connectors below
+ * always land on a card's centre line whatever height the cards are.
+ * The lines are drawn in the column gap from each slot's edge, which is
+ * why the slots carry the spacing as padding and the grid has no row gap.
+ */
+@layer components {
+  .bk-scroll {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 1px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bk {
+    --bk-gap: 28px;
+    --bk-col: 228px;
+    --bk-line: color-mix(in srgb, var(--th-muted) 42%, transparent);
+    display: grid;
+    /* Columns are set inline, one per round. */
+    grid-template-rows: auto repeat(var(--bk-rows), 1fr);
+    column-gap: var(--bk-gap);
+  }
+
+  /*
+   * A header strip in the section's own accent. `--th-head-bg` is mixed
+   * once at :root, so it stays the default green inside a section that
+   * sets its own `--sport-accent`; mixing here, on the element, picks up
+   * the accent in force where the header actually is — the same hue as
+   * the bars and shaded cells beneath it.
+   */
+  .accent-head {
+    background: color-mix(in srgb, var(--sport-accent) 18%, var(--th-card));
+    color: var(--th-head-ink);
+  }
+
+  .bk-head {
+    scroll-snap-align: start;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    padding: 7px 10px 6px;
+  }
+
+  .bk-slot {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding: 6px 0;
+    scroll-snap-align: start;
+  }
+
+  .bk-slot::before,
+  .bk-slot::after {
+    position: absolute;
+    width: calc(var(--bk-gap) / 2);
+    border: 0 solid var(--bk-line);
+    pointer-events: none;
+  }
+
+  /* Into this game, from the round before. */
+  .bk-slot[data-in]::before {
+    content: '';
+    right: 100%;
+    top: calc(50% - 1px);
+    border-top-width: 2px;
+  }
+
+  /* Out of this game: straight across to the one game it feeds, or an
+     elbow that meets its neighbour's on the way to the game they share. */
+  .bk-slot[data-out]::after {
+    content: '';
+    left: 100%;
+  }
+  .bk-slot[data-out='straight']::after {
+    top: calc(50% - 1px);
+    border-top-width: 2px;
+  }
+  .bk-slot[data-out='down']::after {
+    top: calc(50% - 1px);
+    height: calc(50% + 1px);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-top-right-radius: 8px;
+  }
+  .bk-slot[data-out='up']::after {
+    bottom: calc(50% - 1px);
+    height: calc(50% + 1px);
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+    border-bottom-right-radius: 8px;
+  }
+}

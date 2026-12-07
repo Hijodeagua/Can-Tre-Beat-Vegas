@@ -342,6 +342,29 @@ def test_cup_sim_honours_finals_and_sums_to_one():
     assert t["Detroit Pistons"]["p_semis"] > 0.5              # even ratings: the host has the edge
 
 
+def test_cup_reports_the_later_rounds_the_schedule_has():
+    """A played semi-final comes back with its score and a scheduled one
+    with its date, without touching the quarter-final rows."""
+    ratings = {t: 1500.0 for t in NAMES}
+    assert cup.simulate_cup(_cup_schedule(), ratings, PARAMS, 2027, np.array([9.0]),
+                            n_sims=500, seed=5)["later"] == []
+    rows = [(1, "Detroit Pistons", "Boston Celtics", "2026-12-05 19:00", True, 103, 117, "NBA Cup - Quarterfinals"),
+            (2, "Atlanta Hawks", "Philadelphia 76ers", "2026-12-04 19:00", True, 120, 101, "NBA Cup - Quarterfinals"),
+            (3, "Dallas Mavericks", "San Antonio Spurs", "2026-12-04 21:30", True, 90, 99, "NBA Cup - Quarterfinals"),
+            (4, "Portland Trail Blazers", "Memphis Grizzlies", "2026-12-05 22:00", True, 88, 102, "NBA Cup - Quarterfinals"),
+            (5, "Atlanta Hawks", "Boston Celtics", "2026-12-12 17:30", True, 101, 110, "NBA Cup - Semifinals"),
+            (6, "Memphis Grizzlies", "San Antonio Spurs", "2026-12-12 21:00", False, 0, 0, "NBA Cup - Semifinals")]
+    out = cup.simulate_cup(_schedule(rows), ratings, PARAMS, 2027, np.array([9.0]), n_sims=500, seed=5)
+    assert [g["round"] for g in out["bracket"]] == ["Quarterfinals"] * 4
+    east, west = out["later"]
+    assert east == {"round": "Semifinals", "home": "Atlanta Hawks", "away": "Boston Celtics",
+                    "final": True, "date": "2026-12-12", "game_id": 5, "winner": "Boston Celtics",
+                    "home_score": 101, "away_score": 110}
+    assert west["final"] is False and west["date"] == "2026-12-12" and "winner" not in west
+    t = {r["team"]: r for r in out["teams"]}
+    assert t["Boston Celtics"]["p_final"] == 1.0 and t["Atlanta Hawks"]["p_final"] == 0.0
+
+
 def test_cup_sim_uses_the_forest_number_for_a_game_played_today():
     ratings = {t: 1500.0 for t in NAMES}
     out = cup.simulate_cup(_cup_schedule(), ratings, PARAMS, 2027, np.array([9.0]), today_p={3: 0.05},

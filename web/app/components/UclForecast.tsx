@@ -16,6 +16,10 @@
  * club with no European history at all sits on a fitted starting value.
  */
 
+import AdvanceTable from '@/app/components/AdvanceTable';
+import Bracket, {
+  BracketNote, type BracketGame, type BracketRound, type BracketRow,
+} from '@/app/components/Bracket';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import { fmtPct } from '@/app/lib/format';
 import type { SoccerUclClub, SoccerUclForecast } from '@/app/lib/soccer';
@@ -40,56 +44,91 @@ function ratingMark(c: SoccerUclClub): string {
   return c.rated ? ' †' : ' ‡';
 }
 
-function ClubLine({ club, pos, value, label }: {
-  club: SoccerUclClub | undefined;
-  pos: number;
-  value: number | undefined;
-  label: string;
-}) {
-  return (
-    <div className="flex items-baseline gap-1.5 text-[12.5px]" style={{ color: 'var(--th-ink)' }}>
-      <span className="w-5 text-[10px] tabular-nums" style={{ color: 'var(--th-faint)' }}>
-        {pos}
-      </span>
-      <span className="font-semibold">{club ? club.team : '—'}</span>
-      {club && (
-        <span className="ml-auto text-[11.5px] tabular-nums" style={{ color: 'var(--th-muted)' }}>
-          {fmtPct(value ?? 0)} {label}
-        </span>
-      )}
-    </div>
-  );
-}
+type UclPath = SoccerUclForecast['bracket']['paths'][number];
+type UclOdds = 'p_r16' | 'p_qf' | 'p_sf' | 'p_final' | 'p_title';
 
-function Path({ path, byPos }: {
-  path: SoccerUclForecast['bracket']['paths'][number];
-  byPos: (SoccerUclClub | undefined)[];
-}) {
-  const at = (p: number) => byPos[p - 1];
-  return (
-    <div className="rounded border p-2"
-         style={{ borderColor: 'var(--th-border)', background: 'var(--th-card)' }}>
-      <div className="mb-1 text-[10px] uppercase tracking-wide" style={{ color: 'var(--th-faint)' }}>
-        Round of 16 · positions {path.top[0]} and {path.top[1]} wait here
-      </div>
-      <div className="grid gap-1">
-        {path.top.map((p) => (
-          <ClubLine key={p} pos={p} club={at(p)} value={at(p)?.p_qf} label="to reach QF" />
-        ))}
-      </div>
-      <div className="mt-1.5 rounded border border-dashed p-1.5"
-           style={{ borderColor: 'var(--th-border)' }}>
-        <div className="mb-1 text-[10px] uppercase tracking-wide" style={{ color: 'var(--th-faint)' }}>
-          Play-off · {path.seeded[0]}/{path.seeded[1]} v {path.unseeded[0]}/{path.unseeded[1]} · two legs
-        </div>
-        <div className="grid gap-1">
-          {[...path.seeded, ...path.unseeded].map((p) => (
-            <ClubLine key={p} pos={p} club={at(p)} value={at(p)?.p_r16} label="to reach R16" />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+/**
+ * The knockout rounds as one side of the draw.
+ *
+ * Each pair of league positions is split across the two halves of the
+ * draw, so the real bracket is this shape twice over, and which half a
+ * club lands in is not known until it is drawn. Rather than invent that
+ * draw, every box here stands for the same tie in both halves: a
+ * play-off box is the two ties between its four positions, and a
+ * round-of-16 box holds the two clubs that each wait for one of the
+ * winners. From the quarterfinals on a box lists the clubs most likely
+ * to win it, and the last column is the final the two halves meet in.
+ */
+function uclRounds(paths: UclPath[], byPos: (SoccerUclClub | undefined)[]): BracketRound[] {
+  const at = (pos: number) => byPos[pos - 1];
+  const row = (pos: number, odds: UclOdds, state?: 'maybe'): BracketRow => {
+    const club = at(pos);
+    if (!club) return { key: `pos-${pos}`, seed: pos, name: '—', state };
+    return {
+      key: `pos-${pos}`, seed: pos, name: club.team,
+      value: fmtPct(club[odds]), p: club[odds], state,
+    };
+  };
+  const positions = (path: UclPath) => [...path.top, ...path.seeded, ...path.unseeded];
+  /** A later round: the clubs on these positions, by how often they win it. */
+  const later = (key: string, title: string, pos: number[], odds: UclOdds, max: number): BracketGame => {
+    const sides = pos
+      .filter((n) => at(n))
+      .sort((x, y) => at(y)![odds] - at(x)![odds]);
+    const shown = sides.slice(0, max);
+    const rest = sides.slice(max);
+    const rows = shown.map((n) => row(n, odds, 'maybe'));
+    if (rest.length > 0) {
+      const p = rest.reduce((sum, n) => sum + at(n)![odds], 0);
+      rows.push({ key: 'others', name: `${rest.length} others`, value: fmtPct(p), state: 'maybe' });
+    }
+    return { key, title, rows };
+  };
+  const groups = [0, 1].map((g) => paths.slice(2 * g, 2 * g + 2));
+
+  return [
+    {
+      key: 'playoff',
+      title: 'Play-offs',
+      subtitle: '% = reaches the round of 16',
+      games: paths.map((path) => ({
+        key: `po-${path.top[0]}`,
+        title: `${path.seeded.join('/')} v ${path.unseeded.join('/')}`,
+        rows: [...path.seeded, ...path.unseeded].map((n) => row(n, 'p_r16')),
+        splitAt: path.seeded.length,
+      })),
+    },
+    {
+      key: 'r16',
+      title: 'Round of 16',
+      subtitle: '% = reaches the quarterfinal',
+      games: paths.map((path) => ({
+        key: `r16-${path.top[0]}`,
+        title: `${path.top.join(' and ')} wait for a play-off winner`,
+        rows: path.top.map((n) => row(n, 'p_qf')),
+      })),
+    },
+    {
+      key: 'qf',
+      title: 'Quarterfinals',
+      subtitle: '% = reaches the semifinal',
+      games: groups.map((group, g) => later(
+        `qf-${g}`, `Quarterfinal ${g + 1}`, group.flatMap(positions), 'p_sf', 5,
+      )),
+    },
+    {
+      key: 'sf',
+      title: 'Semifinals',
+      subtitle: '% = reaches the final',
+      games: [later('sf', 'Semifinal', paths.flatMap(positions), 'p_final', 6)],
+    },
+    {
+      key: 'final',
+      title: 'Final',
+      subtitle: 'one match · % = wins it',
+      games: [later('final', 'The two halves meet', paths.flatMap(positions), 'p_title', 6)],
+    },
+  ];
 }
 
 export default function UclForecast({ forecast }: { forecast: SoccerUclForecast }) {
@@ -165,64 +204,46 @@ export default function UclForecast({ forecast }: { forecast: SoccerUclForecast 
           clubs waiting above it, and the two quarterfinal groups below only meet in the
           semifinals.
         </p>
-        <div className="mt-3 grid items-start gap-3 sm:grid-cols-2">
-          {[0, 1].map((group) => (
-            <div key={group} className="rounded-lg border p-2"
-                 style={{ borderColor: 'var(--th-border)' }}>
-              <div className="mb-2 text-[10px] uppercase tracking-wide"
-                   style={{ color: 'var(--th-faint)' }}>
-                Quarterfinal group {group + 1} · winners of these two paths meet
-              </div>
-              <div className="grid gap-2">
-                {forecast.bracket.paths.slice(2 * group, 2 * group + 2).map((path) => (
-                  <Path key={path.top[0]} path={path} byPos={byPos} />
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="mt-3">
+          <Bracket
+            rounds={uclRounds(forecast.bracket.paths, byPos)}
+            label="Champions League knockout bracket"
+            minColumn={200}
+            gap={22}
+          />
         </div>
-        <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-          Each pair of positions is split across the two halves of the draw, so the clubs
-          in 1st and 2nd can only meet in the final. Every tie is two legs on aggregate with
-          no away-goals rule; the final is one match at a neutral ground. A tie still level
-          goes to extra time and penalties, which the simulations treat as a coin flip.
-        </p>
+        <BracketNote>
+          The number left of a club is its {leaguePhaseOver ? '' : 'projected '}league
+          position. Each pair of positions is split across the two halves of the draw, so
+          every box here is played once in each half and the clubs in 1st and 2nd can only
+          meet in the final; from the quarterfinals on a box lists the clubs most likely to
+          win it. Every tie is two legs on aggregate with no away-goals rule; the final is
+          one match at a neutral ground. A tie still level goes to extra time and
+          penalties, which the simulations treat as a coin flip.
+        </BracketNote>
 
         <h4 className="pixel mb-2 mt-6 text-[11px]" style={{ color: 'var(--th-ink)' }}>
           How far each club gets
         </h4>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[12.5px]">
-            <thead>
-              <tr style={{ color: 'var(--th-muted)' }}>
-                {['Club', 'Round of 16', 'Quarterfinal', 'Semifinal', 'Final', 'Champion']
-                  .map((h, i) => (
-                    <th key={h}
-                        className={`px-2 py-1 font-semibold ${i === 0 ? 'text-left' : 'text-right'}`}>
-                      {h}
-                    </th>
-                  ))}
-              </tr>
-            </thead>
-            <tbody>
-              {byTitle.map((c) => (
-                <tr key={c.team}
-                    style={{ borderTop: '1px solid var(--th-border)', color: 'var(--th-ink)' }}>
-                  <td className="px-2 py-1">
-                    <b>{c.team}</b>{' '}
-                    <span style={{ color: 'var(--th-faint)' }}>{c.country}</span>
-                  </td>
-                  {[c.p_r16, c.p_qf, c.p_sf, c.p_final].map((p, i) => (
-                    <td key={i} className="px-2 py-1 text-right tabular-nums">{fmtPct(p)}</td>
-                  ))}
-                  <td className="px-2 py-1 text-right font-semibold tabular-nums">
-                    {fmtPct(c.p_title)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <AdvanceTable
+          lead={['Club']}
+          rounds={[
+            { label: 'Round of 16', short: 'R16' }, { label: 'Quarterfinal', short: 'QF' },
+            { label: 'Semifinal', short: 'SF' }, { label: 'Final', short: 'F' },
+            { label: 'Champion', short: 'Win' },
+          ]}
+          rows={byTitle.map((c) => ({
+            key: c.team,
+            lead: [
+              <span key="c" title={c.team}
+                    className="inline-block max-w-[6.75rem] truncate align-bottom sm:max-w-none">
+                <b>{c.team}</b>{' '}
+                <span className="hidden sm:inline" style={{ color: 'var(--th-faint)' }}>{c.country}</span>
+              </span>,
+            ],
+            odds: [c.p_r16, c.p_qf, c.p_sf, c.p_final, c.p_title],
+          }))}
+        />
 
         {forecast.bracket.finals.length > 0 && (
           <>

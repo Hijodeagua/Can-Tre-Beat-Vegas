@@ -156,7 +156,19 @@ def simulate_cup(schedule: pd.DataFrame, ratings: dict[str, float], params: elo.
                           "p_title": round(float(win[IDX[t]] / n_sims), 4)})
     teams.sort(key=lambda r: -r["p_title"])
     left = [r for r in ROUNDS if not (len(known[r]) and known[r]["final"].all())]
-    return {"season": season, "sims": n_sims, "teams": teams, "bracket": bracket,
+    # The semi-finals and the final as the schedule has them, for the site's
+    # bracket: who is at home, when, and the score once played. Kept apart
+    # from `bracket`, whose quarter-final rows the email also reads.
+    later = []
+    for r in ROUNDS[1:]:
+        for g in known[r][known[r]["home"].isin(IDX) & known[r]["away"].isin(IDX)].itertuples():
+            entry = {"round": r, "home": g.home, "away": g.away, "final": bool(g.final),
+                     "date": str(pd.Timestamp(g.game_date_time).date()), "game_id": int(g.game_id)}
+            if g.final:
+                entry.update(winner=g.home if g.home_won else g.away,
+                             home_score=int(g.home_score), away_score=int(g.away_score))
+            later.append(entry)
+    return {"season": season, "sims": n_sims, "teams": teams, "bracket": bracket, "later": later,
             "live": bool(len(left)) and not len(done), "next_round": left[0] if left else None,
             "final_site": "neutral", "semifinal_site": "higher seed's arena",
             "champion": teams[0]["team"] if len(done) else None}
