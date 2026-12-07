@@ -105,6 +105,62 @@ class TestBracketOdds:
         with pytest.raises(ValueError):
             playoff.bracket_odds(self.SEEDS[:11], {t: 1500.0 for t in self.SEEDS}, 0.0)
 
+    def test_a_played_game_is_a_certainty_not_a_probability(self):
+        """The 12 seed wins at the 5 seed: it is in the quarterfinal for
+        sure, the 5 seed is out of every later round, and the game comes
+        back with its score."""
+        elo = {t: 1900.0 - 25 * i for i, t in enumerate(self.SEEDS)}
+        played = [{"home": "T5", "away": "T12", "home_points": 17, "away_points": 24,
+                   "date": "2026-12-19"}]
+        out = playoff.bracket_odds(self.SEEDS, elo, 60.0, played)
+        by = {t["team"]: t for t in out["teams"]}
+        assert by["T12"]["p_quarterfinal"] == 1.0
+        assert by["T5"]["p_quarterfinal"] == 0.0 == by["T5"]["p_title"]
+        game = next(g for g in out["first_round"] if g["high_seed"] == 5)
+        assert game["p_high"] == 0.0
+        assert game["result"] == {"winner": "T12", "loser": "T5", "winner_points": 24,
+                                  "loser_points": 17, "date": "2026-12-19"}
+        # The other first-round games are still to play.
+        assert [g["result"] for g in out["first_round"] if g["high_seed"] != 5] == [None] * 3
+        assert sum(t["p_title"] for t in out["teams"]) == pytest.approx(1.0, abs=1e-3)
+
+    def test_later_rounds_report_their_results_in_bracket_order(self):
+        elo = {t: 1500.0 for t in self.SEEDS}
+        g = lambda home, away, hp, ap: {"home": home, "away": away, "home_points": hp,
+                                        "away_points": ap, "date": "2027-01-01"}
+        played = [g("T8", "T9", 30, 20), g("T5", "T12", 21, 3),
+                  g("T7", "T10", 10, 13), g("T6", "T11", 20, 10),
+                  g("T1", "T8", 21, 28),      # quarterfinal: 1 v the 8/9 winner
+                  g("T4", "T5", 28, 24),      # quarterfinal: 4 v the 5/12 winner
+                  g("T10", "T2", 3, 35),      # quarterfinal: 2 v the 7/10 winner
+                  g("T4", "T8", 14, 7)]       # semifinal in the 1/4 half
+        out = playoff.bracket_odds(self.SEEDS, elo, 0.0, played)
+        games = out["games"]
+        assert [q and q["winner"] for q in games["quarterfinals"]] == ["T8", "T4", "T2", None]
+        assert [s and s["winner"] for s in games["semifinals"]] == ["T4", None]
+        assert games["final"] is None
+        by = {t["team"]: t for t in out["teams"]}
+        assert by["T4"]["p_final"] == 1.0 and by["T4"]["p_title"] == pytest.approx(0.5)
+        assert by["T1"]["p_semifinal"] == 0.0 and by["T8"]["p_final"] == 0.0
+        assert by["T2"]["p_semifinal"] == 1.0 and by["T2"]["p_final"] == pytest.approx(0.5)
+
+        # Played to the end: the champion is certain and the final has a score.
+        played += [g("T3", "T6", 24, 21), g("T2", "T3", 17, 10), g("T2", "T4", 31, 30)]
+        out = playoff.bracket_odds(self.SEEDS, elo, 0.0, played)
+        assert [s["winner"] for s in out["games"]["semifinals"]] == ["T4", "T2"]
+        assert out["games"]["final"]["winner"] == "T2"
+        assert out["games"]["final"]["loser_points"] == 30
+        by = {t["team"]: t for t in out["teams"]}
+        assert by["T2"]["p_title"] == 1.0 and by["T4"]["p_title"] == 0.0
+
+    def test_a_game_outside_the_field_is_ignored(self):
+        elo = {t: 1500.0 for t in self.SEEDS}
+        played = [{"home": "T5", "away": "Somebody Else", "home_points": 3,
+                   "away_points": 40, "date": "2026-12-19"}]
+        out = playoff.bracket_odds(self.SEEDS, elo, 0.0, played)
+        assert all(g["result"] is None for g in out["first_round"])
+        assert {t["team"]: t for t in out["teams"]}["T5"]["p_quarterfinal"] == pytest.approx(0.5)
+
 
 class TestCommitteeField:
     def _build(self, top25, champions, unranked_order=()):
@@ -159,6 +215,74 @@ class TestCommitteeField:
                             2026)
         assert any("Nowhere State" in p for p in out["problems"])
         assert "committee" not in out["brackets"]
+
+
+class TestAnnouncedField:
+    """Once the committee has announced the bracket, the file's `field`
+    is the bracket: its seeds are used as given."""
+    CHAMPS = TestCommitteeField.CHAMPS
+    TOP = TestCommitteeField.TOP
+    # What the rule reads off TOP, with two seeds swapped by the committee.
+    FIELD = (TOP[:2] + [TOP[3], TOP[2]] + TOP[4:10]
+             + ["ACC 4", "Mid-American 1"])
+
+    def _build(self, field, results=None, release="2026-12-06", schedule=None):
+        ratings = _board()
+        rankings = {"season": 2026, "release": release, "top25": self.TOP,
+                    "unranked_champion_order": ["Mid-American 1"], "field": field}
+        if schedule:
+            rankings["schedule"] = schedule
+        return playoff.build(ratings, _futures(ratings, self.CHAMPS), 60.0, rankings,
+                             2026, results)
+
+    def test_the_announced_seeds_are_used_as_given(self):
+        out = self._build(self.FIELD)
+        b = out["brackets"]["committee"]
+        assert [f["team"] for f in b["field"]] == self.FIELD
+        assert [f["seed"] for f in b["field"]] == list(range(1, 13))
+        assert out["committee_ranking"]["official"] is True
+        # Labels still come from the rule: five champions, seven at-large.
+        assert {f["team"] for f in b["field"] if f["bid"] == "auto"} == {
+            "SEC 1", "Big Ten 1", "Big 12 1", "ACC 4", "Mid-American 1"}
+        # The swapped seeds keep their committee ranks.
+        assert b["field"][2]["committee_rank"] == 4 and b["field"][3]["committee_rank"] == 3
+        assert [f["team"] for f in b["first_out"]][:2] == ["Big 12 3", "ACC 3"]
+
+    def test_a_ranking_without_a_field_is_not_official(self):
+        ratings = _board()
+        out = playoff.build(ratings, _futures(ratings, self.CHAMPS), 60.0,
+                            {"season": 2026, "release": "2026-11-24", "top25": self.TOP,
+                             "schedule": {"final": {"name": "x"}}}, 2026)
+        assert out["committee_ranking"]["official"] is False
+        assert out["schedule"] is None
+
+    def test_a_field_that_is_not_twelve_known_sides_draws_no_bracket(self):
+        for bad in (self.FIELD[:11], self.FIELD[:11] + [self.FIELD[0]],
+                    self.FIELD[:11] + ["Nowhere State"]):
+            out = self._build(bad)
+            assert out["problems"] and "committee" not in out["brackets"]
+
+    def test_only_games_after_the_announcement_count(self):
+        """Seeds 5 and 12 also met in the regular season; only the playoff
+        game decides the bracket, and only the committee's bracket."""
+        five, twelve = self.FIELD[4], self.FIELD[11]
+        game = lambda date, hp, ap: {"home": five, "away": twelve, "home_points": hp,
+                                     "away_points": ap, "date": date}
+        early = self._build(self.FIELD, [game("2026-10-10", 10, 20)])
+        fr = next(g for g in early["brackets"]["committee"]["first_round"]
+                  if g["high_seed"] == 5)
+        assert fr["result"] is None and 0.0 < fr["p_high"] < 1.0
+
+        out = self._build(self.FIELD, [game("2026-10-10", 10, 20), game("2026-12-19", 27, 13)])
+        fr = next(g for g in out["brackets"]["committee"]["first_round"]
+                  if g["high_seed"] == 5)
+        assert fr["result"]["winner"] == five and fr["p_high"] == 1.0
+        # The model's own field is a different bracket: nothing is decided.
+        assert all(g["result"] is None for g in out["brackets"]["elo"]["first_round"])
+
+    def test_the_schedule_comes_through_with_an_official_field(self):
+        schedule = {"final": {"name": "National Championship", "date": "2027-01-25"}}
+        assert self._build(self.FIELD, schedule=schedule)["schedule"] == schedule
 
 
 class TestEloField:
@@ -226,3 +350,29 @@ class TestBuild:
             in_field = {f["team"] for f in b["field"]}
             for conf in playoff.POWER_CONFERENCES:
                 assert out["champions"][conf]["team"] in in_field
+
+    def test_an_announced_field_on_file_agrees_with_its_own_ranking(self):
+        """The announced bracket and the final ranking are typed in
+        separately; the selection rule applied to the ranking has to give
+        the same twelve in the same order, or one of the two is mistyped."""
+        latest = json.loads(SITE_LATEST.read_text(encoding="utf-8"))
+        rankings = playoff.load_rankings()
+        if (rankings is None or rankings["season"] != latest["season"]
+                or not rankings.get("field")):
+            pytest.skip("no announced field on file for the published season")
+        elo = {r["team"]: float(r["elo"]) for r in latest["ratings"]}
+        champions = playoff.projected_champions(latest["futures"]["teams"])
+        ruled, _, problems = playoff.committee_field(rankings, champions, elo)
+        assert problems == []
+        assert [e["team"] for e in ruled] == rankings["field"]
+
+    def test_the_schedule_on_file_covers_the_bracket(self):
+        rankings = playoff.load_rankings()
+        schedule = (rankings or {}).get("schedule")
+        if not schedule:
+            pytest.skip("no playoff schedule on file")
+        hosts = {high for _, (high, _) in playoff.QUARTERFINALS}
+        byes = {bye for bye, _ in playoff.QUARTERFINALS}
+        assert {g["host_seed"] for g in schedule["first_round"]} == hosts
+        assert {g["bye_seed"] for g in schedule["quarterfinals"]} == byes
+        assert len(schedule["semifinals"]) == 2 and schedule["final"]["date"]

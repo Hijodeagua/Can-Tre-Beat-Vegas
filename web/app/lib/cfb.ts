@@ -237,6 +237,15 @@ export interface CfbPlayoffEntry {
   p_title: number;
 }
 
+/** A playoff game that has been played. */
+export interface CfbPlayoffResult {
+  winner: string;
+  loser: string;
+  winner_points: number;
+  loser_points: number;
+  date?: string | null;
+}
+
 export interface CfbPlayoffBracket {
   kind: 'committee' | 'elo';
   /** Twelve sides in seed order. */
@@ -250,16 +259,52 @@ export interface CfbPlayoffBracket {
     low: string;
     p_high: number;
     winner_meets_seed: number;
+    /** Set once the game is played. Absent in older files. */
+    result?: CfbPlayoffResult | null;
   }[];
+  /** Results from the quarterfinals on, in bracket order; null where the
+   * game is still to play. Absent in older files. */
+  games?: {
+    quarterfinals: (CfbPlayoffResult | null)[];
+    semifinals: (CfbPlayoffResult | null)[];
+    final: CfbPlayoffResult | null;
+  };
   first_out: { team: string; elo_rank: number | null; elo: number }[];
   favourite: { team: string; p_title: number };
 }
 
+/** When and where one game of the official bracket is played. */
+export interface CfbPlayoffFixture {
+  name?: string;
+  date?: string;
+  site?: string;
+}
+
+/** The official bracket's dates and sites, entered by hand with the
+ * field. Quarterfinals are matched by the seed with the bye and
+ * first-round games by the seed that hosts; semifinals are in bracket
+ * order. */
+export interface CfbPlayoffSchedule {
+  first_round?: (CfbPlayoffFixture & { host_seed: number })[];
+  quarterfinals?: (CfbPlayoffFixture & { bye_seed: number })[];
+  semifinals?: CfbPlayoffFixture[];
+  final?: CfbPlayoffFixture;
+}
+
 /** The 12-team playoff under two fields: the selection committee's
- * ranking and this model's own ratings. */
+ * — the official bracket once it is announced, a reading of the latest
+ * ranking before that — and this model's own ratings. */
 export interface CfbPlayoff {
   format: Record<string, string | number>;
-  committee_ranking: { release?: string; label?: string; source?: string } | null;
+  committee_ranking: {
+    release?: string;
+    label?: string;
+    source?: string;
+    /** True once the committee has announced the bracket itself. */
+    official?: boolean;
+  } | null;
+  /** Null until there is an official bracket; absent in older files. */
+  schedule?: CfbPlayoffSchedule | null;
   problems: string[];
   champions: Record<string, { team: string; p: number; decided: boolean }>;
   brackets: Partial<Record<'committee' | 'elo', CfbPlayoffBracket>>;

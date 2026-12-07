@@ -5259,9 +5259,78 @@
    "method": "exact, from current Elo"
   },
   "committee_ranking": {
-   "release": "2026-11-24",
-   "label": "Fourth CFP selection committee ranking of 2026",
-   "source": "https://collegefootballplayoff.com/news/2026/11/24/rankings"
+   "release": "2026-12-06",
+   "label": "Final CFP selection committee ranking of 2026",
+   "source": "https://collegefootballplayoff.com/news/2026/12/6/rankings",
+   "official": true
+  },
+  "schedule": {
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+   "first_round": [
+    {
+     "host_seed": 8,
+     "date": "2026-12-18",
+     "site": "Provo, Utah"
+    },
+    {
+     "host_seed": 5,
+     "date": "2026-12-19",
+     "site": "Austin, Texas"
+    },
+    {
+     "host_seed": 7,
+     "date": "2026-12-19",
+     "site": "Miami Gardens, Fla."
+    },
+    {
+     "host_seed": 6,
+     "date": "2026-12-19",
+     "site": "Knoxville, Tenn."
+    }
+   ],
+   "quarterfinals": [
+    {
+     "bye_seed": 1,
+     "name": "Peach Bowl",
+     "date": "2027-01-01",
+     "site": "Atlanta"
+    },
+    {
+     "bye_seed": 4,
+     "name": "Rose Bowl",
+     "date": "2027-01-01",
+     "site": "Pasadena, Calif."
+    },
+    {
+     "bye_seed": 2,
+     "name": "Fiesta Bowl",
+     "date": "2026-12-30",
+     "site": "Glendale, Ariz."
+    },
+    {
+     "bye_seed": 3,
+     "name": "Cotton Bowl",
+     "date": "2027-01-01",
+     "site": "Arlington, Texas"
+    }
+   ],
+   "semifinals": [
+    {
+     "name": "Orange Bowl",
+     "date": "2027-01-14",
+     "site": "Miami Gardens, Fla."
+    },
+    {
+     "name": "Sugar Bowl",
+     "date": "2027-01-15",
+     "site": "New Orleans"
+    }
+   ],
+   "final": {
+    "name": "National Championship",
+    "date": "2027-01-25",
+    "site": "Las Vegas"
+   }
   },
   "problems": [],
   "champions": {
@@ -5333,9 +5402,9 @@
       "champion_of": "SEC",
       "p_champion": 1.0,
       "p_quarterfinal": 1.0,
-      "p_semifinal": 0.7744,
-      "p_final": 0.5577,
-      "p_title": 0.3882
+      "p_semifinal": 0.6954,
+      "p_final": 0.5154,
+      "p_title": 0.3643
      },
      {
       "seed": 2,
@@ -5350,32 +5419,15 @@
       "champion_of": "Big 12",
       "p_champion": 1.0,
       "p_quarterfinal": 1.0,
-      "p_semifinal": 0.6161,
-      "p_final": 0.3297,
-      "p_title": 0.1426
+      "p_semifinal": 0.6009,
+      "p_final": 0.3313,
+      "p_title": 0.1441
      },
      {
       "seed": 3,
-      "team": "Texas",
-      "bid": "at_large",
-      "committee_rank": 3,
-      "conference": "SEC",
-      "elo": 1871.0,
-      "elo_rank": 5,
-      "wins": 10,
-      "losses": 3,
-      "champion_of": null,
-      "p_champion": null,
-      "p_quarterfinal": 1.0,
-      "p_semifinal": 0.4717,
-      "p_final": 0.2288,
-      "p_title": 0.0868
-     },
-     {
-      "seed": 4,
       "team": "Notre Dame",
       "bid": "at_large",
-      "committee_rank": 4,
+      "committee_rank": 3,
       "conference": "FBS Independents",
       "elo": 1888.4,
       "elo_rank": 4,
@@ -5384,15 +5436,49 @@
       "champion_of": null,
       "p_champion": null,
       "p_quarterfinal": 1.0,
-      "p_semifinal": 0.587,
-      "p_final": 0.2125,
-      "p_title": 0.1059
+      "p_semifinal": 0.5388,
+      "p_final": 0.273,
+      "p_title": 0.1103
+     },
+     {
+      "seed": 4,
+      "team": "Wake Forest",
+      "bid": "auto",
+      "committee_rank": 4,
+      "conference": "ACC",
+      "elo": 1850.3,
+      "elo_rank": 9,
+      "wins": 12,
+      "losses": 1,
+      "champion_of": "ACC",
+      "p_champion": 1.0,
+      "p_quarterfinal": 1.0,
+      "p_semifinal": 0.5213,
+      "p_final": 0.1598,
+      "p_title": 0.0727
      },
      {
       "seed": 5,
-      "team": "Tennessee",
+      "team": "Texas",
       "bid": "at_large",
       "committee_rank": 5,
+      "conference": "SEC",
+      "elo": 1871.0,
+      "elo_rank": 5,
+      "wins": 10,
+      "losses": 3,
+      "champion_of": null,
+      "p_champion": null,
+      "p_quarterfinal": 0.8115,
+      "p_semifinal": 0.4299,
+      "p_final": 0.1425,
+      "p_title": 0.069
+     },
+     {
+      "seed": 6,
+      "team": "Tennessee",
+      "bid": "at_large",
+      "committee_rank": 6,
       "conference": "SEC",
       "elo": 1861.1,
       "elo_rank": 7,
@@ -5400,27 +5486,10 @@
       "losses": 2,
       "champion_of": null,
       "p_champion": null,
-      "p_quarterfinal": 0.8026,
-      "p_semifinal": 0.3698,
-      "p_final": 0.1216,
-      "p_title": 0.0559
-     },
-     {
-      "seed": 6,
-      "team": "Alabama",
-      "bid": "at_large",
-      "committee_rank": 6,
-      "conference": "SEC",
-      "elo": 1814.7,
-      "elo_rank": 11,
-      "wins": 9,
-      "losses": 3,
-      "champion_of": null,
-      "p_champion": null,
-      "p_quarterfinal": 0.3928,
-      "p_semifinal": 0.1648,
-      "p_final": 0.067,
-      "p_title": 0.0208
+      "p_quarterfinal": 0.5706,
+      "p_semifinal": 0.2629,
+      "p_final": 0.123,
+      "p_title": 0.0454
      },
      {
       "seed": 7,
@@ -5434,50 +5503,16 @@
       "losses": 2,
       "champion_of": null,
       "p_champion": null,
-      "p_quarterfinal": 0.6593,
-      "p_semifinal": 0.2726,
-      "p_final": 0.1224,
-      "p_title": 0.0433
+      "p_quarterfinal": 0.6083,
+      "p_semifinal": 0.2515,
+      "p_final": 0.1167,
+      "p_title": 0.0416
      },
      {
       "seed": 8,
-      "team": "Wake Forest",
-      "bid": "auto",
-      "committee_rank": 8,
-      "conference": "ACC",
-      "elo": 1850.3,
-      "elo_rank": 9,
-      "wins": 12,
-      "losses": 1,
-      "champion_of": "ACC",
-      "p_champion": 1.0,
-      "p_quarterfinal": 0.8049,
-      "p_semifinal": 0.2061,
-      "p_final": 0.0974,
-      "p_title": 0.0433
-     },
-     {
-      "seed": 9,
-      "team": "UCLA",
-      "bid": "at_large",
-      "committee_rank": 9,
-      "conference": "Big Ten",
-      "elo": 1654.1,
-      "elo_rank": 27,
-      "wins": 10,
-      "losses": 3,
-      "champion_of": null,
-      "p_champion": null,
-      "p_quarterfinal": 0.1951,
-      "p_semifinal": 0.0195,
-      "p_final": 0.0045,
-      "p_title": 0.0009
-     },
-     {
-      "seed": 10,
       "team": "BYU",
       "bid": "at_large",
-      "committee_rank": 10,
+      "committee_rank": 8,
       "conference": "Big 12",
       "elo": 1786.3,
       "elo_rank": 15,
@@ -5485,16 +5520,16 @@
       "losses": 2,
       "champion_of": null,
       "p_champion": null,
-      "p_quarterfinal": 0.3407,
-      "p_semifinal": 0.1114,
-      "p_final": 0.0402,
-      "p_title": 0.0112
+      "p_quarterfinal": 0.3545,
+      "p_semifinal": 0.0682,
+      "p_final": 0.0279,
+      "p_title": 0.0102
      },
      {
-      "seed": 11,
+      "seed": 9,
       "team": "Indiana",
       "bid": "auto",
-      "committee_rank": 14,
+      "committee_rank": 9,
       "conference": "Big Ten",
       "elo": 1940.4,
       "elo_rank": 2,
@@ -5502,10 +5537,44 @@
       "losses": 2,
       "champion_of": "Big Ten",
       "p_champion": 1.0,
-      "p_quarterfinal": 0.6072,
-      "p_semifinal": 0.3635,
-      "p_final": 0.2118,
-      "p_title": 0.0997
+      "p_quarterfinal": 0.6455,
+      "p_semifinal": 0.2365,
+      "p_final": 0.1477,
+      "p_title": 0.0861
+     },
+     {
+      "seed": 10,
+      "team": "Texas Tech",
+      "bid": "at_large",
+      "committee_rank": 10,
+      "conference": "Big 12",
+      "elo": 1824.5,
+      "elo_rank": 10,
+      "wins": 11,
+      "losses": 2,
+      "champion_of": null,
+      "p_champion": null,
+      "p_quarterfinal": 0.3917,
+      "p_semifinal": 0.1476,
+      "p_final": 0.063,
+      "p_title": 0.0204
+     },
+     {
+      "seed": 11,
+      "team": "Iowa",
+      "bid": "at_large",
+      "committee_rank": 11,
+      "conference": "Big Ten",
+      "elo": 1861.7,
+      "elo_rank": 6,
+      "wins": 10,
+      "losses": 2,
+      "champion_of": null,
+      "p_champion": null,
+      "p_quarterfinal": 0.4294,
+      "p_semifinal": 0.1982,
+      "p_final": 0.0929,
+      "p_title": 0.0344
      },
      {
       "seed": 12,
@@ -5519,71 +5588,88 @@
       "losses": 2,
       "champion_of": "Pac-12",
       "p_champion": 1.0,
-      "p_quarterfinal": 0.1974,
-      "p_semifinal": 0.0432,
-      "p_final": 0.0063,
-      "p_title": 0.0014
+      "p_quarterfinal": 0.1885,
+      "p_semifinal": 0.0488,
+      "p_final": 0.0067,
+      "p_title": 0.0015
      }
     ],
     "first_round": [
      {
       "high_seed": 8,
-      "high": "Wake Forest",
+      "high": "BYU",
       "low_seed": 9,
-      "low": "UCLA",
-      "p_high": 0.8049,
-      "winner_meets_seed": 1
+      "low": "Indiana",
+      "p_high": 0.3545,
+      "winner_meets_seed": 1,
+      "result": null
      },
      {
       "high_seed": 5,
-      "high": "Tennessee",
+      "high": "Texas",
       "low_seed": 12,
       "low": "Boise State",
-      "p_high": 0.8026,
-      "winner_meets_seed": 4
+      "p_high": 0.8115,
+      "winner_meets_seed": 4,
+      "result": null
      },
      {
       "high_seed": 7,
       "high": "Miami",
       "low_seed": 10,
-      "low": "BYU",
-      "p_high": 0.6593,
-      "winner_meets_seed": 2
+      "low": "Texas Tech",
+      "p_high": 0.6083,
+      "winner_meets_seed": 2,
+      "result": null
      },
      {
       "high_seed": 6,
-      "high": "Alabama",
+      "high": "Tennessee",
       "low_seed": 11,
-      "low": "Indiana",
-      "p_high": 0.3928,
-      "winner_meets_seed": 3
+      "low": "Iowa",
+      "p_high": 0.5706,
+      "winner_meets_seed": 3,
+      "result": null
      }
     ],
+    "games": {
+     "quarterfinals": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "semifinals": [
+      null,
+      null
+     ],
+     "final": null
+    },
     "first_out": [
-     {
-      "team": "Texas Tech",
-      "elo_rank": 10,
-      "elo": 1824.5
-     },
-     {
-      "team": "Oregon",
-      "elo_rank": 14,
-      "elo": 1804.1
-     },
-     {
-      "team": "Iowa",
-      "elo_rank": 6,
-      "elo": 1861.7
-     },
      {
       "team": "USC",
       "elo_rank": 13,
       "elo": 1810.0
+     },
+     {
+      "team": "Alabama",
+      "elo_rank": 11,
+      "elo": 1814.7
+     },
+     {
+      "team": "Oklahoma",
+      "elo_rank": 16,
+      "elo": 1770.6
+     },
+     {
+      "team": "UCLA",
+      "elo_rank": 27,
+      "elo": 1654.1
      }
     ],
     "favourite": {
      "team": "Georgia",
-     "p_title": 0.3882
+     "p_title": 0.3643
     }
    },
    "elo": {
@@ -5801,7 +5887,8 @@
       "low_seed": 9,
       "low": "Wake Forest",
       "p_high": 0.5724,
-      "winner_meets_seed": 1
+      "winner_meets_seed": 1,
+      "result": null
      },
      {
       "high_seed": 5,
@@ -5809,7 +5896,8 @@
       "low_seed": 12,
       "low": "Boise State",
       "p_high": 0.8115,
-      "winner_meets_seed": 4
+      "winner_meets_seed": 4,
+      "result": null
      },
      {
       "high_seed": 7,
@@ -5817,7 +5905,8 @@
       "low_seed": 10,
       "low": "Texas Tech",
       "p_high": 0.6221,
-      "winner_meets_seed": 2
+      "winner_meets_seed": 2,
+      "result": null
      },
      {
       "high_seed": 6,
@@ -5825,9 +5914,23 @@
       "low_seed": 11,
       "low": "Alabama",
       "p_high": 0.6361,
-      "winner_meets_seed": 3
+      "winner_meets_seed": 3,
+      "result": null
      }
     ],
+    "games": {
+     "quarterfinals": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "semifinals": [
+      null,
+      null
+     ],
+     "final": null
+    },
     "first_out": [
      {
       "team": "Ohio State",

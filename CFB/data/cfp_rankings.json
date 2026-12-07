@@ -1,15 +1,40 @@
 {
  "season": 2026,
- "release": "2026-11-24",
- "label": "Fourth CFP selection committee ranking of 2026",
- "source": "https://collegefootballplayoff.com/news/2026/11/24/rankings",
- "note": "Entered by hand: no feed in this repo carries the committee ranking. Replace the whole list when a new ranking is released; team names must match CFB/data/teams.py. unranked_champion_order is the committee's stated order for conference champions outside the top 25, best first.",
+ "release": "2026-12-06",
+ "label": "Final CFP selection committee ranking of 2026",
+ "source": "https://collegefootballplayoff.com/news/2026/12/6/rankings",
+ "note": "Entered by hand: no feed in this repo carries the committee ranking. Replace the whole list when a new ranking is released; team names must match CFB/data/teams.py. unranked_champion_order is the committee's stated order for conference champions outside the top 25, best first. field is the announced bracket, twelve names in seed order: present only once the committee has announced it, and used as given from then on (delete it, and schedule, when a new season's first ranking goes in). schedule is the dates and sites of that bracket's games; quarterfinals are keyed by the seed with the bye, first-round games by the seed that hosts, and semifinals are in bracket order (the 1/4 half first).",
  "top25": [
-  "Georgia", "Utah", "Texas", "Notre Dame", "Tennessee",
-  "Alabama", "Miami", "Wake Forest", "UCLA", "BYU",
-  "Texas Tech", "Oregon", "Iowa", "Indiana", "USC",
-  "Arizona", "Oklahoma", "Houston", "Louisville", "Florida",
-  "Ohio State", "Ole Miss", "Missouri", "Washington", "Nebraska"
+  "Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas",
+  "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech",
+  "Iowa", "USC", "Alabama", "Oklahoma", "UCLA",
+  "Arizona", "Oregon", "Houston", "Florida", "Ohio State",
+  "Ole Miss", "Washington", "Auburn", "Kentucky", "Wisconsin"
  ],
- "unranked_champion_order": ["Boise State"]
+ "unranked_champion_order": ["Boise State"],
+ "field": [
+  "Georgia", "Utah", "Notre Dame", "Wake Forest",
+  "Texas", "Tennessee", "Miami", "BYU",
+  "Indiana", "Texas Tech", "Iowa", "Boise State"
+ ],
+ "schedule": {
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+  "first_round": [
+   {"host_seed": 8, "date": "2026-12-18", "site": "Provo, Utah"},
+   {"host_seed": 5, "date": "2026-12-19", "site": "Austin, Texas"},
+   {"host_seed": 7, "date": "2026-12-19", "site": "Miami Gardens, Fla."},
+   {"host_seed": 6, "date": "2026-12-19", "site": "Knoxville, Tenn."}
+  ],
+  "quarterfinals": [
+   {"bye_seed": 1, "name": "Peach Bowl", "date": "2027-01-01", "site": "Atlanta"},
+   {"bye_seed": 4, "name": "Rose Bowl", "date": "2027-01-01", "site": "Pasadena, Calif."},
+   {"bye_seed": 2, "name": "Fiesta Bowl", "date": "2026-12-30", "site": "Glendale, Ariz."},
+   {"bye_seed": 3, "name": "Cotton Bowl", "date": "2027-01-01", "site": "Arlington, Texas"}
+  ],
+  "semifinals": [
+   {"name": "Orange Bowl", "date": "2027-01-14", "site": "Miami Gardens, Fla."},
+   {"name": "Sugar Bowl", "date": "2027-01-15", "site": "New Orleans"}
+  ],
+  "final": {"name": "National Championship", "date": "2027-01-25", "site": "Las Vegas"}
+ }
 }

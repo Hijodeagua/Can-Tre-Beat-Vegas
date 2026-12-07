@@ -278,6 +278,20 @@ def current_week(state: DailyState, run_date: str) -> int | None:
     return int(upcoming["week"].min())
 
 
+def season_results(state: DailyState) -> list[dict]:
+    """This season's played games as plain rows, for the playoff bracket
+    to find its own results among."""
+    h = state.history
+    if h is None or h.empty:
+        return []
+    h = h[h["season"] == state.season]
+    return [{
+        "home": r.home_team, "away": r.away_team,
+        "home_points": float(r.home_points), "away_points": float(r.away_points),
+        "date": str(pd.Timestamp(r.date).date()),
+    } for r in h.itertuples(index=False)]
+
+
 def export(state: DailyState, run_date: str, slate: pd.DataFrame,
            futures: dict | None, ledger: dict, graded_today: pd.DataFrame,
            recent: pd.DataFrame) -> None:
@@ -310,7 +324,8 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
         # The 12-team playoff under two fields — the committee's ranking
         # and this model's own — with exact odds for each (playoff.py).
         "playoff": playoff.build(ratings, futures, state.engine.home_advantage,
-                                 playoff.load_rankings(), state.season),
+                                 playoff.load_rankings(), state.season,
+                                 season_results(state)),
         # Which forecast the slate carries and how fresh its feed is.
         "second_stage": {
             "on": state.second_stage is not None,
