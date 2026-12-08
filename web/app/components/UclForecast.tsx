@@ -21,7 +21,7 @@ import Bracket, {
   BracketNote, type BracketGame, type BracketRound, type BracketRow,
 } from '@/app/components/Bracket';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
-import { fmtPct } from '@/app/lib/format';
+import { fmtPct, simNote } from '@/app/lib/format';
 import type { SoccerUclClub, SoccerUclForecast } from '@/app/lib/soccer';
 
 const COLUMNS = [
@@ -180,6 +180,9 @@ export default function UclForecast({ forecast }: { forecast: SoccerUclForecast 
         straight to the round of 16; Play-off = finishing 9th–24th and playing two legs for
         a round-of-16 place; R16, QF, SF and Final are the share of simulations in which
         the club reaches that round. Click any header to re-sort.
+      </p>
+      <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+        {simNote(forecast.sims, 'competition')}
       </p>
       <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         Clubs from the five leagues this site follows carry their league rating into

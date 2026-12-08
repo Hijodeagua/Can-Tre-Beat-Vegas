@@ -291,6 +291,11 @@ roster moves.
   back to Elo and every slate row says `elo`.
 - **Grading.** A week of slates scored directly gives the ledger's log loss
   (0.5584 on 51 games).
+- **The cron does not matter** (`--only crons`). Backdated runs for
+  2026-01-28, 2026-11-12 and 2026-11-27, once for each of the five crons
+  and once with none: the slate comes out identical every time (9, 4 and
+  11 games), and a run starting at 3:30 PM Eastern labels itself an
+  afternoon run whichever cron set it off.
 
 ## The ledger so far
 

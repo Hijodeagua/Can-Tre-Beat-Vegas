@@ -93,5 +93,55 @@
   "games": 51,
   "ledger_log_loss": 0.5584,
   "direct_log_loss": 0.5584
- }
+ },
+ "cron_independence": [
+  {
+   "date": "2026-01-28",
+   "games": 9,
+   "slate_hash_by_cron": {
+    "7 20 * * *": "04720a56cbc8",
+    "37 6 * * *": "04720a56cbc8",
+    "47 12 * * *": "04720a56cbc8",
+    "17 14 * * *": "04720a56cbc8",
+    "43 15 * * *": "04720a56cbc8",
+    "(none)": "04720a56cbc8"
+   },
+   "slates_identical": true,
+   "labels_at_3_30_pm": [
+    "pm"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "games": 4,
+   "slate_hash_by_cron": {
+    "7 20 * * *": "3b1760624f85",
+    "37 6 * * *": "3b1760624f85",
+    "47 12 * * *": "3b1760624f85",
+    "17 14 * * *": "3b1760624f85",
+    "43 15 * * *": "3b1760624f85",
+    "(none)": "3b1760624f85"
+   },
+   "slates_identical": true,
+   "labels_at_3_30_pm": [
+    "pm"
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "games": 11,
+   "slate_hash_by_cron": {
+    "7 20 * * *": "5c0df36455ea",
+    "37 6 * * *": "5c0df36455ea",
+    "47 12 * * *": "5c0df36455ea",
+    "17 14 * * *": "5c0df36455ea",
+    "43 15 * * *": "5c0df36455ea",
+    "(none)": "5c0df36455ea"
+   },
+   "slates_identical": true,
+   "labels_at_3_30_pm": [
+    "pm"
+   ]
+  }
+ ]
 }

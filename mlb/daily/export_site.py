@@ -148,6 +148,9 @@ def export_latest(run_date: str, slate: pd.DataFrame,
         "slate": _records(slate),
         "shadow_slate": _records(shadow_slate),
         "futures": _records(futures_out),
+        # How many replays the futures are counts over (simulate_season
+        # stamps it on the frame); the page prints the sampling error.
+        "futures_sims": futures.attrs.get("sims"),
         "graded_date": graded_date,
         "graded": graded_out,
         "history": history,

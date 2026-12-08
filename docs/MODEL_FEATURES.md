@@ -143,9 +143,10 @@ exponentially weighted points-scored and points-allowed rates (half-life
 8 games) shrunk toward the league mean. Elo stays the only authority on
 the win probability.
 
-**Forecast** (`simulate.py`): 10,000 vectorized replays of the remaining
+**Forecast** (`simulate.py`): 100,000 vectorized replays of the remaining
 regular season with live in-sim Elo and the rest bonus, then the full
-seven-team bracket per conference.
+seven-team bracket per conference. Run once a week, after Monday night's
+game; other days reuse it.
 
 **Not in the live forecast:** `NFL/model/v2/` is a 45-feature LightGBM
 research model (rolling box-score rates, weather, roof, QB, and the
@@ -205,7 +206,7 @@ Tuned 2005–2023, holdout 2024–25: log loss **0.499**
 difference; total from exponentially weighted points-scored/allowed rates
 (half-life ~10 games) shrunk toward the FBS mean.
 
-**Forecast** (`simulate.py`): 10,000 replays with live in-sim Elo →
+**Forecast** (`simulate.py`): 100,000 replays with live in-sim Elo →
 expected wins, bowl eligibility, an undefeated season, a conference-title-
 game berth and the title. **The 12-team playoff field is deliberately not
 modelled** — selection is a committee ranking, and inventing one would put
@@ -259,7 +260,7 @@ defense run rates, exponentially weighted (half-life 20 team-games) and
 shrunk toward the league mean with a 60-game prior; matchup total clipped
 to 5.5–13.5 runs.
 
-**Forecast** (`mlb/daily/simulate.py`): 2,000 season replays; 10,000 sims
+**Forecast** (`mlb/daily/simulate.py`): 100,000 season replays; 10,000 sims
 for a single game.
 
 ---
