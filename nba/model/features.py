@@ -114,19 +114,27 @@ def id_map(crosswalks: dict[int, pd.DataFrame]) -> dict[tuple[int, int], int]:
 
 
 def last_reports(reports: pd.DataFrame, spine: pd.DataFrame,
-                 ids: dict[tuple[int, int], int]) -> dict[tuple[int, str], dict[int, str]]:
+                 ids: dict[tuple[int, int], int],
+                 cutoff: pd.Series | None = None) -> dict[tuple[int, str], dict[int, str]]:
     """{(game_id, team): {ESPN athlete id: status}} from the last official
     injury report published at least REPORT_CUTOFF_MIN before tip-off.
-    Reports are joined to games on (eastern date, team name)."""
+    Reports are joined to games on (eastern date, team name).
+
+    `cutoff` (round 6) replaces the hour-before-tip rule with a time per
+    game: a Series of eastern timestamps aligned with `spine`. A report
+    published after a game's time is not read for it; a game whose time
+    is blank reads no report at all. The default is unchanged."""
     r = reports[reports["current_status"].isin(STATUSES) & reports["person_id"].notna()].copy()
     r["team"] = r["team"].map(data.team_name)
     r["date"] = pd.to_datetime(r["game_date"]).dt.normalize()
+    spine = spine.assign(cut=(spine["tip"] - pd.Timedelta(minutes=REPORT_CUTOFF_MIN)) if cutoff is None
+                         else pd.to_datetime(pd.Series(np.asarray(cutoff), index=spine.index)))
     games = pd.concat([
-        spine[["game_id", "season", "date", "tip", "home"]].rename(columns={"home": "team"}),
-        spine[["game_id", "season", "date", "tip", "away"]].rename(columns={"away": "team"}),
+        spine[["game_id", "season", "date", "tip", "cut", "home"]].rename(columns={"home": "team"}),
+        spine[["game_id", "season", "date", "tip", "cut", "away"]].rename(columns={"away": "team"}),
     ])
     r = r.merge(games, on=["date", "team"], how="inner", suffixes=("_report", ""))
-    r = r[r["report_datetime"] <= r["tip"] - pd.Timedelta(minutes=REPORT_CUTOFF_MIN)]
+    r = r[r["report_datetime"] <= r["cut"]]
     # The newest qualifying report per team-game, then each player's line in it.
     newest = r.groupby(["game_id", "team"])["report_datetime"].transform("max")
     r = r[r["report_datetime"] == newest]
