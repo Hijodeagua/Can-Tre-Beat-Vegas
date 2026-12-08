@@ -19,7 +19,8 @@ import EloTrendChart from '@/app/components/EloTrendChart';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import StatTile from '@/app/components/StatTile';
 import ThemedTable from '@/app/components/ThemedTable';
-import { DASH, fmtNum, fmtPct, fmtPctPrecise, missing } from '@/app/lib/format';
+import TimingTracker from '@/app/nba/TimingTracker';
+import { DASH, fmtNum, fmtPct, fmtPctPrecise, missing, simNote } from '@/app/lib/format';
 import {
   cupRoundLabel, fmtTeamLine, fmtTip, forSide, getNbaLatest, modelLabel, sideAbbr,
   type NbaCup, type NbaCupGame, type NbaCupTeam, type NbaGradedRow, type NbaPaired, type NbaSlateRow, type NbaWindowStats,
@@ -398,6 +399,8 @@ function GradesTab() {
           </div>
         </>
       )}
+
+      <TimingTracker tracker={data.tracker} />
     </div>
   );
 }
@@ -421,6 +424,15 @@ function RatingsTab() {
   const series = Object.entries(data.elo_history ?? {})
     .filter(([abbr, points]) => inChart.has(abbr) && Array.isArray(points) && points.length > 0)
     .map(([abbr, points]) => ({ team: abbr, points }));
+  // The season simulation's Elo, drawn as the continuation of the lines
+  // above. Absent once there is nothing left to simulate.
+  const projection = data.elo_projection && 'teams' in data.elo_projection
+    ? data.elo_projection : undefined;
+  const projectionSeries = projection
+    ? Object.entries(projection.teams)
+        .filter(([abbr]) => inChart.has(abbr))
+        .map(([abbr, points]) => ({ team: abbr, points, samples: projection.samples?.[abbr] }))
+    : undefined;
 
   return (
     <div>
@@ -458,11 +470,21 @@ function RatingsTab() {
             Elo Trend · {data.season_label ?? data.season} {scope === 'All' ? 'all 30' : scope}
           </h3>
           <div className="mt-3">
-            <EloTrendChart series={series} />
+            <EloTrendChart series={series} projection={projectionSeries} />
           </div>
           <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-            Each point is a team&apos;s Elo at that date this season. The chart follows the
-            conference pills above; the best and worst teams on the board are labelled.
+            Each point is a team&apos;s pre-game Elo at that date; the last actual point is the
+            live rating as of the {data.run_date} run, so the chart adjusts daily. The chart
+            follows the conference pills above.
+            {projection && (
+              <>
+                {' '}
+                The projection is the same {projection.sims.toLocaleString()}-run
+                rest-of-season simulation as the Forecast tab, read at checkpoint dates through
+                the last day of the regular season. The play-in and the playoffs are not in it,
+                since the postseason isn&apos;t every team&apos;s season.
+              </>
+            )}
           </p>
         </section>
       )}
@@ -542,6 +564,7 @@ function ForecastTab() {
           }
         />
       </div>
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>{simNote(sims)}</p>
     </div>
   );
 }

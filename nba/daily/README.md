@@ -8,14 +8,17 @@ availability, player value, matchup products), refitted every run, with
 plain Elo as the fallback when a feed is stale. Betting-blind: the
 closing line is used for grading and display only.
 
-    python -m nba.daily.run [--date YYYY-MM-DD] [--run am|pm] [--skip-fetch] [--force-email]
+    python -m nba.daily.run [--date YYYY-MM-DD] [--run eve|am|pm] [--skip-fetch] [--force-email] [--no-sub-model]
 
 ## Module map
 
 | File | What it does |
 |---|---|
-| `run.py` | Orchestrator. One run = fetch, build, grade, predict, simulate, export, email. |
-| `config.py` | Paths and constants (two runs a day, freshness tolerances, sim size). |
+| `run.py` | Orchestrator. One run = fetch, build, grade, predict, track, simulate, export, email; from 6 PM Eastern also tomorrow's night-before picks. |
+| `runs.py` | What a run is, decided when it starts: its label, its delay, whether it sends the email. |
+| `tracker.py` | The live tracker: every run's pick for every game, graded arm by arm; the injury feed's scorecard; the switch rule. |
+| `stars.py` | The star play model, refitted every run, and the sub-model arm built on it. Tracked, never the pick. |
+| `config.py` | Paths and constants (freshness tolerances, sim size and chunk, projection settings). |
 | `sources.py` | SportsDataverse release files, the ESPN top-up, injury snapshots, and the as-of mask that keeps hindsight out. |
 | `state.py` | The research feature build behind the as-of mask, the Elo replay, the freshness gate, and the refitted forest. |
 | `availability.py` | **The availability slot** (see below) and the placeholder star-status field. |
@@ -61,18 +64,131 @@ closing line is used for grading and display only.
    id), **predict** tonight's slate, **simulate** the season and the Cup,
    **export** the site JSON, **render** the email.
 
-### Two runs a day
+### Runs: when they start and what they are
 
-- **Morning** (10:00 UTC, with the other sports): writes `slate_{D}.csv`.
-- **Afternoon** (21:30 UTC, once statuses have settled): re-predicts every
-  game that has not tipped and keeps the morning pick beside it
-  (`p_home_am`, `pick_am`, `model_am`). A game that tipped before the
-  afternoon run keeps its morning row.
-- The row in the slate file is the one that gets graded: the afternoon
-  pick when there was an afternoon run for that game, else the morning's.
-- The update email is rendered every run and marked sendable only from the
-  afternoon run, and only when there are games. The shared send ledger
-  (`reports/nba/sent.json`) stops a rerun from sending twice.
+GitHub starts scheduled workflows late on this repo. In December 2026 the
+NBA runs began 5 to 13.5 hours after their cron time (median about 8.4):
+the `0 10 * * *` run fired around 18:30 UTC and the `30 21 * * *` run
+around 02:30 to 03:00 UTC, after most tips. So the schedule is built to
+be late, and nothing depends on which cron fired.
+
+**The crons** (`.github/workflows/nba-daily.yml`), each set 6.5 to 7 hours
+ahead of when the run is wanted:
+
+| Cron (UTC) | Wanted | For |
+|---|---|---|
+| `7 20 * * *` | about 10:00 PM ET | the night-before picks |
+| `37 6 * * *` | about 8:00 AM ET | the morning run, once last night's finals are in |
+| `47 12 * * *` | about 2:15 PM ET | first afternoon attempt |
+| `17 14 * * *` | about 3:45 PM ET | second afternoon attempt |
+| `43 15 * * *` | about 5:15 PM ET | third afternoon attempt |
+
+During daylight time every run lands an hour later by the Eastern clock.
+
+**What a run is** is decided when it starts, from the Eastern clock and
+the slate's tip times (`runs.py`):
+
+- `eve` (night before): it started on an earlier Eastern date than the
+  games it is predicting.
+- `pm` (afternoon): it started at or after noon Eastern on game day, or
+  within four hours of the slate's first tip.
+- `am` (morning): anything else on game day.
+
+Every run does the full pass for today's slate. A run that starts at or
+after 6 PM Eastern then also makes tomorrow's night-before picks: the same
+state build as of tomorrow, tomorrow's picks into the tracker ledger, and
+nothing else (no slate file, no site JSON, no email).
+
+**Delay on file.** The workflow hands the run the cron that fired it; the
+run records the scheduled time (the latest moment at or before its start
+that matches that cron) and its real start in
+`data/nba/tracker/run_log.csv`, so the crons can be moved when the delay
+changes.
+
+**One run at a time, from the latest commit.** Runs share a concurrency
+group, so a second one waits for the first. The job checks out the branch
+as it is when the job starts, not the commit the event was created on, so
+a run that waited starts from what the run before it pushed. If two runs
+do start from the same commit, `.github/scripts/git-push-retry.sh` merges
+the ledgers (union by key) and keeps the later run's copy of everything
+else, so both pushes land.
+
+**The slate file and the graded pick are unchanged.** A morning run writes
+`slate_{D}.csv`; an afternoon run re-predicts every game that has not
+tipped and keeps the morning pick beside it (`p_home_am`, `pick_am`,
+`model_am`). The row in the slate file is the one that gets graded.
+
+**The email goes out once a day.** From the first afternoon run that
+starts before the slate's first tip. If no afternoon run makes it before
+the first tip, the first run after it sends the render the last run
+before the tip left on disk. Once the day's email is in the send ledger
+(`reports/nba/sent.json`) no later run sends again.
+
+## The tracker (round 6)
+
+`nba/model/INJURY_TIMING_REPORT.md` measured, on official reports after
+the fact, what predicting from an early injury report costs. The tracker
+measures it live, where the injuries come from ESPN's feed and a run
+starts when GitHub starts it. None of it changes the pick on the board.
+
+Every run appends one row per game not yet tipped to
+`data/nba/tracker/picks.csv` (the model's probability, Elo's, the
+sub-model's, the market at that moment, the run's label and delay) and
+saves the injuries feed as it read it to `data/nba/injuries/log/`. Once a
+game is final it is graded side by side in `data/nba/tracker/graded.csv`:
+
+| Arm | What it is |
+|---|---|
+| Night-before pick | the last pick a run made on an earlier Eastern date than the game |
+| Morning pick | the last pick a morning run made |
+| Last pick before tip | the last pick any run made before the game tipped |
+| History-only sub-model | the star sub-model's number from that same last run (and from the night-before run) |
+| Blend | the last pick and the sub-model, mixed with weights that follow recent log loss |
+| Elo alone | from the last run |
+| Closing line | scoring only, never an input |
+
+The site's Grades tab and the email carry the table (games graded, and
+log loss and accuracy for each arm), with the feed's accuracy beside it.
+
+**How accurate the feed is** (`data/nba/tracker/feed.csv`), per kind of
+run, against who played: the share of players listed Out who played; the
+share of each team's eight highest-minute players not listed Out or
+Doubtful who sat; the same for the top three; and, once the official
+report file has caught up, how often the feed agreed with the official
+report at the same moment. The backtest's numbers for the official report
+(`nba/model/artifacts/round6_official_report_rates.json`) sit beside them.
+
+**The star play model** is refitted every run on all games to date
+(`stars.py`): a history-only version and a report-based one (history plus
+tonight's status). Each night's star rows are scored once the games are
+played (`stars_graded.csv`: log loss, Brier and calibration buckets, for
+last night and running), with a blend of the two as a third arm. Its
+weights are exponential weights with forgetting, updated each night from
+recent log loss. This is supervised retraining; nothing chooses actions.
+
+**The sub-model arm** is the forest refitted with the history-only
+model's expected points lost (`home_epl`, `away_epl`) beside availability
+and player-value columns built with no injury report at all. It reads no
+report for tonight's game. It is the "history only" arm of the backtest.
+
+### The switch rule
+
+Read once 150 live games have been graded with both the last pick before
+tip and the sub-model. The email prints its status from then on. **It
+never switches anything. It reports, and TW decides.**
+
+Switch the live model to the history-only sub-model arm when both hold:
+
+1. On the games both were graded on, the sub-model's log loss is within
+   one standard error of the last pick before tip's: the paired
+   difference (sub-model minus last pick) is no larger than its standard
+   error.
+2. The live feed is clearly worse than the official report was in the
+   backtest. At the last run before tip, either the share of players the
+   feed listed Out who played, or the share of top-eight players it had
+   not ruled out who sat, is more than two standard errors above the
+   official report's rate an hour before tip (0.03% and 4.6% on the
+   1,511 test games).
 
 ## The availability slot (for the star-absence sub-model)
 
@@ -104,7 +220,7 @@ listed Out, Doubtful or Questionable tonight. Replace it in the same file.
 ## NBA Cup
 
 `cup.py` reads the bracket from the schedule (games whose note names a Cup
-round), honours games already final, and simulates the rest 10,000 times.
+round), honours games already final, and simulates the rest 100,000 times.
 A Cup game being played today uses the forest's probability; later rounds
 use Elo with in-sim updates.
 
@@ -118,11 +234,21 @@ season has an entry, otherwise from group-play records in the schedule.
 
 ## Season forecast
 
-10,000 replays of the remaining schedule with live in-sim Elo, then the
+100,000 replays of the remaining schedule with live in-sim Elo, then the
 play-in (7 v 8, 9 v 10, loser of the first against winner of the second)
 and four best-of-seven rounds with home court to the higher seed
 (2-2-1-1-1; the Finals go to the better record). Elo drives it because
-the forest's inputs do not exist for future games.
+the forest's inputs do not exist for future games. The replays run in
+chunks of 25,000 and are added up, so memory does not grow with the
+total; the sizes come from `docs/SIMULATION_SIZES.md`. One standard error
+of sampling noise on any probability is at most 0.16 points.
+
+**Projection.** The sim also reports every team's live in-sim Elo at
+eight checkpoint dates through the end of the regular season: a median
+simulated season, the 10th to 90th percentile band and twelve whole
+simulated seasons. `export_site.py` writes it as `elo_projection`, and the
+Power Ratings tab's Elo chart draws it as the continuation of the season
+so far (three whole seasons at a time, with a shuffle control).
 
 **Tiebreakers, simplified.** Ties are broken on head-to-head results among
 the tied teams, then conference record, then a coin flip. The
@@ -173,6 +299,11 @@ The ledger was seeded with backdated slates for 2026-10-20 to 2026-12-03
 report up to an hour before tip, which the live afternoon run cannot (the
 file lags; live runs read ESPN's feed), so they flatter the live pipeline
 slightly. Live picks carry `run = am` or `pm`.
+
+The tracker's picks ledger was seeded the same way from the first live
+days (2026-12-04 on): one row per pick the slate files hold, timed by the
+injury snapshot that run saved. The sub-model did not exist yet, so its
+column is blank on those rows.
 
 ## Modeling notes
 

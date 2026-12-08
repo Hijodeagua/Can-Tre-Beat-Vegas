@@ -29,10 +29,9 @@ FIRST_FEATURE_SEASON = 2022      # one warm-up season for the rolling stats
 ELO_FIRST_SEASON = 2015          # the Elo replay starts here, as in the research
 TREES = 500
 
-# Two runs a day. The morning run goes with the other sports; the afternoon
-# run re-predicts every game that has not tipped, once statuses have settled.
-RUNS = ("am", "pm")
-PM_FROM_UTC_HOUR = 18            # a live run at or after this hour is the afternoon run
+# Several runs a day, each labelled by the Eastern clock when it starts
+# (`runs.py`): night before (`eve`), morning (`am`), afternoon (`pm`).
+RUNS = ("eve", "am", "pm")
 # How long before tip a backdated run stops reading injury reports, so it
 # sees what the afternoon run would have seen (the research cut-off).
 REPORT_CUTOFF_MIN = 60
@@ -43,8 +42,16 @@ INJURY_MAX_AGE_HOURS = 30        # newest injury information may be this old at 
 STAR_COUNT = 5                   # players per team (by recent minutes) checked for "star status"
 
 ROLLING_WINDOWS = (7, 30)
-EMAIL_RUN = "pm"                 # the daily email goes out from the afternoon run
 
-SEASON_SIMS = 10000
+# Season forecast: replays of the rest of the season, run in chunks so
+# memory does not grow with the total. Sized from the benchmark in
+# docs/SIMULATION_SIZES.md.
+SEASON_SIMS = 100000
+SIM_CHUNK = 25000
+# The projected Elo line is drawn through this many checkpoint dates, and
+# this many whole simulated seasons are exported for the chart (it draws
+# three at a time and lets the viewer shuffle).
+PROJECTION_POINTS = 8
+PROJECTION_SAMPLES = 12
 PLAYOFF_TEAMS = 8                # per conference, after the play-in
 HOME_GAMES_BEST_OF_7 = (True, True, False, False, True, False, True)   # 2-2-1-1-1

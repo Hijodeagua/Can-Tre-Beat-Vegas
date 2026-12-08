@@ -15,6 +15,22 @@ head-to-head record once without re-breaking the remainder.
 
 The NBA Cup final does not count in the standings and is not in the
 spine, so it never touches these numbers.
+
+**Size.** The replays are run in chunks of `SIM_CHUNK` and added up, so
+memory is set by the chunk and not by the total (the head-to-head table
+alone is 900 bytes a replay). Each chunk has its own seed; the first
+chunk's is the run's seed, so a run no larger than one chunk is the same
+run it always was.
+
+**Projection.** Alongside the odds the sim reports a `projection` block,
+as the NFL and soccer sims do: every team's live in-sim Elo at a handful
+of checkpoint dates through the end of the regular season, read three
+ways: a median simulated season, the 10th to 90th percentile band, and a
+few whole simulated seasons (`_projection_block`). The mean is left out
+on purpose: an Elo update is K times (actual minus expected) and the sim
+draws results at its own expected rate, so averaging the replays hands
+every team its rating of today back. The play-in and the playoffs are
+not in it: the postseason is not every team's season.
 """
 
 from __future__ import annotations
@@ -22,12 +38,53 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from nba.daily.config import HOME_GAMES_BEST_OF_7, SEASON_SIMS
+from nba.daily.config import (
+    HOME_GAMES_BEST_OF_7, PROJECTION_POINTS, PROJECTION_SAMPLES, SEASON_SIMS, SIM_CHUNK,
+)
 from nba.daily.teams import ABBR, CONFERENCE, NAMES
 from nba.model import elo
 
 IDX = {t: i for i, t in enumerate(NAMES)}
 CONF = np.array([0 if CONFERENCE[t] == "East" else 1 for t in NAMES])
+COUNTS = ("top6", "playin", "playoffs", "one_seed", "conf_title", "title", "seed_sum")
+
+
+def _checkpoints(dates: list[str], n: int = PROJECTION_POINTS) -> list[str]:
+    """Up to `n` evenly spaced dates out of the remaining game dates, the
+    last one always included: the x positions the projected Elo line is
+    drawn through. The NFL sim's helper, unchanged."""
+    uniq = sorted(set(dates))
+    if len(uniq) <= n:
+        return uniq
+    last = len(uniq) - 1
+    return [uniq[i] for i in sorted({round(i * last / (n - 1)) for i in range(n)})]
+
+
+def _projection_block(snaps: np.ndarray, checkpoints: list[str], index: dict[str, int], n_samples: int) -> dict:
+    """The projection payload, out of a (checkpoints, replays, teams)
+    array of live in-sim ratings. Sibling of the same helper in the NFL,
+    college football and soccer pipelines, and the same three readings:
+
+    - `median`: for each team, the one simulated season whose final
+      rating is that team's median. A real season, picked per team.
+    - `band`: the 10th and 90th percentile at each checkpoint.
+    - `samples`: the first `n_samples` replays, whole. Path p of every
+      team comes from the same simulated season.
+    """
+    if not checkpoints:
+        return {"dates": [], "median": {}, "band": {}, "samples": {}}
+    n_sims = snaps.shape[1]
+    median_sim = np.argsort(snaps[-1], axis=0)[n_sims // 2]
+    lo, hi = np.percentile(snaps, [10, 90], axis=1)
+    n_paths = min(n_samples, n_sims)
+    r1 = lambda x: round(float(x), 1)                                           # noqa: E731
+    steps = range(len(checkpoints))
+    return {
+        "dates": checkpoints,
+        "median": {t: [r1(snaps[s, median_sim[j], j]) for s in steps] for t, j in index.items()},
+        "band": {t: [[r1(lo[s, j]), r1(hi[s, j])] for s in steps] for t, j in index.items()},
+        "samples": {t: [[r1(snaps[s, p, j]) for s in steps] for p in range(n_paths)] for t, j in index.items()},
+    }
 
 
 class Sim:
@@ -98,30 +155,25 @@ def best_of_seven(sim: Sim, high: np.ndarray, low: np.ndarray) -> np.ndarray:
     return np.where(wh == 4, high, low)
 
 
-def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, float], season: int,
-             n_sims: int = SEASON_SIMS, seed: int = 20270, as_of: str | None = None) -> dict | None:
-    """Replay the rest of `season` from the spine as it stands. With
-    `as_of`, an unplayed game dated before it is a postponement that was
-    never made up and is left out."""
-    cur = spine[spine["season"] == season]
-    if cur.empty:
-        return None
-    played, left = cur[cur["played"]], cur[~cur["played"]].sort_values(["tip", "game_id"])
-    if as_of:
-        left = left[left["date"] >= pd.Timestamp(as_of)]
-    pool = spine[spine["played"] & (spine["season"] >= season - 3)]
-    margins = (pool["home_score"] - pool["away_score"]).abs().to_numpy(float)
-    sim = Sim(ratings, params, margins[margins > 0], n_sims, seed)
+def _replay(played: pd.DataFrame, left: pd.DataFrame, margins: np.ndarray, params: elo.EloParams,
+            ratings: dict[str, float], n_sims: int, seed: int, snap_before: dict[int, int]) -> dict:
+    """One chunk of replays: the rest of the schedule, the play-in and
+    the playoffs. Returns the counts per team, every replay's win total
+    and the rating snapshots at the checkpoints."""
+    sim = Sim(ratings, params, margins, n_sims, seed)
     n = len(NAMES)
     wins, conf_wins = np.zeros((n_sims, n), np.int16), np.zeros((n_sims, n), np.int16)
     h2h = np.zeros((n_sims, n, n), np.int8)                 # h2h[s, i, j] = wins by i over j
+    snaps = np.zeros((len(snap_before), n_sims, n), dtype=np.float32)
     for g in played.itertuples(index=False):
         w, l = (IDX[g.home], IDX[g.away]) if g.home_win == 1 else (IDX[g.away], IDX[g.home])
         wins[:, w] += 1
         h2h[:, w, l] += 1
         if CONF[w] == CONF[l]:
             conf_wins[:, w] += 1
-    for g in left.itertuples(index=False):
+    for i, g in enumerate(left.itertuples(index=False)):
+        if i in snap_before:
+            snaps[snap_before[i]] = sim.r
         h, a = IDX[g.home], IDX[g.away]
         won = sim.play(h, a, neutral=bool(g.neutral))
         wins[:, h] += won
@@ -131,6 +183,8 @@ def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, floa
         if CONF[h] == CONF[a]:
             conf_wins[:, h] += won
             conf_wins[:, a] += ~won
+    if len(left) in snap_before:
+        snaps[snap_before[len(left)]] = sim.r
 
     top6, playin, playoffs, one_seed = (np.zeros(n) for _ in range(4))
     conf_title, title = np.zeros(n), np.zeros(n)
@@ -174,6 +228,52 @@ def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, floa
     east_high = (we > ww) | ((we == ww) & coin)            # Finals home court: the better record
     winner = best_of_seven(sim, np.where(east_high, east, west), np.where(east_high, west, east))
     np.add.at(title, winner, 1)
+    return {"wins": wins, "snaps": snaps, "top6": top6, "playin": playin, "playoffs": playoffs,
+            "one_seed": one_seed, "conf_title": conf_title, "title": title, "seed_sum": seed_sum}
+
+
+def chunks(n_sims: int, chunk: int = SIM_CHUNK) -> list[int]:
+    """Chunk sizes adding up to `n_sims`, none above `chunk`."""
+    full, rest = divmod(int(n_sims), int(chunk))
+    return [chunk] * full + ([rest] if rest else [])
+
+
+def standard_error(p: float, n_sims: int) -> float:
+    """Monte Carlo standard error of a probability estimated from `n_sims` replays."""
+    return float(np.sqrt(max(p * (1.0 - p), 0.0) / n_sims)) if n_sims else float("nan")
+
+
+def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, float], season: int,
+             n_sims: int = SEASON_SIMS, seed: int = 20270, as_of: str | None = None,
+             chunk: int = SIM_CHUNK) -> dict | None:
+    """Replay the rest of `season` from the spine as it stands. With
+    `as_of`, an unplayed game dated before it is a postponement that was
+    never made up and is left out."""
+    cur = spine[spine["season"] == season]
+    if cur.empty:
+        return None
+    played, left = cur[cur["played"]], cur[~cur["played"]].sort_values(["tip", "game_id"])
+    if as_of:
+        left = left[left["date"] >= pd.Timestamp(as_of)]
+    pool = spine[spine["played"] & (spine["season"] >= season - 3)]
+    margins = (pool["home_score"] - pool["away_score"]).abs().to_numpy(float)
+    margins = margins[margins > 0]
+
+    # Projection checkpoints. A date's ratings are complete once the last
+    # game on or before it has been played, so each snapshot is taken on
+    # the way into the next game (and after the loop for the last one).
+    # Only dates after the run date are checkpoints: today's own slate is
+    # unplayed and folds into the first real one.
+    dates = [d.date().isoformat() for d in left["date"]]
+    checkpoints = _checkpoints([d for d in dates if as_of is None or d > as_of])
+    snap_before = {max(i for i, d in enumerate(dates) if d <= cp) + 1: slot
+                   for slot, cp in enumerate(checkpoints)}
+
+    parts = [_replay(played, left, margins, params, ratings, size, seed + i, snap_before)
+             for i, size in enumerate(chunks(n_sims, chunk))]
+    wins = np.concatenate([p["wins"] for p in parts])
+    snaps = np.concatenate([p["snaps"] for p in parts], axis=1)
+    total = {k: sum(p[k] for p in parts) for k in COUNTS}
 
     games_now = records(spine, season).set_index("team")
     teams = []
@@ -185,15 +285,20 @@ def simulate(spine: pd.DataFrame, params: elo.EloParams, ratings: dict[str, floa
             "wins": int(games_now.loc[t, "wins"]), "losses": int(games_now.loc[t, "losses"]),
             "elo": round(float(ratings.get(t, elo.MEAN)), 1),
             "exp_wins": round(float(w.mean()), 1), "wins_p10": int(np.percentile(w, 10)),
-            "wins_p90": int(np.percentile(w, 90)), "avg_seed": round(float(seed_sum[i] / n_sims), 1),
-            "p_top6": round(float(top6[i] / n_sims), 4), "p_playin": round(float(playin[i] / n_sims), 4),
-            "p_playoffs": round(float(playoffs[i] / n_sims), 4), "p_one_seed": round(float(one_seed[i] / n_sims), 4),
-            "p_conf": round(float(conf_title[i] / n_sims), 4), "p_title": round(float(title[i] / n_sims), 4),
+            "wins_p90": int(np.percentile(w, 90)), "avg_seed": round(float(total["seed_sum"][i] / n_sims), 1),
+            "p_top6": round(float(total["top6"][i] / n_sims), 4),
+            "p_playin": round(float(total["playin"][i] / n_sims), 4),
+            "p_playoffs": round(float(total["playoffs"][i] / n_sims), 4),
+            "p_one_seed": round(float(total["one_seed"][i] / n_sims), 4),
+            "p_conf": round(float(total["conf_title"][i] / n_sims), 4),
+            "p_title": round(float(total["title"][i] / n_sims), 4),
         })
     teams.sort(key=lambda r: (-r["p_title"], -r["exp_wins"]))
     return {"season": season, "sims": n_sims, "played_games": int(len(played)),
             "remaining_games": int(len(left)), "teams": teams,
-            "tiebreakers": "head-to-head among tied teams, conference record, coin flip"}
+            "max_standard_error": round(standard_error(0.5, n_sims), 5),
+            "tiebreakers": "head-to-head among tied teams, conference record, coin flip",
+            "projection": _projection_block(snaps, checkpoints, IDX, PROJECTION_SAMPLES) if checkpoints else None}
 
 
 def simulate_season(state, n_sims: int = SEASON_SIMS) -> dict | None:

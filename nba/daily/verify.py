@@ -23,12 +23,57 @@ from nba.model import forest as FO
 
 DATES = ["2025-11-05", "2025-12-20", "2026-01-28", "2026-03-10", "2026-04-08",
          "2026-10-28", "2026-11-12", "2026-11-27"]
+# Round 6: the crons in the workflow, and three dates to check that a
+# backdated run's slate does not depend on which of them fired it.
+CRONS = ["7 20 * * *", "37 6 * * *", "47 12 * * *", "17 14 * * *", "43 15 * * *"]
+CRON_DATES = ["2026-01-28", "2026-11-12", "2026-11-27"]
+
+
+def cron_independence(cache: Path, dates=CRON_DATES, crons=CRONS, trees: int = 100) -> list[dict]:
+    """Backdated runs for `dates`, once per cron. The cron reaches a run
+    only as an environment variable for the run log, so every slate of a
+    date must come out identical, to the last digit, and the label a live
+    run would give itself at a fixed moment must not move either."""
+    import hashlib
+    import os
+
+    from nba.daily import runs
+    out = []
+    for day in dates:
+        seen, labels = {}, set()
+        for cron in crons + [""]:
+            os.environ["NBA_RUN_EVENT"] = "schedule" if cron else "workflow_dispatch"
+            os.environ["NBA_RUN_CRON"] = cron
+            start = runs.now(os.environ["NBA_RUN_EVENT"], cron)
+            st = build_state(day, "pm", cache=cache, trees=trees)
+            slate = predict.build_slate(st)
+            text = slate.drop(columns=["market_pulled"]).to_csv(index=False)
+            seen[cron or "(none)"] = hashlib.sha256(text.encode()).hexdigest()[:12]
+            moment = pd.Timestamp(f"{day} 15:30")              # one fixed Eastern start, whatever fired it
+            labels.add((runs.label(moment, day, st.today()["tip"].min()), runs.makes_eve_picks(moment),
+                        start.event if not cron else "schedule"))
+        out.append({"date": day, "games": int(len(slate)), "slate_hash_by_cron": seen,
+                    "slates_identical": len(set(seen.values())) == 1,
+                    "labels_at_3_30_pm": sorted({lab for lab, _, _ in labels})})
+        print(out[-1], flush=True)
+    os.environ.pop("NBA_RUN_EVENT", None)
+    os.environ.pop("NBA_RUN_CRON", None)
+    return out
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=CACHE)
+    parser.add_argument("--only", choices=["crons"], default=None,
+                        help="run one check and merge it into the saved results")
     args = parser.parse_args(argv)
+    saved = DATA_DIR / "backtests" / "verification.json"
+    if args.only == "crons":
+        out = json.loads(saved.read_text()) if saved.exists() else {}
+        out["cron_independence"] = cron_independence(args.cache)
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        saved.write_text(json.dumps(out, indent=1))
+        return 0
     research = pd.read_csv(ARTIFACTS / "round4_games.csv").set_index("game_id")
     out: dict = {"reproduction": []}
     for day in DATES:
@@ -93,6 +138,7 @@ def main(argv=None) -> int:
     out["grading"] = {"games": int(len(week)), "ledger_log_loss": round(float(week["log_loss"].mean()), 4),
                       "direct_log_loss": round(float(np.mean(direct)), 4)}
     print(out["grading"], flush=True)
+    out["cron_independence"] = cron_independence(args.cache)
     (DATA_DIR / "backtests").mkdir(parents=True, exist_ok=True)
     (DATA_DIR / "backtests" / "verification.json").write_text(json.dumps(out, indent=1))
     return 0
