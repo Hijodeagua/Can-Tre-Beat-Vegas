@@ -1,0 +1,214 @@
+{
+ "model": "basketball",
+ "title": "Basketball (NBA odds only, no model)",
+ "date": "2026-12-08",
+ "kind": "draft",
+ "generated_at": "2026-12-08T06:06:15+00:00",
+ "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1076 snapshot files from 2025-10-27 to 2026-12-07, newest pull 2026-12-07 18:32, 6 games in the latest file across 9 books.",
+ "status": {
+  "state": "none",
+  "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1076 snapshot files from 2025-10-27 to 2026-12-07, newest pull 2026-12-07 18:32, 6 games in the latest file across 9 books.",
+  "source": "data/nba",
+  "as_of": "2026-12-07 18:32",
+  "blocks": [
+   {
+    "kind": "warn",
+    "text": "No NBA model, no picks, no grades. Every number on this page describes the odds feed, not a forecast. Do not read a win probability below as the repo's prediction: it is the bookmakers' consensus."
+   },
+   {
+    "kind": "kv",
+    "heading": "What exists",
+    "rows": [
+     [
+      "Predictive model",
+      "none (no NBA model folder, no NBA daily workflow)"
+     ],
+     [
+      "Odds snapshots on disk",
+      "1076 files, 2025-10-27 → 2026-12-07"
+     ],
+     [
+      "Newest snapshot pulled (ET)",
+      "2026-12-07 18:32"
+     ],
+     [
+      "Games in newest snapshot",
+      6
+     ],
+     [
+      "Bookmakers in newest snapshot",
+      "BetMGM, BetOnline.ag, BetRivers, BetUS, Bovada, DraftKings, FanDuel, LowVig.ag, MyBookie.ag"
+     ],
+     [
+      "Hand-dropped results files",
+      "december.csv, january.csv, november.csv, october.csv"
+     ],
+     [
+      "Cross-sport summary entry",
+      "status in_season, record 7-4, last graded 2026-12-06"
+     ],
+     [
+      "Site slate block (48h window)",
+      "6 games, snapshot 2026-12-07 18:32:04"
+     ]
+    ],
+    "source": "data/nba, web/public/data/summary.json, web/public/data/slate.json",
+    "as_of": "2026-12-07 18:32"
+   },
+   {
+    "kind": "table",
+    "heading": "Workflow run health (unified odds, last 10 runs)",
+    "columns": [
+     "Workflow",
+     "Last conclusion",
+     "Last run (UTC)",
+     "Last success (UTC)",
+     "Failed/completed"
+    ],
+    "rows": [
+     [
+      "unified-odds.yml",
+      "success",
+      "2026-12-07 23:31",
+      "2026-12-07 23:31",
+      "0/10"
+     ]
+    ],
+    "source": "reports/model_review/_runs/unified-odds.yml.json (gh run list)",
+    "as_of": "2026-12-08"
+   },
+   {
+    "kind": "bullets",
+    "heading": "Known failures and caveats",
+    "items": [
+     "None detected from the committed files."
+    ]
+   }
+  ]
+ },
+ "features": {
+  "summary": "There is no model to describe. This is what a basketball board would need, from docs/MODEL_SOURCES.md.",
+  "source": "docs/MODEL_SOURCES.md",
+  "as_of": "2026-12-08",
+  "blocks": [
+   {
+    "kind": "bullets",
+    "heading": "What would be needed to build one",
+    "items": [
+     "A results spine (nba_api or Basketball Reference) with dates, scores, home/away and rest days",
+     "A betting-blind Elo tuned on held-out seasons, as the other four sports have",
+     "Then roster/availability inputs, the biggest signal in basketball"
+    ]
+   }
+  ]
+ },
+ "findings": {
+  "summary": "Odds-feed observations only.",
+  "source": "data/nba/nba_odds_api_data_latest.csv",
+  "as_of": "2026-12-07 18:32",
+  "blocks": [
+   {
+    "kind": "table",
+    "heading": "Newest snapshot: consensus lines",
+    "columns": [
+     "Tip-off (ET)",
+     "Game (away @ home)",
+     "Home spread",
+     "Total",
+     "Home win prob (book consensus)"
+    ],
+    "rows": [
+     [
+      "2026-12-07 19:10",
+      "Miami Heat @ Indiana Pacers",
+      -3.89,
+      233.56,
+      "62.5%"
+     ],
+     [
+      "2026-12-07 19:40",
+      "Charlotte Hornets @ Toronto Raptors",
+      -6.0,
+      207.39,
+      "69.9%"
+     ],
+     [
+      "2026-12-07 20:10",
+      "Brooklyn Nets @ Chicago Bulls",
+      -1.61,
+      226.56,
+      "55.9%"
+     ],
+     [
+      "2026-12-07 20:10",
+      "Golden State Warriors @ New Orleans Pelicans",
+      2.89,
+      234.44,
+      "44.3%"
+     ],
+     [
+      "2026-12-08 19:10",
+      "Boston Celtics @ Atlanta Hawks",
+      4.19,
+      215.75,
+      "40.0%"
+     ],
+     [
+      "2026-12-08 21:40",
+      "San Antonio Spurs @ Memphis Grizzlies",
+      8.5,
+      219.12,
+      "26.4%"
+     ]
+    ],
+    "note": "Win probability is the de-vigged-free conversion of the average home moneyline; it is the market's number, not a model's."
+   }
+  ]
+ },
+ "report_card": {
+  "summary": "No report card: nothing is predicted, so nothing is graded. Accuracy, log loss, Brier and calibration do not exist for basketball.",
+  "source": "web/public/data/summary.json",
+  "as_of": "2026-12-07",
+  "blocks": [
+   {
+    "kind": "kv",
+    "rows": [
+     [
+      "Graded games",
+      0
+     ],
+     [
+      "Accuracy",
+      null
+     ],
+     [
+      "Log loss",
+      null
+     ],
+     [
+      "Brier",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ "improvements": {
+  "summary": "The only honest candidate is whether to build a model at all.",
+  "blocks": [
+   {
+    "kind": "bullets",
+    "items": [
+     "Decide whether basketball stays an odds-tracking page or gets a model (open question for TW).",
+     "If it gets one: the odds archive already holds 1076 snapshots since 2025-10-27, so a closing-line benchmark exists from day one."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  "data/nba",
+  "docs/MODEL_SOURCES.md",
+  "web/public/data/slate.json",
+  "web/public/data/summary.json"
+ ]
+}
