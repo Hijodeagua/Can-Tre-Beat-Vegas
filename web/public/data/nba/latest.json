@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-08T16:13:13+00:00",
+ "generated_at": "2026-12-08T21:42:31+00:00",
  "run_date": "2026-12-08",
- "run": "am",
+ "run": "pm",
  "season": 2027,
  "season_label": "2026-27",
  "model": {
@@ -61,7 +61,7 @@
   ],
   "train_games": 5260,
   "fallback_reason": null,
-  "injury_source": "ESPN injuries feed",
+  "injury_source": "official report",
   "backtest": {
    "games": 1511,
    "log_loss": 0.5899,
@@ -426,16 +426,16 @@
    "away_abbr": "BOS",
    "neutral": false,
    "cup_round": "NBA Cup - Semifinals",
-   "run": "am",
+   "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1577.7,
    "away_elo": 1651.4,
-   "p_home": 0.4029,
+   "p_home": 0.3982,
    "p_home_elo": 0.4731,
    "pick": "Boston Celtics",
-   "pick_prob": 0.5971,
-   "model_line": -2.9,
+   "pick_prob": 0.6018,
+   "model_line": -3.0,
    "elo_line": -1.5,
    "market_p_home": 0.3572,
    "market_line": -5.19,
@@ -460,22 +460,22 @@
    "away_abbr": "SAS",
    "neutral": false,
    "cup_round": "NBA Cup - Semifinals",
-   "run": "am",
+   "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1507.4,
    "away_elo": 1678.2,
-   "p_home": 0.3051,
+   "p_home": 0.3058,
    "p_home_elo": 0.3393,
    "pick": "San Antonio Spurs",
-   "pick_prob": 0.6949,
-   "model_line": -6.2,
+   "pick_prob": 0.6942,
+   "model_line": -6.1,
    "elo_line": -6.0,
    "market_p_home": 0.2541,
    "market_line": -8.38,
    "market_pulled": "2026-12-08 02:26",
-   "home_avail": 0.62,
-   "away_avail": 0.865,
+   "home_avail": 0.654,
+   "away_avail": 0.957,
    "home_star_status": "Cameron Boozer (Out), Cedric Coward (Questionable), Ty Jerome (Questionable)",
    "away_star_status": "No top player listed",
    "star_status_placeholder": true,
@@ -2546,8 +2546,8 @@
     "seed": 4,
     "elo": 1678.2,
     "p_semis": 1.0,
-    "p_final": 0.701,
-    "p_title": 0.4017
+    "p_final": 0.7002,
+    "p_title": 0.4007
    },
    {
     "team": "Boston Celtics",
@@ -2556,8 +2556,8 @@
     "seed": 4,
     "elo": 1651.4,
     "p_semis": 1.0,
-    "p_final": 0.5928,
-    "p_title": 0.3173
+    "p_final": 0.5985,
+    "p_title": 0.3209
    },
    {
     "team": "Atlanta Hawks",
@@ -2566,8 +2566,8 @@
     "seed": 2,
     "elo": 1577.7,
     "p_semis": 1.0,
-    "p_final": 0.4072,
-    "p_title": 0.1755
+    "p_final": 0.4015,
+    "p_title": 0.1726
    },
    {
     "team": "Memphis Grizzlies",
@@ -2576,8 +2576,8 @@
     "seed": 3,
     "elo": 1507.4,
     "p_semis": 1.0,
-    "p_final": 0.299,
-    "p_title": 0.1055
+    "p_final": 0.2998,
+    "p_title": 0.1058
    },
    {
     "team": "Detroit Pistons",
@@ -2704,11 +2704,11 @@
    "fresh": true
   },
   "injuries": {
-   "source": "injuries (ESPN injuries feed)",
+   "source": "injuries (official report)",
    "newest": "2026-12-08",
    "age_days": 0,
-   "tolerance_days": 1,
-   "rows": 93,
+   "tolerance_days": 0,
+   "rows": 92,
    "fresh": true
   }
  },
