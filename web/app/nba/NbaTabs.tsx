@@ -11,14 +11,18 @@
  * carries a Cup block.
  */
 import { useEffect, useState } from 'react';
+import AdvanceTable from '@/app/components/AdvanceTable';
+import Bracket, {
+  BracketNote, rowsFromOdds, type BracketGame, type BracketRound, type BracketRow,
+} from '@/app/components/Bracket';
 import EloTrendChart from '@/app/components/EloTrendChart';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import StatTile from '@/app/components/StatTile';
 import ThemedTable from '@/app/components/ThemedTable';
 import { DASH, fmtNum, fmtPct, fmtPctPrecise, missing } from '@/app/lib/format';
 import {
-  abbrFor, cupRoundLabel, fmtTeamLine, fmtTip, forSide, getNbaLatest, modelLabel, sideAbbr,
-  type NbaCupGame, type NbaGradedRow, type NbaPaired, type NbaSlateRow, type NbaWindowStats,
+  cupRoundLabel, fmtTeamLine, fmtTip, forSide, getNbaLatest, modelLabel, sideAbbr,
+  type NbaCup, type NbaCupGame, type NbaCupTeam, type NbaGradedRow, type NbaPaired, type NbaSlateRow, type NbaWindowStats,
 } from '@/app/lib/nba';
 
 const data = getNbaLatest();
@@ -542,39 +546,119 @@ function ForecastTab() {
   );
 }
 
-const CUP_TEAM_COLUMNS = [
-  { header: 'Seed', numeric: true },
-  { header: 'Team', strong: true },
-  { header: 'Conf' },
-  { header: 'Reach semis', numeric: true },
-  { header: 'Reach final', numeric: true },
-  { header: 'Win the Cup', strong: true, numeric: true },
-];
-
-const CUP_BRACKET_COLUMNS = [
-  { header: 'Round', strong: true },
-  { header: 'Conf' },
-  { header: 'Date' },
-  { header: 'Matchup' },
-  { header: 'Home win chance' },
-  { header: 'Model' },
-  { header: 'Result' },
-];
-
-function cupResult(g: NbaCupGame): string {
-  if (!g.final) return 'To play';
-  const score = missing(g.home_score) || missing(g.away_score)
+/** "2026-12-05" -> "Dec 5". */
+function cupDay(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(d.getTime())
     ? ''
-    : ` ${abbrFor(g.away)} ${fmtScore(g.away_score)}, ${abbrFor(g.home)} ${fmtScore(g.home_score)}`;
-  return g.winner ? `${abbrFor(g.winner)} won${score ? ` ·${score}` : ''}` : `Final${score}`;
+    : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+const cupTitle = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
+
+/**
+ * The knockout rounds as a bracket: four quarter-finals, the two
+ * conference semi-finals they feed, and the final between the
+ * conference winners.
+ *
+ * A game the schedule has a result for shows its score. One still to
+ * play shows each team's chance of winning it; a semi-final or final
+ * whose teams are not settled lists the teams that can still reach it.
+ */
+function cupRounds(cup: NbaCup): BracketRound[] {
+  const teams = cup.teams ?? [];
+  const info = new Map(teams.map((t) => [t.team, t]));
+  const quarters = (cup.bracket ?? []).filter((g) => g.round === 'Quarterfinals');
+  const later = cup.later ?? [];
+
+  /** Two rows from a game the schedule knows, better seed first. */
+  const fromGame = (g: NbaCupGame): BracketRow[] => [g.home, g.away]
+    .map((name) => {
+      const home = name === g.home;
+      const t = info.get(name);
+      const row = { seed: t?.seed, name, meta: t?.abbr };
+      if (g.final) {
+        const score = home ? g.home_score : g.away_score;
+        return {
+          ...row, value: missing(score) ? undefined : String(score),
+          state: g.winner === name ? 'win' as const : 'out' as const,
+        };
+      }
+      const p = missing(g.p_home) ? null : home ? (g.p_home as number) : 1 - (g.p_home as number);
+      return { ...row, value: p === null ? undefined : fmtPct(p), p };
+    })
+    .sort((x, y) => Number(x.seed ?? 9) - Number(y.seed ?? 9));
+
+  /** A semi-final or the final: its score if it has been played,
+   * otherwise the teams that can be in it by their chance of winning. */
+  const open = (
+    key: string, title: string, sides: NbaCupTeam[],
+    reach: (t: NbaCupTeam) => number, win: (t: NbaCupTeam) => number, round: string,
+  ): BracketGame => {
+    const names = new Set(sides.map((t) => t.team));
+    const played = later.find((g) => g.round === round && names.has(g.home) && names.has(g.away));
+    if (played?.final) {
+      return {
+        key, title: cupTitle(title, cupDay(played.date)), status: 'Final', rows: fromGame(played),
+      };
+    }
+    const rows = rowsFromOdds(sides, {
+      reach, win,
+      row: (t) => ({ seed: t.seed, name: t.team, meta: t.abbr }),
+    });
+    // A winner the odds already know, before its score is in the file.
+    const decided = sides.find((t) => reach(t) >= 0.9995 && win(t) >= 0.9995);
+    return {
+      key,
+      title: cupTitle(title, cupDay(played?.date)),
+      status: decided ? 'Final' : undefined,
+      rows: decided
+        ? rows.map((r) => ({
+          ...r, p: undefined, value: undefined,
+          state: r.name === decided.team ? 'win' as const : 'out' as const,
+        }))
+        : rows,
+    };
+  };
+
+  const conferences = [...new Set(quarters.map((g) => g.conference ?? ''))];
+  return [
+    {
+      key: 'quarters',
+      title: 'Quarter-finals',
+      subtitle: "at the higher seed's arena",
+      games: quarters.map((g, i) => ({
+        key: String(g.game_id ?? `qf-${i}`),
+        title: cupTitle(g.conference, cupDay(g.date)),
+        status: g.final ? 'Final' : g.model ? modelLabel(g.model) : undefined,
+        rows: fromGame(g),
+      })),
+    },
+    {
+      key: 'semis',
+      title: 'Semi-finals',
+      subtitle: `at the ${cup.semifinal_site ?? "higher seed's arena"}`,
+      games: conferences.map((conf) => open(
+        `sf-${conf}`, `${conf} semi-final`, teams.filter((t) => t.conference === conf),
+        (t) => t.p_semis, (t) => t.p_final, 'Semifinals',
+      )),
+    },
+    {
+      key: 'final',
+      title: 'Championship',
+      subtitle: `${cup.final_site ?? 'neutral'} site`,
+      games: [open('final', 'NBA Cup final', teams, (t) => t.p_final, (t) => t.p_title, 'Championship')],
+    },
+  ];
 }
 
 function CupTab() {
   const cup = data.cup;
   if (!cup) return <Empty>The NBA Cup is not being played right now.</Empty>;
   const teams = cup.teams ?? [];
-  const bracket = cup.bracket ?? [];
   const sims = cup.sims ?? 0;
+  const drawn = (cup.bracket ?? []).length === 4;
 
   return (
     <div>
@@ -584,51 +668,46 @@ function CupTab() {
           : `Knockout rounds${cup.next_round ? ` · next up: ${cup.next_round}` : ''} · ${sims.toLocaleString()} bracket simulations.`}
       </p>
 
-      {teams.length > 0 && (
-        <div className="mt-2">
-          <SortableThemedTable
-            columns={CUP_TEAM_COLUMNS}
-            rows={teams.map((t) => ({
-              key: t.abbr,
-              cells: [
-                t.seed,
-                `${t.abbr} · ${t.team}`,
-                t.conference,
-                fmtPct(t.p_semis),
-                fmtPct(t.p_final),
-                fmtPct(t.p_title),
-              ],
-              values: [t.seed, t.team, t.conference, t.p_semis, t.p_final, t.p_title],
-            }))}
-            note="Seeds are within each conference: four teams per side of the knockout bracket. Click any header to re-sort."
-          />
-        </div>
+      {drawn && (
+        <>
+          <div className="mt-2">
+            <Bracket rounds={cupRounds(cup)} label="NBA Cup knockout bracket" minColumn={240} />
+          </div>
+          <BracketNote>
+            The number left of a team is its seed within its conference. A played game
+            shows its score; one still to play shows each team&apos;s chance of winning it,
+            and shaded rows are teams that have to win their way into the game first. A
+            quarter-final on today&apos;s slate is priced by the forest and says so; every
+            other game is priced by Elo. The final does not count in the regular-season
+            standings.
+          </BracketNote>
+        </>
       )}
 
-      {bracket.length > 0 && (
+      {teams.length > 0 && (
         <>
-          <h3 className="pixel m-3 mt-8 ml-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
-            Bracket
+          <h3 className="pixel mb-2 mt-7 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+            How far each team gets
           </h3>
-          <ThemedTable
-            columns={CUP_BRACKET_COLUMNS}
-            rows={bracket.map((g, i) => ({
-              key: String(g.game_id ?? `${g.round}-${g.home}-${g.away}-${i}`),
-              cells: [
-                g.round,
-                g.conference || DASH,
-                g.date || DASH,
-                `${abbrFor(g.away)} @ ${abbrFor(g.home)}`,
-                missing(g.p_home) ? DASH : `${abbrFor(g.home)} ${fmtPct(g.p_home)}`,
-                modelLabel(g.model),
-                cupResult(g),
+          <AdvanceTable
+            lead={[{ label: 'Seed', short: '#' }, 'Team', { label: 'Conf', wide: true }]}
+            rounds={[
+              { label: 'Reach semis', short: 'Semis' }, { label: 'Reach final', short: 'Final' },
+              { label: 'Win the Cup', short: 'Cup' },
+            ]}
+            rows={teams.map((t) => ({
+              key: t.abbr,
+              lead: [
+                <span key="s" className="tabular-nums">{t.seed}</span>,
+                <span key="t">
+                  <b>{t.abbr}</b>
+                  <span className="hidden sm:inline"> · {t.team}</span>
+                </span>,
+                t.conference,
               ],
+              odds: [t.p_semis, t.p_final, t.p_title],
             }))}
-            note={`Semi-finals are at the ${
-              cup.semifinal_site ?? "higher seed's arena"
-            } and the final is at a ${
-              cup.final_site ?? 'neutral'
-            } site. The final does not count in the regular-season standings. Model says which forecast priced the game: the forest when the game is on today's slate, Elo otherwise.`}
+            note="Seeds are within each conference: four teams per side of the knockout bracket. The darker the cell, the likelier."
           />
         </>
       )}

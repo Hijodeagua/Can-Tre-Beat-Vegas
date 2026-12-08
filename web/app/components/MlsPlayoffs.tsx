@@ -7,9 +7,11 @@
  * picture while the regular season is running and a column of 100%s once
  * it is over. From then on the forecast is conditioned on the real
  * bracket — results already in are kept, only the matches still to come
- * are simulated — and this draws that: every tie with the games played
- * in it, and against each side the share of simulations it goes through
- * in.
+ * are simulated — and this draws that as the tree it is: each conference
+ * from its Wild Card match through to its final, then MLS Cup between
+ * the two. A tie that has been played shows its score, one still to play
+ * the share of simulations each side goes through in, and one whose
+ * sides are not settled the clubs most likely to come out of it.
  *
  * One thing the page cannot always say is who won a shootout. The
  * results feed records the score and nothing about penalties, so a level
@@ -17,24 +19,21 @@
  * the tie is shown open, at the coin flip a shootout is.
  */
 
+import Bracket, {
+  BracketCard, BracketNote, type BracketGame, type BracketRound, type BracketRow,
+} from '@/app/components/Bracket';
 import { fmtPct } from '@/app/lib/format';
 import type { SoccerMlsPlayoffs, SoccerMlsTie } from '@/app/lib/soccer';
-
-const ROUND_LABEL: Record<SoccerMlsTie['round'], string> = {
-  wild_card: 'Wild Card',
-  round_one: 'Round One · best of 3',
-  conf_semi: 'Conference Semifinal',
-  conf_final: 'Conference Final',
-  cup: 'MLS Cup',
-};
 
 /** Tie indices within a conference, as the forecast exports them. */
 const WILD_CARD = 0;
 const ROUND_ONE = [1, 2, 3, 4];
 const SEMIS = [5, 6];
 const CONF_FINAL = 7;
+/** The seeds each Round One series is drawn from, in bracket order. */
+const ROUND_ONE_SEEDS = ['1 v 8/9', '4 v 5', '2 v 7', '3 v 6'];
 
-function shortName(team: string): string {
+export function shortName(team: string): string {
   return team
     .replace(/^(AFC|FC|AC|CF|SC)\s+/i, '')
     .replace(/\s+(FC|AFC|CF|SC)$/i, '');
@@ -48,109 +47,59 @@ function shortDate(iso: string): string {
 /** Where a tie stands, in a few words. */
 function tieStatus(tie: SoccerMlsTie): string {
   if (tie.winner) return 'Final';
-  if (tie.games.length === 0) return tie.teams.length === 2 ? 'To play' : 'Awaiting sides';
-  if (tie.format === 'best_of_3') {
-    return tie.series
-      ? `Series ${tie.series[0]}–${tie.series[1]}`
-      : 'Shootout result pending';
-  }
-  return 'Shootout result pending';
+  if (tie.games.length === 0) return tie.teams.length === 2 ? 'To play' : '';
+  if (tie.format === 'best_of_3' && tie.series) return `Series ${tie.series[0]}–${tie.series[1]}`;
+  return 'Shootout pending';
 }
 
-function Name({ team, tracked }: { team: string; tracked: Set<string> }) {
-  return (
-    <>
-      {tracked.has(team) && (
-        <span aria-label="followed club" style={{ color: 'var(--th-accent)' }}>★ </span>
-      )}
-      {shortName(team)}
-    </>
-  );
+/** What a side has to show for a finished tie: series wins in a
+ * best-of-3, goals in a single match. */
+function tally(tie: SoccerMlsTie, team: string, index: number): string | undefined {
+  if (tie.format === 'best_of_3') return tie.series ? String(tie.series[index]) : undefined;
+  const g = tie.games[tie.games.length - 1];
+  if (!g) return undefined;
+  return String(g.home === team ? g.home_score : g.away_score);
 }
 
-function TieCard({ tie, tracked }: { tie: SoccerMlsTie; tracked: Set<string> }) {
+function tieGame(
+  tie: SoccerMlsTie, title: string, tracked: Set<string>, seedOf: (team: string) => number | null,
+): BracketGame {
   const p = new Map(tie.advance.map((a) => [a.team, a.p]));
-  const follows = tie.teams.some((t) => tracked.has(t.team));
-  return (
-    <div
-      className="rounded border p-2"
-      style={{
-        borderColor: follows ? 'var(--th-accent)' : 'var(--th-border)',
-        background: 'var(--th-card)',
-      }}
-    >
-      <div className="mb-1 flex items-baseline justify-between gap-2 text-[10px] uppercase tracking-wide"
-           style={{ color: 'var(--th-faint)' }}>
-        <span>{ROUND_LABEL[tie.round]}</span>
-        <span>{tieStatus(tie)}</span>
-      </div>
-
-      {tie.teams.length === 2 ? (
-        <div className="grid gap-0.5">
-          {tie.teams.map((t, i) => {
-            const out = tie.winner !== null && tie.winner !== t.team;
-            return (
-              <div key={t.team} className="flex items-baseline gap-1.5 text-[12px]"
-                   style={{ color: out ? 'var(--th-faint)' : 'var(--th-ink)' }}>
-                <span className="w-3 text-[10px] tabular-nums"
-                      style={{ color: 'var(--th-faint)' }}>
-                  {t.seed}
-                </span>
-                <span className={tie.winner === t.team ? 'font-bold' : 'font-semibold'}
-                      style={{ textDecoration: out ? 'line-through' : undefined }}>
-                  <Name team={t.team} tracked={tracked} />
-                </span>
-                {tie.series && (
-                  <span className="tabular-nums" style={{ color: 'var(--th-muted)' }}>
-                    {tie.series[i]}
-                  </span>
-                )}
-                <span className="ml-auto text-[11px] tabular-nums"
-                      style={{ color: 'var(--th-muted)' }}>
-                  {tie.winner
-                    ? (tie.winner === t.team ? 'through' : 'out')
-                    : fmtPct(p.get(t.team) ?? 0)}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="text-[11.5px]" style={{ color: 'var(--th-muted)' }}>
-          {tie.advance.length > 0
-            ? tie.advance.map((a, i) => (
-              <span key={a.team}>
-                {i > 0 && ' · '}
-                <Name team={a.team} tracked={tracked} /> {fmtPct(a.p)}
-              </span>
-            ))
-            : '—'}
-        </div>
-      )}
-
-      {tie.games.length > 0 && (
-        <div className="mt-1 grid gap-0.5 text-[10.5px]" style={{ color: 'var(--th-faint)' }}>
-          {tie.games.map((g) => (
-            <div key={`${g.date}-${g.home}`} className="tabular-nums">
-              {shortDate(g.date)} · {shortName(g.home)} {g.home_score}–{g.away_score}{' '}
-              {shortName(g.away)}{g.shootout ? ' (pens)' : ''}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Column({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="grid content-start gap-2">
-      <div className="text-[10px] uppercase tracking-wide" style={{ color: 'var(--th-faint)' }}>
-        {title}
-      </div>
-      {children}
-    </div>
-  );
+  const known = new Set(tie.teams.map((t) => t.team));
+  const rows: BracketRow[] = tie.teams.map((t, i) => {
+    const base = { seed: t.seed, name: shortName(t.team), star: tracked.has(t.team) };
+    if (tie.winner) {
+      return {
+        ...base, value: tally(tie, t.team, i),
+        state: tie.winner === t.team ? 'win' as const : 'out' as const,
+      };
+    }
+    // Both sides known and the tie open; with one side known the other
+    // rows are still possibilities.
+    const chance = p.get(t.team) ?? 0;
+    return { ...base, value: fmtPct(chance), p: chance };
+  });
+  // Sides still to be settled: whoever the simulations send here.
+  if (tie.teams.length < 2) {
+    for (const a of tie.advance) {
+      if (known.has(a.team)) continue;
+      rows.push({
+        seed: seedOf(a.team), name: shortName(a.team), star: tracked.has(a.team),
+        value: fmtPct(a.p), p: a.p, state: 'maybe',
+      });
+    }
+  }
+  return {
+    key: `${tie.round}-${tie.slot}`,
+    title,
+    status: tieStatus(tie),
+    rows,
+    lines: tie.games.map((g) => (
+      `${shortDate(g.date)} · ${shortName(g.home)} ${g.home_score}–${g.away_score} `
+      + `${shortName(g.away)}${g.shootout ? ' (pens)' : ''}`
+    )),
+    highlight: tie.teams.some((t) => tracked.has(t.team)),
+  };
 }
 
 export default function MlsPlayoffs({
@@ -160,52 +109,74 @@ export default function MlsPlayoffs({
   tracked: Set<string>;
 }) {
   if (!playoffs.conferences || !playoffs.cup) return null;
+  const seedIn = (conf: 'East' | 'West') => (team: string) => {
+    const i = playoffs.conferences![conf].seeds.indexOf(team);
+    return i < 0 ? null : i + 1;
+  };
+  const anySeed = (team: string) => seedIn('East')(team) ?? seedIn('West')(team);
+
   return (
     <div>
       {(['East', 'West'] as const).map((conf) => {
         const ties = playoffs.conferences![conf].ties;
+        const seedOf = seedIn(conf);
+        const rounds: BracketRound[] = [
+          {
+            key: 'wild-card',
+            title: 'Wild Card',
+            subtitle: 'one match · 8 hosts 9',
+            narrow: true,
+            games: [tieGame(ties[WILD_CARD], '8 v 9', tracked, seedOf), null, null, null],
+          },
+          {
+            key: 'round-one',
+            title: 'Round One',
+            subtitle: 'best of 3',
+            games: ROUND_ONE.map((i, n) => tieGame(ties[i], ROUND_ONE_SEEDS[n], tracked, seedOf)),
+          },
+          {
+            key: 'semis',
+            title: 'Conf Semifinals',
+            subtitle: 'one match · higher seed hosts',
+            games: SEMIS.map((i, n) => tieGame(ties[i], `Semifinal ${n + 1}`, tracked, seedOf)),
+          },
+          {
+            key: 'final',
+            title: 'Conf Final',
+            subtitle: 'winner plays MLS Cup',
+            games: [tieGame(ties[CONF_FINAL], `${conf}ern final`, tracked, seedOf)],
+          },
+        ];
         return (
           <section key={conf} className="mt-5">
-            <h4 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+            <h4 className="pixel m-0 mb-2 text-[11px]" style={{ color: 'var(--th-ink)' }}>
               {conf}ern Conference
             </h4>
-            <div className="mt-2 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Column title="Wild Card · 8 hosts 9">
-                <TieCard tie={ties[WILD_CARD]} tracked={tracked} />
-              </Column>
-              <Column title="Round One">
-                {ROUND_ONE.map((i) => <TieCard key={i} tie={ties[i]} tracked={tracked} />)}
-              </Column>
-              <Column title="Conference Semifinals">
-                {SEMIS.map((i) => <TieCard key={i} tie={ties[i]} tracked={tracked} />)}
-              </Column>
-              <Column title="Conference Final">
-                <TieCard tie={ties[CONF_FINAL]} tracked={tracked} />
-              </Column>
-            </div>
+            <Bracket rounds={rounds} label={`MLS Cup Playoffs, ${conf}ern Conference`} />
           </section>
         );
       })}
 
-      <section className="mt-5 max-w-sm">
-        <h4 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
+      <section className="mt-5">
+        <h4 className="pixel m-0 mb-2 text-[11px]" style={{ color: 'var(--th-ink)' }}>
           MLS Cup{playoffs.champion ? ` — ${playoffs.champion}` : ''}
         </h4>
-        <div className="mt-2">
-          <TieCard tie={playoffs.cup} tracked={tracked} />
+        <div className="max-w-sm">
+          <BracketCard
+            game={tieGame(playoffs.cup, 'East winner v West winner · higher seed hosts', tracked, anySeed)}
+          />
         </div>
       </section>
 
-      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-        Results already played are kept as they went; the percentage beside a club is
-        the share of simulations in which it wins that tie, from the matches still to
-        come. In each Round One column the series run top to bottom as 1 v 8, 4 v 5,
-        2 v 7 and 3 v 6 — the first two feed one semifinal, the last two the other —
-        and the better seed is listed first and hosts. A tie whose sides are not both
-        settled lists the clubs most likely to come out of it. “(pens)” marks a match
-        that finished level: the results feed does not record shootouts, so the winner
-        is read off who plays next, and until then that tie is left open at even odds.
-      </p>
+      <BracketNote>
+        A played tie shows its result — series wins in the best-of-3 Round One, goals in a
+        single match — with the games underneath. An open one shows the share of
+        simulations each club wins it in, and a tie whose sides are not both settled lists
+        the clubs most likely to come out of it on a shaded ground. The better seed is
+        listed first and hosts. “(pens)” marks a match that finished level: the results
+        feed does not record shootouts, so the winner is read off who plays next, and until
+        then that tie is left open at even odds.
+      </BracketNote>
     </div>
   );
 }

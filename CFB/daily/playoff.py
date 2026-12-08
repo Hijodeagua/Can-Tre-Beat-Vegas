@@ -13,7 +13,10 @@ Two fields, side by side
 (`CFB/data/cfp_rankings.json`, entered by hand because no feed here
 carries it) run through the real selection rule: the five highest-ranked
 conference champions are in, the rest of the field is the highest-ranked
-teams left, and the twelve are seeded in ranking order.
+teams left, and the twelve are seeded in ranking order. Once the
+committee has announced the bracket itself, the file carries that field
+(`field`, twelve names in seed order) and it is used as given: from then
+on this bracket is the official one, not a reading of a ranking.
 
 **elo** — the same bracket picked by this model's ratings instead of the
 committee: the top twelve by Elo, except that the four power-conference
@@ -41,6 +44,10 @@ computed exactly rather than estimated from simulations. Ratings are
 held at today's values through the bracket — at most four games, which
 is too few for in-bracket rating drift to move a number that is quoted
 to the nearest point.
+
+Once the official bracket is being played, its results are honoured: a
+game already decided is a certainty rather than a probability, so every
+later number is conditional on what has actually happened.
 """
 
 from __future__ import annotations
@@ -125,6 +132,37 @@ def committee_field(rankings: dict, champions: dict[str, dict],
     return entries, out_side, problems
 
 
+def announced_field(rankings: dict, champions: dict[str, dict],
+                    elo: dict[str, float]) -> tuple[list[dict], list[str], list[str]]:
+    """The field exactly as the committee announced it (`rankings["field"]`,
+    twelve names in seed order): (entries, first sides out, problems).
+
+    Nothing is derived here except the labels. The seeds are the
+    committee's; a side is marked as an automatic bid when the selection
+    rule gives it one, or when it is a conference champion the rule did
+    not expect to see in the field.
+    """
+    names = list(rankings["field"])
+    ruled, _, problems = committee_field(rankings, champions, elo)
+    problems += [f"{t} is in the announced field but not on the FBS board"
+                 for t in names if t not in elo]
+    if len(names) != FIELD_SIZE or len(set(names)) != FIELD_SIZE:
+        problems.append(f"the announced field must be {FIELD_SIZE} different sides")
+    if problems:
+        return [], [], problems
+    bid = {e["team"]: e["bid"] for e in ruled}
+    champs = {c["team"] for c in champions.values()}
+    ranked = [t for t in rankings["top25"] if t in elo]
+    rank_of = {t: i + 1 for i, t in enumerate(ranked)}
+    entries = [{
+        "team": t,
+        "bid": bid.get(t, "auto" if t in champs else "at_large"),
+        "committee_rank": rank_of.get(t),
+    } for t in names]
+    first_out = [t for t in ranked if t not in names][:FIRST_OUT]
+    return entries, first_out, problems
+
+
 def elo_field(champions: dict[str, dict], elo: dict[str, float],
               conference: dict[str, str]) -> tuple[list[dict], list[str]]:
     """The field this model's ratings pick: (twelve entries in seed
@@ -166,18 +204,52 @@ def elo_field(champions: dict[str, dict], elo: dict[str, float],
     return entries, first_out
 
 
+def _game_between(results: list[dict], left: set[str], right: set[str]) -> dict | None:
+    """The played game between a side from `left` and one from `right`,
+    as {winner, loser, winner_points, loser_points, date}, or None. Two
+    sides meet at most once in a bracket, so the first hit is the game."""
+    for g in results:
+        home, away = g["home"], g["away"]
+        if (home in left and away in right) or (home in right and away in left):
+            home_won = g["home_points"] > g["away_points"]
+            return {
+                "winner": home if home_won else away,
+                "loser": away if home_won else home,
+                "winner_points": int(max(g["home_points"], g["away_points"])),
+                "loser_points": int(min(g["home_points"], g["away_points"])),
+                "date": g.get("date"),
+            }
+    return None
+
+
 def bracket_odds(seeds: list[str], elo: dict[str, float],
-                 home_advantage: float) -> dict:
+                 home_advantage: float, results: list[dict] | None = None) -> dict:
     """Exact round-by-round odds for twelve sides in seed order.
 
     Returns the first-round games with the host's win probability and,
     per side, the chance of reaching the quarterfinal, the semifinal and
     the final and of winning it.
+
+    `results` are playoff games already played between sides in this
+    field ({home, away, home_points, away_points, date}). Each one
+    replaces its Elo probability with what happened, and comes back under
+    `games` in the round it belongs to.
     """
     if len(seeds) != FIELD_SIZE:
         raise ValueError(f"a playoff field is {FIELD_SIZE} sides, got {len(seeds)}")
+    in_field = set(seeds)
+    results = [g for g in (results or [])
+               if g["home"] in in_field and g["away"] in in_field
+               and g["home_points"] != g["away_points"]]
+    won = {}
+    for g in results:
+        home_won = g["home_points"] > g["away_points"]
+        won[frozenset((g["home"], g["away"]))] = g["home"] if home_won else g["away"]
 
     def beats(a: str, b: str, a_hosts: bool = False) -> float:
+        winner = won.get(frozenset((a, b)))
+        if winner is not None:
+            return 1.0 if winner == a else 0.0
         return expected_score(elo[a] + (home_advantage if a_hosts else 0.0), elo[b])
 
     def meet(left: dict[str, float], right: dict[str, float]) -> dict[str, float]:
@@ -190,7 +262,7 @@ def bracket_odds(seeds: list[str], elo: dict[str, float],
             out[b] = pb * sum(pa * beats(b, a) for a, pa in left.items())
         return out
 
-    first_round, quarter_winners = [], []
+    first_round, quarter_winners, quarter_games = [], [], []
     reach_qf = {seeds[s - 1]: 1.0 for s in range(1, BYES + 1)}
     for bye, (high, low) in QUARTERFINALS:
         host, visitor = seeds[high - 1], seeds[low - 1]
@@ -198,10 +270,12 @@ def bracket_odds(seeds: list[str], elo: dict[str, float],
         first_round.append({
             "high_seed": high, "high": host, "low_seed": low, "low": visitor,
             "p_high": round(p, 4), "winner_meets_seed": bye,
+            "result": _game_between(results, {host}, {visitor}),
         })
         entrants = {host: p, visitor: 1.0 - p}
         reach_qf.update(entrants)
         quarter_winners.append(meet({seeds[bye - 1]: 1.0}, entrants))
+        quarter_games.append(_game_between(results, {seeds[bye - 1]}, {host, visitor}))
 
     reach_sf = {t: p for q in quarter_winners for t, p in q.items()}
     semis = [meet(quarter_winners[0], quarter_winners[1]),
@@ -216,15 +290,25 @@ def bracket_odds(seeds: list[str], elo: dict[str, float],
         "p_final": round(reach_final[t], 4),
         "p_title": round(title[t], 4),
     } for i, t in enumerate(seeds)]
-    return {"first_round": first_round, "teams": teams}
+    # Results from the quarterfinals on, in bracket order; None where the
+    # game has not been played.
+    pods = [set(q) for q in quarter_winners]
+    games = {
+        "quarterfinals": quarter_games,
+        "semifinals": [_game_between(results, pods[0], pods[1]),
+                       _game_between(results, pods[2], pods[3])],
+        "final": _game_between(results, pods[0] | pods[1], pods[2] | pods[3]),
+    }
+    return {"first_round": first_round, "teams": teams, "games": games}
 
 
 def _bracket(kind: str, entries: list[dict], first_out: list[str],
              champions: dict[str, dict], board: dict[str, dict],
-             elo: dict[str, float], home_advantage: float) -> dict:
+             elo: dict[str, float], home_advantage: float,
+             results: list[dict] | None = None) -> dict:
     champ_of = {c["team"]: (conf, c["p"]) for conf, c in champions.items()}
     seeds = [e["team"] for e in entries]
-    odds = bracket_odds(seeds, elo, home_advantage)
+    odds = bracket_odds(seeds, elo, home_advantage, results)
     by_team = {t["team"]: t for t in odds["teams"]}
     field = []
     for seed, e in enumerate(entries, start=1):
@@ -251,6 +335,7 @@ def _bracket(kind: str, entries: list[dict], first_out: list[str],
         "kind": kind,
         "field": field,
         "first_round": odds["first_round"],
+        "games": odds["games"],
         "first_out": [{"team": t, "elo_rank": board.get(t, {}).get("rank"),
                        "elo": round(elo[t], 1)} for t in first_out],
         "favourite": {"team": favourite["team"], "p_title": favourite["p_title"]},
@@ -258,12 +343,15 @@ def _bracket(kind: str, entries: list[dict], first_out: list[str],
 
 
 def build(ratings: list[dict], futures: dict | None, home_advantage: float,
-          rankings: dict | None = None, season: int | None = None) -> dict | None:
+          rankings: dict | None = None, season: int | None = None,
+          results: list[dict] | None = None) -> dict | None:
     """The `playoff` block of the site JSON, or None when there is no
     season simulation to take the conference champions from.
 
     `ratings` is the exported FBS board (`export_site.ratings_payload`);
-    `futures` is `simulate.simulate_season`'s output.
+    `futures` is `simulate.simulate_season`'s output; `results` is this
+    season's played games ({home, away, home_points, away_points, date}),
+    of which only those after the announcement of an official field count.
     """
     if not futures or not futures.get("teams") or len(ratings) < FIELD_SIZE:
         return None
@@ -275,13 +363,25 @@ def build(ratings: list[dict], futures: dict | None, home_advantage: float,
     brackets = {}
     problems: list[str] = []
     committee = None
+    schedule = None
     if rankings and (season is None or rankings.get("season") == season):
-        entries, first_out, problems = committee_field(rankings, champions, elo)
+        # An announced field is the bracket; without one it is read off
+        # the ranking by the selection rule.
+        official = bool(rankings.get("field"))
+        pick = announced_field if official else committee_field
+        entries, first_out, problems = pick(rankings, champions, elo)
         if len(entries) == FIELD_SIZE and not problems:
+            # Only playoff games count: field sides also met in the
+            # regular season, before the bracket was announced.
+            release = str(rankings.get("release") or "")
+            played = [g for g in (results or [])
+                      if official and release and str(g.get("date") or "") > release]
             brackets["committee"] = _bracket(
                 "committee", entries, first_out, champions, board, elo,
-                home_advantage)
+                home_advantage, played)
+            schedule = rankings.get("schedule") if official else None
         committee = {k: rankings.get(k) for k in ("release", "label", "source")}
+        committee["official"] = official
 
     entries, first_out = elo_field(champions, elo, conference)
     brackets["elo"] = _bracket("elo", entries, first_out, champions, board,
@@ -298,6 +398,9 @@ def build(ratings: list[dict], futures: dict | None, home_advantage: float,
         # The committee ranking the first bracket is built on; None when
         # there is no ranking on file for this season.
         "committee_ranking": committee,
+        # Dates and sites of the official bracket's games, entered with
+        # the field; None until the committee has announced one.
+        "schedule": schedule,
         "problems": problems,
         "champions": {conf: {"team": c["team"], "p": round(c["p"], 4),
                              "decided": c["p"] >= 1.0}

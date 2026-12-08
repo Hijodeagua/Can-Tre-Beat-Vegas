@@ -284,7 +284,11 @@ function predictionCard(sport: SportConfig, model: SummaryModel): PredictionCard
       rows: rows.filter((r): r is PredictionRow => r !== null),
       empty: `No season simulation published.${offSeason ? returns : ''}`,
       note: bracket
-        ? `National title from the 12-team bracket on the ${bracket.kind === 'committee' ? 'committee’s latest ranking' : 'model’s own top 12'}.`
+        ? `National title from the ${
+            bracket.kind !== 'committee' ? '12-team bracket on the model’s own top 12'
+              : cfb.playoff?.committee_ranking?.official ? 'official 12-team bracket'
+                : '12-team bracket on the committee’s latest ranking'
+          }.`
         : 'Conference titles only — no playoff bracket has been drawn yet.',
       links: [
         ...(bracket

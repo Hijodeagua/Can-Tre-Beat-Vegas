@@ -25,7 +25,11 @@
  * is rarely the Cup favourite.
  */
 
-import MlsPlayoffs from '@/app/components/MlsPlayoffs';
+import AdvanceTable from '@/app/components/AdvanceTable';
+import Bracket, {
+  BracketNote, type BracketGame, type BracketRound, type BracketRow,
+} from '@/app/components/Bracket';
+import MlsPlayoffs, { shortName } from '@/app/components/MlsPlayoffs';
 import { fmtPct } from '@/app/lib/format';
 import type {
   SoccerMlsBracket, SoccerMlsClub, SoccerMlsPlayoffs,
@@ -42,82 +46,17 @@ function seeding(clubs: SoccerMlsClub[], conference: 'East' | 'West') {
 /** The rounds a club can reach, and the per-club field that holds how
  * often it does. `p_playoffs` is the entry condition rather than a round,
  * so the first column is qualification itself. */
-const ROUNDS: { key: keyof SoccerMlsClub; label: string; note: string }[] = [
-  { key: 'p_playoffs', label: 'Qualify', note: 'top 9 in the conference' },
-  { key: 'p_conf_semi', label: 'Conf Semifinal', note: 'won a best-of-3 Round One' },
-  { key: 'p_conf_final', label: 'Conf Final', note: 'one match at the higher seed' },
-  { key: 'p_conf_title', label: 'MLS Cup', note: 'won the conference' },
-  { key: 'p_cup', label: 'Champion', note: 'won MLS Cup' },
+const ROUNDS: { key: keyof SoccerMlsClub; label: string; short: string }[] = [
+  { key: 'p_playoffs', label: 'Qualify', short: 'In' },
+  { key: 'p_conf_semi', label: 'Conf Semifinal', short: 'SF' },
+  { key: 'p_conf_final', label: 'Conf Final', short: 'CF' },
+  { key: 'p_conf_title', label: 'MLS Cup', short: 'Cup' },
+  { key: 'p_cup', label: 'Champion', short: 'Win' },
 ];
 
-function shortName(team: string): string {
-  return team
-    .replace(/^(AFC|FC|AC|CF|SC)\s+/i, '')
-    .replace(/\s+(FC|AFC|CF|SC)$/i, '');
-}
-
-/** The bracket's two halves. Each holds the two Round One series whose
- * winners meet in that half's Conference Semifinal, so the grouping on
- * screen is the grouping in the format rather than just a layout. The 1
- * seed's opponent is whoever survives 8 v 9, so that slot is drawn as the
- * Wild Card pair it comes from. */
-const HALVES: [number, number | [number, number]][][] = [
-  [[1, [8, 9]], [4, 5]],
-  [[2, 7], [3, 6]],
-];
-
-function SeedCell({
-  slot, bracket, conference, order,
-}: {
-  slot: number;
-  bracket: SoccerMlsBracket;
-  conference: 'East' | 'West';
-  order: SoccerMlsClub[];
-}) {
-  const club = order[slot - 1];
-  if (!club) {
-    return (
-      <div className="text-[12px]" style={{ color: 'var(--th-faint)' }}>
-        {slot} —
-      </div>
-    );
-  }
-  // How often this club actually finishes on this seed — the honest
-  // number behind a slot the expected finish assigned it.
-  const held = club.seed_distribution[slot - 1] ?? 0;
-  // Who else competes for the slot, the club holding it aside.
-  const entry = bracket.conferences[conference].seeds.find((s) => s.seed === slot);
-  const rest = (entry?.candidates ?? [])
-    .filter((c) => c.team !== club.team)
-    .slice(0, 2);
-  const lead = { team: club.team, p: held };
-  return (
-    <div
-      className="rounded border px-2 py-1"
-      style={{ borderColor: 'var(--th-border)', background: 'var(--th-card)' }}
-    >
-      <div className="flex items-baseline gap-1.5">
-        <span
-          className="text-[10px] tabular-nums"
-          style={{ color: 'var(--th-faint)' }}
-        >
-          {slot}
-        </span>
-        <span className="text-[12px] font-semibold" style={{ color: 'var(--th-ink)' }}>
-          {shortName(lead.team)}
-        </span>
-        <span className="ml-auto text-[11px] tabular-nums" style={{ color: 'var(--th-muted)' }}>
-          {fmtPct(lead.p)}
-        </span>
-      </div>
-      {rest.length > 0 && (
-        <div className="mt-0.5 text-[10.5px]" style={{ color: 'var(--th-faint)' }}>
-          {rest.map((c) => `${shortName(c.team)} ${fmtPct(c.p)}`).join(' · ')}
-        </div>
-      )}
-    </div>
-  );
-}
+/** The seeds on each side of the bracket: the two Round One series whose
+ * winners meet in that half's Conference Semifinal. */
+const HALVES = [[1, 8, 9, 4, 5], [2, 7, 3, 6]];
 
 function ConferenceBracket({
   bracket, conference, clubs,
@@ -128,73 +67,98 @@ function ConferenceBracket({
 }) {
   const side = bracket.conferences[conference];
   const order = seeding(clubs, conference);
+
+  /** The club the expected finish puts on a seed, with how often it
+   * really lands there and who else competes for the slot. */
+  const seedRow = (slot: number, state?: 'maybe'): BracketRow => {
+    const club = order[slot - 1];
+    if (!club) return { key: `seed-${slot}`, seed: slot, name: '—', state };
+    const held = club.seed_distribution[slot - 1] ?? 0;
+    const rest = (side.seeds.find((sd) => sd.seed === slot)?.candidates ?? [])
+      .filter((c) => c.team !== club.team)
+      .slice(0, 2);
+    return {
+      key: `seed-${slot}`,
+      seed: slot,
+      name: shortName(club.team),
+      star: club.tracked,
+      sub: rest.length > 0
+        ? `or ${rest.map((c) => `${shortName(c.team)} ${fmtPct(c.p)}`).join(' · ')}`
+        : undefined,
+      value: fmtPct(held),
+      p: held,
+      state,
+    };
+  };
+  const series = (key: string, title: string, slots: number[], waiting: number[] = []): BracketGame => ({
+    key,
+    title,
+    rows: [...slots.map((sd) => seedRow(sd)), ...waiting.map((sd) => seedRow(sd, 'maybe'))],
+    splitAt: waiting.length > 0 ? slots.length : undefined,
+    highlight: [...slots, ...waiting].some((sd) => order[sd - 1]?.tracked),
+  });
+  /** A later round: the clubs on these seeds, by how often they win it. */
+  const later = (
+    key: string, title: string, seeds: number[], odds: 'p_conf_final' | 'p_conf_title', max: number,
+  ): BracketGame => {
+    const sides = seeds
+      .map((sd) => ({ seed: sd, club: order[sd - 1] }))
+      .filter((x): x is { seed: number; club: SoccerMlsClub } => Boolean(x.club))
+      .sort((x, y) => y.club[odds] - x.club[odds])
+      .slice(0, max);
+    return {
+      key,
+      title,
+      rows: sides.map(({ seed, club }) => ({
+        seed, name: shortName(club.team), star: club.tracked,
+        value: fmtPct(club[odds]), p: club[odds], state: 'maybe' as const,
+      })),
+      highlight: sides.some(({ club }) => club.tracked),
+    };
+  };
+
+  const rounds: BracketRound[] = [
+    {
+      key: 'wild-card',
+      title: 'Wild Card',
+      subtitle: 'one match · 8 hosts 9',
+      narrow: true,
+      games: [series('wc', '8 v 9', [8, 9]), null, null, null],
+    },
+    {
+      key: 'round-one',
+      title: 'Round One',
+      subtitle: 'best of 3 · % = lands on that seed',
+      games: [
+        series('r1-1', '1 v 8/9', [1], [8, 9]),
+        series('r1-4', '4 v 5', [4, 5]),
+        series('r1-2', '2 v 7', [2, 7]),
+        series('r1-3', '3 v 6', [3, 6]),
+      ],
+    },
+    {
+      key: 'semis',
+      title: 'Conf Semifinals',
+      subtitle: '% = wins it',
+      games: HALVES.map((seeds, i) => later(`semi-${i}`, `Semifinal ${i + 1}`, seeds, 'p_conf_final', 4)),
+    },
+    {
+      key: 'final',
+      title: 'Conf Final',
+      subtitle: '% = reaches MLS Cup',
+      games: [later('final', `${conference}ern final`, [1, 2, 3, 4, 5, 6, 7, 8, 9], 'p_conf_title', 5)],
+    },
+  ];
+
   return (
     <section className="mt-5">
       <h4 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
         {conference}ern Conference
       </h4>
-      <p className="mt-1 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+      <p className="mb-2 mt-1 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         Most likely to reach MLS Cup: <b>{side.favorite}</b> {fmtPct(side.p_favorite)}
       </p>
-      <div className="mt-2 grid items-start gap-3 sm:grid-cols-2">
-        {HALVES.map((half, i) => (
-          <div
-            key={i}
-            className="rounded-lg border p-2"
-            style={{ borderColor: 'var(--th-border)' }}
-          >
-            <div className="mb-2 text-[10px] uppercase tracking-wide"
-                 style={{ color: 'var(--th-faint)' }}>
-              Conference Semifinal {i + 1} · winners of these two meet
-            </div>
-            <div className="grid items-start gap-2">
-              {half.map(([high, low]) => (
-                <div
-                  key={high}
-                  className="rounded border p-1.5"
-                  style={{ borderColor: 'var(--th-border)' }}
-                >
-                  <div className="mb-1 text-[10px] uppercase tracking-wide"
-                       style={{ color: 'var(--th-faint)' }}>
-                    Round One · best of 3
-                  </div>
-                  <div className="grid gap-1.5">
-                    <SeedCell slot={high} bracket={bracket} conference={conference}
-                              order={order} />
-                    {Array.isArray(low) ? (
-                      <div
-                        className="rounded border border-dashed p-1.5"
-                        style={{ borderColor: 'var(--th-border)' }}
-                      >
-                        <div className="mb-1 text-[10px] uppercase tracking-wide"
-                             style={{ color: 'var(--th-faint)' }}>
-                          Wild Card · {low[0]} hosts {low[1]}
-                        </div>
-                        <div className="grid gap-1.5">
-                          {low.map((sd) => (
-                            <SeedCell key={sd} slot={sd} bracket={bracket}
-                                      conference={conference} order={order} />
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <SeedCell slot={low} bracket={bracket} conference={conference}
-                                order={order} />
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-        Slots are filled by expected finishing position, and the figure beside a
-        club is how often it actually lands on that exact seed — rarely more than
-        a third of the time, because a seed is a fine distinction. The line
-        underneath is who else competes for the slot. The two semifinal winners
-        meet in the Conference Final, at the higher seed&apos;s ground.
-      </p>
+      <Bracket rounds={rounds} label={`Projected MLS Cup Playoffs, ${conference}ern Conference`} />
     </section>
   );
 }
@@ -223,6 +187,14 @@ export default function MlsBracket({
         <>
           <ConferenceBracket bracket={bracket} conference="East" clubs={clubs} />
           <ConferenceBracket bracket={bracket} conference="West" clubs={clubs} />
+          <BracketNote>
+            Slots are filled by expected finishing position. In the first two rounds the
+            figure beside a club is how often it actually lands on that exact seed — rarely
+            more than a third of the time, because a seed is a fine distinction — and the line
+            underneath is who else competes for the slot. From the semifinals on it is how
+            often the club wins that round, wherever it was seeded. The two semifinal winners
+            meet in the Conference Final, at the higher seed&apos;s ground.
+          </BracketNote>
         </>
       )}
 
@@ -230,49 +202,25 @@ export default function MlsBracket({
         <h4 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
           How far each club gets
         </h4>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full border-collapse text-[12px]">
-            <thead>
-              <tr>
-                <th className="px-2 py-1 text-left font-semibold"
-                    style={{ color: 'var(--th-muted)' }}>
-                  Club
-                </th>
-                {ROUNDS.map((r) => (
-                  <th
-                    key={r.label}
-                    title={r.note}
-                    className="px-2 py-1 text-right font-semibold"
-                    style={{ color: 'var(--th-muted)' }}
-                  >
-                    {r.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {byCup.map((c) => (
-                <tr key={c.team} style={{ borderTop: '1px solid var(--th-border)' }}>
-                  <td className="px-2 py-1" style={{ color: 'var(--th-ink)' }}>
-                    {c.tracked && <span style={{ color: 'var(--th-accent)' }}>★ </span>}
-                    <b>{shortName(c.team)}</b>{' '}
-                    <span style={{ color: 'var(--th-faint)' }}>
-                      {c.conference === 'East' ? 'E' : 'W'}
-                    </span>
-                  </td>
-                  {ROUNDS.map((r) => (
-                    <td
-                      key={r.label}
-                      className="px-2 py-1 text-right tabular-nums"
-                      style={{ color: 'var(--th-ink)' }}
-                    >
-                      {fmtPct(c[r.key] as number)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-2">
+          <AdvanceTable
+            lead={['Club']}
+            rounds={ROUNDS.map((r) => ({ label: r.label, short: r.short }))}
+            rows={byCup.map((c) => ({
+              key: c.team,
+              lead: [
+                <span key="c" title={c.team}
+                      className="inline-block max-w-[6.75rem] truncate align-bottom sm:max-w-none">
+                  {c.tracked && <span style={{ color: 'var(--th-accent)' }}>★ </span>}
+                  <b>{shortName(c.team)}</b>{' '}
+                  <span style={{ color: 'var(--th-faint)' }}>
+                    {c.conference === 'East' ? 'E' : 'W'}
+                  </span>
+                </span>,
+              ],
+              odds: ROUNDS.map((r) => c[r.key] as number),
+            }))}
+          />
         </div>
         <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
           Each column is the share of simulated seasons in which the club is still

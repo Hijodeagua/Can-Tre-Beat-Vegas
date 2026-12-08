@@ -220,7 +220,12 @@ export interface NbaCup {
   season?: number;
   sims?: number;
   teams?: NbaCupTeam[];
+  /** The four quarter-finals, in bracket order: East 1 v 4 and 2 v 3,
+   * then the same in the West. */
   bracket?: NbaCupGame[];
+  /** The semi-finals and the final as scheduled, with the score once
+   * played. Absent in older files. */
+  later?: NbaCupGame[];
   live?: boolean;
   next_round?: string | null;
   final_site?: string;
