@@ -25,12 +25,15 @@ export default function ModelFeatures({
   model,
   sims,
   unit = 'season',
+  cadence = 'daily',
 }: {
   model: ForecastModel;
   /** Replays behind this forecast, for the one-line summary. */
   sims?: number;
   /** What one replay covers, e.g. "season". */
   unit?: string;
+  /** How often the replays are rerun. */
+  cadence?: string;
 }) {
   return (
     <details
@@ -76,7 +79,7 @@ export default function ModelFeatures({
           <b style={{ color: 'var(--th-ink)' }}>What this is missing.</b> {model.gaps}
         </p>
         <p className="mb-0 mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
-          {sims ? `${sims.toLocaleString()} replayed ${unit}s, rerun daily. ` : ''}
+          {sims ? `${sims.toLocaleString()} replayed ${unit}s, rerun ${cadence}. ` : ''}
           Ratings move inside every replay, so the table on screen is one point in a
           distribution, not a fixed outcome. Averaging those replays would barely move at all
           — a fair game&apos;s expected Elo change is about zero — which is why the chart draws

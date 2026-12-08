@@ -344,21 +344,28 @@ def _bracket(kind: str, entries: list[dict], first_out: list[str],
 
 def build(ratings: list[dict], futures: dict | None, home_advantage: float,
           rankings: dict | None = None, season: int | None = None,
-          results: list[dict] | None = None) -> dict | None:
-    """The `playoff` block of the site JSON, or None when there is no
-    season simulation to take the conference champions from.
+          results: list[dict] | None = None, champions: dict[str, dict] | None = None) -> dict | None:
+    """The `playoff` block of the site JSON, or None when there is nothing
+    to take the conference champions from.
 
     `ratings` is the exported FBS board (`export_site.ratings_payload`);
     `futures` is `simulate.simulate_season`'s output; `results` is this
     season's played games ({home, away, home_points, away_points, date}),
     of which only those after the announcement of an official field count.
+    `champions` (conference -> {"team", "p"}) replaces the simulation as
+    the source of the conference champions: once the title games have
+    been played there is no season left to simulate, and the champions
+    are simply who won (`simulate.decided_champions`).
     """
-    if not futures or not futures.get("teams") or len(ratings) < FIELD_SIZE:
+    if len(ratings) < FIELD_SIZE:
         return None
+    if champions is None:
+        if not futures or not futures.get("teams"):
+            return None
+        champions = projected_champions(futures["teams"])
     board = {r["team"]: r for r in ratings}
     elo = {r["team"]: float(r["elo"]) for r in ratings}
     conference = {r["team"]: r.get("conference") for r in ratings}
-    champions = projected_champions(futures["teams"])
 
     brackets = {}
     problems: list[str] = []

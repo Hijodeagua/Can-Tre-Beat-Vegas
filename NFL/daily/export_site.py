@@ -135,7 +135,8 @@ def elo_history_payload(state: DailyState, run_date: str,
     return {"season": season, "teams": series}
 
 
-def elo_projection_payload(futures: dict | None, run_date: str) -> dict:
+def elo_projection_payload(futures: dict | None, run_date: str,
+                           ratings_now: dict[str, float] | None = None) -> dict:
     """Every team's *projected* Elo from the rest-of-season Monte Carlo:
     its live rating at each checkpoint date read as a median simulated
     season with the 10th/90th-percentile band around it, plus a
@@ -155,22 +156,31 @@ def elo_projection_payload(futures: dict | None, run_date: str) -> dict:
     proj = (futures or {}).pop("projection", None)
     if not proj or not proj["dates"]:
         return {}
+    # A simulation reused from earlier in the week can have checkpoints
+    # that are no longer ahead of today: they are left off, so the
+    # projected line never runs backwards from the live rating.
+    ahead = [i for i, d in enumerate(proj["dates"]) if d > run_date]
+    if not ahead:
+        return {}
+    first = ahead[0]
     now = {t["team"]: t["elo"] for t in futures.get("teams", [])}
+    live = now if not futures.get("reused") or ratings_now is None else ratings_now
     teams = {}
     samples = {}
     for team, median in proj["median"].items():
-        elo = now.get(team)
+        elo = live.get(team, now.get(team))
         band = proj["band"][team]
-        rows = [[d, m, *b] for d, m, b in zip(proj["dates"], median, band)]
+        rows = [[d, m, *b] for d, m, b in zip(proj["dates"][first:], median[first:], band[first:])]
         teams[team] = ([[run_date, elo, elo, elo]] if elo is not None else []) + rows
         # Each sample season opens on the same actual rating, so a path
         # lines up point-for-point with the median above it.
         head = [elo] if elo is not None else []
-        samples[team] = [head + path for path in proj["samples"][team]]
+        samples[team] = [head + path[first:] for path in proj["samples"][team]]
     return {
         "season": futures.get("season"),
         "sims": futures.get("sims"),
         "from_date": run_date,
+        "simulated_on": futures.get("simulated_on", run_date),
         "teams": teams,
         "samples": samples,
     }
@@ -195,7 +205,8 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
     pre = preseason_ratings(state)
     ratings = ratings_payload(state, pre)
     # Before the futures block is serialized — this pops its projection.
-    elo_projection = elo_projection_payload(futures, run_date)
+    elo_projection = elo_projection_payload(
+        futures, run_date, {r["team"]: r["elo"] for r in ratings})
     week, label = current_week(state, run_date)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

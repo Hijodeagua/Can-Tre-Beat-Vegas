@@ -33,6 +33,12 @@ the sims returns today's rating for everybody, however far single seasons
 swing. A chart led by that average says the board never changes, which is
 the one thing the odds in this same payload rule out.
 
+Once no regular-season game is left, conference title games included,
+there is nothing here to simulate and the pipeline does not call this:
+`season_over` says so, and `decided_champions` reads the conference
+champions straight off the results for `playoff.py`, which works the
+bracket out exactly and needs no replays.
+
 What is deliberately NOT here: the 12-team playoff field. Selection is a
 committee ranking, and inventing one would put a made-up number next to
 the honest ones. `playoff.py` takes the field from a stated source
@@ -155,6 +161,46 @@ def current_records(games: pd.DataFrame, season: int, teams: list[str]) -> pd.Da
     out = pd.DataFrame.from_dict(rec, orient="index")
     out.index.name = "team"
     return out.reset_index()
+
+
+def season_over(state: DailyState, season: int | None = None) -> bool:
+    """True when no regular-season game of the season is left to play.
+    Conference title games are regular-season games on the spine, so
+    they count; bowls and the playoff do not."""
+    season = season or state.season
+    g = state.games[(state.games["season"] == season) & (state.games["season_type"] == "regular")]
+    return len(g) > 0 and bool(g["completed"].astype(bool).all())
+
+
+def decided_champions(state: DailyState, season: int | None = None) -> dict[str, dict]:
+    """Conference -> {"team", "p": 1.0}: the winner of each conference
+    title game that has been played, in the shape
+    `playoff.projected_champions` gives. A conference with no title game
+    on the spine goes to its best conference record, the better rating
+    breaking a tie, and says so with `"by": "record"`."""
+    season = season or state.season
+    games = state.games[state.games["season"] == season]
+    conf_of = dict(state.engine.conference)
+    out: dict[str, dict] = {}
+    for r in games.itertuples(index=False):
+        if not _is_ccg(r) or not bool(r.completed):
+            continue
+        conf = conf_of.get(r.home_team) or conf_of.get(r.away_team)
+        if conf and conf != INDEPENDENT:
+            out[conf] = {"team": r.home_team if r.home_points > r.away_points else r.away_team, "p": 1.0}
+    teams = state.fbs_teams()
+    records = current_records(state.games, season, teams).set_index("team")
+    for conf in sorted({c for c in conf_of.values() if c and c != INDEPENDENT} - set(out)):
+        members = [t for t in teams if conf_of.get(t) == conf]
+        if len(members) < 2:
+            continue
+
+        def key(t):
+            w, l = records.loc[t, "conf_wins"], records.loc[t, "conf_losses"]
+            return (w / (w + l) if (w + l) else 0.0, state.engine.rating_for(t))
+
+        out[conf] = {"team": max(members, key=key), "p": 1.0, "by": "record"}
+    return out
 
 
 def simulate_season(state: DailyState, season: int | None = None,

@@ -25,7 +25,7 @@ import PlayoffTab from './PlayoffTab';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
-import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore, missing } from '@/app/lib/format';
+import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore, missing, simNote } from '@/app/lib/format';
 import { CFB_FEATURES } from '@/app/lib/modelFeatures';
 import {
   getCfbLatest, matchupLabel, orderedConferences,
@@ -290,7 +290,11 @@ const FORECAST_COLUMNS = [
 function ForecastTab() {
   const [conf, setConf] = useState('All');
   const teams = data.futures.teams ?? [];
-  if (teams.length === 0) {
+  // Once the regular season and the conference title games are played
+  // the pipeline stops simulating a season: the playoff bracket is the
+  // forecast, and this tab keeps only the season's Elo record.
+  const seasonDone = teams.length === 0 && data.futures.status === 'season_complete';
+  if (teams.length === 0 && !seasonDone) {
     return <Empty>No remaining games to simulate.</Empty>;
   }
   const rows = conf === 'All'
@@ -309,7 +313,9 @@ function ForecastTab() {
         .filter(([team]) => !inChart || inChart.has(team))
         .map(([team, points]) => ({ team, points: points as [string, number][] }))
     : [];
-  const projection = data.elo_projection;
+  // An export with nothing left to project writes an empty object here.
+  const projection = data.elo_projection && 'teams' in data.elo_projection
+    ? data.elo_projection : undefined;
   const projectionSeries = projection
     ? Object.entries(projection.teams)
         .filter(([team]) => !inChart || inChart.has(team))
@@ -324,6 +330,19 @@ function ForecastTab() {
   return (
     <div>
       <ConferencePills active={conf} onSelect={setConf} />
+      {seasonDone ? (
+        <div
+          className="mt-4 rounded-lg border p-4 text-[14px]"
+          style={{ borderColor: 'var(--th-border)', background: 'var(--th-card)', color: 'var(--th-ink)' }}
+        >
+          <b>The {data.futures.season} regular season and the conference title games are over.</b>{' '}
+          There is no season left to simulate, so this forecast has stopped. What remains is
+          the playoff: the real bracket and seeds, with every result so far counted and each
+          team&apos;s odds to advance and to win it worked out exactly, on the{' '}
+          <a href="?tab=playoff" className="underline">Playoff tab</a>.
+        </div>
+      ) : (
+        <>
       <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         {data.futures.season} · {data.futures.remaining_games ?? 0} regular-season games left ·{' '}
         {sims.toLocaleString()} season simulations, rerun every day.
@@ -361,8 +380,11 @@ function ForecastTab() {
           }
         />
       </div>
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>{simNote(sims)}</p>
 
       <ModelFeatures model={CFB_FEATURES} sims={sims} />
+        </>
+      )}
 
       {series.length > 0 && history && (
         <section className="mt-8">

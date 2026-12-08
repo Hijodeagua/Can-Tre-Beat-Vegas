@@ -60,6 +60,8 @@ def main(argv=None) -> int:
     parser.add_argument("--season-sims", type=int, default=SEASON_SIMS)
     parser.add_argument("--force-email", action="store_true",
                         help="mark the update email sendable regardless of weekday")
+    parser.add_argument("--playoff-only", action="store_true",
+                        help="skip the season simulation as if the regular season were over (for checking)")
     args = parser.parse_args(argv)
     run_date = args.date
 
@@ -92,7 +94,15 @@ def main(argv=None) -> int:
               f"  ({m.pred_home_score}-{m.pred_away_score})")
 
     print("== Season Monte Carlo")
-    futures = simulate.simulate_season(state, n_sims=args.season_sims, as_of=run_date)
+    season_done = simulate.season_over(state) or args.playoff_only
+    if season_done:
+        # Nothing left but bowls and the playoff, and the playoff bracket is
+        # worked out exactly from the real field (playoff.py).
+        futures = None
+        print("   no regular-season or conference title game is left: no season simulation; "
+              "the playoff bracket is the forecast")
+    else:
+        futures = simulate.simulate_season(state, n_sims=args.season_sims, as_of=run_date)
     if futures:
         top = futures["teams"][0]
         print(f"   {futures['remaining_games']} games left; "
@@ -100,7 +110,7 @@ def main(argv=None) -> int:
 
     print("== Exporting site JSON")
     recent = grade.recent_grades(run_date, days=7)
-    export_site.export(state, run_date, slate, futures, ledger, graded, recent)
+    export_site.export(state, run_date, slate, futures, ledger, graded, recent, season_done=season_done)
 
     print("== Rendering update email")
     week_slate = predict.build_slate(state, run_date, window_days=EMAIL_FIXTURE_DAYS)

@@ -294,10 +294,18 @@ def season_results(state: DailyState) -> list[dict]:
 
 def export(state: DailyState, run_date: str, slate: pd.DataFrame,
            futures: dict | None, ledger: dict, graded_today: pd.DataFrame,
-           recent: pd.DataFrame) -> None:
+           recent: pd.DataFrame, season_done: bool | None = None) -> None:
     ratings = ratings_payload(state)
     # Before the futures block is serialized — this pops its projection.
     elo_projection = elo_projection_payload(futures, run_date)
+    # With the regular season and the conference title games played there
+    # is no season simulation (and so no projection): the champions are
+    # who won, and the playoff bracket is the whole forecast.
+    from CFB.daily import simulate
+    if season_done is None:
+        season_done = simulate.season_over(state)
+    season_done = futures is None and season_done
+    champions = simulate.decided_champions(state) if season_done else None
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run_date": run_date,
@@ -320,12 +328,13 @@ def export(state: DailyState, run_date: str, slate: pd.DataFrame,
         "graded_today": _records(graded_today),
         "graded_recent": _records(recent),
         "ledger": ledger,
-        "futures": futures or {"season": state.season, "status": "no_games"},
+        "futures": futures or {"season": state.season,
+                               "status": "season_complete" if season_done else "no_games"},
         # The 12-team playoff under two fields — the committee's ranking
         # and this model's own — with exact odds for each (playoff.py).
         "playoff": playoff.build(ratings, futures, state.engine.home_advantage,
                                  playoff.load_rankings(), state.season,
-                                 season_results(state)),
+                                 season_results(state), champions=champions),
         # Which forecast the slate carries and how fresh its feed is.
         "second_stage": {
             "on": state.second_stage is not None,

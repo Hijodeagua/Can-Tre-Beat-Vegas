@@ -37,11 +37,21 @@ twice-weekly update email.
    resolve cleanly whenever they play.
 4. The slate for [D, D+2) is predicted and persisted — a later run's
    grading input.
-5. Rest-of-season Monte Carlo (10,000 replays, ~2 s): per program, expected
+5. Rest-of-season Monte Carlo (100,000 replays): per program, expected
    wins, P(6+ wins), P(undefeated regular season), P(reach the conference
    championship game) and P(conference title). A scheduled CCG on the spine
    is used as-is; a played one is final; otherwise the top two by
    conference record meet at a neutral site.
+
+   **Playoff only, once the season is over.** When no regular-season game
+   is left, conference title games included (`simulate.season_over`),
+   there is no simulation and no Elo projection is published. The
+   conference champions are read off the results
+   (`simulate.decided_champions`) and the forecast is the playoff bracket
+   in `playoff.py`: the real field and seeds, results already final
+   counted, and each team's odds to advance and to win worked out exactly,
+   with no sampling error. The Forecasts tab says so and points at the
+   Playoff tab. `--playoff-only` forces this path for checking.
 6. Site JSON + history snapshot.
 7. The update email (`reports/cfb/{D}/update.html`) is rendered every run;
    the manifest marks it sendable only on Mondays and Thursdays
