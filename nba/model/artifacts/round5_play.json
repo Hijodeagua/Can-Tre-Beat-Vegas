@@ -2613,6 +2613,86 @@
    "se": 0.0023946139291722256
   }
  ],
+ "not_listed": [
+  {
+   "who": "Regular, playing lately",
+   "n": 4691,
+   "play_rate": 0.9899808143253038,
+   "sat": 47,
+   "log_loss_report": 0.07900308276844745,
+   "log_loss_history": 0.12546828385350076,
+   "log_loss_full": 0.034502835628695896,
+   "log_loss_day_before": 0.07489187747147012,
+   "log_loss_full_team": 0.03487485859624564,
+   "log_loss_tonight": 0.07858839533383596
+  },
+  {
+   "who": "Regular, out for 3+ games",
+   "n": 119,
+   "play_rate": 0.5210084033613446,
+   "sat": 57,
+   "log_loss_report": 1.4776878964341698,
+   "log_loss_history": 0.7640099032025874,
+   "log_loss_full": 0.39058548189946335,
+   "log_loss_day_before": 0.4257999601969095,
+   "log_loss_full_team": 0.3867641774166409,
+   "log_loss_tonight": 1.4852072718137859
+  },
+  {
+   "who": "Under 20 minutes a game, playing lately",
+   "n": 790,
+   "play_rate": 0.8569620253164557,
+   "sat": 113,
+   "log_loss_report": 0.4766551479003109,
+   "log_loss_history": 0.30329128557946783,
+   "log_loss_full": 0.2719664232949277,
+   "log_loss_day_before": 0.2872287610587096,
+   "log_loss_full_team": 0.27125023295715867,
+   "log_loss_tonight": 0.4795366600480304
+  },
+  {
+   "who": "Under 20 minutes a game, out for 3+ games",
+   "n": 116,
+   "play_rate": 0.19827586206896552,
+   "sat": 93,
+   "log_loss_report": 2.4498506092123646,
+   "log_loss_history": 0.49249634882798576,
+   "log_loss_full": 0.5166682595588723,
+   "log_loss_day_before": 0.5129469675246717,
+   "log_loss_full_team": 0.5205781833339289,
+   "log_loss_tonight": 2.463068384539143
+  }
+ ],
+ "regulars": [
+  {
+   "part": "test",
+   "n": 7831,
+   "log_loss_report": 0.09186052555976076,
+   "log_loss_history": 0.3079690548534265,
+   "log_loss_full": 0.047320936981153285,
+   "log_loss_day_before": 0.17991676517885902,
+   "log_loss_full_team": 0.04755241843832175,
+   "log_loss_tonight": 0.09088062859714159,
+   "full_minus_report": [
+    -0.04453958857860749,
+    0.008161108566351456
+   ]
+  },
+  {
+   "part": "training seasons",
+   "n": 19035,
+   "log_loss_report": 0.0944363140178346,
+   "log_loss_history": 0.3068301474687854,
+   "log_loss_full": 0.0655900539480098,
+   "log_loss_day_before": 0.19157458126766136,
+   "log_loss_full_team": 0.065266992726629,
+   "log_loss_tonight": 0.09145118603447387,
+   "full_minus_report": [
+    -0.028846260069824794,
+    0.003286456140013107
+   ]
+  }
+ ],
  "versus": [
   {
    "a": "full",
