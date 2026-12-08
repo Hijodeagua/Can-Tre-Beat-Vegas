@@ -28,7 +28,7 @@ const FEED_COLUMNS = [
   { header: 'Out who played' },
   { header: 'Top 8 unwarned, sat' },
   { header: 'Top 3 unwarned, sat' },
-  { header: 'Agrees with official' },
+  { header: 'Matches official' },
 ];
 
 function share(x: NbaTrackerShare | undefined): string {
@@ -119,7 +119,7 @@ export default function TimingTracker({ tracker }: { tracker: NbaTracker | null 
                 .map((b) => ({
                   key: `official-${b.when}`,
                   cells: [
-                    `Official report (backtest), ${b.when.replace(' ET', '').replace('10:00 PM the ', '')}`,
+                    `Official report, ${b.when.replace(' ET', '').replace('10:00 PM the ', '')}`,
                     '3,022',
                     pct(b.out_played, 2),
                     pct(b.rotation_sat_unlisted),
