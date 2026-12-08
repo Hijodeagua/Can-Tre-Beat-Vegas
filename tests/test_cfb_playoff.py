@@ -324,6 +324,16 @@ class TestEloField:
         assert elos == sorted(elos, reverse=True)
 
 
+def _published(latest):
+    """(futures, champions) as the committed site JSON has them. While the
+    season is being simulated the champions come from the futures; once
+    it is over there are no futures and the playoff block's own decided
+    champions are the source."""
+    if latest["futures"].get("teams"):
+        return latest["futures"], playoff.projected_champions(latest["futures"]["teams"])
+    return None, {conf: {"team": c["team"], "p": c["p"]} for conf, c in latest["playoff"]["champions"].items()}
+
+
 class TestBuild:
     def test_nothing_without_a_season_simulation(self):
         assert playoff.build(_board(), None, 60.0) is None
@@ -338,9 +348,10 @@ class TestBuild:
         if rankings is None or rankings["season"] != latest["season"]:
             pytest.skip("no committee ranking on file for the published season")
         assert len(rankings["top25"]) == len(set(rankings["top25"])) == 25
-        out = playoff.build(latest["ratings"], latest["futures"],
+        futures, champions = _published(latest)
+        out = playoff.build(latest["ratings"], futures,
                             latest["params"]["home_advantage"], rankings,
-                            latest["season"])
+                            latest["season"], champions=None if futures else champions)
         assert out["problems"] == []
         for kind in ("committee", "elo"):
             b = out["brackets"][kind]
@@ -361,7 +372,7 @@ class TestBuild:
                 or not rankings.get("field")):
             pytest.skip("no announced field on file for the published season")
         elo = {r["team"]: float(r["elo"]) for r in latest["ratings"]}
-        champions = playoff.projected_champions(latest["futures"]["teams"])
+        _, champions = _published(latest)
         ruled, _, problems = playoff.committee_field(rankings, champions, elo)
         assert problems == []
         assert [e["team"] for e in ruled] == rankings["field"]
