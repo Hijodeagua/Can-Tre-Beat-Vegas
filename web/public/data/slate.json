@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:43:00Z",
+  "generated_at": "2026-12-09T06:00:46Z",
   "window_hours": 48,
   "sports": [
     {
@@ -9,7 +9,118 @@
         "file": "odds_api_data_2026-12-08-2142.csv",
         "pulled_at_et": "2026-12-08 16:42:59"
       },
-      "games": []
+      "games": [
+        {
+          "game_id": "01548e41e7ba5318bb25c9bc2a32f73d",
+          "commence_et": "2026-12-10 20:15",
+          "home_team": "New England Patriots",
+          "away_team": "Minnesota Vikings",
+          "consensus": {
+            "home_ml": 190.78,
+            "away_ml": -231.0,
+            "home_spread": 4.89,
+            "home_spread_odds": -110.0,
+            "away_spread_odds": -86.56,
+            "total": 39.5,
+            "over_odds": -109.33,
+            "under_odds": -109.78,
+            "home_win_prob": 0.3301081138978708
+          },
+          "books": [
+            {
+              "book": "DraftKings",
+              "home_ml": 187.0,
+              "away_ml": -225.0,
+              "home_spread_odds": -101.0,
+              "away_spread_odds": -119.0,
+              "over_odds": -107.0,
+              "under_odds": -112.0
+            },
+            {
+              "book": "BetUS",
+              "home_ml": 190.0,
+              "away_ml": -225.0,
+              "home_spread_odds": -115.0,
+              "away_spread_odds": -105.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "FanDuel",
+              "home_ml": 194.0,
+              "away_ml": -235.0,
+              "home_spread_odds": -105.0,
+              "away_spread_odds": -115.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "BetOnline.ag",
+              "home_ml": 192.0,
+              "away_ml": -230.0,
+              "home_spread_odds": -115.0,
+              "away_spread_odds": -105.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "LowVig.ag",
+              "home_ml": 192.0,
+              "away_ml": -230.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": 100.0,
+              "over_odds": -107.0,
+              "under_odds": -107.0
+            },
+            {
+              "book": "BetRivers",
+              "home_ml": 180.0,
+              "away_ml": -225.0,
+              "home_spread_odds": -112.0,
+              "away_spread_odds": -109.0,
+              "over_odds": -112.0,
+              "under_odds": -109.0
+            },
+            {
+              "book": "BetMGM",
+              "home_ml": 195.0,
+              "away_ml": -235.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -108.0,
+              "over_odds": -108.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "Bovada",
+              "home_ml": 200.0,
+              "away_ml": -240.0,
+              "home_spread_odds": -112.0,
+              "away_spread_odds": -108.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "MyBookie.ag",
+              "home_ml": 187.0,
+              "away_ml": -234.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -110.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            }
+          ],
+          "line_movement": {
+            "first_seen": "2026-07-29 07:57:57",
+            "spread": -4.5,
+            "total": 43.5,
+            "home_ml": -218.0,
+            "away_ml": 180.0,
+            "spread_delta": 9.39,
+            "total_delta": -4.0
+          },
+          "model": null
+        }
+      ]
     },
     {
       "key": "nba",
@@ -18,228 +129,7 @@
         "file": "nba_odds_api_data_2026-12-08-2142.csv",
         "pulled_at_et": "2026-12-08 16:42:59"
       },
-      "games": [
-        {
-          "game_id": "d227a4aed470de9d15141e0e5fd3191e",
-          "commence_et": "2026-12-08 19:10",
-          "home_team": "Atlanta Hawks",
-          "away_team": "Boston Celtics",
-          "consensus": {
-            "home_ml": 165.78,
-            "away_ml": -196.56,
-            "home_spread": 5.19,
-            "home_spread_odds": -108.88,
-            "away_spread_odds": -110.62,
-            "total": 217.11,
-            "over_odds": -109.67,
-            "under_odds": -109.56,
-            "home_win_prob": 0.3621102169724956
-          },
-          "books": [
-            {
-              "book": "DraftKings",
-              "home_ml": 165.0,
-              "away_ml": -198.0,
-              "home_spread_odds": -113.0,
-              "away_spread_odds": -107.0,
-              "over_odds": -115.0,
-              "under_odds": -105.0
-            },
-            {
-              "book": "BetRivers",
-              "home_ml": 170.0,
-              "away_ml": -210.0,
-              "home_spread_odds": -112.0,
-              "away_spread_odds": -112.0,
-              "over_odds": -112.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "FanDuel",
-              "home_ml": 164.0,
-              "away_ml": -196.0,
-              "home_spread_odds": -115.0,
-              "away_spread_odds": -105.0,
-              "over_odds": -108.0,
-              "under_odds": -112.0
-            },
-            {
-              "book": "LowVig.ag",
-              "home_ml": 166.0,
-              "away_ml": -190.0,
-              "home_spread_odds": -101.0,
-              "away_spread_odds": -111.0,
-              "over_odds": -107.0,
-              "under_odds": -107.0
-            },
-            {
-              "book": "BetOnline.ag",
-              "home_ml": 165.0,
-              "away_ml": -190.0,
-              "home_spread_odds": -105.0,
-              "away_spread_odds": -115.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "BetMGM",
-              "home_ml": 165.0,
-              "away_ml": -200.0,
-              "home_spread_odds": null,
-              "away_spread_odds": null,
-              "over_odds": -105.0,
-              "under_odds": -112.0
-            },
-            {
-              "book": "Bovada",
-              "home_ml": 170.0,
-              "away_ml": -200.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "MyBookie.ag",
-              "home_ml": 160.0,
-              "away_ml": -190.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "BetUS",
-              "home_ml": 167.0,
-              "away_ml": -195.0,
-              "home_spread_odds": -105.0,
-              "away_spread_odds": -115.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
-            }
-          ],
-          "line_movement": {
-            "first_seen": "2026-12-06 13:29:37",
-            "spread": 3.36,
-            "total": 213.21,
-            "home_ml": 130.2,
-            "away_ml": -155.0,
-            "spread_delta": 1.83,
-            "total_delta": 3.9
-          },
-          "model": null
-        },
-        {
-          "game_id": "c3b57d1696c9a70238a581ec77f73205",
-          "commence_et": "2026-12-08 21:40",
-          "home_team": "Memphis Grizzlies",
-          "away_team": "San Antonio Spurs",
-          "consensus": {
-            "home_ml": 310.33,
-            "away_ml": -395.0,
-            "home_spread": 9.5,
-            "home_spread_odds": -110.62,
-            "away_spread_odds": -108.75,
-            "total": 217.28,
-            "over_odds": -107.78,
-            "under_odds": -111.44,
-            "home_win_prob": 0.2339536729190589
-          },
-          "books": [
-            {
-              "book": "DraftKings",
-              "home_ml": 312.0,
-              "away_ml": -395.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -109.0,
-              "under_odds": -111.0
-            },
-            {
-              "book": "BetRivers",
-              "home_ml": 295.0,
-              "away_ml": -385.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -113.0,
-              "over_odds": -109.0,
-              "under_odds": -113.0
-            },
-            {
-              "book": "FanDuel",
-              "home_ml": 320.0,
-              "away_ml": -405.0,
-              "home_spread_odds": -112.0,
-              "away_spread_odds": -108.0,
-              "over_odds": -106.0,
-              "under_odds": -114.0
-            },
-            {
-              "book": "LowVig.ag",
-              "home_ml": 318.0,
-              "away_ml": -390.0,
-              "home_spread_odds": -107.0,
-              "away_spread_odds": -105.0,
-              "over_odds": -104.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "BetOnline.ag",
-              "home_ml": 313.0,
-              "away_ml": -395.0,
-              "home_spread_odds": -111.0,
-              "away_spread_odds": -109.0,
-              "over_odds": -107.0,
-              "under_odds": -113.0
-            },
-            {
-              "book": "BetMGM",
-              "home_ml": 310.0,
-              "away_ml": -375.0,
-              "home_spread_odds": null,
-              "away_spread_odds": null,
-              "over_odds": -105.0,
-              "under_odds": -112.0
-            },
-            {
-              "book": "Bovada",
-              "home_ml": 305.0,
-              "away_ml": -410.0,
-              "home_spread_odds": -115.0,
-              "away_spread_odds": -105.0,
-              "over_odds": -115.0,
-              "under_odds": -105.0
-            },
-            {
-              "book": "MyBookie.ag",
-              "home_ml": 300.0,
-              "away_ml": -400.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
-            },
-            {
-              "book": "BetUS",
-              "home_ml": 320.0,
-              "away_ml": -400.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -105.0,
-              "under_odds": -115.0
-            }
-          ],
-          "line_movement": {
-            "first_seen": "2026-12-06 13:29:37",
-            "spread": 7.0,
-            "total": 219.79,
-            "home_ml": 237.8,
-            "away_ml": -295.6,
-            "spread_delta": 2.5,
-            "total_delta": -2.51
-          },
-          "model": null
-        }
-      ]
+      "games": []
     }
   ]
 }

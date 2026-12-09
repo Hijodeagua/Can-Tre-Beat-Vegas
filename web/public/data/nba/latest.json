@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-08T21:42:31+00:00",
- "run_date": "2026-12-08",
- "run": "pm",
+ "generated_at": "2026-12-09T06:00:44+00:00",
+ "run_date": "2026-12-09",
+ "run": "am",
  "season": 2027,
  "season_label": "2026-27",
  "model": {
@@ -59,9 +59,9 @@
    "m_rtg_home_g10",
    "m_rtg_away_g10"
   ],
-  "train_games": 5260,
+  "train_games": 5262,
   "fallback_reason": null,
-  "injury_source": "official report",
+  "injury_source": "ESPN injuries feed",
   "backtest": {
    "games": 1511,
    "log_loss": 0.5899,
@@ -76,7 +76,7 @@
   "k": 16.0,
   "home_advantage": 55.0,
   "season_carry": 0.7,
-  "points_per_100_elo": 4.64
+  "points_per_100_elo": 4.65
  },
  "availability": {
   "provider": "injury_report_features",
@@ -88,10 +88,10 @@
    "abbr": "SAS",
    "conference": "West",
    "division": "Southwest",
-   "elo": 1678.2,
-   "wins": 19,
+   "elo": 1685.7,
+   "wins": 20,
    "losses": 5,
-   "elo_change_7d": 6.7,
+   "elo_change_7d": 14.2,
    "rank": 1
   },
   {
@@ -99,10 +99,10 @@
    "abbr": "BOS",
    "conference": "East",
    "division": "Atlantic",
-   "elo": 1651.4,
-   "wins": 15,
+   "elo": 1661.0,
+   "wins": 16,
    "losses": 8,
-   "elo_change_7d": 14.3,
+   "elo_change_7d": 23.9,
    "rank": 2
   },
   {
@@ -113,7 +113,7 @@
    "elo": 1638.3,
    "wins": 18,
    "losses": 5,
-   "elo_change_7d": 6.5,
+   "elo_change_7d": 4.0,
    "rank": 3
   },
   {
@@ -135,7 +135,7 @@
    "elo": 1608.4,
    "wins": 18,
    "losses": 6,
-   "elo_change_7d": 13.0,
+   "elo_change_7d": 3.7,
    "rank": 5
   },
   {
@@ -154,10 +154,10 @@
    "abbr": "ATL",
    "conference": "East",
    "division": "Southeast",
-   "elo": 1577.7,
+   "elo": 1568.1,
    "wins": 14,
-   "losses": 8,
-   "elo_change_7d": -14.2,
+   "losses": 9,
+   "elo_change_7d": -18.5,
    "rank": 7
   },
   {
@@ -168,7 +168,7 @@
    "elo": 1566.0,
    "wins": 15,
    "losses": 8,
-   "elo_change_7d": -23.3,
+   "elo_change_7d": -14.1,
    "rank": 8
   },
   {
@@ -190,7 +190,7 @@
    "elo": 1551.0,
    "wins": 12,
    "losses": 11,
-   "elo_change_7d": -33.0,
+   "elo_change_7d": -24.2,
    "rank": 10
   },
   {
@@ -212,7 +212,7 @@
    "elo": 1548.5,
    "wins": 18,
    "losses": 6,
-   "elo_change_7d": 7.9,
+   "elo_change_7d": 3.7,
    "rank": 12
   },
   {
@@ -223,7 +223,7 @@
    "elo": 1537.2,
    "wins": 14,
    "losses": 8,
-   "elo_change_7d": -16.6,
+   "elo_change_7d": -21.9,
    "rank": 13
   },
   {
@@ -238,17 +238,6 @@
    "rank": 14
   },
   {
-   "team": "Memphis Grizzlies",
-   "abbr": "MEM",
-   "conference": "West",
-   "division": "Southwest",
-   "elo": 1507.4,
-   "wins": 16,
-   "losses": 8,
-   "elo_change_7d": 8.9,
-   "rank": 15
-  },
-  {
    "team": "Cleveland Cavaliers",
    "abbr": "CLE",
    "conference": "East",
@@ -256,8 +245,8 @@
    "elo": 1504.4,
    "wins": 10,
    "losses": 13,
-   "elo_change_7d": -25.9,
-   "rank": 16
+   "elo_change_7d": -3.8,
+   "rank": 15
   },
   {
    "team": "Phoenix Suns",
@@ -267,7 +256,18 @@
    "elo": 1502.1,
    "wins": 10,
    "losses": 12,
-   "elo_change_7d": -13.3,
+   "elo_change_7d": -0.5,
+   "rank": 16
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "abbr": "MEM",
+   "conference": "West",
+   "division": "Southwest",
+   "elo": 1499.8,
+   "wins": 16,
+   "losses": 9,
+   "elo_change_7d": 5.5,
    "rank": 17
   },
   {
@@ -278,7 +278,7 @@
    "elo": 1499.5,
    "wins": 9,
    "losses": 13,
-   "elo_change_7d": -1.3,
+   "elo_change_7d": 1.2,
    "rank": 18
   },
   {
@@ -289,7 +289,7 @@
    "elo": 1469.8,
    "wins": 12,
    "losses": 10,
-   "elo_change_7d": -5.8,
+   "elo_change_7d": 2.9,
    "rank": 19
   },
   {
@@ -322,7 +322,7 @@
    "elo": 1441.6,
    "wins": 5,
    "losses": 17,
-   "elo_change_7d": 9.1,
+   "elo_change_7d": -3.7,
    "rank": 22
   },
   {
@@ -333,7 +333,7 @@
    "elo": 1426.9,
    "wins": 9,
    "losses": 14,
-   "elo_change_7d": 60.2,
+   "elo_change_7d": 38.0,
    "rank": 23
   },
   {
@@ -344,7 +344,7 @@
    "elo": 1394.5,
    "wins": 8,
    "losses": 14,
-   "elo_change_7d": -24.2,
+   "elo_change_7d": -33.1,
    "rank": 24
   },
   {
@@ -366,7 +366,7 @@
    "elo": 1373.7,
    "wins": 6,
    "losses": 18,
-   "elo_change_7d": 20.3,
+   "elo_change_7d": 11.6,
    "rank": 26
   },
   {
@@ -414,358 +414,80 @@
    "rank": 30
   }
  ],
- "slate": [
+ "slate": [],
+ "graded_today": [
   {
    "game_id": 401937079,
    "date": "2026-12-08",
-   "tip_et": "19:00",
    "season": 2027,
    "home_team": "Atlanta Hawks",
    "away_team": "Boston Celtics",
    "home_abbr": "ATL",
    "away_abbr": "BOS",
-   "neutral": false,
    "cup_round": "NBA Cup - Semifinals",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1577.7,
-   "away_elo": 1651.4,
-   "p_home": 0.3982,
-   "p_home_elo": 0.4731,
    "pick": "Boston Celtics",
+   "p_home": 0.3982,
    "pick_prob": 0.6018,
+   "p_home_elo": 0.4731,
+   "close_p_home": 0.3621,
    "model_line": -3.0,
-   "elo_line": -1.5,
-   "market_p_home": 0.3572,
    "market_line": -5.19,
-   "market_pulled": "2026-12-08 02:26",
-   "home_avail": 0.763,
-   "away_avail": 0.946,
-   "home_star_status": "CJ McCollum (Out)",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": 0.4029,
-   "pick_am": "Boston Celtics",
-   "model_am": "forest"
+   "home_score": 97.0,
+   "away_score": 111.0,
+   "home_win": 0.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.5078,
+   "brier": 0.1586,
+   "elo_log_loss": 0.6407,
+   "elo_brier": 0.2238,
+   "close_log_loss": 0.4496,
+   "close_brier": 0.1311,
+   "d_ll_elo": -0.1329,
+   "d_ll_close": 0.0582,
+   "margin_err": 11.0,
+   "graded_on": "2026-12-09"
   },
   {
    "game_id": 401937080,
    "date": "2026-12-08",
-   "tip_et": "21:30",
    "season": 2027,
    "home_team": "Memphis Grizzlies",
    "away_team": "San Antonio Spurs",
    "home_abbr": "MEM",
    "away_abbr": "SAS",
-   "neutral": false,
    "cup_round": "NBA Cup - Semifinals",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1507.4,
-   "away_elo": 1678.2,
-   "p_home": 0.3058,
-   "p_home_elo": 0.3393,
    "pick": "San Antonio Spurs",
+   "p_home": 0.3058,
    "pick_prob": 0.6942,
+   "p_home_elo": 0.3393,
+   "close_p_home": 0.234,
    "model_line": -6.1,
-   "elo_line": -6.0,
-   "market_p_home": 0.2541,
    "market_line": -8.38,
-   "market_pulled": "2026-12-08 02:26",
-   "home_avail": 0.654,
-   "away_avail": 0.957,
-   "home_star_status": "Cameron Boozer (Out), Cedric Coward (Questionable), Ty Jerome (Questionable)",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": 0.3051,
-   "pick_am": "San Antonio Spurs",
-   "model_am": "forest"
+   "home_score": 91.0,
+   "away_score": 109.0,
+   "home_win": 0.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.365,
+   "brier": 0.0935,
+   "elo_log_loss": 0.4145,
+   "elo_brier": 0.1151,
+   "close_log_loss": 0.2665,
+   "close_brier": 0.0547,
+   "d_ll_elo": -0.0495,
+   "d_ll_close": 0.0985,
+   "margin_err": 11.9,
+   "graded_on": "2026-12-09"
   }
  ],
- "graded_today": [],
  "graded_recent": [
-  {
-   "game_id": 401910071,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Chicago Bulls",
-   "away_team": "New York Knicks",
-   "home_abbr": "CHI",
-   "away_abbr": "NYK",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "New York Knicks",
-   "p_home": 0.3456,
-   "pick_prob": 0.6544,
-   "p_home_elo": 0.3464,
-   "close_p_home": 0.2641,
-   "model_line": -4.8,
-   "market_line": -8.11,
-   "home_score": 123.0,
-   "away_score": 117.0,
-   "home_win": 1.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.0625,
-   "brier": 0.4282,
-   "elo_log_loss": 1.0602,
-   "elo_brier": 0.4272,
-   "close_log_loss": 1.3315,
-   "close_brier": 0.5416,
-   "d_ll_elo": 0.0023,
-   "d_ll_close": -0.2691,
-   "margin_err": 10.8,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910068,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Cleveland Cavaliers",
-   "away_team": "Indiana Pacers",
-   "home_abbr": "CLE",
-   "away_abbr": "IND",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Cleveland Cavaliers",
-   "p_home": 0.668,
-   "pick_prob": 0.668,
-   "p_home_elo": 0.7787,
-   "close_p_home": 0.5814,
-   "model_line": 5.4,
-   "market_line": 3.39,
-   "home_score": 107.0,
-   "away_score": 124.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.1026,
-   "brier": 0.4462,
-   "elo_log_loss": 1.5082,
-   "elo_brier": 0.6064,
-   "close_log_loss": 0.8709,
-   "close_brier": 0.338,
-   "d_ll_elo": -0.4056,
-   "d_ll_close": 0.2318,
-   "margin_err": 22.4,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910075,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Golden State Warriors",
-   "away_team": "Utah Jazz",
-   "home_abbr": "GSW",
-   "away_abbr": "UTA",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Golden State Warriors",
-   "p_home": 0.7242,
-   "pick_prob": 0.7242,
-   "p_home_elo": 0.7349,
-   "close_p_home": 0.6043,
-   "model_line": 7.4,
-   "market_line": 3.83,
-   "home_score": 110.0,
-   "away_score": 114.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.2881,
-   "brier": 0.5245,
-   "elo_log_loss": 1.3276,
-   "elo_brier": 0.5401,
-   "close_log_loss": 0.9272,
-   "close_brier": 0.3652,
-   "d_ll_elo": -0.0396,
-   "d_ll_close": 0.3609,
-   "margin_err": 11.4,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910072,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Houston Rockets",
-   "away_team": "Toronto Raptors",
-   "home_abbr": "HOU",
-   "away_abbr": "TOR",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Houston Rockets",
-   "p_home": 0.7138,
-   "pick_prob": 0.7138,
-   "p_home_elo": 0.7448,
-   "close_p_home": 0.6642,
-   "model_line": 7.0,
-   "market_line": 5.94,
-   "home_score": 119.0,
-   "away_score": 114.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.3372,
-   "brier": 0.0819,
-   "elo_log_loss": 0.2946,
-   "elo_brier": 0.0651,
-   "close_log_loss": 0.4092,
-   "close_brier": 0.1128,
-   "d_ll_elo": 0.0425,
-   "d_ll_close": -0.0721,
-   "margin_err": 2.0,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910070,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Miami Heat",
-   "away_team": "Atlanta Hawks",
-   "home_abbr": "MIA",
-   "away_abbr": "ATL",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Miami Heat",
-   "p_home": 0.5657,
-   "pick_prob": 0.5657,
-   "p_home_elo": 0.5243,
-   "close_p_home": 0.5527,
-   "model_line": 2.1,
-   "market_line": 2.22,
-   "home_score": 105.0,
-   "away_score": 100.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.5697,
-   "brier": 0.1886,
-   "elo_log_loss": 0.6457,
-   "elo_brier": 0.2263,
-   "close_log_loss": 0.5929,
-   "close_brier": 0.2,
-   "d_ll_elo": -0.076,
-   "d_ll_close": -0.0232,
-   "margin_err": 2.9,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910069,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Philadelphia 76ers",
-   "away_team": "Memphis Grizzlies",
-   "home_abbr": "PHI",
-   "away_abbr": "MEM",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Philadelphia 76ers",
-   "p_home": 0.5783,
-   "pick_prob": 0.5783,
-   "p_home_elo": 0.6363,
-   "close_p_home": 0.6562,
-   "model_line": 2.5,
-   "market_line": 5.28,
-   "home_score": 103.0,
-   "away_score": 97.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.5477,
-   "brier": 0.1778,
-   "elo_log_loss": 0.4521,
-   "elo_brier": 0.1323,
-   "close_log_loss": 0.4214,
-   "close_brier": 0.1182,
-   "d_ll_elo": 0.0956,
-   "d_ll_close": 0.1263,
-   "margin_err": 3.5,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910073,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Phoenix Suns",
-   "away_team": "LA Clippers",
-   "home_abbr": "PHX",
-   "away_abbr": "LAC",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Phoenix Suns",
-   "p_home": 0.7678,
-   "pick_prob": 0.7678,
-   "p_home_elo": 0.6888,
-   "close_p_home": 0.6869,
-   "model_line": 9.1,
-   "market_line": 6.5,
-   "home_score": 94.0,
-   "away_score": 104.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.4602,
-   "brier": 0.5895,
-   "elo_log_loss": 1.1673,
-   "elo_brier": 0.4744,
-   "close_log_loss": 1.1611,
-   "close_brier": 0.4718,
-   "d_ll_elo": 0.2928,
-   "d_ll_close": 0.299,
-   "margin_err": 19.1,
-   "graded_on": "2026-12-04"
-  },
-  {
-   "game_id": 401910074,
-   "date": "2026-12-01",
-   "season": 2027,
-   "home_team": "Portland Trail Blazers",
-   "away_team": "Minnesota Timberwolves",
-   "home_abbr": "POR",
-   "away_abbr": "MIN",
-   "cup_round": null,
-   "run": "backfill",
-   "model": "forest",
-   "pick": "Portland Trail Blazers",
-   "p_home": 0.7076,
-   "pick_prob": 0.7076,
-   "p_home_elo": 0.5699,
-   "close_p_home": 0.5659,
-   "model_line": 6.8,
-   "market_line": 3.11,
-   "home_score": 104.0,
-   "away_score": 113.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.2296,
-   "brier": 0.5007,
-   "elo_log_loss": 0.8437,
-   "elo_brier": 0.3248,
-   "close_log_loss": 0.8346,
-   "close_brier": 0.3203,
-   "d_ll_elo": 0.3859,
-   "d_ll_close": 0.395,
-   "margin_err": 15.8,
-   "graded_on": "2026-12-04"
-  },
   {
    "game_id": 401910085,
    "date": "2026-12-02",
@@ -1780,42 +1502,112 @@
    "d_ll_close": 0.0892,
    "margin_err": 2.3,
    "graded_on": "2026-12-08"
+  },
+  {
+   "game_id": 401937079,
+   "date": "2026-12-08",
+   "season": 2027,
+   "home_team": "Atlanta Hawks",
+   "away_team": "Boston Celtics",
+   "home_abbr": "ATL",
+   "away_abbr": "BOS",
+   "cup_round": "NBA Cup - Semifinals",
+   "run": "pm",
+   "model": "forest",
+   "pick": "Boston Celtics",
+   "p_home": 0.3982,
+   "pick_prob": 0.6018,
+   "p_home_elo": 0.4731,
+   "close_p_home": 0.3621,
+   "model_line": -3.0,
+   "market_line": -5.19,
+   "home_score": 97.0,
+   "away_score": 111.0,
+   "home_win": 0.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.5078,
+   "brier": 0.1586,
+   "elo_log_loss": 0.6407,
+   "elo_brier": 0.2238,
+   "close_log_loss": 0.4496,
+   "close_brier": 0.1311,
+   "d_ll_elo": -0.1329,
+   "d_ll_close": 0.0582,
+   "margin_err": 11.0,
+   "graded_on": "2026-12-09"
+  },
+  {
+   "game_id": 401937080,
+   "date": "2026-12-08",
+   "season": 2027,
+   "home_team": "Memphis Grizzlies",
+   "away_team": "San Antonio Spurs",
+   "home_abbr": "MEM",
+   "away_abbr": "SAS",
+   "cup_round": "NBA Cup - Semifinals",
+   "run": "pm",
+   "model": "forest",
+   "pick": "San Antonio Spurs",
+   "p_home": 0.3058,
+   "pick_prob": 0.6942,
+   "p_home_elo": 0.3393,
+   "close_p_home": 0.234,
+   "model_line": -6.1,
+   "market_line": -8.38,
+   "home_score": 91.0,
+   "away_score": 109.0,
+   "home_win": 0.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.365,
+   "brier": 0.0935,
+   "elo_log_loss": 0.4145,
+   "elo_brier": 0.1151,
+   "close_log_loss": 0.2665,
+   "close_brier": 0.0547,
+   "d_ll_elo": -0.0495,
+   "d_ll_close": 0.0985,
+   "margin_err": 11.9,
+   "graded_on": "2026-12-09"
   }
  ],
  "ledger": {
-  "graded": 340,
-  "correct": 232,
-  "accuracy": 0.6824,
-  "log_loss": 0.6211,
-  "brier": 0.2162,
-  "elo_accuracy": 0.6265,
-  "elo_log_loss": 0.6347,
-  "elo_brier": 0.2225,
+  "graded": 342,
+  "correct": 234,
+  "accuracy": 0.6842,
+  "log_loss": 0.62,
+  "brier": 0.2157,
+  "elo_accuracy": 0.6287,
+  "elo_log_loss": 0.6341,
+  "elo_brier": 0.2222,
   "avg_margin_err": 11.1,
-  "forest_games": 340,
+  "forest_games": 342,
   "vs_elo": {
-   "n": 340,
-   "mean": -0.01362,
-   "se": 0.00902
+   "n": 342,
+   "mean": -0.01408,
+   "se": 0.00898
   },
-  "with_line": 319,
+  "with_line": 321,
   "on_line_games": {
-   "accuracy": 0.6834,
-   "log_loss": 0.6241,
-   "brier": 0.2173,
-   "elo_accuracy": 0.6238,
-   "elo_log_loss": 0.6379,
-   "close_accuracy": 0.6677,
-   "close_log_loss": 0.5956,
-   "close_brier": 0.2053
+   "accuracy": 0.6854,
+   "log_loss": 0.6229,
+   "brier": 0.2167,
+   "elo_accuracy": 0.6262,
+   "elo_log_loss": 0.6372,
+   "close_accuracy": 0.6698,
+   "close_log_loss": 0.5942,
+   "close_brier": 0.2046
   },
   "vs_close": {
-   "n": 319,
-   "mean": 0.02845,
-   "se": 0.01056
+   "n": 321,
+   "mean": 0.02876,
+   "se": 0.0105
   },
   "first_date": "2026-10-20",
-  "last_date": "2026-12-07",
+  "last_date": "2026-12-08",
   "by_month": {
    "2026-10": {
     "graded": 88,
@@ -1884,104 +1676,104 @@
     }
    },
    "2026-12": {
-    "graded": 37,
-    "correct": 23,
-    "accuracy": 0.6216,
-    "log_loss": 0.7174,
-    "brier": 0.2579,
-    "elo_accuracy": 0.5676,
-    "elo_log_loss": 0.7332,
-    "elo_brier": 0.2645,
-    "avg_margin_err": 10.5,
-    "forest_games": 37,
+    "graded": 39,
+    "correct": 25,
+    "accuracy": 0.641,
+    "log_loss": 0.703,
+    "brier": 0.2511,
+    "elo_accuracy": 0.5897,
+    "elo_log_loss": 0.7227,
+    "elo_brier": 0.2596,
+    "avg_margin_err": 10.6,
+    "forest_games": 39,
     "vs_elo": {
-     "n": 37,
-     "mean": -0.01585,
-     "se": 0.02841
+     "n": 39,
+     "mean": -0.01971,
+     "se": 0.02712
     },
-    "with_line": 37,
+    "with_line": 39,
     "on_line_games": {
-     "accuracy": 0.6216,
-     "log_loss": 0.7174,
-     "brier": 0.2579,
-     "elo_accuracy": 0.5676,
-     "elo_log_loss": 0.7332,
-     "close_accuracy": 0.6216,
-     "close_log_loss": 0.6443,
-     "close_brier": 0.2267
+     "accuracy": 0.641,
+     "log_loss": 0.703,
+     "brier": 0.2511,
+     "elo_accuracy": 0.5897,
+     "elo_log_loss": 0.7227,
+     "close_accuracy": 0.641,
+     "close_log_loss": 0.6297,
+     "close_brier": 0.2199
     },
     "vs_close": {
-     "n": 37,
-     "mean": 0.07303,
-     "se": 0.03304
+     "n": 39,
+     "mean": 0.07331,
+     "se": 0.03134
     }
    }
   },
   "rolling": {
    "7d": {
-    "graded": 37,
-    "correct": 23,
-    "accuracy": 0.6216,
-    "log_loss": 0.7174,
-    "brier": 0.2579,
-    "elo_accuracy": 0.5676,
-    "elo_log_loss": 0.7332,
-    "elo_brier": 0.2645,
-    "avg_margin_err": 10.5,
-    "forest_games": 37,
+    "graded": 31,
+    "correct": 22,
+    "accuracy": 0.7097,
+    "log_loss": 0.6393,
+    "brier": 0.2212,
+    "elo_accuracy": 0.6452,
+    "elo_log_loss": 0.6737,
+    "elo_brier": 0.2364,
+    "avg_margin_err": 10.4,
+    "forest_games": 31,
     "vs_elo": {
-     "n": 37,
-     "mean": -0.01585,
-     "se": 0.02841
+     "n": 31,
+     "mean": -0.03441,
+     "se": 0.02645
     },
-    "with_line": 37,
+    "with_line": 31,
     "on_line_games": {
-     "accuracy": 0.6216,
-     "log_loss": 0.7174,
-     "brier": 0.2579,
-     "elo_accuracy": 0.5676,
-     "elo_log_loss": 0.7332,
-     "close_accuracy": 0.6216,
-     "close_log_loss": 0.6443,
-     "close_brier": 0.2267
+     "accuracy": 0.7097,
+     "log_loss": 0.6393,
+     "brier": 0.2212,
+     "elo_accuracy": 0.6452,
+     "elo_log_loss": 0.6737,
+     "close_accuracy": 0.7097,
+     "close_log_loss": 0.5809,
+     "close_brier": 0.197
     },
     "vs_close": {
-     "n": 37,
-     "mean": 0.07303,
-     "se": 0.03304
+     "n": 31,
+     "mean": 0.0584,
+     "se": 0.03337
     }
    },
    "30d": {
-    "graded": 201,
-    "correct": 133,
-    "accuracy": 0.6617,
-    "log_loss": 0.6433,
-    "brier": 0.2254,
-    "elo_accuracy": 0.6219,
-    "elo_log_loss": 0.6561,
-    "elo_brier": 0.2312,
+    "graded": 196,
+    "correct": 129,
+    "accuracy": 0.6582,
+    "log_loss": 0.6485,
+    "brier": 0.2275,
+    "elo_accuracy": 0.6173,
+    "elo_log_loss": 0.6622,
+    "elo_brier": 0.2338,
     "avg_margin_err": 10.8,
-    "forest_games": 201,
+    "forest_games": 196,
     "vs_elo": {
-     "n": 201,
-     "mean": -0.01281,
-     "se": 0.01144
+     "n": 196,
+     "mean": -0.01373,
+     "se": 0.01163
     },
-    "with_line": 201,
+    "with_line": 196,
     "on_line_games": {
-     "accuracy": 0.6617,
-     "log_loss": 0.6433,
-     "brier": 0.2254,
-     "elo_accuracy": 0.6219,
-     "elo_log_loss": 0.6561,
-     "close_accuracy": 0.6567,
-     "close_log_loss": 0.6215,
-     "close_brier": 0.2163
+     "accuracy": 0.6582,
+     "log_loss": 0.6485,
+     "brier": 0.2275,
+     "elo_accuracy": 0.6173,
+     "elo_log_loss": 0.6622,
+     "close_accuracy": 0.6531,
+     "close_log_loss": 0.627,
+     "close_brier": 0.2186
     },
     "vs_close": {
-     "n": 201,
-     "mean": 0.0218,
-     "se": 0.01357
+     "n": 196,
+     "mean": 0.02149,
+     "se": 0.01388
     }
    }
   }
@@ -1989,44 +1781,44 @@
  "futures": {
   "season": 2027,
   "sims": 10000,
-  "played_games": 340,
-  "remaining_games": 890,
+  "played_games": 342,
+  "remaining_games": 888,
   "teams": [
    {
     "team": "San Antonio Spurs",
     "abbr": "SAS",
     "conference": "West",
-    "wins": 19,
+    "wins": 20,
     "losses": 5,
-    "elo": 1678.2,
-    "exp_wins": 58.8,
-    "wins_p10": 51,
-    "wins_p90": 66,
-    "avg_seed": 2.3,
-    "p_top6": 0.9728,
-    "p_playin": 0.0264,
-    "p_playoffs": 0.9899,
-    "p_one_seed": 0.4232,
-    "p_conf": 0.2551,
-    "p_title": 0.1561
+    "elo": 1685.7,
+    "exp_wins": 59.8,
+    "wins_p10": 52,
+    "wins_p90": 67,
+    "avg_seed": 2.1,
+    "p_top6": 0.9843,
+    "p_playin": 0.0155,
+    "p_playoffs": 0.9953,
+    "p_one_seed": 0.4654,
+    "p_conf": 0.2759,
+    "p_title": 0.1702
    },
    {
     "team": "Boston Celtics",
     "abbr": "BOS",
     "conference": "East",
-    "wins": 15,
+    "wins": 16,
     "losses": 8,
-    "elo": 1651.4,
-    "exp_wins": 54.6,
-    "wins_p10": 47,
-    "wins_p90": 62,
-    "avg_seed": 2.6,
-    "p_top6": 0.9569,
-    "p_playin": 0.0417,
-    "p_playoffs": 0.9848,
-    "p_one_seed": 0.3873,
-    "p_conf": 0.2537,
-    "p_title": 0.1261
+    "elo": 1661.0,
+    "exp_wins": 55.7,
+    "wins_p10": 48,
+    "wins_p90": 63,
+    "avg_seed": 2.2,
+    "p_top6": 0.97,
+    "p_playin": 0.0294,
+    "p_playoffs": 0.9911,
+    "p_one_seed": 0.4587,
+    "p_conf": 0.2693,
+    "p_title": 0.1355
    },
    {
     "team": "Houston Rockets",
@@ -2039,12 +1831,12 @@
     "wins_p10": 48,
     "wins_p90": 64,
     "avg_seed": 3.0,
-    "p_top6": 0.9418,
-    "p_playin": 0.0558,
-    "p_playoffs": 0.9779,
-    "p_one_seed": 0.2568,
-    "p_conf": 0.1697,
-    "p_title": 0.0982
+    "p_top6": 0.9432,
+    "p_playin": 0.0545,
+    "p_playoffs": 0.9786,
+    "p_one_seed": 0.2341,
+    "p_conf": 0.1727,
+    "p_title": 0.1002
    },
    {
     "team": "Detroit Pistons",
@@ -2057,30 +1849,12 @@
     "wins_p10": 44,
     "wins_p90": 60,
     "avg_seed": 3.3,
-    "p_top6": 0.9084,
-    "p_playin": 0.0871,
-    "p_playoffs": 0.9609,
-    "p_one_seed": 0.2337,
-    "p_conf": 0.1823,
-    "p_title": 0.0875
-   },
-   {
-    "team": "Los Angeles Lakers",
-    "abbr": "LAL",
-    "conference": "West",
-    "wins": 18,
-    "losses": 5,
-    "elo": 1607.2,
-    "exp_wins": 54.3,
-    "wins_p10": 46,
-    "wins_p90": 62,
-    "avg_seed": 3.7,
-    "p_top6": 0.8852,
-    "p_playin": 0.1104,
-    "p_playoffs": 0.9544,
-    "p_one_seed": 0.1414,
-    "p_conf": 0.1317,
-    "p_title": 0.0722
+    "p_top6": 0.9153,
+    "p_playin": 0.0814,
+    "p_playoffs": 0.9666,
+    "p_one_seed": 0.2174,
+    "p_conf": 0.1766,
+    "p_title": 0.0824
    },
    {
     "team": "Minnesota Timberwolves",
@@ -2093,48 +1867,48 @@
     "wins_p10": 45,
     "wins_p90": 61,
     "avg_seed": 4.0,
-    "p_top6": 0.8624,
-    "p_playin": 0.1313,
-    "p_playoffs": 0.9474,
-    "p_one_seed": 0.1248,
-    "p_conf": 0.133,
-    "p_title": 0.0718
+    "p_top6": 0.8646,
+    "p_playin": 0.1299,
+    "p_playoffs": 0.9441,
+    "p_one_seed": 0.1156,
+    "p_conf": 0.1291,
+    "p_title": 0.0743
+   },
+   {
+    "team": "Los Angeles Lakers",
+    "abbr": "LAL",
+    "conference": "West",
+    "wins": 18,
+    "losses": 5,
+    "elo": 1607.2,
+    "exp_wins": 54.3,
+    "wins_p10": 46,
+    "wins_p90": 62,
+    "avg_seed": 3.7,
+    "p_top6": 0.8922,
+    "p_playin": 0.1037,
+    "p_playoffs": 0.9542,
+    "p_one_seed": 0.1318,
+    "p_conf": 0.1248,
+    "p_title": 0.0691
    },
    {
     "team": "Atlanta Hawks",
     "abbr": "ATL",
     "conference": "East",
     "wins": 14,
-    "losses": 8,
-    "elo": 1577.7,
-    "exp_wins": 49.5,
-    "wins_p10": 41,
-    "wins_p90": 58,
-    "avg_seed": 4.2,
-    "p_top6": 0.8179,
-    "p_playin": 0.1716,
-    "p_playoffs": 0.9207,
-    "p_one_seed": 0.127,
-    "p_conf": 0.1198,
-    "p_title": 0.0516
-   },
-   {
-    "team": "Philadelphia 76ers",
-    "abbr": "PHI",
-    "conference": "East",
-    "wins": 18,
-    "losses": 6,
-    "elo": 1548.5,
-    "exp_wins": 50.3,
-    "wins_p10": 42,
-    "wins_p90": 58,
-    "avg_seed": 3.9,
-    "p_top6": 0.8596,
-    "p_playin": 0.1339,
-    "p_playoffs": 0.9409,
-    "p_one_seed": 0.1384,
-    "p_conf": 0.0953,
-    "p_title": 0.0397
+    "losses": 9,
+    "elo": 1568.1,
+    "exp_wins": 48.3,
+    "wins_p10": 40,
+    "wins_p90": 56,
+    "avg_seed": 4.6,
+    "p_top6": 0.7794,
+    "p_playin": 0.2063,
+    "p_playoffs": 0.9052,
+    "p_one_seed": 0.0819,
+    "p_conf": 0.1077,
+    "p_title": 0.0445
    },
    {
     "team": "Portland Trail Blazers",
@@ -2143,16 +1917,34 @@
     "wins": 15,
     "losses": 8,
     "elo": 1566.0,
-    "exp_wins": 48.8,
+    "exp_wins": 48.9,
     "wins_p10": 41,
     "wins_p90": 57,
     "avg_seed": 5.6,
-    "p_top6": 0.6544,
-    "p_playin": 0.3117,
-    "p_playoffs": 0.8344,
-    "p_one_seed": 0.0272,
-    "p_conf": 0.0754,
-    "p_title": 0.0362
+    "p_top6": 0.6605,
+    "p_playin": 0.3057,
+    "p_playoffs": 0.8357,
+    "p_one_seed": 0.0297,
+    "p_conf": 0.0765,
+    "p_title": 0.0398
+   },
+   {
+    "team": "Philadelphia 76ers",
+    "abbr": "PHI",
+    "conference": "East",
+    "wins": 18,
+    "losses": 6,
+    "elo": 1548.5,
+    "exp_wins": 50.2,
+    "wins_p10": 42,
+    "wins_p90": 58,
+    "avg_seed": 4.0,
+    "p_top6": 0.8577,
+    "p_playin": 0.1361,
+    "p_playoffs": 0.941,
+    "p_one_seed": 0.1292,
+    "p_conf": 0.0943,
+    "p_title": 0.0384
    },
    {
     "team": "New York Knicks",
@@ -2165,30 +1957,12 @@
     "wins_p10": 36,
     "wins_p90": 53,
     "avg_seed": 6.1,
-    "p_top6": 0.5663,
-    "p_playin": 0.3811,
-    "p_playoffs": 0.7976,
-    "p_one_seed": 0.0279,
-    "p_conf": 0.0804,
-    "p_title": 0.0352
-   },
-   {
-    "team": "Miami Heat",
-    "abbr": "MIA",
-    "conference": "East",
-    "wins": 14,
-    "losses": 8,
-    "elo": 1537.2,
-    "exp_wins": 46.9,
-    "wins_p10": 39,
-    "wins_p90": 55,
-    "avg_seed": 5.2,
-    "p_top6": 0.7073,
-    "p_playin": 0.2614,
-    "p_playoffs": 0.8638,
-    "p_one_seed": 0.0565,
-    "p_conf": 0.0753,
-    "p_title": 0.0344
+    "p_top6": 0.5742,
+    "p_playin": 0.3763,
+    "p_playoffs": 0.7979,
+    "p_one_seed": 0.0264,
+    "p_conf": 0.0888,
+    "p_title": 0.0379
    },
    {
     "team": "Oklahoma City Thunder",
@@ -2197,16 +1971,16 @@
     "wins": 11,
     "losses": 12,
     "elo": 1556.3,
-    "exp_wins": 44.2,
+    "exp_wins": 44.3,
     "wins_p10": 36,
-    "wins_p90": 52,
+    "wins_p90": 53,
     "avg_seed": 7.4,
-    "p_top6": 0.3692,
-    "p_playin": 0.5105,
-    "p_playoffs": 0.6498,
-    "p_one_seed": 0.0043,
-    "p_conf": 0.061,
-    "p_title": 0.0311
+    "p_top6": 0.3761,
+    "p_playin": 0.51,
+    "p_playoffs": 0.6639,
+    "p_one_seed": 0.0052,
+    "p_conf": 0.0606,
+    "p_title": 0.0308
    },
    {
     "team": "Denver Nuggets",
@@ -2215,16 +1989,34 @@
     "wins": 12,
     "losses": 9,
     "elo": 1549.9,
-    "exp_wins": 45.8,
-    "wins_p10": 37,
+    "exp_wins": 46.0,
+    "wins_p10": 38,
     "wins_p90": 54,
-    "avg_seed": 6.8,
-    "p_top6": 0.4641,
-    "p_playin": 0.449,
-    "p_playoffs": 0.7126,
-    "p_one_seed": 0.0124,
-    "p_conf": 0.0595,
-    "p_title": 0.0287
+    "avg_seed": 6.7,
+    "p_top6": 0.4756,
+    "p_playin": 0.4469,
+    "p_playoffs": 0.7273,
+    "p_one_seed": 0.0111,
+    "p_conf": 0.0578,
+    "p_title": 0.0286
+   },
+   {
+    "team": "Miami Heat",
+    "abbr": "MIA",
+    "conference": "East",
+    "wins": 14,
+    "losses": 8,
+    "elo": 1537.2,
+    "exp_wins": 47.0,
+    "wins_p10": 39,
+    "wins_p90": 55,
+    "avg_seed": 5.2,
+    "p_top6": 0.7156,
+    "p_playin": 0.2552,
+    "p_playoffs": 0.8595,
+    "p_one_seed": 0.0581,
+    "p_conf": 0.0747,
+    "p_title": 0.0274
    },
    {
     "team": "Orlando Magic",
@@ -2237,12 +2029,12 @@
     "wins_p10": 35,
     "wins_p90": 52,
     "avg_seed": 6.6,
-    "p_top6": 0.4944,
-    "p_playin": 0.4213,
-    "p_playoffs": 0.7271,
+    "p_top6": 0.4929,
+    "p_playin": 0.4259,
+    "p_playoffs": 0.7317,
     "p_one_seed": 0.0184,
-    "p_conf": 0.0585,
-    "p_title": 0.0248
+    "p_conf": 0.0595,
+    "p_title": 0.0219
    },
    {
     "team": "Cleveland Cavaliers",
@@ -2251,34 +2043,16 @@
     "wins": 10,
     "losses": 13,
     "elo": 1504.4,
-    "exp_wins": 39.8,
+    "exp_wins": 39.6,
     "wins_p10": 31,
     "wins_p90": 48,
-    "avg_seed": 8.1,
-    "p_top6": 0.2681,
-    "p_playin": 0.5476,
-    "p_playoffs": 0.554,
-    "p_one_seed": 0.0052,
-    "p_conf": 0.0485,
-    "p_title": 0.0214
-   },
-   {
-    "team": "Memphis Grizzlies",
-    "abbr": "MEM",
-    "conference": "West",
-    "wins": 16,
-    "losses": 8,
-    "elo": 1507.4,
-    "exp_wins": 44.6,
-    "wins_p10": 36,
-    "wins_p90": 53,
-    "avg_seed": 7.3,
-    "p_top6": 0.3812,
-    "p_playin": 0.5125,
-    "p_playoffs": 0.6439,
-    "p_one_seed": 0.0077,
-    "p_conf": 0.0406,
-    "p_title": 0.0204
+    "avg_seed": 8.2,
+    "p_top6": 0.2618,
+    "p_playin": 0.5489,
+    "p_playoffs": 0.5492,
+    "p_one_seed": 0.0045,
+    "p_conf": 0.0423,
+    "p_title": 0.0191
    },
    {
     "team": "Toronto Raptors",
@@ -2291,12 +2065,30 @@
     "wins_p10": 31,
     "wins_p90": 48,
     "avg_seed": 8.3,
-    "p_top6": 0.2512,
-    "p_playin": 0.5405,
-    "p_playoffs": 0.5297,
-    "p_one_seed": 0.0048,
-    "p_conf": 0.0411,
-    "p_title": 0.0164
+    "p_top6": 0.2595,
+    "p_playin": 0.5224,
+    "p_playoffs": 0.5249,
+    "p_one_seed": 0.005,
+    "p_conf": 0.0446,
+    "p_title": 0.018
+   },
+   {
+    "team": "Memphis Grizzlies",
+    "abbr": "MEM",
+    "conference": "West",
+    "wins": 16,
+    "losses": 9,
+    "elo": 1499.8,
+    "exp_wins": 43.5,
+    "wins_p10": 36,
+    "wins_p90": 52,
+    "avg_seed": 7.7,
+    "p_top6": 0.3185,
+    "p_playin": 0.548,
+    "p_playoffs": 0.593,
+    "p_one_seed": 0.005,
+    "p_conf": 0.0312,
+    "p_title": 0.0133
    },
    {
     "team": "Phoenix Suns",
@@ -2309,12 +2101,30 @@
     "wins_p10": 31,
     "wins_p90": 48,
     "avg_seed": 9.1,
-    "p_top6": 0.1491,
-    "p_playin": 0.5308,
-    "p_playoffs": 0.3949,
-    "p_one_seed": 0.0009,
-    "p_conf": 0.0263,
-    "p_title": 0.0117
+    "p_top6": 0.1503,
+    "p_playin": 0.5365,
+    "p_playoffs": 0.4064,
+    "p_one_seed": 0.0005,
+    "p_conf": 0.0259,
+    "p_title": 0.012
+   },
+   {
+    "team": "Golden State Warriors",
+    "abbr": "GSW",
+    "conference": "West",
+    "wins": 12,
+    "losses": 10,
+    "elo": 1469.8,
+    "exp_wins": 39.9,
+    "wins_p10": 31,
+    "wins_p90": 48,
+    "avg_seed": 9.0,
+    "p_top6": 0.1636,
+    "p_playin": 0.5269,
+    "p_playoffs": 0.3925,
+    "p_one_seed": 0.001,
+    "p_conf": 0.0221,
+    "p_title": 0.0112
    },
    {
     "team": "Dallas Mavericks",
@@ -2323,16 +2133,16 @@
     "wins": 12,
     "losses": 10,
     "elo": 1462.7,
-    "exp_wins": 39.4,
+    "exp_wins": 39.5,
     "wins_p10": 31,
     "wins_p90": 48,
-    "avg_seed": 9.2,
-    "p_top6": 0.1495,
-    "p_playin": 0.523,
-    "p_playoffs": 0.378,
-    "p_one_seed": 0.0004,
-    "p_conf": 0.0194,
-    "p_title": 0.0081
+    "avg_seed": 9.1,
+    "p_top6": 0.1568,
+    "p_playin": 0.5223,
+    "p_playoffs": 0.3756,
+    "p_one_seed": 0.0006,
+    "p_conf": 0.014,
+    "p_title": 0.0067
    },
    {
     "team": "Charlotte Hornets",
@@ -2346,29 +2156,11 @@
     "wins_p90": 41,
     "avg_seed": 11.1,
     "p_top6": 0.0488,
-    "p_playin": 0.34,
-    "p_playoffs": 0.1969,
-    "p_one_seed": 0.0001,
-    "p_conf": 0.0175,
-    "p_title": 0.0065
-   },
-   {
-    "team": "Golden State Warriors",
-    "abbr": "GSW",
-    "conference": "West",
-    "wins": 12,
-    "losses": 10,
-    "elo": 1469.8,
-    "exp_wins": 39.8,
-    "wins_p10": 31,
-    "wins_p90": 48,
-    "avg_seed": 9.1,
-    "p_top6": 0.1561,
-    "p_playin": 0.531,
-    "p_playoffs": 0.3845,
-    "p_one_seed": 0.0009,
-    "p_conf": 0.0179,
-    "p_title": 0.0064
+    "p_playin": 0.3329,
+    "p_playoffs": 0.2017,
+    "p_one_seed": 0.0002,
+    "p_conf": 0.0156,
+    "p_title": 0.0052
    },
    {
     "team": "Indiana Pacers",
@@ -2381,12 +2173,12 @@
     "wins_p10": 26,
     "wins_p90": 42,
     "avg_seed": 10.5,
-    "p_top6": 0.0672,
-    "p_playin": 0.4062,
-    "p_playoffs": 0.2368,
-    "p_one_seed": 0.0006,
-    "p_conf": 0.0132,
-    "p_title": 0.0047
+    "p_top6": 0.065,
+    "p_playin": 0.4122,
+    "p_playoffs": 0.2321,
+    "p_one_seed": 0.0002,
+    "p_conf": 0.013,
+    "p_title": 0.0049
    },
    {
     "team": "LA Clippers",
@@ -2395,16 +2187,16 @@
     "wins": 5,
     "losses": 17,
     "elo": 1441.6,
-    "exp_wins": 31.2,
+    "exp_wins": 31.0,
     "wins_p10": 23,
     "wins_p90": 40,
-    "avg_seed": 11.9,
-    "p_top6": 0.0116,
-    "p_playin": 0.1814,
-    "p_playoffs": 0.0843,
+    "avg_seed": 12.0,
+    "p_top6": 0.011,
+    "p_playin": 0.1736,
+    "p_playoffs": 0.0863,
     "p_one_seed": 0.0,
-    "p_conf": 0.0077,
-    "p_title": 0.0034
+    "p_conf": 0.0071,
+    "p_title": 0.004
    },
    {
     "team": "Chicago Bulls",
@@ -2413,16 +2205,16 @@
     "wins": 8,
     "losses": 14,
     "elo": 1394.5,
-    "exp_wins": 31.1,
+    "exp_wins": 31.0,
     "wins_p10": 23,
     "wins_p90": 39,
     "avg_seed": 11.6,
-    "p_top6": 0.0298,
-    "p_playin": 0.2782,
-    "p_playoffs": 0.1307,
-    "p_one_seed": 0.0001,
+    "p_top6": 0.0303,
+    "p_playin": 0.2761,
+    "p_playoffs": 0.1301,
+    "p_one_seed": 0.0,
     "p_conf": 0.0063,
-    "p_title": 0.0023
+    "p_title": 0.0019
    },
    {
     "team": "Brooklyn Nets",
@@ -2431,16 +2223,34 @@
     "wins": 7,
     "losses": 15,
     "elo": 1367.8,
-    "exp_wins": 28.4,
+    "exp_wins": 28.6,
     "wins_p10": 21,
     "wins_p90": 37,
-    "avg_seed": 12.5,
-    "p_top6": 0.0123,
-    "p_playin": 0.1664,
-    "p_playoffs": 0.0685,
+    "avg_seed": 12.4,
+    "p_top6": 0.0159,
+    "p_playin": 0.1733,
+    "p_playoffs": 0.08,
     "p_one_seed": 0.0,
-    "p_conf": 0.0039,
-    "p_title": 0.0016
+    "p_conf": 0.0038,
+    "p_title": 0.001
+   },
+   {
+    "team": "Milwaukee Bucks",
+    "abbr": "MIL",
+    "conference": "East",
+    "wins": 5,
+    "losses": 19,
+    "elo": 1359.4,
+    "exp_wins": 25.8,
+    "wins_p10": 18,
+    "wins_p90": 34,
+    "avg_seed": 13.3,
+    "p_top6": 0.0043,
+    "p_playin": 0.0864,
+    "p_playoffs": 0.0358,
+    "p_one_seed": 0.0,
+    "p_conf": 0.0016,
+    "p_title": 0.0008
    },
    {
     "team": "Washington Wizards",
@@ -2449,16 +2259,16 @@
     "wins": 8,
     "losses": 15,
     "elo": 1343.1,
-    "exp_wins": 27.6,
+    "exp_wins": 27.7,
     "wins_p10": 20,
     "wins_p90": 36,
     "avg_seed": 12.7,
-    "p_top6": 0.0091,
-    "p_playin": 0.1348,
-    "p_playoffs": 0.0518,
+    "p_top6": 0.0093,
+    "p_playin": 0.1372,
+    "p_playoffs": 0.0532,
     "p_one_seed": 0.0,
-    "p_conf": 0.0021,
-    "p_title": 0.001
+    "p_conf": 0.0019,
+    "p_title": 0.0004
    },
    {
     "team": "New Orleans Pelicans",
@@ -2467,16 +2277,16 @@
     "wins": 7,
     "losses": 17,
     "elo": 1377.0,
-    "exp_wins": 27.4,
+    "exp_wins": 27.3,
     "wins_p10": 20,
     "wins_p90": 35,
     "avg_seed": 12.9,
-    "p_top6": 0.0015,
-    "p_playin": 0.0662,
-    "p_playoffs": 0.0263,
+    "p_top6": 0.0019,
+    "p_playin": 0.0651,
+    "p_playoffs": 0.0244,
     "p_one_seed": 0.0,
-    "p_conf": 0.0016,
-    "p_title": 0.0009
+    "p_conf": 0.001,
+    "p_title": 0.0004
    },
    {
     "team": "Utah Jazz",
@@ -2486,33 +2296,15 @@
     "losses": 18,
     "elo": 1373.7,
     "exp_wins": 27.0,
-    "wins_p10": 19,
+    "wins_p10": 20,
     "wins_p90": 35,
     "avg_seed": 13.0,
-    "p_top6": 0.001,
-    "p_playin": 0.0553,
-    "p_playoffs": 0.0204,
+    "p_top6": 0.0014,
+    "p_playin": 0.0577,
+    "p_playoffs": 0.0216,
     "p_one_seed": 0.0,
-    "p_conf": 0.0011,
-    "p_title": 0.0008
-   },
-   {
-    "team": "Milwaukee Bucks",
-    "abbr": "MIL",
-    "conference": "East",
-    "wins": 5,
-    "losses": 19,
-    "elo": 1359.4,
-    "exp_wins": 25.7,
-    "wins_p10": 18,
-    "wins_p90": 34,
-    "avg_seed": 13.3,
-    "p_top6": 0.0027,
-    "p_playin": 0.0882,
-    "p_playoffs": 0.0358,
-    "p_one_seed": 0.0,
-    "p_conf": 0.0021,
-    "p_title": 0.0008
+    "p_conf": 0.0013,
+    "p_title": 0.0001
    },
    {
     "team": "Sacramento Kings",
@@ -2525,9 +2317,9 @@
     "wins_p10": 12,
     "wins_p90": 27,
     "avg_seed": 14.5,
-    "p_top6": 0.0001,
-    "p_playin": 0.0047,
-    "p_playoffs": 0.0013,
+    "p_top6": 0.0,
+    "p_playin": 0.0037,
+    "p_playoffs": 0.0011,
     "p_one_seed": 0.0,
     "p_conf": 0.0,
     "p_title": 0.0
@@ -2544,40 +2336,20 @@
     "abbr": "SAS",
     "conference": "West",
     "seed": 4,
-    "elo": 1678.2,
+    "elo": 1685.7,
     "p_semis": 1.0,
-    "p_final": 0.7002,
-    "p_title": 0.4007
+    "p_final": 1.0,
+    "p_title": 0.5315
    },
    {
     "team": "Boston Celtics",
     "abbr": "BOS",
     "conference": "East",
     "seed": 4,
-    "elo": 1651.4,
+    "elo": 1661.0,
     "p_semis": 1.0,
-    "p_final": 0.5985,
-    "p_title": 0.3209
-   },
-   {
-    "team": "Atlanta Hawks",
-    "abbr": "ATL",
-    "conference": "East",
-    "seed": 2,
-    "elo": 1577.7,
-    "p_semis": 1.0,
-    "p_final": 0.4015,
-    "p_title": 0.1726
-   },
-   {
-    "team": "Memphis Grizzlies",
-    "abbr": "MEM",
-    "conference": "West",
-    "seed": 3,
-    "elo": 1507.4,
-    "p_semis": 1.0,
-    "p_final": 0.2998,
-    "p_title": 0.1058
+    "p_final": 1.0,
+    "p_title": 0.4685
    },
    {
     "team": "Detroit Pistons",
@@ -2586,6 +2358,16 @@
     "seed": 1,
     "elo": 1619.1,
     "p_semis": 0.0,
+    "p_final": 0.0,
+    "p_title": 0.0
+   },
+   {
+    "team": "Atlanta Hawks",
+    "abbr": "ATL",
+    "conference": "East",
+    "seed": 2,
+    "elo": 1568.1,
+    "p_semis": 1.0,
     "p_final": 0.0,
     "p_title": 0.0
    },
@@ -2616,6 +2398,16 @@
     "seed": 2,
     "elo": 1566.0,
     "p_semis": 0.0,
+    "p_final": 0.0,
+    "p_title": 0.0
+   },
+   {
+    "team": "Memphis Grizzlies",
+    "abbr": "MEM",
+    "conference": "West",
+    "seed": 3,
+    "elo": 1499.8,
+    "p_semis": 1.0,
     "p_final": 0.0,
     "p_title": 0.0
    }
@@ -2675,21 +2467,27 @@
     "round": "Semifinals",
     "home": "Atlanta Hawks",
     "away": "Boston Celtics",
-    "final": false,
+    "final": true,
     "date": "2026-12-08",
-    "game_id": 401937079
+    "game_id": 401937079,
+    "winner": "Boston Celtics",
+    "home_score": 97,
+    "away_score": 111
    },
    {
     "round": "Semifinals",
     "home": "Memphis Grizzlies",
     "away": "San Antonio Spurs",
-    "final": false,
+    "final": true,
     "date": "2026-12-08",
-    "game_id": 401937080
+    "game_id": 401937080,
+    "winner": "San Antonio Spurs",
+    "home_score": 91,
+    "away_score": 109
    }
   ],
   "live": true,
-  "next_round": "Semifinals",
+  "next_round": "Championship",
   "final_site": "neutral",
   "semifinal_site": "higher seed's arena",
   "champion": null
@@ -2697,18 +2495,18 @@
  "feeds": {
   "box_scores": {
    "source": "box scores (finals missing one)",
-   "newest": "2026-12-07",
-   "age_days": 0,
-   "tolerance_days": 0,
-   "rows": 59,
-   "fresh": true
-  },
-  "injuries": {
-   "source": "injuries (official report)",
    "newest": "2026-12-08",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 92,
+   "rows": 56,
+   "fresh": true
+  },
+  "injuries": {
+   "source": "injuries (ESPN injuries feed)",
+   "newest": "2026-12-09",
+   "age_days": 0,
+   "tolerance_days": 1,
+   "rows": 96,
    "fresh": true
   }
  },
@@ -2805,6 +2603,10 @@
    [
     "2026-12-08",
     1577.7
+   ],
+   [
+    "2026-12-09",
+    1568.1
    ]
   ],
   "BOS": [
@@ -2903,6 +2705,10 @@
    [
     "2026-12-08",
     1651.4
+   ],
+   [
+    "2026-12-09",
+    1661.0
    ]
   ],
   "BKN": [
@@ -2995,7 +2801,7 @@
     1343.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1367.8
    ]
   ],
@@ -3085,7 +2891,7 @@
     1461.9
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1457.6
    ]
   ],
@@ -3179,7 +2985,7 @@
     1419.1
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1394.5
    ]
   ],
@@ -3277,7 +3083,7 @@
     1516.7
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1504.4
    ]
   ],
@@ -3371,7 +3177,7 @@
     1466.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1462.7
    ]
   ],
@@ -3461,7 +3267,7 @@
     1547.4
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1549.9
    ]
   ],
@@ -3555,7 +3361,7 @@
     1631.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1619.1
    ]
   ],
@@ -3649,7 +3455,7 @@
     1466.9
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1469.8
    ]
   ],
@@ -3747,7 +3553,7 @@
     1634.4
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1638.3
    ]
   ],
@@ -3845,7 +3651,7 @@
     1403.7
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1426.9
    ]
   ],
@@ -3939,7 +3745,7 @@
     1442.8
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1441.6
    ]
   ],
@@ -4037,7 +3843,7 @@
     1601.8
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1607.2
    ]
   ],
@@ -4141,6 +3947,10 @@
    [
     "2026-12-08",
     1507.4
+   ],
+   [
+    "2026-12-09",
+    1499.8
    ]
   ],
   "MIA": [
@@ -4233,7 +4043,7 @@
     1560.5
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1537.2
    ]
   ],
@@ -4335,7 +4145,7 @@
     1373.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1359.4
    ]
   ],
@@ -4437,7 +4247,7 @@
     1607.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1608.4
    ]
   ],
@@ -4539,7 +4349,7 @@
     1379.9
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1377.0
    ]
   ],
@@ -4637,7 +4447,7 @@
     1560.6
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1551.0
    ]
   ],
@@ -4735,7 +4545,7 @@
     1561.6
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1556.3
    ]
   ],
@@ -4825,7 +4635,7 @@
     1506.3
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1518.6
    ]
   ],
@@ -4927,7 +4737,7 @@
     1554.4
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1548.5
    ]
   ],
@@ -5021,7 +4831,7 @@
     1506.1
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1502.1
    ]
   ],
@@ -5119,7 +4929,7 @@
     1582.3
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1566.0
    ]
   ],
@@ -5213,7 +5023,7 @@
     1307.2
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1304.7
    ]
   ],
@@ -5317,6 +5127,10 @@
    [
     "2026-12-08",
     1678.2
+   ],
+   [
+    "2026-12-09",
+    1685.7
    ]
   ],
   "TOR": [
@@ -5409,7 +5223,7 @@
     1495.1
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1499.5
    ]
   ],
@@ -5511,7 +5325,7 @@
     1359.9
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1373.7
    ]
   ],
@@ -5609,7 +5423,7 @@
     1333.4
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     1343.1
    ]
   ]
