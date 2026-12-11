@@ -1,0 +1,122 @@
+{
+ "test_games": 1511,
+ "by_season": {
+  "2026": 1230,
+  "2027": 281
+ },
+ "lined_games": 1214,
+ "log_loss": {
+  "round 2 best forest": {
+   "all": 0.5899136254558417,
+   "lined": 0.574077663465497
+  },
+  "round 4 best blend": {
+   "all": 0.5891316675579409,
+   "lined": 0.5726594711854448
+  },
+  "closing line": {
+   "all": null,
+   "lined": 0.5571115625506803
+  }
+ },
+ "star_out_hit_rates": [
+  {
+   "group": "away star out",
+   "games": 193,
+   "round 2 best forest": 0.6424870466321243,
+   "round 4 best blend": 0.6373056994818653,
+   "closing line": 0.6787564766839378
+  },
+  {
+   "group": "both sides",
+   "games": 46,
+   "round 2 best forest": 0.5652173913043478,
+   "round 4 best blend": 0.5652173913043478,
+   "closing line": 0.6956521739130435
+  },
+  {
+   "group": "home star out",
+   "games": 167,
+   "round 2 best forest": 0.7544910179640718,
+   "round 4 best blend": 0.7305389221556886,
+   "closing line": 0.7005988023952096
+  },
+  {
+   "group": "no star out",
+   "games": 808,
+   "round 2 best forest": 0.7178217821782178,
+   "round 4 best blend": 0.7326732673267327,
+   "closing line": 0.7141089108910891
+  }
+ ],
+ "readme_status_table": [
+  {
+   "status": "None",
+   "played_share": 0.9155684344236266,
+   "n": 25192
+  },
+  {
+   "status": "Available",
+   "played_share": 0.9564179104477611,
+   "n": 1675
+  },
+  {
+   "status": "Probable",
+   "played_share": 0.9480968858131488,
+   "n": 289
+  },
+  {
+   "status": "Questionable",
+   "played_share": 0.6420118343195266,
+   "n": 676
+  },
+  {
+   "status": "Doubtful",
+   "played_share": 0.0,
+   "n": 94
+  },
+  {
+   "status": "Out",
+   "played_share": 0.0,
+   "n": 7796
+  }
+ ],
+ "star_rows_status_table": [
+  {
+   "status": "Available",
+   "played_share": 0.9710144927536232,
+   "n": 414
+  },
+  {
+   "status": "Doubtful",
+   "played_share": 0.0,
+   "n": 19
+  },
+  {
+   "status": "None",
+   "played_share": 0.9457662701189643,
+   "n": 5716
+  },
+  {
+   "status": "Out",
+   "played_share": 0.0,
+   "n": 2580
+  },
+  {
+   "status": "Probable",
+   "played_share": 0.9826086956521739,
+   "n": 115
+  },
+  {
+   "status": "Questionable",
+   "played_share": 0.7252252252252253,
+   "n": 222
+  }
+ ],
+ "fringe_share_of_star_rows": 0.13622325170968452,
+ "fringe_share_by_rank": {
+  "1": 0.07313037723362012,
+  "2": 0.14030443414956983,
+  "3": 0.19523494374586367
+ }
+}

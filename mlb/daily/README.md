@@ -42,7 +42,7 @@ card at `whosyurgoat.app/vegas/mlb`.
   league scoring; each side draws negative-binomial runs; ties resolved by a
   one-run "extra innings" bump. Reported line is the rounded conditional
   mean given the picked side wins (modal exact scorelines are degenerate).
-- **Futures** — 2,000 sims/day replay the remaining schedule with live Elo
+- **Futures** — 100,000 sims/day replay the remaining schedule with live Elo
   updates. 12-team playoff format (3 division winners seeded 1–3, 3 wild
   cards); within-sim ties broken uniformly at random (real MLB head-to-head
   tiebreakers are not modeled).

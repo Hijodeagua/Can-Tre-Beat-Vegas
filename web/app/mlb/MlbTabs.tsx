@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
 import MlbSlateTable from '@/app/components/MlbSlateTable';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import ThemedTable from '@/app/components/ThemedTable';
-import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore } from '@/app/lib/format';
+import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore, simNote } from '@/app/lib/format';
 import { MLB_FEATURES } from '@/app/lib/modelFeatures';
 import {
   DIVISION_ORDER, getMlbLatest, gradedLedgerRow, playedGraded, teamName,
@@ -110,7 +110,12 @@ function FuturesTab() {
         12-team playoff format; ties broken at random. Run differential is season-to-date
         as of the last pull. Five teams shown per division.
       </p>
-      <ModelFeatures model={MLB_FEATURES} />
+      {data.futures_sims ? (
+        <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
+          {simNote(data.futures_sims)}
+        </p>
+      ) : null}
+      <ModelFeatures model={MLB_FEATURES} sims={data.futures_sims ?? undefined} />
     </div>
   );
 }

@@ -324,6 +324,16 @@ class TestEloField:
         assert elos == sorted(elos, reverse=True)
 
 
+def _published(latest):
+    """(futures, champions) as the committed site JSON has them. While the
+    season is being simulated the champions come from the futures; once
+    it is over there are no futures and the playoff block's own decided
+    champions are the source."""
+    if latest["futures"].get("teams"):
+        return latest["futures"], playoff.projected_champions(latest["futures"]["teams"])
+    return None, {conf: {"team": c["team"], "p": c["p"]} for conf, c in latest["playoff"]["champions"].items()}
+
+
 class TestBuild:
     def test_nothing_without_a_season_simulation(self):
         assert playoff.build(_board(), None, 60.0) is None
@@ -338,9 +348,10 @@ class TestBuild:
         if rankings is None or rankings["season"] != latest["season"]:
             pytest.skip("no committee ranking on file for the published season")
         assert len(rankings["top25"]) == len(set(rankings["top25"])) == 25
-        out = playoff.build(latest["ratings"], latest["futures"],
+        futures, champions = _published(latest)
+        out = playoff.build(latest["ratings"], futures,
                             latest["params"]["home_advantage"], rankings,
-                            latest["season"])
+                            latest["season"], champions=None if futures else champions)
         assert out["problems"] == []
         for kind in ("committee", "elo"):
             b = out["brackets"][kind]
@@ -361,7 +372,7 @@ class TestBuild:
                 or not rankings.get("field")):
             pytest.skip("no announced field on file for the published season")
         elo = {r["team"]: float(r["elo"]) for r in latest["ratings"]}
-        champions = playoff.projected_champions(latest["futures"]["teams"])
+        _, champions = _published(latest)
         ruled, _, problems = playoff.committee_field(rankings, champions, elo)
         assert problems == []
         assert [e["team"] for e in ruled] == rankings["field"]
@@ -376,3 +387,47 @@ class TestBuild:
         assert {g["host_seed"] for g in schedule["first_round"]} == hosts
         assert {g["bye_seed"] for g in schedule["quarterfinals"]} == byes
         assert len(schedule["semifinals"]) == 2 and schedule["final"]["date"]
+
+
+class TestPlayoffOnly:
+    """Round 6: once the regular season and the conference title games
+    are played there is no season simulation. The champions are who won,
+    and the bracket is built from them and the announced field alone."""
+    CHAMPS = TestCommitteeField.CHAMPS
+    FIELD = TestAnnouncedField.FIELD
+
+    def _build(self, results=None):
+        ratings = _board()
+        rankings = {"season": 2026, "release": "2026-12-06", "top25": TestCommitteeField.TOP,
+                    "unranked_champion_order": ["Mid-American 1"], "field": self.FIELD}
+        champions = {conf: {"team": team, "p": 1.0} for conf, team in self.CHAMPS.items()}
+        return ratings, playoff.build(ratings, None, 60.0, rankings, 2026, results, champions=champions)
+
+    def test_the_bracket_is_the_same_one_the_simulation_would_have_led_to(self):
+        ratings, out = self._build()
+        with_sim = playoff.build(ratings, _futures(ratings, self.CHAMPS), 60.0,
+                                 {"season": 2026, "release": "2026-12-06", "top25": TestCommitteeField.TOP,
+                                  "unranked_champion_order": ["Mid-American 1"], "field": self.FIELD}, 2026)
+        a, b = out["brackets"]["committee"], with_sim["brackets"]["committee"]
+        assert [f["team"] for f in a["field"]] == self.FIELD
+        assert [(f["team"], f["p_title"]) for f in a["field"]] == [(f["team"], f["p_title"]) for f in b["field"]]
+        assert a["first_round"] == b["first_round"]
+        assert all(c["p"] == 1.0 for c in out["champions"].values())       # decided, not projected
+        assert abs(sum(f["p_title"] for f in a["field"]) - 1.0) < 2e-3
+
+    def test_a_played_playoff_game_moves_every_teams_odds(self):
+        five, twelve = self.FIELD[4], self.FIELD[11]
+        _, before = self._build()
+        _, after = self._build([{"home": five, "away": twelve, "home_points": 13, "away_points": 27,
+                                 "date": "2026-12-19"}])
+        b = {f["team"]: f for f in before["brackets"]["committee"]["field"]}
+        a = {f["team"]: f for f in after["brackets"]["committee"]["field"]}
+        assert a[five]["p_title"] == 0.0 and a[twelve]["p_title"] > b[twelve]["p_title"]
+        assert a[twelve]["p_quarterfinal"] == 1.0 and a[five]["p_quarterfinal"] == 0.0
+        assert abs(sum(f["p_title"] for f in a.values()) - 1.0) < 2e-3
+        four = self.FIELD[3]                                # the seed waiting for the 5 v 12 winner
+        assert a[four]["p_semifinal"] != b[four]["p_semifinal"]
+
+    def test_nothing_is_built_without_champions_or_a_simulation(self):
+        assert playoff.build(_board(), None, 60.0) is None
+        assert playoff.build(_board(), None, 60.0, champions={}) is not None      # the Elo field needs none

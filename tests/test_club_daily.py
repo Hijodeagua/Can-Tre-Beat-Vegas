@@ -364,7 +364,7 @@ class TestSimulateLeague:
         samples = proj["samples"]
         assert set(samples) == set("ABCDEFG")
         for paths in samples.values():
-            assert len(paths) == 3
+            assert len(paths) == 12
             for path in paths:
                 assert len(path) == len(proj["dates"])
         # Averaging is what flattens a projection, so the sample seasons

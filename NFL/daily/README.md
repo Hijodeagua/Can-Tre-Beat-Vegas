@@ -37,12 +37,22 @@ the site JSON, and render the twice-weekly update email.
 4. The slate — every unplayed game of the next NFL week — is predicted and
    persisted. A Tuesday run previews the whole week; a Sunday run shows
    what's left of it.
-5. Rest-of-season Monte Carlo (10,000 replays, ~1 s): the remaining
+5. Rest-of-season Monte Carlo (100,000 replays): the remaining
    regular season with live in-sim Elo, then seeds 1-7 per conference and
    the bracket (Wild Card at the higher seed, the #1 seed off its bye and
    carrying the rest bonus, Championship at the higher seed, Super Bowl
    neutral). A playoff game already final on the spine is honoured
    whenever the bracket reproduces that matchup.
+
+   **Once a week.** The simulation runs on the first run after Monday
+   night's game is final (normally Tuesday's) and is saved to
+   `data/nfl/season_sim.json`; every other day's run reuses it, with the
+   date it was made on the page. It runs again early if a game of the week
+   it covers went final after it was made (the schedule feed was late), if
+   it is more than 8 days old, or with `--force-sim`. The daily picks,
+   grading and the email do not wait on it. The forecast table therefore
+   shows records and odds as of that run; the projected Elo line is
+   re-anchored on today's rating and drops any checkpoint already past.
 6. Site JSON + history snapshot.
 7. The update email (`reports/nfl/{D}/update.html`) is rendered every run;
    the manifest marks it sendable only on Tuesdays and Thursdays

@@ -35,9 +35,10 @@ EMAIL_WEEKDAYS = (0, 3)
 EMAIL_FIXTURE_DAYS = 7      # "games this week" horizon for the email
 ROLLING_WINDOWS = (7, 30)   # rolling performance windows, in days
 
-# Rest-of-season Monte Carlo. Vectorized across sims (like the MLB sim),
-# so 10k replays of ~800 remaining games take a few seconds.
-SEASON_SIMS = 10000
+# Rest-of-season Monte Carlo. Vectorized across sims (like the MLB sim).
+# Sized from the benchmark in docs/SIMULATION_SIZES.md: 100,000 replays of
+# a whole season take about 16 seconds and 2 GB.
+SEASON_SIMS = 100000
 # Checkpoint dates the sim reports projected Elo at, spread over the
 # remaining regular season — the projected half of the site's Elo trend
 # chart. Eight keeps the curve readable and the exported block small.
@@ -45,10 +46,10 @@ PROJECTION_POINTS = 8
 # Individual simulated seasons exported alongside the mean, so the site's
 # projection reads as a fan of possible seasons rather than one flat line.
 # Every team's path with the same index comes from the same simulated
-# season, so the crossings on the chart are a coherent season, not three
-# unrelated draws. Three is enough to show the spread without turning the
-# chart into spaghetti.
-PROJECTION_SAMPLES = 3
+# season, so the crossings on the chart are a coherent season, not
+# unrelated draws. The chart draws three at a time (more turns it into
+# spaghetti) and lets the viewer shuffle through the twelve.
+PROJECTION_SAMPLES = 12
 BOWL_ELIGIBLE_WINS = 6
 TOP_N = 25
 

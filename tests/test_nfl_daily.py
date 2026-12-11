@@ -3,6 +3,7 @@ idempotent grading with the paired always-home baseline (ties included),
 rolling ledger windows, and the season Monte Carlo's probability-mass
 identities through the playoff bracket."""
 
+import json
 import math
 
 import pandas as pd
@@ -257,7 +258,7 @@ class TestSimulate:
         # Sample seasons line up point-for-point with it and open on the
         # same actual rating.
         paths = payload["samples"]["KC"]
-        assert len(paths) == 3
+        assert len(paths) == 12
         assert all(len(path) == len(kc) and path[0] == now for path in paths)
         assert len({path[-1] for path in paths}) > 1
 
@@ -278,3 +279,64 @@ class TestSimulate:
         # conference-title odds via that path.
         assert lv["p_conf"] <= kc["p_conf"]
         assert sum(t["p_sb"] for t in sim["teams"]) == pytest.approx(1.0, abs=2e-3)
+
+
+class TestWeeklySimulation:
+    """Round 6: the season simulation runs once a week and is reused."""
+
+    def _league(self):
+        return TestSimulate()._league()
+
+    def test_the_week_closes_on_monday_so_tuesday_is_the_first_run_of_a_new_one(self):
+        assert simulate.week_start("2026-12-07") == "2026-11-30"      # Monday: Monday night is not played yet
+        assert simulate.week_start("2026-12-08") == "2026-12-07"      # Tuesday
+        assert simulate.week_start("2026-12-13") == "2026-12-07"      # Sunday
+        assert simulate.week_start("2026-12-14") == "2026-12-07"
+        assert simulate.week_start("2026-12-15") == "2026-12-14"
+
+    def test_a_tuesday_run_simulates_and_the_rest_of_the_week_reuses_it(self, tmp_path):
+        st, path = self._league(), tmp_path / "season_sim.json"
+        tue, info = simulate.weekly_forecast(st, "2026-09-15", n_sims=300, path=path)
+        assert info["simulated"] and tue["simulated_on"] == "2026-09-15" and not tue["reused"]
+        assert path.exists() and tue["sims"] == 300
+        for day in ("2026-09-16", "2026-09-19", "2026-09-21"):       # Wednesday, Saturday, the next Monday
+            again, info = simulate.weekly_forecast(st, day, n_sims=999, path=path)
+            assert not info["simulated"] and again["reused"] and again["simulated_on"] == "2026-09-15"
+            assert again["sims"] == 300 and again["teams"] == tue["teams"]
+            assert again["projection"] == tue["projection"]
+        nxt, info = simulate.weekly_forecast(st, "2026-09-22", n_sims=200, path=path)
+        assert info["simulated"] and info["reason"] == "a new week has closed" and nxt["sims"] == 200
+
+    def test_it_runs_again_early_when_stale_forced_or_a_late_result_lands(self, tmp_path):
+        st, path = self._league(), tmp_path / "season_sim.json"
+        simulate.weekly_forecast(st, "2026-09-15", n_sims=100, path=path)
+        saved = json.loads(path.read_text())
+        _, info = simulate.weekly_forecast(st, "2026-09-16", n_sims=100, path=path, force=True)
+        assert info["simulated"] and info["reason"] == "forced"
+        # Monday night's result reaches the schedule a day late: the week's finals no longer match.
+        path.write_text(json.dumps({**saved, "simulated_on": "2026-09-15", "week_start": "2026-09-14",
+                                    "finals_through_week_start": 0}))
+        _, info = simulate.weekly_forecast(st, "2026-09-16", n_sims=100, path=path)
+        assert info["simulated"] and info["reason"] == "a game of that week has gone final since"
+        # Nine days old with nothing else changed (a week with no Tuesday run).
+        path.write_text(json.dumps({**saved, "simulated_on": "2026-09-06", "week_start": "2026-09-14",
+                                    "finals_through_week_start": 1}))
+        _, info = simulate.weekly_forecast(st, "2026-09-16", n_sims=100, path=path)
+        assert info["simulated"] and "8 days old" in info["reason"]
+        path.write_text(json.dumps({**saved, "season": 2025}))
+        _, info = simulate.weekly_forecast(st, "2026-09-16", n_sims=100, path=path)
+        assert info["simulated"] and info["reason"] == "no saved result for this season"
+
+    def test_a_reused_projection_drops_checkpoints_that_are_no_longer_ahead(self, tmp_path):
+        from NFL.daily.export_site import elo_projection_payload
+        st, path = self._league(), tmp_path / "season_sim.json"
+        simulate.weekly_forecast(st, "2026-09-29", n_sims=200, path=path)
+        reused, _ = simulate.weekly_forecast(st, "2026-10-03", n_sims=200, path=path)
+        live = {t: 1500.0 for t in TEAMS}
+        payload = elo_projection_payload(reused, "2026-10-03", live)
+        kc = payload["teams"]["KC"]
+        assert kc[0] == ["2026-10-03", 1500.0, 1500.0, 1500.0]        # today's live rating, not the saved one
+        assert [p[0] for p in kc[1:]] == ["2026-11-01"]               # 2026-10-01 is behind us
+        assert payload["simulated_on"] == "2026-09-29"
+        assert all(len(path_) == len(kc) and path_[0] == 1500.0 for path_ in payload["samples"]["KC"])
+        assert len(payload["samples"]["KC"]) == 12

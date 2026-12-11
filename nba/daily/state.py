@@ -57,6 +57,8 @@ class DailyState:
     topped_up: dict = field(default_factory=dict)
     notes: dict[int, str] = field(default_factory=dict)      # game id -> schedule note (NBA Cup round)
     schedule: pd.DataFrame | None = None                     # the raw schedule as of the run (Cup, TBD games)
+    roster: dict = field(default_factory=dict)               # what the availability columns were built from
+    raw: dict = field(default_factory=dict)                  # the source tables as of the run
 
     def today(self) -> pd.DataFrame:
         f = self.frame
@@ -92,12 +94,17 @@ def current_ratings(spine: pd.DataFrame, params: elo.EloParams, season: int) -> 
 
 
 def build_frame(raw: dict, cache: Path, extra_reports: dict | None = None,
-                provider=None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+                provider=None, keep: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """(spine, feature frame, roster rows). The same steps, in the same
     order, as `nba.model.forest.build`, with two seams: `extra_reports`
     overrides the injury report for chosen team-games (tonight's, from the
     live feed), and the availability columns come through
-    `availability.features`."""
+    `availability.features`.
+
+    `keep`, when given, is filled with the tables the roster walk was
+    made from, in the shape `nba.model.report_timing.report_columns`
+    reads, so the sub-model arm can rebuild the report columns with no
+    report in them."""
     feat = raw["feature_seasons"]
     spine = data.build_spine(raw["schedule"])
     ratings = elo.run(spine, FO.elo_params())
@@ -108,14 +115,16 @@ def build_frame(raw: dict, cache: Path, extra_reports: dict | None = None,
     reports.update(extra_reports or {})
     schedule_feat = raw["schedule"][raw["schedule"]["season"].isin(feat)]
     stars = data.all_stars(raw["box"], schedule_feat)
-    cand = F.candidates(sub, F.player_games(raw["box"], sub), reports,
-                        FO.experience_table(feat, raw["crosswalk"], cache), stars, sched)
+    pg, exp = F.player_games(raw["box"], sub), FO.experience_table(feat, raw["crosswalk"], cache)
+    cand = F.candidates(sub, pg, reports, exp, stars, sched)
     p_play = FO.play_probabilities(cand)
     team = F.team_features(cand, p_play).drop(columns=availability.COLUMNS)
     team = team.merge(availability.features(cand, p_play, provider), on="game_id", how="left")
     starts = {int(s): g["date"].min() for s, g in sub.groupby("season")}
     dated = PV.as_of(PV.prior_season_bpm(raw["impact"], ids, starts), sub["date"])
     values = PV.team_values(cand, p_play, dated, sub[["game_id", "date"]], FO.PREFIX)
+    if keep is not None:
+        keep.update(sub=sub, sched=sched, ids=ids, reports=raw["reports"], pg=pg, stars=stars, exp=exp, dated=dated)
     tg = A.team_games(raw["team_box"], raw["shots"], sub).merge(
         SS.team_games(raw["shots"], raw["team_box"], sub), on=["game_id", "team"], how="left")
     tg = tg.merge(sub[["game_id", "season"]], on="game_id")
@@ -143,7 +152,8 @@ def box_freshness(raw: dict, spine: pd.DataFrame, run_date: str) -> FreshnessRep
 def injury_freshness(newest: pd.Timestamp | None, run_date: str, run: str, source: str,
                      rows: int) -> FreshnessReport:
     """An afternoon run needs injury information dated today; a morning run
-    may use last night's report."""
+    may use last night's report, and a night-before run is made the day
+    before, so its newest information is a day old by construction."""
     tolerance = 0 if run == "pm" else 1
     if newest is None:
         return FreshnessReport(f"injuries ({source})", None, None, tolerance, 0)
@@ -174,24 +184,35 @@ def snapshot_reports(snapshot: dict, spine: pd.DataFrame, run_date: str) -> dict
     return out
 
 
+def report_cutoff(run_date: str, run: str) -> pd.Timestamp | None:
+    """Where a BACKDATED run stops reading the official report, so it sees
+    what that kind of run would have seen: 10 PM the evening before for a
+    night-before run, 5 a.m. for a morning run. An afternoon run reads up
+    to an hour before each tip, which `features.last_reports` enforces."""
+    if run == "eve":
+        return pd.Timestamp(run_date) - pd.Timedelta(hours=2)
+    if run == "am":
+        return pd.Timestamp(f"{run_date} 05:00")
+    return None
+
+
 def build_state(run_date: str, run: str = "pm", live: bool = False, cache: Path = CACHE,
                 raw: dict | None = None, snapshot: dict | None = None, provider=None,
-                train_through: int | None = None, trees: int = TREES, fetch=sources.get_json) -> DailyState:
+                train_through: int | None = None, trees: int = TREES, fetch=sources.get_json,
+                topped: dict | None = None) -> DailyState:
     """`live` runs top the release files up from ESPN and read the injuries
     feed; backdated runs use only what is on disk. `train_through` caps the
     training seasons (the backtest used 2025); default is everything
-    finished before the run date."""
+    finished before the run date. `run` is `eve` (night before), `am` or
+    `pm`; `topped` is the top-up summary when the caller did the top-up."""
     season = sources.season_of(run_date)
-    topped = {}
+    topped = dict(topped or {})
     if raw is None:
         raw = sources.load_release(cache, season)
         if live:
             topped = sources.top_up(raw, run_date, fetch)
             print(f"   ESPN top-up: {topped}")
-    # A backdated afternoon run reads reports up to an hour before each tip,
-    # which `features.last_reports` enforces; a morning run stops at 5 a.m.
-    cutoff = pd.Timestamp(f"{run_date} 05:00") if run == "am" and not live else None
-    raw = sources.as_of(raw, run_date, cutoff)
+    raw = sources.as_of(raw, run_date, None if live else report_cutoff(run_date, run))
 
     if snapshot is None:
         snapshot = sources.load_snapshot(run_date, run)
@@ -205,7 +226,8 @@ def build_state(run_date: str, run: str = "pm", live: bool = False, cache: Path 
                                     sum(len(v) for v in snapshot["teams"].values()))
         if injuries.fresh:
             extra, injury_source = snapshot_reports(snapshot, spine0, run_date), snapshot.get("source", "snapshot")
-    spine, frame, cand = build_frame(raw, cache, extra, provider)
+    roster: dict = {}
+    spine, frame, cand = build_frame(raw, cache, extra, provider, keep=roster)
     feeds = {"box_scores": box_freshness(raw, spine, run_date), "injuries": injuries}
     print("   feeds:")
     fresh = all([gate(r) for r in feeds.values()])
@@ -236,4 +258,4 @@ def build_state(run_date: str, run: str = "pm", live: bool = False, cache: Path 
                       model=model, elo_line=(float(a), float(b)), use_forest=model is not None,
                       reason=reason, injury_source=injury_source, feeds=feeds,
                       names={int(k): v for k, v in names.items()}, train_games=int(len(train)), topped_up=topped,
-                      notes=notes, schedule=cur)
+                      notes=notes, schedule=cur, roster=roster, raw=raw)

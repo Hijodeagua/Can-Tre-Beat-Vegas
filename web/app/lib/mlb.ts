@@ -95,6 +95,8 @@ export interface MlbLatest {
   models?: MlbModelSummary[] | null;
   slate: MlbSlateRow[];
   futures: MlbFuturesRow[];
+  /** Replays behind `futures`. Absent in files written before it was exported. */
+  futures_sims?: number | null;
   graded_date: string | null;
   graded: MlbGradedRow[] | null;
   history: MlbHistoryRow[];

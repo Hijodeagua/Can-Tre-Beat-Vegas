@@ -16,7 +16,7 @@ import EloTrendChart from '@/app/components/EloTrendChart';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
-import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore, missing } from '@/app/lib/format';
+import { DASH, fmtNum, fmtPct, fmtPctPrecise, fmtSigned, fmtSimScore, missing, simNote } from '@/app/lib/format';
 import { NFL_FEATURES } from '@/app/lib/modelFeatures';
 import {
   fmtEloLine, fmtWlt, getNflLatest, matchupLabel, orderedDivisions,
@@ -212,7 +212,9 @@ function ForecastTab() {
         .filter(([team]) => !inChart || inChart.has(team))
         .map(([team, points]) => ({ team, points: points as [string, number][] }))
     : [];
-  const projection = data.elo_projection;
+  // An export with nothing left to project writes an empty object here.
+  const projection = data.elo_projection && 'teams' in data.elo_projection
+    ? data.elo_projection : undefined;
   const projectionSeries = projection
     ? Object.entries(projection.teams)
         .filter(([team]) => !inChart || inChart.has(team))
@@ -229,7 +231,11 @@ function ForecastTab() {
       <ScopePills active={scope} onSelect={setScope} />
       <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         {data.futures.season} · {data.futures.remaining_games ?? 0} regular-season games left ·{' '}
-        {sims.toLocaleString()} season simulations, rerun every day.
+        {sims.toLocaleString()} season simulations, run once a week after Monday night&apos;s game
+        {data.futures.simulated_on ? ` (last run ${data.futures.simulated_on})` : ''}.
+        {data.futures.reused
+          ? ' Records and odds here are as of that run; picks, grades and ratings elsewhere on the page are today\u2019s.'
+          : ''}
       </p>
       <div className="mt-2">
         <SortableThemedTable
@@ -266,8 +272,9 @@ function ForecastTab() {
           }
         />
       </div>
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>{simNote(sims)}</p>
 
-      <ModelFeatures model={NFL_FEATURES} sims={sims} />
+      <ModelFeatures model={NFL_FEATURES} sims={sims} cadence="weekly" />
 
       {series.length > 0 && history && (
         <section className="mt-8">

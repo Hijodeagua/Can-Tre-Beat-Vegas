@@ -91,3 +91,27 @@ export function fmtTimestamp(value: string | null | undefined): string {
     .replace(/[+-]\d{2}:\d{2}$/, '')
     .trim();
 }
+
+/**
+ * Monte Carlo standard error of a simulated probability, in percentage
+ * points: sqrt(p(1-p)/n). The forecasts are counts over `sims` replays,
+ * so every percentage on those tables carries this much sampling noise
+ * (and no more: it says nothing about whether the model is right).
+ */
+export function mcErrorPoints(p: number, sims: number): number {
+  return sims > 0 ? 100 * Math.sqrt(Math.max(p * (1 - p), 0) / sims) : NaN;
+}
+
+/** The one-line footer every forecast table carries: how many replays,
+ * and how much sampling noise that leaves on the numbers above it. */
+export function simNote(sims: number | null | undefined, unit = 'season'): string {
+  if (missing(sims) || !(sims as number)) return '';
+  const n = sims as number;
+  const at = (p: number) => {
+    const e = mcErrorPoints(p, n);
+    return e < 1 ? e.toFixed(2) : e.toFixed(1);
+  };
+  return `${n.toLocaleString()} simulated ${unit}s. Sampling error on these percentages: `
+    + `±${at(0.5)} points at 50%, ±${at(0.1)} at 10%, ±${at(0.01)} at 1% (one standard error).`;
+}
+
