@@ -47,6 +47,8 @@ VERSION_LABEL = {"report": "Report only", "history": "History only", "full": "Fu
                  "day_before": "Day before", "full_team": "Full + team label",
                  "tonight": "Tonight's report, every detail"}
 MAIN = ("report", "history", "full")
+FRINGE_MINUTES = 20.0                        # under this over his last ten games: not a regular
+AWAY_GAMES = 3                               # team games in a row he has already missed
 STATUS_LABEL = {"Out": "Out", "Doubtful": "Doubtful", "Questionable": "Questionable",
                 "Probable": "Probable", "Available": "Available", "None": "Not listed"}
 STATUS_ORDER = ["Out", "Doubtful", "Questionable", "Probable", "Available", "None"]
@@ -345,7 +347,9 @@ def analyse(x: pd.DataFrame, preds: dict[str, np.ndarray], games: set[int]) -> d
                                "part": part, "learner": choice[v]["kind"], **score(y[m], p[v][m])})
             if v not in MAIN or scope == "pooled":
                 continue
-            own = choose_learners(x, preds, [v], scope)[v]
+            own = choose_learners(x, preds, [v], scope).get(v)
+            if own is None:                       # the side run fits pooled models only
+                continue
             q = preds[f"{v}/{own['kind']}/{scope}"]
             for part, mask in (("test", test), ("training seasons", train)):
                 m = mask & rows & ~np.isnan(q) & ~np.isnan(p[v])
@@ -382,6 +386,26 @@ def analyse(x: pd.DataFrame, preds: dict[str, np.ndarray], games: set[int]) -> d
                     on_status.append({"status": STATUS_LABEL[st], "part": part, "n": int(m.sum()), "a": a, "b": b,
                                       "a_minus_b": d, "se": se})
     out["by_status"], out["status_differences"] = by_status, on_status
+
+    # 3b. who sits without being listed: regulars, fringe players, players already out for a while
+    listed_none = status == "None"
+    fringe = (x["mpg10"].fillna(0.0) < FRINGE_MINUTES).to_numpy()
+    away = (x["missed_row"].fillna(0.0) >= AWAY_GAMES).to_numpy()
+    cells = [("Regular, playing lately", ~fringe & ~away), ("Regular, out for 3+ games", ~fringe & away),
+             ("Under 20 minutes a game, playing lately", fringe & ~away),
+             ("Under 20 minutes a game, out for 3+ games", fringe & away)]
+    out["not_listed"] = []
+    for label, cell in cells:
+        m = test & listed_none & cell
+        if m.any():
+            out["not_listed"].append({"who": label, "n": int(m.sum()), "play_rate": float(y[m].mean()),
+                                      "sat": int((1 - y[m]).sum()),
+                                      **{f"log_loss_{v}": log_loss(y[m], p[v][m]) for v in p}})
+    for part, mask in (("test", test), ("training seasons", train)):
+        m = mask & ~fringe
+        out.setdefault("regulars", []).append(
+            {"part": part, "n": int(m.sum()), **{f"log_loss_{v}": log_loss(y[m], p[v][m]) for v in p},
+             "full_minus_report": clustered(y[m], p["full"][m], p["report"][m], who[m])})
 
     # 4. version against version on all rows
     versus = []
