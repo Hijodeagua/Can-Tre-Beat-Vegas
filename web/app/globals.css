@@ -57,7 +57,7 @@
   --th-zebra: color-mix(in srgb, var(--sport-accent) 6%, var(--th-card));
 
   /*
-   * Chart series slots: the first five slots of the validated categorical
+   * Chart series slots: the eight slots of the validated categorical
    * palette, in that order — the order is the colourblind-safety
    * mechanism, so they are assigned in sequence and never cycled. Stepped
    * per theme below rather than flipped automatically, and validated
@@ -70,6 +70,11 @@
   --viz-3: #1baf7a;
   --viz-4: #eda100;
   --viz-5: #e87ba4;
+  /* Slots 6-8 (green, violet, red), for a chart that labels more than five
+   * lines; the eight pass the adjacent CVD check together (worst 9.1). */
+  --viz-6: #008a17;
+  --viz-7: #6a4ce2;
+  --viz-8: #ec4647;
 
   /*
    * Diverging pair for a signed magnitude (the importance chart: a model
@@ -109,12 +114,15 @@
   --th-head-ink: var(--th-ink);
   --th-zebra: color-mix(in srgb, var(--sport-accent) 8%, transparent);
 
-  /* The same five hues, stepped for the dark surface (all >= 3:1 on it). */
+  /* The same eight hues, stepped for the dark surface (all >= 3:1 on it). */
   --viz-1: #3987e5;
   --viz-2: #d95926;
   --viz-3: #199e70;
   --viz-4: #c98500;
   --viz-5: #d55181;
+  --viz-6: #0aac23;
+  --viz-7: #9887ef;
+  --viz-8: #eb6263;
   --viz-pos: #3987e5;
   --viz-neg: #e66767;
 }

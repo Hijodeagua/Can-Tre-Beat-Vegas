@@ -15,7 +15,7 @@ import AdvanceTable from '@/app/components/AdvanceTable';
 import Bracket, {
   BracketNote, rowsFromOdds, type BracketGame, type BracketRound, type BracketRow,
 } from '@/app/components/Bracket';
-import EloTrendChart from '@/app/components/EloTrendChart';
+import EloTrendChart, { type EloLabelled } from '@/app/components/EloTrendChart';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import StatTile from '@/app/components/StatTile';
 import ThemedTable from '@/app/components/ThemedTable';
@@ -471,6 +471,38 @@ const FORECAST_COLUMNS = [
   { header: 'NBA title', strong: true, numeric: true },
 ];
 
+/** Labelled teams in a conference: its projected top eight, the field once
+ * the play-in is done. League-wide: the projected top five, and the bottom
+ * three flagged. */
+const CONF_LABELLED = 8;
+const LEAGUE_TOP = 5;
+const LEAGUE_BOTTOM = 3;
+
+/** The chart's labelled lines, picked by the forecast rather than by
+ * current Elo: ranked on projected wins (the Proj W column), ties to the
+ * better average seed. Undefined when there is no forecast, which leaves
+ * the chart's own default (best and worst by Elo). */
+function forecastLabels(scope: string): EloLabelled | undefined {
+  const teams = inScope(data.futures?.teams ?? [], scope)
+    .filter((t) => !missing(t.exp_wins))
+    .sort((a, b) => (b.exp_wins as number) - (a.exp_wins as number)
+      || Number(a.avg_seed ?? 99) - Number(b.avg_seed ?? 99));
+  if (teams.length === 0) return undefined;
+  if (scope !== 'All') {
+    return {
+      top: teams.slice(0, CONF_LABELLED).map((t, i) => ({ team: t.abbr, rank: i + 1 })),
+      basis: `projected wins, numbered by projected finish in the ${scope}`,
+    };
+  }
+  const n = teams.length;
+  return {
+    top: teams.slice(0, LEAGUE_TOP).map((t, i) => ({ team: t.abbr, rank: i + 1 })),
+    bottom: teams.slice(n - LEAGUE_BOTTOM).map((t, i) => ({ team: t.abbr, rank: n - LEAGUE_BOTTOM + i + 1 })),
+    basis: 'projected wins, numbered by projected finish in the league',
+    bottomFlag: `the ${LEAGUE_BOTTOM} teams projected to win the fewest games`,
+  };
+}
+
 /**
  * Season-to-date Elo, with the season simulation drawn as its continuation
  * (absent once there is nothing left to simulate). It sits on the Forecast
@@ -478,6 +510,7 @@ const FORECAST_COLUMNS = [
  */
 function EloTrendSection({ scope, teams }: { scope: string; teams: string[] }) {
   const inChart = new Set(teams);
+  const labelled = forecastLabels(scope);
   const series = Object.entries(data.elo_history ?? {})
     .filter(([abbr, points]) => inChart.has(abbr) && Array.isArray(points) && points.length > 0)
     .map(([abbr, points]) => ({ team: abbr, points }));
@@ -496,7 +529,7 @@ function EloTrendSection({ scope, teams }: { scope: string; teams: string[] }) {
         Elo Trend · {data.season_label ?? data.season} {scope === 'All' ? 'all 30' : scope}
       </h3>
       <div className="mt-3">
-        <EloTrendChart series={series} projection={projectionSeries} />
+        <EloTrendChart series={series} projection={projectionSeries} labelled={labelled} />
       </div>
       <p className="mt-2 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         Each point is a team&apos;s pre-game Elo at that date; the last actual point is the
