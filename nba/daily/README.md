@@ -247,7 +247,7 @@ of sampling noise on any probability is at most 0.16 points.
 eight checkpoint dates through the end of the regular season: a median
 simulated season, the 10th to 90th percentile band and twelve whole
 simulated seasons. `export_site.py` writes it as `elo_projection`, and the
-Power Ratings tab's Elo chart draws it as the continuation of the season
+Forecast tab's Elo chart, under the table, draws it as the continuation of the season
 so far (three whole seasons at a time, with a shuffle control).
 
 **Tiebreakers, simplified.** Ties are broken on head-to-head results among
