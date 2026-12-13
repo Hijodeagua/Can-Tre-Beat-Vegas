@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-13T21:13:10+00:00",
+ "generated_at": "2026-12-13T23:28:09+00:00",
  "run_date": "2026-12-13",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-13T21:09:13Z",
+  "started_utc": "2026-12-13T23:24:46Z",
   "label": "pm",
   "event": "push",
   "cron": "",
@@ -70,7 +70,7 @@
   ],
   "train_games": 5283,
   "fallback_reason": null,
-  "injury_source": "ESPN injuries feed",
+  "injury_source": "official report",
   "backtest": {
    "games": 1511,
    "log_loss": 0.5899,
@@ -502,7 +502,7 @@
    "home_abbr": "IND",
    "away_abbr": "DET",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -536,7 +536,7 @@
    "home_abbr": "CHI",
    "away_abbr": "HOU",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -573,20 +573,20 @@
    "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1685.7,
    "away_elo": 1435.9,
-   "p_home": 0.8563,
+   "p_home": 0.8565,
    "p_home_elo": 0.8525,
    "pick": "San Antonio Spurs",
-   "pick_prob": 0.8563,
+   "pick_prob": 0.8565,
    "model_line": 13.4,
    "elo_line": 13.5,
    "market_p_home": 0.6746,
    "market_line": 6.56,
    "market_pulled": "2026-12-13 04:26",
-   "home_avail": 0.593,
-   "away_avail": 0.751,
+   "home_avail": 0.677,
+   "away_avail": 0.946,
    "home_star_status": "Victor Wembanyama (Questionable), De'Aaron Fox (Out)",
    "away_star_status": "No top player listed",
    "star_status_placeholder": true,
@@ -607,14 +607,14 @@
    "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "ESPN injuries feed",
+   "injury_source": "official report",
    "home_elo": 1313.7,
    "away_elo": 1372.3,
-   "p_home": 0.3302,
+   "p_home": 0.3219,
    "p_home_elo": 0.4948,
    "pick": "New Orleans Pelicans",
-   "pick_prob": 0.6698,
-   "model_line": -5.3,
+   "pick_prob": 0.6781,
+   "model_line": -5.6,
    "elo_line": -0.8,
    "market_p_home": 0.4046,
    "market_line": -3.61,
@@ -2153,9 +2153,9 @@
      "se": 0.0
     },
     "official_agreement": {
-     "n": 111,
-     "share": 0.4865,
-     "se": 0.0474
+     "n": 112,
+     "share": 0.5179,
+     "se": 0.0472
     }
    },
    {
@@ -2178,9 +2178,9 @@
      "se": 0.0
     },
     "official_agreement": {
-     "n": 111,
-     "share": 0.4865,
-     "se": 0.0474
+     "n": 112,
+     "share": 0.5179,
+     "se": 0.0472
     }
    }
   ],
@@ -2241,6 +2241,18 @@
      "label": "pm",
      "games": 4,
      "email": "send"
+    },
+    {
+     "started_utc": "2026-12-13T23:24:46Z",
+     "started_et": "2026-12-13 18:24",
+     "event": "push",
+     "cron": null,
+     "scheduled_utc": null,
+     "delay_min": null,
+     "slate_date": "2026-12-13",
+     "label": "pm",
+     "games": 2,
+     "email": "already sent today"
     }
    ],
    "scheduled_runs": 0,
@@ -2984,11 +2996,11 @@
    "fresh": true
   },
   "injuries": {
-   "source": "injuries (ESPN injuries feed)",
+   "source": "injuries (official report)",
    "newest": "2026-12-13",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 95,
+   "rows": 693,
    "fresh": true
   }
  },
