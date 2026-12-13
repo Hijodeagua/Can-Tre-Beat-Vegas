@@ -51,6 +51,32 @@ def elo_history(state: DailyState) -> dict[str, list]:
     return out
 
 
+def elo_projection_payload(futures: dict | None, run_date: str) -> dict:
+    """Every team's projected Elo from the rest-of-season Monte Carlo, in
+    the shape the site's Elo chart reads (the NFL and soccer exports'
+    own): per team, [date, median run, 10th percentile, 90th percentile]
+    at each checkpoint, opening on today's actual rating so the line
+    continues the `elo_history` one, plus a few whole simulated seasons.
+    Keyed by abbreviation, as `elo_history` is.
+
+    The block is moved out of `futures`, where the sim put it: it is
+    chart data, and the forecast table never reads it. Empty when there
+    is nothing left to simulate."""
+    proj = (futures or {}).pop("projection", None)
+    if not proj or not proj["dates"]:
+        return {}
+    now = {t["team"]: t["elo"] for t in futures.get("teams", [])}
+    teams, samples = {}, {}
+    for team, median in proj["median"].items():
+        rating = now.get(team)
+        rows = [[d, m, *b] for d, m, b in zip(proj["dates"], median, proj["band"][team])]
+        teams[ABBR[team]] = ([[run_date, rating, rating, rating]] if rating is not None else []) + rows
+        head = [rating] if rating is not None else []
+        samples[ABBR[team]] = [head + path for path in proj["samples"][team]]
+    return {"season": futures.get("season"), "sims": futures.get("sims"), "from_date": run_date,
+            "teams": teams, "samples": samples}
+
+
 def ratings_payload(state: DailyState) -> list[dict]:
     rec = simulate.records(state.spine, state.season).set_index("team")
     week_ago = pd.Timestamp(state.run_date) - pd.Timedelta(days=7)
@@ -72,10 +98,14 @@ def ratings_payload(state: DailyState) -> list[dict]:
 
 
 def export(state: DailyState, slate: pd.DataFrame, futures: dict | None, cup: dict | None, ledger: dict,
-           graded_today: pd.DataFrame, recent: pd.DataFrame, write: bool = True) -> dict:
+           graded_today: pd.DataFrame, recent: pd.DataFrame, write: bool = True, tracker: dict | None = None,
+           run_info: dict | None = None) -> dict:
+    # Before the futures block is serialized: this pops its projection.
+    elo_projection = elo_projection_payload(futures, state.run_date)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run_date": state.run_date, "run": state.run, "season": state.season,
+        "run_info": run_info,
         "season_label": f"{state.season - 1}-{str(state.season)[2:]}",
         "model": {
             "on_slate": "forest" if state.use_forest else "elo",
@@ -93,12 +123,14 @@ def export(state: DailyState, slate: pd.DataFrame, futures: dict | None, cup: di
         "slate": _records(slate),
         "graded_today": _records(graded_today), "graded_recent": _records(recent),
         "ledger": ledger,
+        "tracker": tracker,
         "futures": futures or {"season": state.season, "status": "no_games"},
         "cup": cup,
         "feeds": {k: {"source": r.source, "newest": r.newest, "age_days": r.age_days,
                       "tolerance_days": r.tolerance_days, "rows": r.rows, "fresh": r.fresh}
                   for k, r in state.feeds.items()},
         "elo_history": elo_history(state),
+        "elo_projection": elo_projection,
     }
     if write:
         SITE_DIR.mkdir(parents=True, exist_ok=True)

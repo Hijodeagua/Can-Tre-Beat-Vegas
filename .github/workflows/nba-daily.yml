@@ -5,22 +5,40 @@
 # NBA Cup, and commits the data + site JSON. The NBA sibling of
 # nfl-daily.yml.
 #
-# Two runs a day. The morning run goes with the other sports. The
-# afternoon run re-predicts every game that has not tipped, once injury
-# statuses have settled, and is the one that sends the update email
-# (EMAIL_RUN in nba/daily/config.py); the send ledger keeps reruns from
-# double-sending. No Odds API calls are made here: the market lines come
-# from the files unified-odds.yml already commits.
+# Five runs a day. GitHub starts scheduled workflows late on this repo:
+# in December 2026 the NBA runs began 5 to 13.5 hours after their cron
+# time (median about 8.4), and off-peak minutes on the other workflows
+# were no better. So:
+#
+#   * each cron is set 6.5 to 7 hours AHEAD of when the run is wanted;
+#   * a run never trusts which cron fired it. It reads the Eastern clock
+#     and the slate's tip times when it starts and labels itself night
+#     before, morning or afternoon (nba/daily/runs.py). A run that starts
+#     from 6 PM Eastern also makes tomorrow's night-before picks;
+#   * the email goes out once a day, from the first afternoon run that
+#     starts before the first tip (or, failing that, from the first run
+#     after it, with what stood before the tip);
+#   * every run records its cron time and its real start in
+#     data/nba/tracker/run_log.csv, so the delay is on file and these
+#     times can be moved when it changes.
+#
+# No Odds API calls are made here: the market lines come from the files
+# unified-odds.yml already commits.
 
 name: Daily NBA
 
 on:
   schedule:
-    # 10:00 UTC = 5:00 AM ET: last night's finals are in.
-    - cron: "0 10 * * *"
-    # 21:30 UTC = 4:30 PM ET (5:30 PM EDT): statuses have settled and the
-    # first weeknight tip is still ahead.
-    - cron: "30 21 * * *"
+    # Wanted about 10:00 PM ET the night before (03:00 UTC): night-before picks.
+    - cron: "7 20 * * *"
+    # Wanted about 8:00 AM ET (13:00 UTC): last night's finals are in.
+    - cron: "37 6 * * *"
+    # Three afternoon attempts, wanted about 2:15, 3:45 and 5:15 PM ET
+    # (19:15, 20:45, 22:15 UTC): statuses settle through the afternoon and
+    # the first weeknight tip is at 7 PM ET.
+    - cron: "47 12 * * *"
+    - cron: "17 14 * * *"
+    - cron: "43 15 * * *"
 
   push:
     branches: [main]
@@ -37,7 +55,7 @@ on:
         default: ""
         type: string
       force_email:
-        description: "Send the update email even from a morning run"
+        description: "Send the update email whatever kind of run this is"
         required: false
         default: false
         type: boolean
@@ -53,6 +71,8 @@ permissions:
 env:
   REPORT_EMAIL: tremayne.watterson@gmail.com
 
+# One NBA run at a time; a run that arrives while another is going waits
+# for it (and replaces any run already waiting).
 concurrency:
   group: nba-daily-${{ github.ref }}
   cancel-in-progress: false
@@ -60,11 +80,16 @@ concurrency:
 jobs:
   nba-daily:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
+      # The branch as it is NOW, not the commit the event was created on: a
+      # run that waited behind another one starts from what that one pushed,
+      # so its own commit goes on top cleanly.
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -93,6 +118,11 @@ jobs:
       - name: Run daily pipeline
         id: pipeline
         shell: bash
+        env:
+          # What set the run off, for the run log. The run's label comes
+          # from the clock, never from these.
+          NBA_RUN_EVENT: ${{ github.event_name }}
+          NBA_RUN_CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           RUN_DATE="${{ github.event.inputs.run_date }}"
@@ -129,7 +159,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # meta.json is written beside slate.json by export_web_json; left
           # unstaged it makes the helper's `git pull --rebase` refuse to run.
-          git add data/nba/predictions/ data/nba/injuries/ web/public/data/nba/latest.json \
+          git add data/nba/predictions/ data/nba/injuries/ data/nba/tracker/ web/public/data/nba/latest.json \
                   web/public/data/nba/history/ web/public/data/summary.json web/public/data/slate.json \
                   web/public/data/meta.json reports/nba/ web/public/emails/
           if [ -n "$(git status --porcelain)" ]; then

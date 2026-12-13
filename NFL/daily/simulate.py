@@ -41,10 +41,17 @@ out of the projection: the postseason is not every team's season.
 
 from __future__ import annotations
 
+import copy
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-from NFL.daily.config import PROJECTION_POINTS, PROJECTION_SAMPLES, SEASON_SIMS
+from NFL.daily.config import (
+    PROJECTION_POINTS, PROJECTION_SAMPLES, SEASON_SIM_JSON, SEASON_SIMS, SIM_MAX_AGE_DAYS,
+)
 from NFL.daily.state import DailyState
 from NFL.elo.engine import REST_BONUS_DAYS
 from NFL.elo.teams import (
@@ -340,3 +347,65 @@ def simulate_season(state: DailyState, season: int | None = None,
         "projection": _projection_block(snaps, checkpoints, idx,
                                         PROJECTION_SAMPLES) if checkpoints else None,
     }
+
+
+# --------------------------------------------------------------------------
+# once a week
+# --------------------------------------------------------------------------
+def week_start(run_date: str) -> str:
+    """The Monday that closed the NFL week before `run_date`: the most
+    recent Monday strictly before it. A Tuesday run is the first to see a
+    new one, which is what makes Tuesday the day the simulation runs."""
+    d = date.fromisoformat(run_date)
+    back = d.weekday() or 7                      # Monday itself looks back a full week
+    return (d - timedelta(days=back)).isoformat()
+
+
+def finals_through(state: DailyState, day: str) -> int:
+    """Games of the current season that are final and dated on or before `day`."""
+    g = state.games[state.games["season"] == state.season]
+    return int((g["completed"].astype(bool) & (g["date"].astype(str) <= day)).sum())
+
+
+def weekly_forecast(state: DailyState, run_date: str, n_sims: int = SEASON_SIMS,
+                    path: Path = SEASON_SIM_JSON, force: bool = False) -> tuple[dict | None, dict]:
+    """(the season forecast, how it was come by).
+
+    The simulation is run when there is no saved result for this season,
+    when a new NFL week has closed since the saved one (the first run
+    after a Monday), when a game from the week it covers has gone final
+    since it was made (the schedule feed was late), or when it is older
+    than `SIM_MAX_AGE_DAYS`. Otherwise the saved result is returned as it
+    was made, marked `reused`, with the date it was simulated on."""
+    week = week_start(run_date)
+    finals = finals_through(state, week)
+    saved = None
+    if path.exists():
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            saved = None
+    reason = "forced" if force else None
+    if reason is None:
+        if not saved or saved.get("season") != state.season or not saved.get("futures"):
+            reason = "no saved result for this season"
+        elif saved.get("week_start") != week:
+            reason = "a new week has closed"
+        elif saved.get("finals_through_week_start") != finals:
+            reason = "a game of that week has gone final since"
+        elif (date.fromisoformat(run_date) - date.fromisoformat(saved["simulated_on"])).days > SIM_MAX_AGE_DAYS:
+            reason = f"the saved result is more than {SIM_MAX_AGE_DAYS} days old"
+    if reason is None:
+        futures = copy.deepcopy(saved["futures"])
+        futures.update(simulated_on=saved["simulated_on"], reused=True)
+        return futures, {"simulated": False, "simulated_on": saved["simulated_on"], "week_start": week}
+    futures = simulate_season(state, n_sims=n_sims, as_of=run_date)
+    if futures is None:
+        return None, {"simulated": False, "reason": "nothing to simulate"}
+    futures.update(simulated_on=run_date, reused=False)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"season": state.season, "simulated_on": run_date, "week_start": week,
+                                "finals_through_week_start": finals, "futures": futures}) + "\n",
+                    encoding="utf-8")
+    return futures, {"simulated": True, "simulated_on": run_date, "week_start": week, "reason": reason}
+

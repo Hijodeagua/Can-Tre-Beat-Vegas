@@ -65,6 +65,17 @@ COUNT_VARIANTS = GROUPS["report history"][:18]            # the counts the brief
 ALL_INPUTS = [c for cols in GROUPS.values() for c in cols]
 HISTORY_INPUTS = [c for g, cols in GROUPS.items() if g != "tonight" for c in cols]
 TEAM_LABEL = "team_code"
+# Round 6: what the report said at an EARLIER time than the hour before
+# tip (10 PM eastern the night before). The same columns as the "tonight"
+# group, read from that earlier report, without the day-before columns
+# (they would be the same report, or a later one). Not part of ALL_INPUTS:
+# the round 5 versions are unchanged.
+EVE_STATUS = ["ev_out", "ev_doubtful", "ev_questionable", "ev_probable", "ev_available"]
+EVE_INPUTS = (["ev_reported"] + EVE_STATUS
+              + ["ev_rsn_injury", "ev_rsn_illness", "ev_rsn_rest", "ev_rsn_other", "ev_rsn_severe", "ev_rsn_mild"]
+              + [f"ev_part_{p}" for p in SD.PART_NAMES if p != "illness"]
+              + ["ev_days_since_same_part", "ev_days_in_stint", "ev_other_stars_out", "ev_other_stars_quest"])
+NIGHT_BEFORE_INPUTS = HISTORY_INPUTS + EVE_INPUTS
 
 LABELS = {
     "age": "Age", "value": "Rating", "rank": "Rank on team", "seasons_team": "Seasons with team",
@@ -304,6 +315,26 @@ def tonight(s: pd.DataFrame, lines: pd.DataFrame, teams: pd.DataFrame, lst: pd.D
     tot = key.groupby(["game_id", "team"])[["o", "q"]].transform("sum")
     out["other_stars_out"] = (tot["o"] - key["o"]).to_numpy()
     out["other_stars_quest"] = (tot["q"] - key["q"]).to_numpy()
+    return out
+
+
+def eve_inputs(s: pd.DataFrame, lines: pd.DataFrame, teams: pd.DataFrame, lst: pd.DataFrame,
+               hist: pd.DataFrame) -> pd.DataFrame:
+    """The `EVE_INPUTS`: `tonight` run on an earlier report. `lines` and
+    `teams` come from ``star_data.game_reports`` with the earlier cut-off;
+    their day-before columns are blanked first, because "the last report
+    of an earlier day" can be newer than a 10 PM cut-off."""
+    lines = lines.assign(pd_status=np.nan, pd_reason=np.nan)
+    teams = teams.assign(pd_submitted=False)
+    now = tonight(s, lines, teams, lst, hist)
+    filed = s[["game_id", "team"]].merge(teams[["game_id", "team", "final_submitted"]], on=["game_id", "team"],
+                                         how="left")["final_submitted"]
+    out = pd.DataFrame(index=s.index)
+    out["ev_reported"] = filed.fillna(False).astype(bool).astype(int).to_numpy()
+    out["ev_status"] = now["status"].to_numpy()
+    for col in EVE_INPUTS[1:]:
+        src = col[3:]
+        out[col] = now[src if src in now.columns else f"st_{src}"].to_numpy()
     return out
 
 
@@ -556,8 +587,11 @@ def team_inputs(s: pd.DataFrame, base: dict, work: pd.DataFrame) -> pd.DataFrame
 # everything together
 # --------------------------------------------------------------------------
 def build(stars: pd.DataFrame, base: dict, lines: pd.DataFrame, teams: pd.DataFrame,
-          dur: pd.DataFrame | None = None) -> pd.DataFrame:
-    """The star rows with every input attached, one column each."""
+          dur: pd.DataFrame | None = None,
+          eve: tuple[pd.DataFrame, pd.DataFrame] | None = None) -> pd.DataFrame:
+    """The star rows with every input attached, one column each. With
+    `eve` (the lines and teams of an earlier report, round 6) the
+    `EVE_INPUTS` are attached as well."""
     tg = base["tg"].sort_values(["team", "tip"]).reset_index(drop=True)
     tg["prev_game"] = tg.groupby("team")["game_id"].shift(1)
     done = tg["game_id"].where(tg["played"])
@@ -571,6 +605,8 @@ def build(stars: pd.DataFrame, base: dict, lines: pd.DataFrame, teams: pd.DataFr
     parts = [player_inputs(s, base), hist.drop(columns=["run_start"]), now,
              work.drop(columns=["to_65", "slack_65", "can_65"]), schedule_inputs(s, base),
              team_inputs(s, base, work)]
+    if eve is not None:
+        parts.append(eve_inputs(s, eve[0], eve[1], lst, hist))
     keep = ["game_id", "season", "date", "tip", "team", "opp", "side", "athlete_id", "played", "seen", "rated"]
     out = pd.concat([s[keep]] + parts, axis=1)
     out["week"] = PM.week_of(out["date"])

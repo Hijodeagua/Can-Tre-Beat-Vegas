@@ -242,11 +242,91 @@ export interface NbaFeed {
   fresh?: boolean;
 }
 
+/** Every team's projected Elo from the season simulation:
+ * `[ISO date, median run, 10th pct, 90th pct]` per checkpoint, opening on
+ * today's actual rating, keyed by abbreviation like `elo_history`. The
+ * middle value is one real simulated season, not an average. */
+export interface NbaEloProjection {
+  season?: number;
+  sims: number;
+  from_date?: string;
+  teams: Record<string, [string, number, number, number][]>;
+  /** Whole simulated seasons per team, one rating per checkpoint. Path `i`
+   * of every team comes from the same simulated season. */
+  samples?: Record<string, number[][]>;
+}
+
+export interface NbaTrackerArm {
+  arm: string;
+  label: string;
+  games: number;
+  log_loss?: number;
+  accuracy?: number;
+  brier?: number;
+  /** Paired log-loss difference from the last pick before tip, on the
+   * games both were graded on. Positive = worse. */
+  vs_last?: { games: number; mean: number; se?: number | null };
+}
+
+export interface NbaTrackerShare {
+  n: number;
+  share: number | null;
+  se: number | null;
+}
+
+export interface NbaTrackerFeed {
+  when: string;
+  team_games: number;
+  median_minutes_to_tip?: number;
+  out_played: NbaTrackerShare;
+  rotation_sat_unlisted: NbaTrackerShare;
+  top3_sat_unlisted: NbaTrackerShare;
+  official_agreement: NbaTrackerShare;
+}
+
+export interface NbaStarArm {
+  arm: string;
+  label: string;
+  log_loss: number;
+  brier: number;
+}
+
+/** The injury-timing tracker (`nba/daily/tracker.py`): every kind of
+ * pick graded on the same games, how accurate the live injury feed has
+ * been, the star play model's scorecard and the switch rule's status. */
+export interface NbaTracker {
+  as_of?: string;
+  games?: {
+    graded: number;
+    first_date?: string;
+    last_date?: string;
+    arms?: NbaTrackerArm[];
+    last_pick_came_from?: Record<string, number>;
+    median_minutes_to_tip?: number;
+    blend_weight_on_last_pick?: number;
+  };
+  feed?: NbaTrackerFeed[];
+  official_report_backtest?: {
+    when: string; out_played: number; rotation_sat_unlisted: number; top3_sat_unlisted: number;
+  }[];
+  stars?: {
+    graded: number;
+    first_date?: string;
+    last_date?: string;
+    arms?: NbaStarArm[];
+    last_night?: { date: string; stars: number; played: number; arms: NbaStarArm[] };
+    blend_weight_on_report?: number;
+  };
+  switch?: { games: number; needed: number; ready: boolean; verdict: string; text: string };
+  runs?: { scheduled_runs: number; median_delay_min?: number | null; max_delay_min?: number | null };
+}
+
 export interface NbaLatest {
   generated_at?: string;
   run_date?: string;
-  /** "am" or "pm": the pipeline runs twice a day. */
+  /** "eve", "am" or "pm": what the run was by the Eastern clock when it started. */
   run?: string;
+  run_info?: { started_utc?: string; label?: string; delay_min?: number | null } | null;
   season?: number;
   season_label?: string;
   model?: NbaModelInfo;
@@ -262,6 +342,8 @@ export interface NbaLatest {
   feeds?: Record<string, NbaFeed>;
   /** Each team's Elo through the season: `{ abbr: [[ISO date, elo], ...] }`. */
   elo_history?: Record<string, [string, number][]>;
+  elo_projection?: NbaEloProjection | Record<string, never>;
+  tracker?: NbaTracker | null;
 }
 
 const data = latest as unknown as NbaLatest;

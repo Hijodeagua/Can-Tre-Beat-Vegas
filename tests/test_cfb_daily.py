@@ -214,7 +214,7 @@ class TestSimulate:
         # Sample seasons line up point-for-point with the median run and
         # open on the same actual rating.
         paths = payload["samples"]["A"]
-        assert len(paths) == 3
+        assert len(paths) == 12
         assert all(len(path) == len(a) and path[0] == now for path in paths)
 
     def test_as_of_keeps_checkpoints_in_the_future(self):
@@ -299,3 +299,48 @@ class TestSitePayload:
         assert b["season"] == 2026 and b["games"] == 1 and b["correct"] == 1
         assert b["ll_sum"] == pytest.approx(-math.log(0.8), abs=1e-4)
         assert b["brier_sum"] == pytest.approx(0.04, abs=1e-4)
+
+
+class TestSeasonOver:
+    """Round 6: no regular-season or conference title game left means no
+    season simulation, and the champions are read off the results."""
+
+    def _finished(self):
+        teams = list("ABCDEFGH")
+        confs = {t: ("East" if t in "ABCD" else "West") for t in teams}
+        rows, gid = [], 1
+        for conf in ("ABCD", "EFGH"):
+            for i, h in enumerate(conf):
+                for a in conf[i + 1:]:
+                    rows.append(_row(gid, "2026-10-01", h, a, 30, 10 + 3 * i, hconf=confs[h], aconf=confs[a]))
+                    gid += 1
+        st = _state(_games(rows), {t: 1650 - 40 * i for i, t in enumerate(teams)}, confs)
+        return st, gid
+
+    def test_the_season_is_over_only_when_every_regular_season_game_is_final(self):
+        st, gid = self._finished()
+        assert simulate.season_over(st)
+        st.games = pd.concat([st.games, _games([_row(gid, "2026-12-12", "A", "E", hconf="East", aconf="West")])],
+                             ignore_index=True)
+        assert not simulate.season_over(st)                  # one game left (Army-Navy, in real life)
+        st.games.loc[st.games["game_id"] == gid, ["home_points", "away_points", "completed"]] = [21, 17, True]
+        assert simulate.season_over(st)
+        bowl = _games([_row(gid + 1, "2026-12-20", "A", "F", hconf="East", aconf="West", season_type="postseason")])
+        st.games = pd.concat([st.games, bowl], ignore_index=True)
+        assert simulate.season_over(st)                      # bowls and the playoff do not count
+
+    def test_an_unplayed_title_game_keeps_the_season_open(self):
+        st, gid = self._finished()
+        ccg = _games([_row(gid, "2026-12-05", "A", "B", hconf="East", aconf="East", neutral=True,
+                           notes="East Championship", week=14)])
+        st.games = pd.concat([st.games, ccg], ignore_index=True)
+        assert not simulate.season_over(st)
+
+    def test_champions_are_the_title_game_winners_else_the_best_record(self):
+        st, gid = self._finished()
+        ccg = _games([_row(gid, "2026-12-05", "A", "B", 20, 23, hconf="East", aconf="East", neutral=True,
+                           notes="East Championship", week=14)])
+        st.games = pd.concat([st.games, ccg], ignore_index=True)
+        champs = simulate.decided_champions(st)
+        assert champs["East"] == {"team": "B", "p": 1.0}     # B won the title game; A had the better record
+        assert champs["West"] == {"team": "E", "p": 1.0, "by": "record"}     # no title game on the spine

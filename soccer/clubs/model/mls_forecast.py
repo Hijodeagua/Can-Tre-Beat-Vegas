@@ -110,7 +110,8 @@ INTER_DRAW_ATTEMPTS = 50
 # same reason: no mean appears, because a fair game's expected Elo change
 # is zero and averaging the sims hands back today's rating for everyone.
 PROJECTION_POINTS = 8
-PROJECTION_SAMPLES = 3
+# The chart draws three of these at a time and lets the viewer shuffle.
+PROJECTION_SAMPLES = 12
 # How many candidate clubs to name per bracket seed slot. Three covers the
 # realistic occupants of a slot without turning a bracket into a table.
 SEED_CANDIDATES = 3

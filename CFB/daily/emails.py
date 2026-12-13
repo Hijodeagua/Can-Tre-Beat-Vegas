@@ -253,7 +253,9 @@ def _performance_section(recent: pd.DataFrame, ledger: dict) -> str:
 
 def _forecast_section(futures: dict | None) -> str:
     if not futures or not futures.get("teams"):
-        return "<p>No remaining games to simulate.</p>"
+        return ("<p>The regular season and the conference title games are over, so there is no season left "
+                "to simulate. The playoff bracket, with each team's odds to advance and to win it, is on the "
+                "site's Playoff tab.</p>")
     teams = futures["teams"]
     rows = []
     for i, t in enumerate(teams[:TOP_N], start=1):

@@ -23,7 +23,10 @@ import { useId, useMemo, useState } from 'react';
  *   rating came out in the middle of its distribution, so it wanders the
  *   way a season wanders; picked per side, so two bold lines are not the
  *   same simulated season. Behind it are three whole seasons that *are*
- *   shared across sides, so their crossings are a coherent league.
+ *   shared across sides, so their crossings are a coherent league. The
+ *   export carries a dozen of them; three are drawn at a time and the
+ *   "Shuffle seasons" control steps to the next three, so nobody mistakes
+ *   one draw for the forecast.
  *
  *   No mean appears anywhere: an Elo update is K × (actual − expected) and
  *   the sim draws results at its own expected rate, so a side's expected
@@ -74,6 +77,10 @@ const SERIES_COLORS = ['var(--viz-1)', 'var(--viz-2)', 'var(--viz-3)',
   'var(--viz-4)', 'var(--viz-5)'];
 const MUTED_LINE = 'var(--th-muted)';
 const MUTED_OPACITY = 0.3;
+
+/** Whole simulated seasons drawn at once. More than this in the data
+ * turns on the shuffle control. */
+const SAMPLES_SHOWN = 3;
 
 const W = 760;
 const H = 380;
@@ -136,6 +143,7 @@ export default function EloTrendChart({
 }) {
   const [hover, setHover] = useState<Hover | null>(null);
   const [mode, setMode] = useState<Mode>('actual');
+  const [shuffle, setShuffle] = useState(0);
   const clipId = `elo-plot-${useId()}`;
 
   const projected = useMemo(() => {
@@ -303,6 +311,14 @@ export default function EloTrendChart({
 
   const pack = model.drawn.filter((s) => !s.color);
   const highlighted = model.drawn.filter((s) => s.color);
+  // Which whole seasons are on screen. Path i of every team is the same
+  // simulated season, so every team must show the same indices.
+  const sampleCount = Math.max(0, ...highlighted.map((s) => s.samplePts.length));
+  const sampleSets = Math.ceil(sampleCount / SAMPLES_SHOWN);
+  const shownSamples = sampleCount <= SAMPLES_SHOWN
+    ? Array.from({ length: sampleCount }, (_, i) => i)
+    : Array.from({ length: SAMPLES_SHOWN }, (_, i) =>
+        ((shuffle % sampleSets) * SAMPLES_SHOWN + i) % sampleCount);
   const hovered = hover ? model.drawn.find((s) => s.team === hover.team) : undefined;
   const line = (pts: Pt[]) => pts.map((p) => `${p.px},${p.py}`).join(' ');
 
@@ -328,6 +344,16 @@ export default function EloTrendChart({
                 {label}
               </button>
             ),
+          )}
+          {showProjection && sampleCount > SAMPLES_SHOWN && (
+            <button
+              onClick={() => { setShuffle((n) => n + 1); setHover(null); }}
+              className="rounded-full px-3 py-1 text-[13px] hover:bg-slate-100"
+              style={{ color: 'var(--th-muted)', border: '1px solid var(--th-border)' }}
+              title={`Draw another ${SAMPLES_SHOWN} of the ${sampleCount} simulated seasons`}
+            >
+              Shuffle seasons ({(shuffle % sampleSets) + 1}/{sampleSets})
+            </button>
           )}
         </div>
       )}
@@ -477,10 +503,10 @@ export default function EloTrendChart({
             show the table actually moving. */}
         {highlighted.map((s) => (
           <g key={`samples-${s.team}`} clipPath={`url(#${clipId})`}>
-            {s.samplePts.map((path, i) => (
+            {shownSamples.filter((i) => i < s.samplePts.length).map((i) => (
               <polyline
                 key={i}
-                points={path.map((p) => `${p.px},${p.py}`).join(' ')}
+                points={s.samplePts[i].map((p) => `${p.px},${p.py}`).join(' ')}
                 fill="none"
                 stroke={s.color!}
                 strokeOpacity={0.4}
@@ -595,7 +621,7 @@ export default function EloTrendChart({
         of the pack{showProjection ? ', which stops at today — hover any grey line to project it' : ''}.
         {model.labels.some((l) => l.label.startsWith('★')) ? ' ★ is a followed club, always labelled.' : ''}
         {showProjection
-          ? ' Right of the “today” rule every line is a simulated season, never an average of them: the dashes are each side’s median run — the one season that finished mid-distribution, picked per side — and the thin lines are three whole seasons shared across sides, so those crossings are one coherent league. An average would be flat, since each game’s expected Elo change is about zero. Hovering a projected point washes in that line’s 10th–90th percentile band and prints the range.'
+          ? ` Right of the “today” rule every line is a simulated season, never an average of them: the dashes are each side’s median run — the one season that finished mid-distribution, picked per side — and the thin lines are ${sampleCount > SAMPLES_SHOWN ? `three of ${sampleCount}` : 'three'} whole seasons shared across sides, so those crossings are one coherent league${sampleCount > SAMPLES_SHOWN ? ' (Shuffle seasons draws the next three)' : ''}. An average would be flat, since each game’s expected Elo change is about zero. Hovering a projected point washes in that line’s 10th–90th percentile band and prints the range.`
           : ''}{' '}
         Hover any point for the exact value.
       </p>

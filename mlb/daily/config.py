@@ -55,10 +55,10 @@ def predictions_dir(model_version: str) -> Path:
         return PREDICTIONS_DIR
     return PREDICTIONS_DIR / model_version
 
-# Simulation defaults. Season sims are the expensive knob: 2000 sims over the
-# ~750-game August remainder runs in a few seconds vectorized, cheap enough
-# for a daily cadence.
-SEASON_SIMS = 2000
+# Simulation defaults. The season sim is vectorized across replays, so the
+# size is nearly free: 100,000 replays of a whole 2,430-game season take a
+# fraction of a second (docs/SIMULATION_SIZES.md).
+SEASON_SIMS = 100000
 GAME_SIMS = 10000
 
 # Franchise codes are canonical current-day BRef codes (matches games CSV

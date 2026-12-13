@@ -307,18 +307,27 @@ def build_base(raw: dict, hide_game: int | None = None) -> dict:
 # --------------------------------------------------------------------------
 # the injury report, per team game
 # --------------------------------------------------------------------------
-def game_reports(reports: pd.DataFrame, tg: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def game_reports(reports: pd.DataFrame, tg: pd.DataFrame,
+                 cutoffs: dict[int, pd.Timestamp] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Two tables from the report lines.
 
     `lines`: one row per (game, team, athlete) that the team listed in the
     LAST report published at least an hour before tip (`status`, `reason`)
     or in the last report published on an earlier day (`pd_status`).
     `teams`: one row per (game, team) saying whether such a report exists
-    and whether the team had submitted its list in it."""
+    and whether the team had submitted its list in it.
+
+    `cutoffs` (round 6), {game_id: eastern time}, moves the first of the
+    two earlier for the games it names: a report published after a game's
+    time is not read for it. The default is unchanged."""
     games = tg[["game_id", "team", "date", "tip"]]
     r = reports.merge(games, on=["date", "team"], how="inner")
+    cut = r["tip"] - CUTOFF
+    if cutoffs is not None:
+        # Never later than the hour before tip; a game not named keeps the default.
+        cut = pd.to_datetime(r["game_id"].map(cutoffs)).fillna(cut).clip(upper=cut)
     out_lines, out_teams = [], []
-    for name, keep in (("final", r["report_datetime"] <= r["tip"] - CUTOFF),
+    for name, keep in (("final", r["report_datetime"] <= cut),
                        ("pd", r["report_datetime"] < r["date"])):
         c = r[keep]
         newest = c.groupby(["game_id", "team"])["report_datetime"].transform("max")
@@ -359,9 +368,14 @@ def evidence(base: dict, first_season: int = MEMBER_FIRST) -> pd.DataFrame:
 
 
 def members(tg: pd.DataFrame, ev: pd.DataFrame, first_season: int = MEMBER_FIRST,
-            window: int = MEMBER_GAMES) -> pd.DataFrame:
+            window: int = MEMBER_GAMES, cutoffs: dict[int, pd.Timestamp] | None = None) -> pd.DataFrame:
     """One row per (team game, player on the roster): the roster as it
-    could be known an hour before tip. `seen` is his newest evidence."""
+    could be known an hour before tip. `seen` is his newest evidence.
+
+    `cutoffs` (round 6), {game_id: eastern time}, moves a game's cut-off
+    earlier than the hour before tip: evidence dated after it does not
+    reach that game's roster. Games are still walked in tip order, so a
+    cut-off may only ever be earlier than the default, never later."""
     t = tg[tg["season"] >= first_season].sort_values(["tip", "game_id", "team"])
     played = tg[tg["played"]].sort_values(["team", "tip"])
     tips = {team: g["tip"].to_numpy() for team, g in played.groupby("team")}
@@ -373,6 +387,8 @@ def members(tg: pd.DataFrame, ev: pd.DataFrame, first_season: int = MEMBER_FIRST
     for game, team, tip, gno in zip(t["game_id"].to_numpy(), t["team"].to_numpy(), t["tip"].to_numpy(),
                                     t["gno"].to_numpy()):
         cut = tip - np.timedelta64(F.REPORT_CUTOFF_MIN, "m")
+        if cutoffs is not None and game in cutoffs:
+            cut = min(cut, np.datetime64(cutoffs[game]))
         while i < n and ev_time[i] <= cut:
             a, tm = int(ev_a[i]), ev_team[i]
             old = where.get(a)

@@ -56,6 +56,8 @@ def main(argv=None) -> int:
     parser.add_argument("--season-sims", type=int, default=SEASON_SIMS)
     parser.add_argument("--force-email", action="store_true",
                         help="mark the update email sendable regardless of weekday")
+    parser.add_argument("--force-sim", action="store_true",
+                        help="run the season simulation now instead of reusing this week's")
     args = parser.parse_args(argv)
     run_date = args.date
 
@@ -88,10 +90,13 @@ def main(argv=None) -> int:
               f"  line {m.elo_spread:+.1f}  ({m.pred_home_score}-{m.pred_away_score})")
 
     print("== Season Monte Carlo")
-    futures = simulate.simulate_season(state, n_sims=args.season_sims, as_of=run_date)
+    futures, sim = simulate.weekly_forecast(state, run_date, n_sims=args.season_sims,
+                                            force=args.force_sim)
     if futures:
         top = futures["teams"][0]
-        print(f"   {futures['remaining_games']} games left; "
+        how = (f"simulated now, {futures['sims']:,} replays ({sim['reason']})" if sim["simulated"]
+               else f"reusing the simulation of {sim['simulated_on']}")
+        print(f"   {how}; {futures['remaining_games']} games left; "
               f"Super Bowl favourite {top['team']} {100 * top['p_sb']:.0f}%")
 
     print("== Exporting site JSON")

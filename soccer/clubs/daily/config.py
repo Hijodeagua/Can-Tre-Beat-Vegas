@@ -25,6 +25,13 @@ SLATE_WINDOW_DAYS = 2
 # percentages stop wobbling between runs. Beyond 30k, model error (the
 # ~3pt independent-Poisson draw deficit) dominates sampling noise, so
 # more sims buy nothing visible.
+#
+# Round 6 looked at running these larger, as the other sports now do, and
+# left all three soccer sizes where they are (docs/SIMULATION_SIZES.md).
+# These sims loop over replays one at a time in Python (about 3 ms a
+# replay for five full leagues), so on the first day of a season the
+# pipeline step is already close to five minutes at these sizes. Going
+# bigger means vectorizing the loop across replays first.
 SEASON_SIMS = 30000
 MAX_GOALS = 8            # Poisson scoreline grid is [0, MAX_GOALS] per side
 # Checkpoint dates the sim reports projected Elo at, spread over the
@@ -35,10 +42,10 @@ PROJECTION_POINTS = 8
 # Individual simulated seasons exported alongside the mean, so the site's
 # projection reads as a fan of possible seasons rather than one flat line.
 # Every team's path with the same index comes from the same simulated
-# season, so the crossings on the chart are a coherent season, not three
-# unrelated draws. Three is enough to show the spread without turning the
-# chart into spaghetti.
-PROJECTION_SAMPLES = 3
+# season, so the crossings on the chart are a coherent season, not
+# unrelated draws. The chart draws three at a time (more turns it into
+# spaghetti) and lets the viewer shuffle through the twelve.
+PROJECTION_SAMPLES = 12
 # MLS forecast sims (`soccer/clubs/model/mls_forecast.py`). Lower than
 # SEASON_SIMS because each MLS replay costs more than a European one — it
 # draws its own cross-conference pairing and then plays a 33-match

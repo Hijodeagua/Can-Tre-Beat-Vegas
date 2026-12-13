@@ -1,0 +1,3896 @@
+{
+ "results": {
+  "arms": {
+   "eve": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5951339027615978,
+     "brier": 0.20439314544170564,
+     "accuracy": 0.6829913964262078,
+     "log_loss_vs_base": 0.005262246029465875,
+     "log_loss_vs_base_se": 0.0017723092934489534,
+     "accuracy_vs_base": -0.0026472534745201853,
+     "accuracy_vs_base_se": 0.00413680419559394,
+     "brier_vs_base": 0.0020734433806008858,
+     "brier_vs_base_se": 0.0007809596475101088
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.580269040044943,
+     "brier": 0.1977897177022961,
+     "accuracy": 0.700164744645799,
+     "log_loss_vs_base": 0.00623993599334419,
+     "log_loss_vs_base_se": 0.0019468302009400629,
+     "accuracy_vs_base": -0.004942339373970346,
+     "accuracy_vs_base_se": 0.004607463243803233,
+     "brier_vs_base": 0.0024231372452314733,
+     "brier_vs_base_se": 0.0008633723006935943,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.02315747749426268,
+     "log_loss_vs_line_se": 0.00616835621030918,
+     "accuracy_vs_line": -0.005766062602965404,
+     "accuracy_vs_line_se": 0.011117769077709406
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.568186417355441,
+      "brier": 0.19210291056300385,
+      "accuracy": 0.7141089108910891,
+      "log_loss_vs_base": 0.003379463532707054,
+      "log_loss_vs_base_se": 0.001742465016763905,
+      "accuracy_vs_base": -0.0037128712871287127,
+      "accuracy_vs_base_se": 0.004452690292188883,
+      "brier_vs_base": 0.0012349392760455638,
+      "brier_vs_base_se": 0.0007277670604052203,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.01721933307802071,
+      "log_loss_vs_line_se": 0.006710665921515425,
+      "accuracy_vs_line": 0.0,
+      "accuracy_vs_line_se": 0.012172503020364435
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5653158546413756,
+      "brier": 0.19173043992956046,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.013212490291537121,
+      "log_loss_vs_base_se": 0.006448051614441965,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.013277899994968383,
+      "brier_vs_base": 0.005469568998540786,
+      "brier_vs_base_se": 0.002891255761844673,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.022058999531425406,
+      "log_loss_vs_line_se": 0.018462534577828368,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028256712724180018
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.629909799643385,
+      "brier": 0.22058697680527362,
+      "accuracy": 0.616580310880829,
+      "log_loss_vs_base": 0.011554463980629112,
+      "log_loss_vs_base_se": 0.008022282158711183,
+      "accuracy_vs_base": -0.025906735751295335,
+      "accuracy_vs_base_se": 0.016796099026915354,
+      "brier_vs_base": 0.004671789578033684,
+      "brier_vs_base_se": 0.0036640607144669533,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.03425541216347567,
+      "log_loss_vs_line_se": 0.020015930541189095,
+      "accuracy_vs_line": -0.06217616580310881,
+      "accuracy_vs_line_se": 0.030910774158635204
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6385141377191632,
+      "brier": 0.2240281644353468,
+      "accuracy": 0.6304347826086957,
+      "log_loss_vs_base": 0.008873442055313674,
+      "log_loss_vs_base_se": 0.012788622700524811,
+      "accuracy_vs_base": 0.06521739130434782,
+      "accuracy_vs_base_se": 0.03668498550668527,
+      "brier_vs_base": 0.002799658029334362,
+      "brier_vs_base_se": 0.005829341266181697,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.08488715394989801,
+      "log_loss_vs_line_se": 0.036432463369594874,
+      "accuracy_vs_line": -0.06521739130434782,
+      "accuracy_vs_line_se": 0.07941786962090379
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6043152448063165,
+      "brier": 0.20910730432433586,
+      "accuracy": 0.6724137931034483,
+      "log_loss_vs_base": 0.011932698919932384,
+      "log_loss_vs_base_se": 0.004881751160890956,
+      "accuracy_vs_base": -0.007389162561576354,
+      "accuracy_vs_base_se": 0.010628368429574453,
+      "brier_vs_base": 0.004787826799670426,
+      "brier_vs_base_se": 0.0022226378417006813,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.034975262440872304,
+      "log_loss_vs_line_se": 0.012731631735542582,
+      "accuracy_vs_line": -0.017241379310344827,
+      "accuracy_vs_line_se": 0.02073163108619276
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.580269040044943,
+      "brier": 0.1977897177022961,
+      "accuracy": 0.700164744645799,
+      "log_loss_vs_base": 0.00623993599334419,
+      "log_loss_vs_base_se": 0.0019468302009400629,
+      "accuracy_vs_base": -0.004942339373970346,
+      "accuracy_vs_base_se": 0.004607463243803233,
+      "brier_vs_base": 0.0024231372452314733,
+      "brier_vs_base_se": 0.0008633723006935943,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.02315747749426268,
+      "log_loss_vs_line_se": 0.00616835621030918,
+      "accuracy_vs_line": -0.005766062602965404,
+      "accuracy_vs_line_se": 0.011117769077709406
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5936955560250617,
+     "brier": 0.2036796123886807,
+     "accuracy": 0.6869918699186992,
+     "log_loss_vs_base": 0.005571582320728991,
+     "log_loss_vs_base_se": 0.0020389790836475795,
+     "accuracy_vs_base": -0.004878048780487805,
+     "accuracy_vs_base_se": 0.004792057166234592,
+     "brier_vs_base": 0.0022272300420705295,
+     "brier_vs_base_se": 0.0009056080582625235
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6014298689037312,
+     "brier": 0.20751643958839855,
+     "accuracy": 0.6654804270462633,
+     "log_loss_vs_base": 0.003908211729630883,
+     "log_loss_vs_base_se": 0.003136956176677212,
+     "accuracy_vs_base": 0.0071174377224199285,
+     "accuracy_vs_base_se": 0.007049640622749329,
+     "brier_vs_base": 0.0014002846844882095,
+     "brier_vs_base_se": 0.001354047689385336
+    },
+    "moved": {
+     "mean_abs": 0.01668587358561392,
+     "max_abs": 0.29102520864007314,
+     "over_5_points": 0.09794837855724686,
+     "picks_flipped": 0.026472534745201854
+    }
+   },
+   "5am": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5951328740619602,
+     "brier": 0.20439569871163515,
+     "accuracy": 0.6829913964262078,
+     "log_loss_vs_base": 0.005261217329828209,
+     "log_loss_vs_base_se": 0.0017720587162452647,
+     "accuracy_vs_base": -0.0026472534745201853,
+     "accuracy_vs_base_se": 0.00413680419559394,
+     "brier_vs_base": 0.0020759966505303506,
+     "brier_vs_base_se": 0.0007808549203208813
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5802705297812404,
+     "brier": 0.1977935820184847,
+     "accuracy": 0.700164744645799,
+     "log_loss_vs_base": 0.006241425729641533,
+     "log_loss_vs_base_se": 0.0019458754619891504,
+     "accuracy_vs_base": -0.004942339373970346,
+     "accuracy_vs_base_se": 0.004607463243803233,
+     "brier_vs_base": 0.002427001561420069,
+     "brier_vs_base_se": 0.0008630488770780047,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.02315896723056002,
+     "log_loss_vs_line_se": 0.006167787176449837,
+     "accuracy_vs_line": -0.005766062602965404,
+     "accuracy_vs_line_se": 0.011117769077709406
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5681879834849536,
+      "brier": 0.19210844939014785,
+      "accuracy": 0.7141089108910891,
+      "log_loss_vs_base": 0.003381029662219617,
+      "log_loss_vs_base_se": 0.0017410618444591607,
+      "accuracy_vs_base": -0.0037128712871287127,
+      "accuracy_vs_base_se": 0.004452690292188883,
+      "brier_vs_base": 0.0012404781031895471,
+      "brier_vs_base_se": 0.0007270273523282402,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.017220899207533277,
+      "log_loss_vs_line_se": 0.0067101646630753475,
+      "accuracy_vs_line": 0.0,
+      "accuracy_vs_line_se": 0.012172503020364435
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5653191067804104,
+      "brier": 0.19173173278896533,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.013215742430571987,
+      "log_loss_vs_base_se": 0.006447980873817089,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.013277899994968383,
+      "brier_vs_base": 0.005470861857945674,
+      "brier_vs_base_se": 0.002891232622138555,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.022062251670460276,
+      "log_loss_vs_line_se": 0.01846244661811339,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028256712724180018
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.629909799643385,
+      "brier": 0.22058697680527362,
+      "accuracy": 0.616580310880829,
+      "log_loss_vs_base": 0.011554463980629112,
+      "log_loss_vs_base_se": 0.008022282158711183,
+      "accuracy_vs_base": -0.025906735751295335,
+      "accuracy_vs_base_se": 0.016796099026915354,
+      "brier_vs_base": 0.004671789578033684,
+      "brier_vs_base_se": 0.0036640607144669533,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.03425541216347567,
+      "log_loss_vs_line_se": 0.020015930541189095,
+      "accuracy_vs_line": -0.06217616580310881,
+      "accuracy_vs_line_se": 0.030910774158635204
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6385141377191632,
+      "brier": 0.2240281644353468,
+      "accuracy": 0.6304347826086957,
+      "log_loss_vs_base": 0.008873442055313674,
+      "log_loss_vs_base_se": 0.012788622700524811,
+      "accuracy_vs_base": 0.06521739130434782,
+      "accuracy_vs_base_se": 0.03668498550668527,
+      "brier_vs_base": 0.002799658029334362,
+      "brier_vs_base_se": 0.005829341266181697,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.08488715394989801,
+      "log_loss_vs_line_se": 0.036432463369594874,
+      "accuracy_vs_line": -0.06521739130434782,
+      "accuracy_vs_line_se": 0.07941786962090379
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6043165825088259,
+      "brier": 0.20910783611625855,
+      "accuracy": 0.6724137931034483,
+      "log_loss_vs_base": 0.0119340366224418,
+      "log_loss_vs_base_se": 0.004881745548234547,
+      "accuracy_vs_base": -0.007389162561576354,
+      "accuracy_vs_base_se": 0.010628368429574453,
+      "brier_vs_base": 0.004788358591593127,
+      "brier_vs_base_se": 0.0022226364596929014,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.03497660014338171,
+      "log_loss_vs_line_se": 0.012731585569060108,
+      "accuracy_vs_line": -0.017241379310344827,
+      "accuracy_vs_line_se": 0.02073163108619276
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5802705297812404,
+      "brier": 0.1977935820184847,
+      "accuracy": 0.700164744645799,
+      "log_loss_vs_base": 0.006241425729641533,
+      "log_loss_vs_base_se": 0.0019458754619891504,
+      "accuracy_vs_base": -0.004942339373970346,
+      "accuracy_vs_base_se": 0.004607463243803233,
+      "brier_vs_base": 0.002427001561420069,
+      "brier_vs_base_se": 0.0008630488770780047,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.02315896723056002,
+      "log_loss_vs_line_se": 0.006167787176449837,
+      "accuracy_vs_line": -0.005766062602965404,
+      "accuracy_vs_line_se": 0.011117769077709406
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.593681162575043,
+     "brier": 0.20367577526107003,
+     "accuracy": 0.6869918699186992,
+     "log_loss_vs_base": 0.005557188870710178,
+     "log_loss_vs_base_se": 0.0020385119108505723,
+     "accuracy_vs_base": -0.004878048780487805,
+     "accuracy_vs_base_se": 0.004792057166234592,
+     "brier_vs_base": 0.0022233929144598783,
+     "brier_vs_base_se": 0.0009055121215262976
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6014873407128793,
+     "brier": 0.20754696506108372,
+     "accuracy": 0.6654804270462633,
+     "log_loss_vs_base": 0.003965683538779028,
+     "log_loss_vs_base_se": 0.0031303116142173304,
+     "accuracy_vs_base": 0.0071174377224199285,
+     "accuracy_vs_base_se": 0.007049640622749329,
+     "brier_vs_base": 0.0014308101571733462,
+     "brier_vs_base_se": 0.0013506611067034557
+    },
+    "moved": {
+     "mean_abs": 0.01663089384931985,
+     "max_abs": 0.29102520864007314,
+     "over_5_points": 0.09794837855724686,
+     "picks_flipped": 0.026472534745201854
+    }
+   },
+   "130pm": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5935183655731315,
+     "brier": 0.20378496819176067,
+     "accuracy": 0.6829913964262078,
+     "log_loss_vs_base": 0.0036467088409994916,
+     "log_loss_vs_base_se": 0.0013945973853360554,
+     "accuracy_vs_base": -0.0026472534745201853,
+     "accuracy_vs_base_se": 0.0034771447652392966,
+     "brier_vs_base": 0.0014652661306558715,
+     "brier_vs_base_se": 0.0006190963851959422
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5781280855191407,
+     "brier": 0.19690066164269376,
+     "accuracy": 0.7042833607907742,
+     "log_loss_vs_base": 0.004098981467541884,
+     "log_loss_vs_base_se": 0.0014688883262059013,
+     "accuracy_vs_base": -0.0008237232289950577,
+     "accuracy_vs_base_se": 0.0035211656075805693,
+     "brier_vs_base": 0.0015340811856291478,
+     "brier_vs_base_se": 0.0006535825234933301,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.02101652296846037,
+     "log_loss_vs_line_se": 0.005829532426553997,
+     "accuracy_vs_line": -0.0016474464579901153,
+     "accuracy_vs_line_se": 0.010714295924229142
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.567177079685191,
+      "brier": 0.19178932906833468,
+      "accuracy": 0.7178217821782178,
+      "log_loss_vs_base": 0.0023701258624571025,
+      "log_loss_vs_base_se": 0.0011568703076045765,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.003910716995435793,
+      "brier_vs_base": 0.0009213577813763594,
+      "brier_vs_base_se": 0.000511351006224202,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.01620999540777076,
+      "log_loss_vs_line_se": 0.006362740638476881,
+      "accuracy_vs_line": 0.0037128712871287127,
+      "accuracy_vs_line_se": 0.012093616740271595
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5614428827207519,
+      "brier": 0.18986903973137195,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.00933951837091345,
+      "log_loss_vs_base_se": 0.005357142118422083,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.01036580001547958,
+      "brier_vs_base": 0.003608168800352308,
+      "brier_vs_base_se": 0.002406291768277619,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.018186027610801736,
+      "log_loss_vs_line_se": 0.01758637136327076,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028098712909679847
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6212986541536574,
+      "brier": 0.21667187830642043,
+      "accuracy": 0.6373056994818653,
+      "log_loss_vs_base": 0.0029433184909014322,
+      "log_loss_vs_base_se": 0.006171306116355359,
+      "accuracy_vs_base": -0.0051813471502590676,
+      "accuracy_vs_base_se": 0.011243211714600047,
+      "brier_vs_base": 0.0007566910791804959,
+      "brier_vs_base_se": 0.0027642893532177546,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.02564426667374798,
+      "log_loss_vs_line_se": 0.018332724433119618,
+      "accuracy_vs_line": -0.04145077720207254,
+      "accuracy_vs_line_se": 0.02888310587409811
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6499307340995886,
+      "brier": 0.22925702605951276,
+      "accuracy": 0.5869565217391305,
+      "log_loss_vs_base": 0.020290038435738834,
+      "log_loss_vs_base_se": 0.010745877633229504,
+      "accuracy_vs_base": 0.021739130434782608,
+      "accuracy_vs_base_se": 0.021264103515048,
+      "brier_vs_base": 0.008028519653500344,
+      "brier_vs_base_se": 0.004516052150484126,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.09630375033032315,
+      "log_loss_vs_line_se": 0.035038101098920534,
+      "accuracy_vs_line": -0.10869565217391304,
+      "accuracy_vs_line_se": 0.07211708655351978
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.599922205503947,
+      "brier": 0.2070729688350144,
+      "accuracy": 0.6773399014778325,
+      "log_loss_vs_base": 0.00753965961756283,
+      "log_loss_vs_base_se": 0.00389302411950289,
+      "accuracy_vs_base": -0.0024630541871921183,
+      "accuracy_vs_base_se": 0.007339483965875297,
+      "brier_vs_base": 0.002753491310348983,
+      "brier_vs_base_se": 0.001738085818846509,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.03058222313850275,
+      "log_loss_vs_line_se": 0.011922690749981146,
+      "accuracy_vs_line": -0.012315270935960592,
+      "accuracy_vs_line_se": 0.019878083319319412
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5781280855191407,
+      "brier": 0.19690066164269376,
+      "accuracy": 0.7042833607907742,
+      "log_loss_vs_base": 0.004098981467541884,
+      "log_loss_vs_base_se": 0.0014688883262059013,
+      "accuracy_vs_base": -0.0008237232289950577,
+      "accuracy_vs_base_se": 0.0035211656075805693,
+      "brier_vs_base": 0.0015340811856291478,
+      "brier_vs_base_se": 0.0006535825234933301,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.02101652296846037,
+      "log_loss_vs_line_se": 0.005829532426553997,
+      "accuracy_vs_line": -0.0016474464579901153,
+      "accuracy_vs_line_se": 0.010714295924229142
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.591748566425891,
+     "brier": 0.20292649808959087,
+     "accuracy": 0.6878048780487804,
+     "log_loss_vs_base": 0.0036245927215582886,
+     "log_loss_vs_base_se": 0.0015990179023207282,
+     "accuracy_vs_base": -0.0040650406504065045,
+     "accuracy_vs_base_se": 0.0038596601751096755,
+     "brier_vs_base": 0.0014741157429806872,
+     "brier_vs_base_se": 0.000710807976708717
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6012651732283122,
+     "brier": 0.20754268429734374,
+     "accuracy": 0.6619217081850534,
+     "log_loss_vs_base": 0.003743516054211872,
+     "log_loss_vs_base_se": 0.0019980352274061026,
+     "accuracy_vs_base": 0.0035587188612099642,
+     "accuracy_vs_base_se": 0.006061092443227497,
+     "brier_vs_base": 0.001426529393433369,
+     "brier_vs_base_se": 0.000895724580644161
+    },
+    "moved": {
+     "mean_abs": 0.010618139901714722,
+     "max_abs": 0.258829776067438,
+     "over_5_points": 0.05757776307081403,
+     "picks_flipped": 0.017207147584381206
+    }
+   },
+   "430pm": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5906062240297532,
+     "brier": 0.20258830345059747,
+     "accuracy": 0.6876240900066182,
+     "log_loss_vs_base": 0.0007345672976211432,
+     "log_loss_vs_base_se": 0.0006883366818181742,
+     "accuracy_vs_base": 0.001985440105890139,
+     "accuracy_vs_base_se": 0.002241324336146737,
+     "brier_vs_base": 0.00026860138949270197,
+     "brier_vs_base_se": 0.00030088907553702914
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5745591228563542,
+     "brier": 0.1954751419680402,
+     "accuracy": 0.7100494233937397,
+     "log_loss_vs_base": 0.0005300188047553837,
+     "log_loss_vs_base_se": 0.0007645350662123682,
+     "accuracy_vs_base": 0.004942339373970346,
+     "accuracy_vs_base_se": 0.0023075702837429225,
+     "brier_vs_base": 0.00010856151097556588,
+     "brier_vs_base_se": 0.00033575005231645846,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.017447560305673872,
+     "log_loss_vs_line_se": 0.005537652859572441,
+     "accuracy_vs_line": 0.004118616144975288,
+     "accuracy_vs_line_se": 0.01030881369835492
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5649410016441899,
+      "brier": 0.19081363287598704,
+      "accuracy": 0.7202970297029703,
+      "log_loss_vs_base": 0.00013404782145599807,
+      "log_loss_vs_base_se": 0.0007078265226169699,
+      "accuracy_vs_base": 0.0024752475247524753,
+      "accuracy_vs_base_se": 0.002428516091606245,
+      "brier_vs_base": -5.4338410971249437e-05,
+      "brier_vs_base_se": 0.0003025104577703586,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.013973917366769657,
+      "log_loss_vs_line_se": 0.006264472113110157,
+      "accuracy_vs_line": 0.006188118811881188,
+      "accuracy_vs_line_se": 0.011871134618216213
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5507332017819986,
+      "brier": 0.18532965076595748,
+      "accuracy": 0.7604790419161677,
+      "log_loss_vs_base": -0.0013701625678397696,
+      "log_loss_vs_base_se": 0.0027052897281717512,
+      "accuracy_vs_base": 0.005988023952095809,
+      "accuracy_vs_base_se": 0.005778792921682065,
+      "brier_vs_base": -0.0009312201650621781,
+      "brier_vs_base_se": 0.0012030145585076525,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.0074763466720485176,
+      "log_loss_vs_line_se": 0.016118615480252955,
+      "accuracy_vs_line": 0.059880239520958084,
+      "accuracy_vs_line_se": 0.02813039562627948
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.62215467971596,
+      "brier": 0.21767000462674868,
+      "accuracy": 0.6476683937823834,
+      "log_loss_vs_base": 0.0037993440532040398,
+      "log_loss_vs_base_se": 0.0020936255837402024,
+      "accuracy_vs_base": 0.0051813471502590676,
+      "accuracy_vs_base_se": 0.005189020225194132,
+      "brier_vs_base": 0.0017548173995087545,
+      "brier_vs_base_se": 0.0009415415607211156,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.026500292236050597,
+      "log_loss_vs_line_se": 0.016559276166946846,
+      "accuracy_vs_line": -0.031088082901554404,
+      "accuracy_vs_line_se": 0.026989177257037412
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6303075638333594,
+      "brier": 0.22106618292447547,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.0006668681695098106,
+      "log_loss_vs_base_se": 0.007869130522526255,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.03035546924744393,
+      "brier_vs_base": -0.0001623234815369418,
+      "brier_vs_base_se": 0.0034620002650720995,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.07668058006409413,
+      "log_loss_vs_line_se": 0.03319115485652729,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.06946759114350852
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5937006054657846,
+      "brier": 0.20475223395419523,
+      "accuracy": 0.6896551724137931,
+      "log_loss_vs_base": 0.0013180595794004665,
+      "log_loss_vs_base_se": 0.0017735685823910634,
+      "accuracy_vs_base": 0.009852216748768473,
+      "accuracy_vs_base_se": 0.004893413514731253,
+      "brier_vs_base": 0.0004327564295298193,
+      "brier_vs_base_se": 0.0007898601201708217,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.024360623100340387,
+      "log_loss_vs_line_se": 0.010791679774181622,
+      "accuracy_vs_line": 0.0,
+      "accuracy_vs_line_se": 0.019031200594582742
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5745591228563542,
+      "brier": 0.1954751419680402,
+      "accuracy": 0.7100494233937397,
+      "log_loss_vs_base": 0.0005300188047553837,
+      "log_loss_vs_base_se": 0.0007645350662123682,
+      "accuracy_vs_base": 0.004942339373970346,
+      "accuracy_vs_base_se": 0.0023075702837429225,
+      "brier_vs_base": 0.00010856151097556588,
+      "brier_vs_base_se": 0.00033575005231645846,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.017447560305673872,
+      "log_loss_vs_line_se": 0.005537652859572441,
+      "accuracy_vs_line": 0.004118616144975288,
+      "accuracy_vs_line_se": 0.01030881369835492
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5888302027772466,
+     "brier": 0.2017619265896468,
+     "accuracy": 0.6926829268292682,
+     "log_loss_vs_base": 0.00070622907291383,
+     "log_loss_vs_base_se": 0.0007966262572906704,
+     "accuracy_vs_base": 0.0008130081300813008,
+     "accuracy_vs_base_se": 0.002430256564520817,
+     "brier_vs_base": 0.000309544243036615,
+     "brier_vs_base_se": 0.00035084812500785835
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.5983802672346752,
+     "brier": 0.2062055402440827,
+     "accuracy": 0.6654804270462633,
+     "log_loss_vs_base": 0.0008586100605748632,
+     "log_loss_vs_base_se": 0.0015639124193084926,
+     "accuracy_vs_base": 0.0071174377224199285,
+     "accuracy_vs_base_se": 0.004916494718302081,
+     "brier_vs_base": 8.93853401723713e-05,
+     "brier_vs_base_se": 0.0006525803147037071
+    },
+    "moved": {
+     "mean_abs": 0.004744677379988571,
+     "max_abs": 0.14069049440219228,
+     "over_5_points": 0.015221707478491065,
+     "picks_flipped": 0.00727994705493051
+    }
+   },
+   "final": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5898716567321322,
+     "brier": 0.20231970206110478,
+     "accuracy": 0.685638649900728,
+     "log_loss_vs_base": 0.0,
+     "log_loss_vs_base_se": 0.0,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.0,
+     "brier_vs_base": 0.0,
+     "brier_vs_base_se": 0.0
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5740291040515988,
+     "brier": 0.19536658045706462,
+     "accuracy": 0.7051070840197694,
+     "log_loss_vs_base": 0.0,
+     "log_loss_vs_base_se": 0.0,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.0,
+     "brier_vs_base": 0.0,
+     "brier_vs_base_se": 0.0,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.01691754150091849,
+     "log_loss_vs_line_se": 0.005519239904591291,
+     "accuracy_vs_line": -0.0008237232289950577,
+     "accuracy_vs_line_se": 0.0104126818840964
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.564806953822734,
+      "brier": 0.1908679712869583,
+      "accuracy": 0.7178217821782178,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.01383986954531366,
+      "log_loss_vs_line_se": 0.0062252378788365545,
+      "accuracy_vs_line": 0.0037128712871287127,
+      "accuracy_vs_line_se": 0.012113221299122724
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5521033643498384,
+      "brier": 0.18626087093101965,
+      "accuracy": 0.7544910179640718,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.00884650923988829,
+      "log_loss_vs_line_se": 0.016020681265169756,
+      "accuracy_vs_line": 0.05389221556886228,
+      "accuracy_vs_line_se": 0.027673176848953904
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6183553356627559,
+      "brier": 0.21591518722723993,
+      "accuracy": 0.6424870466321243,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.02270094818284656,
+      "log_loss_vs_line_se": 0.016495169004675143,
+      "accuracy_vs_line": -0.03626943005181347,
+      "accuracy_vs_line_se": 0.027409602631398702
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6296406956638496,
+      "brier": 0.22122850640601233,
+      "accuracy": 0.5652173913043478,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.07601371189458432,
+      "log_loss_vs_line_se": 0.0312779841540394,
+      "accuracy_vs_line": -0.13043478260869565,
+      "accuracy_vs_line_se": 0.06788497217403822
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5923825458863842,
+      "brier": 0.20431947752466542,
+      "accuracy": 0.6798029556650246,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.023042563520939925,
+      "log_loss_vs_line_se": 0.010708815404023273,
+      "accuracy_vs_line": -0.009852216748768473,
+      "accuracy_vs_line_se": 0.018878274001999536
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5740291040515988,
+      "brier": 0.19536658045706462,
+      "accuracy": 0.7051070840197694,
+      "log_loss_vs_base": 0.0,
+      "log_loss_vs_base_se": 0.0,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": 0.0,
+      "brier_vs_base_se": 0.0,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.01691754150091849,
+      "log_loss_vs_line_se": 0.005519239904591291,
+      "accuracy_vs_line": -0.0008237232289950577,
+      "accuracy_vs_line_se": 0.0104126818840964
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5881239737043328,
+     "brier": 0.20145238234661014,
+     "accuracy": 0.691869918699187,
+     "log_loss_vs_base": 0.0,
+     "log_loss_vs_base_se": 0.0,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.0,
+     "brier_vs_base": 0.0,
+     "brier_vs_base_se": 0.0
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.5975216571741003,
+     "brier": 0.20611615490391033,
+     "accuracy": 0.6583629893238434,
+     "log_loss_vs_base": 0.0,
+     "log_loss_vs_base_se": 0.0,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.0,
+     "brier_vs_base": 0.0,
+     "brier_vs_base_se": 0.0
+    },
+    "moved": {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "over_5_points": 0.0,
+     "picks_flipped": 0.0
+    }
+   },
+   "none": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.6010276179085612,
+     "brier": 0.20676648703095055,
+     "accuracy": 0.6816677696889477,
+     "log_loss_vs_base": 0.011155961176429027,
+     "log_loss_vs_base_se": 0.0026507348163403084,
+     "accuracy_vs_base": -0.003970880211780278,
+     "accuracy_vs_base_se": 0.006433491500895092,
+     "brier_vs_base": 0.004446784969845765,
+     "brier_vs_base_se": 0.001163200494788998
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5853929784636346,
+     "brier": 0.19980259862440652,
+     "accuracy": 0.7009884678747941,
+     "log_loss_vs_base": 0.011363874412035731,
+     "log_loss_vs_base_se": 0.002916562357165634,
+     "accuracy_vs_base": -0.004118616144975288,
+     "accuracy_vs_base_se": 0.006953989258303805,
+     "brier_vs_base": 0.004436018167341929,
+     "brier_vs_base_se": 0.0012841743050749145,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.02828141591295422,
+     "log_loss_vs_line_se": 0.006579232811078608,
+     "accuracy_vs_line": -0.004942339373970346,
+     "accuracy_vs_line_se": 0.011392537694646371
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5726206454792354,
+      "brier": 0.1936773377933994,
+      "accuracy": 0.7128712871287128,
+      "log_loss_vs_base": 0.007813691656501495,
+      "log_loss_vs_base_se": 0.0027605241547293056,
+      "accuracy_vs_base": -0.0049504950495049506,
+      "accuracy_vs_base_se": 0.007535858441096519,
+      "brier_vs_base": 0.0028093665064411358,
+      "brier_vs_base_se": 0.0011628872031900581,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.021653561201815153,
+      "log_loss_vs_line_se": 0.007023638112120756,
+      "accuracy_vs_line": -0.0012376237623762376,
+      "accuracy_vs_line_se": 0.012288441000183016
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5708968424606059,
+      "brier": 0.19389047082636068,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.01879347811076761,
+      "log_loss_vs_base_se": 0.010732611235254444,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.024539487453415092,
+      "brier_vs_base": 0.007629599895341011,
+      "brier_vs_base_se": 0.0049063974571407305,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.027639987350655905,
+      "log_loss_vs_line_se": 0.02122142028137924,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.03154120836790292
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6306754198103375,
+      "brier": 0.22134499456694504,
+      "accuracy": 0.6321243523316062,
+      "log_loss_vs_base": 0.012320084147581671,
+      "log_loss_vs_base_se": 0.00998602979291386,
+      "accuracy_vs_base": -0.010362694300518135,
+      "accuracy_vs_base_se": 0.017274076588319084,
+      "brier_vs_base": 0.005429807339705133,
+      "brier_vs_base_se": 0.004408166881083935,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.035021032330428234,
+      "log_loss_vs_line_se": 0.020471357002571508,
+      "accuracy_vs_line": -0.046632124352331605,
+      "accuracy_vs_line_se": 0.03128655117646726
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6723796868111694,
+      "brier": 0.2384733307291347,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.04273899114731992,
+      "log_loss_vs_base_se": 0.022616190724414897,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.05212905680450235,
+      "brier_vs_base": 0.017244824323122278,
+      "brier_vs_base_se": 0.01030511747393872,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.11875270304190425,
+      "log_loss_vs_line_se": 0.04387093686458324,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.08725107652311428
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6108118086394831,
+      "brier": 0.21199277288907095,
+      "accuracy": 0.6773399014778325,
+      "log_loss_vs_base": 0.018429262753098943,
+      "log_loss_vs_base_se": 0.007092136737690577,
+      "accuracy_vs_base": -0.0024630541871921183,
+      "accuracy_vs_base_se": 0.014218970976329926,
+      "brier_vs_base": 0.007673295364405579,
+      "brier_vs_base_se": 0.0031878069303699005,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.04147182627403887,
+      "log_loss_vs_line_se": 0.013922703249654333,
+      "accuracy_vs_line": -0.012315270935960592,
+      "accuracy_vs_line_se": 0.022094155525040498
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5853929784636346,
+      "brier": 0.19980259862440652,
+      "accuracy": 0.7009884678747941,
+      "log_loss_vs_base": 0.011363874412035731,
+      "log_loss_vs_base_se": 0.002916562357165634,
+      "accuracy_vs_base": -0.004118616144975288,
+      "accuracy_vs_base_se": 0.006953989258303805,
+      "brier_vs_base": 0.004436018167341929,
+      "brier_vs_base_se": 0.0012841743050749145,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.02828141591295422,
+      "log_loss_vs_line_se": 0.006579232811078608,
+      "accuracy_vs_line": -0.004942339373970346,
+      "accuracy_vs_line_se": 0.011392537694646371
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5999184223329553,
+     "brier": 0.2061190748013505,
+     "accuracy": 0.683739837398374,
+     "log_loss_vs_base": 0.011794448628622499,
+     "log_loss_vs_base_se": 0.003074071937711766,
+     "accuracy_vs_base": -0.008130081300813009,
+     "accuracy_vs_base_se": 0.0070226449648876635,
+     "brier_vs_base": 0.004666692454740291,
+     "brier_vs_base_se": 0.0013666055358647787
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6058828156238462,
+     "brier": 0.20960035550927117,
+     "accuracy": 0.6725978647686833,
+     "log_loss_vs_base": 0.008361158449745859,
+     "log_loss_vs_base_se": 0.004666027553295081,
+     "accuracy_vs_base": 0.014234875444839857,
+     "accuracy_vs_base_se": 0.012392123378368142,
+     "brier_vs_base": 0.0034842006053608333,
+     "brier_vs_base_se": 0.0020296292546391516
+    },
+    "moved": {
+     "mean_abs": 0.03339855852189189,
+     "max_abs": 0.2757978239435524,
+     "over_5_points": 0.22303110522832562,
+     "picks_flipped": 0.05956320317670417
+    }
+   },
+   "eve_matched": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5937570234466716,
+     "brier": 0.20377920336408042,
+     "accuracy": 0.686962276637988,
+     "log_loss_vs_base": 0.003885366714539461,
+     "log_loss_vs_base_se": 0.0019220024135161158,
+     "accuracy_vs_base": 0.0013236267372600927,
+     "accuracy_vs_base_se": 0.005196147744468033,
+     "brier_vs_base": 0.0014595013029756402,
+     "brier_vs_base_se": 0.0008350065909333811
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5782384536941217,
+     "brier": 0.19684818280877575,
+     "accuracy": 0.7042833607907742,
+     "log_loss_vs_base": 0.004209349642522827,
+     "log_loss_vs_base_se": 0.0020904114944461628,
+     "accuracy_vs_base": -0.0008237232289950577,
+     "accuracy_vs_base_se": 0.005649755423688704,
+     "brier_vs_base": 0.0014816023517111522,
+     "brier_vs_base_se": 0.000912713043339696,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.021126891143441313,
+     "log_loss_vs_line_se": 0.006150391011576587,
+     "accuracy_vs_line": -0.0016474464579901153,
+     "accuracy_vs_line_se": 0.010785891212193779
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5670038965073513,
+      "brier": 0.19157369753307119,
+      "accuracy": 0.7178217821782178,
+      "log_loss_vs_base": 0.002196942684617391,
+      "log_loss_vs_base_se": 0.002201132230787377,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.006219188062065112,
+      "brier_vs_base": 0.0007057262461129028,
+      "brier_vs_base_se": 0.0009185488763910277,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.016036812229931047,
+      "log_loss_vs_line_se": 0.006676927882461214,
+      "accuracy_vs_line": 0.0037128712871287127,
+      "accuracy_vs_line_se": 0.011870973589778502
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5574282204018327,
+      "brier": 0.18811245399056525,
+      "accuracy": 0.7544910179640718,
+      "log_loss_vs_base": 0.0053248560519943595,
+      "log_loss_vs_base_se": 0.006182825792159808,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.014394879538297082,
+      "brier_vs_base": 0.0018515830595456305,
+      "brier_vs_base_se": 0.002773271544557636,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.014171365291882655,
+      "log_loss_vs_line_se": 0.01822966686770344,
+      "accuracy_vs_line": 0.05389221556886228,
+      "accuracy_vs_line_se": 0.028859323370036126
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6252188395298758,
+      "brier": 0.21843340055601534,
+      "accuracy": 0.6373056994818653,
+      "log_loss_vs_base": 0.006863503867119981,
+      "log_loss_vs_base_se": 0.007082392168015069,
+      "accuracy_vs_base": -0.0051813471502590676,
+      "accuracy_vs_base_se": 0.016489576049282,
+      "brier_vs_base": 0.002518213328775449,
+      "brier_vs_base_se": 0.003205120889624967,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.029564452049966543,
+      "log_loss_vs_line_se": 0.019718261479957935,
+      "accuracy_vs_line": -0.04145077720207254,
+      "accuracy_vs_line_se": 0.029382008055607693
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.654012729790255,
+      "brier": 0.230646091291237,
+      "accuracy": 0.5652173913043478,
+      "log_loss_vs_base": 0.024372034126405356,
+      "log_loss_vs_base_se": 0.012949085307208716,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.04482130029687288,
+      "brier_vs_base": 0.009417584885224584,
+      "brier_vs_base_se": 0.005915119394423043,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.1003857460209897,
+      "log_loss_vs_line_se": 0.03708371549450223,
+      "accuracy_vs_line": -0.13043478260869565,
+      "accuracy_vs_line_se": 0.07478323353505391
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6005968827751818,
+      "brier": 0.2073451879880105,
+      "accuracy": 0.6773399014778325,
+      "log_loss_vs_base": 0.008214336888797687,
+      "log_loss_vs_base_se": 0.004561949684822849,
+      "accuracy_vs_base": -0.0024630541871921183,
+      "accuracy_vs_base_se": 0.011300243511068661,
+      "brier_vs_base": 0.003025710463345106,
+      "brier_vs_base_se": 0.002072892320973132,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.03125690040973761,
+      "log_loss_vs_line_se": 0.012544127297406855,
+      "accuracy_vs_line": -0.012315270935960592,
+      "accuracy_vs_line_se": 0.020129653127623996
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5782384536941217,
+      "brier": 0.19684818280877575,
+      "accuracy": 0.7042833607907742,
+      "log_loss_vs_base": 0.004209349642522827,
+      "log_loss_vs_base_se": 0.0020904114944461628,
+      "accuracy_vs_base": -0.0008237232289950577,
+      "accuracy_vs_base_se": 0.005649755423688704,
+      "brier_vs_base": 0.0014816023517111522,
+      "brier_vs_base_se": 0.000912713043339696,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.021126891143441313,
+      "log_loss_vs_line_se": 0.006150391011576587,
+      "accuracy_vs_line": -0.0016474464579901153,
+      "accuracy_vs_line_se": 0.010785891212193779
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5908049229409243,
+     "brier": 0.20244378361758592,
+     "accuracy": 0.6894308943089431,
+     "log_loss_vs_base": 0.0026809492365915785,
+     "log_loss_vs_base_se": 0.002154199640745796,
+     "accuracy_vs_base": -0.0024390243902439024,
+     "accuracy_vs_base_se": 0.005985888496671698,
+     "brier_vs_base": 0.0009914012709757389,
+     "brier_vs_base_se": 0.0009468767700122924
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.606679029219159,
+     "brier": 0.20962463499464357,
+     "accuracy": 0.6761565836298933,
+     "log_loss_vs_base": 0.009157372045058655,
+     "log_loss_vs_base_se": 0.0039682408631288475,
+     "accuracy_vs_base": 0.017793594306049824,
+     "accuracy_vs_base_se": 0.009423003718321084,
+     "brier_vs_base": 0.0035084800907332157,
+     "brier_vs_base_se": 0.0017102745741714828
+    },
+    "moved": {
+     "mean_abs": 0.025303332843973143,
+     "max_abs": 0.220769343806139,
+     "over_5_points": 0.12309728656518862,
+     "picks_flipped": 0.04103242885506287
+    },
+    "seed_mean": 0.5937474089355159,
+    "seed_sd": 0.00043193519091303076
+   },
+   "5am_matched": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.593650989449476,
+     "brier": 0.203771249595031,
+     "accuracy": 0.6909331568497684,
+     "log_loss_vs_base": 0.0037793327173438625,
+     "log_loss_vs_base_se": 0.001908256411845887,
+     "accuracy_vs_base": 0.005294506949040371,
+     "accuracy_vs_base_se": 0.005122278899355991,
+     "brier_vs_base": 0.0014515475339262377,
+     "brier_vs_base_se": 0.0008313175590147064
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5779710060267303,
+     "brier": 0.1967414887027204,
+     "accuracy": 0.7116968698517299,
+     "log_loss_vs_base": 0.003941901975131481,
+     "log_loss_vs_base_se": 0.002038339307238243,
+     "accuracy_vs_base": 0.006589785831960461,
+     "accuracy_vs_base_se": 0.005538459134282127,
+     "brier_vs_base": 0.0013749082456557778,
+     "brier_vs_base_se": 0.0008916074633893957,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.02085944347604997,
+     "log_loss_vs_line_se": 0.006185270742608301,
+     "accuracy_vs_line": 0.005766062602965404,
+     "accuracy_vs_line_se": 0.010841913981597697
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5669003364202265,
+      "brier": 0.19150961093530258,
+      "accuracy": 0.7264851485148515,
+      "log_loss_vs_base": 0.0020933825974925194,
+      "log_loss_vs_base_se": 0.002127689510435481,
+      "accuracy_vs_base": 0.008663366336633664,
+      "accuracy_vs_base_se": 0.006344277151312389,
+      "brier_vs_base": 0.0006416396483442866,
+      "brier_vs_base_se": 0.0008928416528535749,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.015933252142806175,
+      "log_loss_vs_line_se": 0.00670922976527649,
+      "accuracy_vs_line": 0.012376237623762377,
+      "accuracy_vs_line_se": 0.01192944921826287
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.556050600134583,
+      "brier": 0.18749596215758826,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.003947235784744415,
+      "log_loss_vs_base_se": 0.00597506910594458,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.015547935901705492,
+      "brier_vs_base": 0.001235091226568636,
+      "brier_vs_base_se": 0.0026943372942315074,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.012793745024632706,
+      "log_loss_vs_line_se": 0.018310990344063464,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028378098401032614
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6265544457723328,
+      "brier": 0.21903351932861298,
+      "accuracy": 0.6424870466321243,
+      "log_loss_vs_base": 0.00819911010957693,
+      "log_loss_vs_base_se": 0.007168159475090408,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.014324778316120924,
+      "brier_vs_base": 0.003118332101373091,
+      "brier_vs_base_se": 0.0032207591964124125,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.030900058292423486,
+      "log_loss_vs_line_se": 0.019839723407080397,
+      "accuracy_vs_line": -0.03626943005181347,
+      "accuracy_vs_line_se": 0.0298055587452458
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.648171113747219,
+      "brier": 0.22867623344866367,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.018530418083369523,
+      "log_loss_vs_base_se": 0.012683252845587382,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.042773139582619524,
+      "brier_vs_base": 0.007447727042651348,
+      "brier_vs_base_se": 0.00587841654068918,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.09454412997795388,
+      "log_loss_vs_line_se": 0.03673927462703329,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.08198920752897136
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6000032746032208,
+      "brier": 0.20715369864378835,
+      "accuracy": 0.6822660098522167,
+      "log_loss_vs_base": 0.00762072871683661,
+      "log_loss_vs_base_se": 0.00453387238943787,
+      "accuracy_vs_base": 0.0024630541871921183,
+      "accuracy_vs_base_se": 0.010636803738244159,
+      "brier_vs_base": 0.002834221119122982,
+      "brier_vs_base_se": 0.002062046213505433,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.030663292237776533,
+      "log_loss_vs_line_se": 0.012644037526644301,
+      "accuracy_vs_line": -0.007389162561576354,
+      "accuracy_vs_line_se": 0.020444845002888092
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5779710060267303,
+      "brier": 0.1967414887027204,
+      "accuracy": 0.7116968698517299,
+      "log_loss_vs_base": 0.003941901975131481,
+      "log_loss_vs_base_se": 0.002038339307238243,
+      "accuracy_vs_base": 0.006589785831960461,
+      "accuracy_vs_base_se": 0.005538459134282127,
+      "brier_vs_base": 0.0013749082456557778,
+      "brier_vs_base_se": 0.0008916074633893957,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.02085944347604997,
+      "log_loss_vs_line_se": 0.006185270742608301,
+      "accuracy_vs_line": 0.005766062602965404,
+      "accuracy_vs_line_se": 0.010841913981597697
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5908603701886742,
+     "brier": 0.20250846626380647,
+     "accuracy": 0.691869918699187,
+     "log_loss_vs_base": 0.0027363964843414375,
+     "log_loss_vs_base_se": 0.0021585198272673313,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.0057950473565591375,
+     "brier_vs_base": 0.0010560839171963174,
+     "brier_vs_base_se": 0.0009543155629230267
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.605866155608857,
+     "brier": 0.20929873535092486,
+     "accuracy": 0.6868327402135231,
+     "log_loss_vs_base": 0.008344498434756617,
+     "log_loss_vs_base_se": 0.003848674890812097,
+     "accuracy_vs_base": 0.028469750889679714,
+     "accuracy_vs_base_se": 0.011173914807849501,
+     "brier_vs_base": 0.0031825804470145005,
+     "brier_vs_base_se": 0.0016407451763548462
+    },
+    "moved": {
+     "mean_abs": 0.02504209232801546,
+     "max_abs": 0.22176699453671161,
+     "over_5_points": 0.12905360688285902,
+     "picks_flipped": 0.04103242885506287
+    },
+    "seed_mean": 0.5940827188029214,
+    "seed_sd": 0.0004560480405540503
+   },
+   "130pm_matched": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5934629943193735,
+     "brier": 0.20359253577560782,
+     "accuracy": 0.6876240900066182,
+     "log_loss_vs_base": 0.003591337587241434,
+     "log_loss_vs_base_se": 0.0016968516631902342,
+     "accuracy_vs_base": 0.001985440105890139,
+     "accuracy_vs_base_se": 0.004596883900358104,
+     "brier_vs_base": 0.0012728337145030766,
+     "brier_vs_base_se": 0.000731776759063641
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5773872829287965,
+     "brier": 0.1963563419486349,
+     "accuracy": 0.7059308072487644,
+     "log_loss_vs_base": 0.0033581788771976165,
+     "log_loss_vs_base_se": 0.0017617778235302047,
+     "accuracy_vs_base": 0.0008237232289950577,
+     "accuracy_vs_base_se": 0.004659113859859124,
+     "brier_vs_base": 0.0009897614915703075,
+     "brier_vs_base_se": 0.0007591596266019307,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.0202757203781161,
+     "log_loss_vs_line_se": 0.005927665896432034,
+     "accuracy_vs_line": 0.0,
+     "accuracy_vs_line_se": 0.01053229907638908
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5675462804583504,
+      "brier": 0.1916995732617526,
+      "accuracy": 0.7202970297029703,
+      "log_loss_vs_base": 0.002739326635616523,
+      "log_loss_vs_base_se": 0.0018430029338912261,
+      "accuracy_vs_base": 0.0024752475247524753,
+      "accuracy_vs_base_se": 0.0052814503242663725,
+      "brier_vs_base": 0.0008316019747943164,
+      "brier_vs_base_se": 0.0007638546846469275,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.016579196180930178,
+      "log_loss_vs_line_se": 0.006475653220049511,
+      "accuracy_vs_line": 0.006188118811881188,
+      "accuracy_vs_line_se": 0.012089086975611785
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5569497198367126,
+      "brier": 0.1875306200171334,
+      "accuracy": 0.7544910179640718,
+      "log_loss_vs_base": 0.00484635548687419,
+      "log_loss_vs_base_se": 0.005400207932401353,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.014348414980135664,
+      "brier_vs_base": 0.0012697490861137254,
+      "brier_vs_base_se": 0.00241546440222187,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.013692864726762479,
+      "log_loss_vs_line_se": 0.01774649074166056,
+      "accuracy_vs_line": 0.05389221556886228,
+      "accuracy_vs_line_se": 0.02874951246532983
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6183097579957596,
+      "brier": 0.21538301360176906,
+      "accuracy": 0.6373056994818653,
+      "log_loss_vs_base": -4.557766699623474e-05,
+      "log_loss_vs_base_se": 0.006222659614957659,
+      "accuracy_vs_base": -0.0051813471502590676,
+      "accuracy_vs_base_se": 0.012959902755745283,
+      "brier_vs_base": -0.0005321736254708554,
+      "brier_vs_base_se": 0.0027961511903781475,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.022655370515850325,
+      "log_loss_vs_line_se": 0.018315292395356605,
+      "accuracy_vs_line": -0.04145077720207254,
+      "accuracy_vs_line_se": 0.027077979843453618
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6527473991151982,
+      "brier": 0.23036540787269558,
+      "accuracy": 0.5652173913043478,
+      "log_loss_vs_base": 0.023106703451348673,
+      "log_loss_vs_base_se": 0.01125058836434499,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.030140343985076753,
+      "brier_vs_base": 0.009136901466683233,
+      "brier_vs_base_se": 0.004680398351481769,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.09912041534593297,
+      "log_loss_vs_line_se": 0.035683939435732934,
+      "accuracy_vs_line": -0.13043478260869565,
+      "accuracy_vs_line_se": 0.0740136782944152
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5969723321803245,
+      "brier": 0.20562399982794755,
+      "accuracy": 0.6773399014778325,
+      "log_loss_vs_base": 0.0045897862939402855,
+      "log_loss_vs_base_se": 0.003947146959798113,
+      "accuracy_vs_base": -0.0024630541871921183,
+      "accuracy_vs_base_se": 0.009780532859305949,
+      "brier_vs_base": 0.001304522303282132,
+      "brier_vs_base_se": 0.0017700860996641985,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.027632349814880205,
+      "log_loss_vs_line_se": 0.011926791710379298,
+      "accuracy_vs_line": -0.012315270935960592,
+      "accuracy_vs_line_se": 0.019637538503502583
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5773872829287965,
+      "brier": 0.1963563419486349,
+      "accuracy": 0.7059308072487644,
+      "log_loss_vs_base": 0.0033581788771976165,
+      "log_loss_vs_base_se": 0.0017617778235302047,
+      "accuracy_vs_base": 0.0008237232289950577,
+      "accuracy_vs_base_se": 0.004659113859859124,
+      "brier_vs_base": 0.0009897614915703075,
+      "brier_vs_base_se": 0.0007591596266019307,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.0202757203781161,
+      "log_loss_vs_line_se": 0.005927665896432034,
+      "accuracy_vs_line": 0.0,
+      "accuracy_vs_line_se": 0.01053229907638908
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.590863296724579,
+     "brier": 0.20242157189177218,
+     "accuracy": 0.6878048780487804,
+     "log_loss_vs_base": 0.002739323020246198,
+     "log_loss_vs_base_se": 0.001852807839584942,
+     "accuracy_vs_base": -0.0040650406504065045,
+     "accuracy_vs_base_se": 0.005157022784283628,
+     "brier_vs_base": 0.0009691895451620227,
+     "brier_vs_base_se": 0.0008072488425413798
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6048424535421394,
+     "brier": 0.20871810722442588,
+     "accuracy": 0.6868327402135231,
+     "log_loss_vs_base": 0.0073207963680390845,
+     "log_loss_vs_base_se": 0.0034332879960967686,
+     "accuracy_vs_base": 0.028469750889679714,
+     "accuracy_vs_base_se": 0.0099621843911356,
+     "brier_vs_base": 0.0026019523205155193,
+     "brier_vs_base_se": 0.0014501662835683764
+    },
+    "moved": {
+     "mean_abs": 0.020107059311809748,
+     "max_abs": 0.21156637235768289,
+     "over_5_points": 0.06949040370615486,
+     "picks_flipped": 0.03242885506287227
+    },
+    "seed_mean": 0.5933531280516353,
+    "seed_sd": 0.0003293341958123745
+   },
+   "430pm_matched": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5906825486202586,
+     "brier": 0.2025959298071383,
+     "accuracy": 0.6889477167438782,
+     "log_loss_vs_base": 0.0008108918881264795,
+     "log_loss_vs_base_se": 0.0010857428364581272,
+     "accuracy_vs_base": 0.0033090668431502318,
+     "accuracy_vs_base_se": 0.0043165801740747195,
+     "brier_vs_base": 0.00027622774603351446,
+     "brier_vs_base_se": 0.00046993445848333114
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5750815382360497,
+     "brier": 0.1955972359204942,
+     "accuracy": 0.7108731466227347,
+     "log_loss_vs_base": 0.0010524341844507644,
+     "log_loss_vs_base_se": 0.0011520796974723176,
+     "accuracy_vs_base": 0.005766062602965404,
+     "accuracy_vs_base_se": 0.0044293841298417595,
+     "brier_vs_base": 0.00023065546342954912,
+     "brier_vs_base_se": 0.0004983009750300426,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.017969975685369254,
+     "log_loss_vs_line_se": 0.0055298042721811935,
+     "accuracy_vs_line": 0.004942339373970346,
+     "accuracy_vs_line_se": 0.010288289536067986
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5668154330509959,
+      "brier": 0.19143444459890482,
+      "accuracy": 0.7264851485148515,
+      "log_loss_vs_base": 0.0020084792282619415,
+      "log_loss_vs_base_se": 0.0012530003074384898,
+      "accuracy_vs_base": 0.008663366336633664,
+      "accuracy_vs_base_se": 0.0051534436122819,
+      "brier_vs_base": 0.0005664733119465203,
+      "brier_vs_base_se": 0.000533677446698031,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.015848348773575598,
+      "log_loss_vs_line_se": 0.00623489690626042,
+      "accuracy_vs_line": 0.012376237623762377,
+      "accuracy_vs_line_se": 0.011705990934242743
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.548260734089857,
+      "brier": 0.18410832144508454,
+      "accuracy": 0.7365269461077845,
+      "log_loss_vs_base": -0.003842630259981414,
+      "log_loss_vs_base_se": 0.0037849311680035256,
+      "accuracy_vs_base": -0.017964071856287425,
+      "accuracy_vs_base_se": 0.01312616338290517,
+      "brier_vs_base": -0.0021525494859351278,
+      "brier_vs_base_se": 0.0016838692031646485,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.005003878979906875,
+      "log_loss_vs_line_se": 0.01635265265205254,
+      "accuracy_vs_line": 0.03592814371257485,
+      "accuracy_vs_line_se": 0.02844959963870688
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6196821611594279,
+      "brier": 0.21680558288083177,
+      "accuracy": 0.6476683937823834,
+      "log_loss_vs_base": 0.0013268254966719826,
+      "log_loss_vs_base_se": 0.0030734120833755645,
+      "accuracy_vs_base": 0.0051813471502590676,
+      "accuracy_vs_base_se": 0.013360537157100325,
+      "brier_vs_base": 0.0008903956535918514,
+      "brier_vs_base_se": 0.001385737333061558,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.024027773679518548,
+      "log_loss_vs_line_se": 0.016303059834696754,
+      "accuracy_vs_line": -0.031088082901554404,
+      "accuracy_vs_line_se": 0.027087326575857235
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6305199525344319,
+      "brier": 0.2214444781355477,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.0008792568705822425,
+      "log_loss_vs_base_se": 0.008675322686616459,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.03035546924744393,
+      "brier_vs_base": 0.00021597172953529542,
+      "brier_vs_base_se": 0.00397067313562257,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.07689296876516657,
+      "log_loss_vs_line_se": 0.0329552165290811,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.06946759114350852
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5915323091462058,
+      "brier": 0.2038818058412927,
+      "accuracy": 0.6798029556650246,
+      "log_loss_vs_base": -0.0008502367401783755,
+      "log_loss_vs_base_se": 0.002399138239787558,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.009137285704776725,
+      "brier_vs_base": -0.0004376716833726982,
+      "brier_vs_base_se": 0.0010801322804313738,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.022192326780761544,
+      "log_loss_vs_line_se": 0.010708467965573901,
+      "accuracy_vs_line": -0.009852216748768473,
+      "accuracy_vs_line_se": 0.018597391887776697
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5750815382360497,
+      "brier": 0.1955972359204942,
+      "accuracy": 0.7108731466227347,
+      "log_loss_vs_base": 0.0010524341844507644,
+      "log_loss_vs_base_se": 0.0011520796974723176,
+      "accuracy_vs_base": 0.005766062602965404,
+      "accuracy_vs_base_se": 0.0044293841298417595,
+      "brier_vs_base": 0.00023065546342954912,
+      "brier_vs_base_se": 0.0004983009750300426,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.017969975685369254,
+      "log_loss_vs_line_se": 0.0055298042721811935,
+      "accuracy_vs_line": 0.004942339373970346,
+      "accuracy_vs_line_se": 0.010288289536067986
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5884739406772429,
+     "brier": 0.20161746081973073,
+     "accuracy": 0.6894308943089431,
+     "log_loss_vs_base": 0.0003499669729100268,
+     "log_loss_vs_base_se": 0.00120619647253929,
+     "accuracy_vs_base": -0.0024390243902439024,
+     "accuracy_vs_base_se": 0.004552078259970556,
+     "brier_vs_base": 0.00016507847312056815,
+     "brier_vs_base_se": 0.0005260129176887127
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6003501207551671,
+     "brier": 0.20687890793707173,
+     "accuracy": 0.6868327402135231,
+     "log_loss_vs_base": 0.0028284635810668247,
+     "log_loss_vs_base_se": 0.002501836358107887,
+     "accuracy_vs_base": 0.028469750889679714,
+     "accuracy_vs_base_se": 0.011115901466345677,
+     "brier_vs_base": 0.0007627530331613578,
+     "brier_vs_base_se": 0.0010623347027342105
+    },
+    "moved": {
+     "mean_abs": 0.014125177340649343,
+     "max_abs": 0.13469971298781436,
+     "over_5_points": 0.02183984116479153,
+     "picks_flipped": 0.027134348113831898
+    },
+    "seed_mean": 0.5897005823549645,
+    "seed_sd": 0.0007241584391734314
+   },
+   "none_matched": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5982113111640937,
+     "brier": 0.20540971701724356,
+     "accuracy": 0.686300463269358,
+     "log_loss_vs_base": 0.008339654431961564,
+     "log_loss_vs_base_se": 0.002696541575391758,
+     "accuracy_vs_base": 0.0006618133686300463,
+     "accuracy_vs_base_se": 0.006051218064411003,
+     "brier_vs_base": 0.0030900149561387713,
+     "brier_vs_base_se": 0.0011725940816312726
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5811231858755254,
+     "brier": 0.1977609710579059,
+     "accuracy": 0.7084019769357496,
+     "log_loss_vs_base": 0.007094081823926549,
+     "log_loss_vs_base_se": 0.002955341391941952,
+     "accuracy_vs_base": 0.0032948929159802307,
+     "accuracy_vs_base_se": 0.006699938049828716,
+     "brier_vs_base": 0.002394390600841303,
+     "brier_vs_base_se": 0.0012915131691674958,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.024011623324845036,
+     "log_loss_vs_line_se": 0.0066313404342754805,
+     "accuracy_vs_line": 0.002471169686985173,
+     "accuracy_vs_line_se": 0.010917095295538576
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5707464272432297,
+      "brier": 0.19276741165643413,
+      "accuracy": 0.7215346534653465,
+      "log_loss_vs_base": 0.005939473420495694,
+      "log_loss_vs_base_se": 0.0031581838548458184,
+      "accuracy_vs_base": 0.0037128712871287127,
+      "accuracy_vs_base_se": 0.007935074120219552,
+      "brier_vs_base": 0.0018994403694758554,
+      "brier_vs_base_se": 0.0013441605559620436,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.01977934296580935,
+      "log_loss_vs_line_se": 0.007133609043175401,
+      "accuracy_vs_line": 0.007425742574257425,
+      "accuracy_vs_line_se": 0.011776739673234863
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5559627135032291,
+      "brier": 0.18719798500710244,
+      "accuracy": 0.7425149700598802,
+      "log_loss_vs_base": 0.0038593491533906944,
+      "log_loss_vs_base_se": 0.009057819149658938,
+      "accuracy_vs_base": -0.011976047904191617,
+      "accuracy_vs_base_se": 0.016523690341465114,
+      "brier_vs_base": 0.0009371140760828209,
+      "brier_vs_base_se": 0.004048624662778385,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.012705858393278981,
+      "log_loss_vs_line_se": 0.020326254164089026,
+      "accuracy_vs_line": 0.041916167664670656,
+      "accuracy_vs_line_se": 0.028683162115587045
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6252357233635499,
+      "brier": 0.2182888369172752,
+      "accuracy": 0.6476683937823834,
+      "log_loss_vs_base": 0.006880387700794133,
+      "log_loss_vs_base_se": 0.008336327568842911,
+      "accuracy_vs_base": 0.0051813471502590676,
+      "accuracy_vs_base_se": 0.01478840258182649,
+      "brier_vs_base": 0.0023736496900352445,
+      "brier_vs_base_se": 0.0036942710570411234,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.029581335883640696,
+      "log_loss_vs_line_se": 0.020248218419183305,
+      "accuracy_vs_line": -0.031088082901554404,
+      "accuracy_vs_line_se": 0.029915911665630263
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6696557973076929,
+      "brier": 0.23769437444953884,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.04001510164384335,
+      "log_loss_vs_base_se": 0.02249542453416853,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.053825620520209824,
+      "brier_vs_base": 0.01646586804352648,
+      "brier_vs_base_se": 0.010369557721548852,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.1160288135384277,
+      "log_loss_vs_line_se": 0.04359451053737954,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.08196949499442358
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.6017744690649219,
+      "brier": 0.20769889223127835,
+      "accuracy": 0.6822660098522167,
+      "log_loss_vs_base": 0.009391923178537705,
+      "log_loss_vs_base_se": 0.006141493957591824,
+      "accuracy_vs_base": 0.0024630541871921183,
+      "accuracy_vs_base_se": 0.011765936313552052,
+      "brier_vs_base": 0.0033794147066129343,
+      "brier_vs_base_se": 0.0027503768222542683,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.03243448669947762,
+      "log_loss_vs_line_se": 0.013623005954103921,
+      "accuracy_vs_line": -0.007389162561576354,
+      "accuracy_vs_line_se": 0.020513115237768977
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5811231858755254,
+      "brier": 0.1977609710579059,
+      "accuracy": 0.7084019769357496,
+      "log_loss_vs_base": 0.007094081823926549,
+      "log_loss_vs_base_se": 0.002955341391941952,
+      "accuracy_vs_base": 0.0032948929159802307,
+      "accuracy_vs_base_se": 0.006699938049828716,
+      "brier_vs_base": 0.002394390600841303,
+      "brier_vs_base_se": 0.0012915131691674958,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.024011623324845036,
+      "log_loss_vs_line_se": 0.0066313404342754805,
+      "accuracy_vs_line": 0.002471169686985173,
+      "accuracy_vs_line_se": 0.010917095295538576
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5952125418714059,
+     "brier": 0.2039321362534648,
+     "accuracy": 0.6878048780487804,
+     "log_loss_vs_base": 0.0070885681670731435,
+     "log_loss_vs_base_se": 0.0030436964050704093,
+     "accuracy_vs_base": -0.0040650406504065045,
+     "accuracy_vs_base_se": 0.006624243166424864,
+     "brier_vs_base": 0.002479753906854632,
+     "brier_vs_base_se": 0.0013312367831774098
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6113375966801285,
+     "brier": 0.2118774192928587,
+     "accuracy": 0.6797153024911032,
+     "log_loss_vs_base": 0.013815939506028305,
+     "log_loss_vs_base_se": 0.0053159624797076335,
+     "accuracy_vs_base": 0.021352313167259787,
+     "accuracy_vs_base_se": 0.01410648045207585,
+     "brier_vs_base": 0.005761264388948349,
+     "brier_vs_base_se": 0.002310368300391027
+    },
+    "moved": {
+     "mean_abs": 0.03653131940217281,
+     "max_abs": 0.24349501626481118,
+     "over_5_points": 0.23759099933818664,
+     "picks_flipped": 0.05493050959629384
+    },
+    "seed_mean": 0.59762312360065,
+    "seed_sd": 0.0006649876539667217
+   },
+   "sub_history": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5958264017250454,
+     "brier": 0.2044767389895275,
+     "accuracy": 0.6902713434811383,
+     "log_loss_vs_base": 0.005954744992913303,
+     "log_loss_vs_base_se": 0.0025473831328667457,
+     "accuracy_vs_base": 0.004632693580410324,
+     "accuracy_vs_base_se": 0.005937251989285417,
+     "brier_vs_base": 0.0021570369284227542,
+     "brier_vs_base_se": 0.0011084687651278526
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5792167745628646,
+     "brier": 0.19705339403516736,
+     "accuracy": 0.7125205930807249,
+     "log_loss_vs_base": 0.005187670511265796,
+     "log_loss_vs_base_se": 0.0027838549521012356,
+     "accuracy_vs_base": 0.007413509060955519,
+     "accuracy_vs_base_se": 0.006548231834084012,
+     "brier_vs_base": 0.001686813578102742,
+     "brier_vs_base_se": 0.0012084453426229424,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.022105212012184287,
+     "log_loss_vs_line_se": 0.006430924899890191,
+     "accuracy_vs_line": 0.006589785831960461,
+     "accuracy_vs_line_se": 0.010801677622129224
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5683360785890482,
+      "brier": 0.19182933662317037,
+      "accuracy": 0.7277227722772277,
+      "log_loss_vs_base": 0.0035291247663142497,
+      "log_loss_vs_base_se": 0.003001127414483682,
+      "accuracy_vs_base": 0.009900990099009901,
+      "accuracy_vs_base_se": 0.007488136156880756,
+      "brier_vs_base": 0.0009613653362120846,
+      "brier_vs_base_se": 0.0012530282988565014,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.017368994311627906,
+      "log_loss_vs_line_se": 0.006928562457097574,
+      "accuracy_vs_line": 0.013613861386138614,
+      "accuracy_vs_line_se": 0.011876474157669951
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5526425970745207,
+      "brier": 0.18595739704900557,
+      "accuracy": 0.7425149700598802,
+      "log_loss_vs_base": 0.0005392327246823107,
+      "log_loss_vs_base_se": 0.008672980823583597,
+      "accuracy_vs_base": -0.011976047904191617,
+      "accuracy_vs_base_se": 0.016396534853248844,
+      "brier_vs_base": -0.00030347388201408006,
+      "brier_vs_base_se": 0.0038814725391424234,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.009385741964570602,
+      "log_loss_vs_line_se": 0.019950379931417652,
+      "accuracy_vs_line": 0.041916167664670656,
+      "accuracy_vs_line_se": 0.02869406329763721
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6281192496976553,
+      "brier": 0.21958926331760742,
+      "accuracy": 0.6476683937823834,
+      "log_loss_vs_base": 0.009763914034899384,
+      "log_loss_vs_base_se": 0.007454349827215786,
+      "accuracy_vs_base": 0.0051813471502590676,
+      "accuracy_vs_base_se": 0.0169687242405474,
+      "brier_vs_base": 0.0036740760903675156,
+      "brier_vs_base_se": 0.003310531249279002,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.032464862217745936,
+      "log_loss_vs_line_se": 0.01941673323869538,
+      "accuracy_vs_line": -0.031088082901554404,
+      "accuracy_vs_line_se": 0.029472876121225372
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6616366068755288,
+      "brier": 0.23454572260194248,
+      "accuracy": 0.6086956521739131,
+      "log_loss_vs_base": 0.031995911211679086,
+      "log_loss_vs_base_se": 0.02197277950294046,
+      "accuracy_vs_base": 0.043478260869565216,
+      "accuracy_vs_base_se": 0.053825620520209824,
+      "brier_vs_base": 0.013317216195930131,
+      "brier_vs_base_se": 0.010249520650432426,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.1080096231062634,
+      "log_loss_vs_line_se": 0.041853872487401016,
+      "accuracy_vs_line": -0.08695652173913043,
+      "accuracy_vs_line_se": 0.08196949499442358
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.600870967535386,
+      "brier": 0.20745004031323033,
+      "accuracy": 0.6822660098522167,
+      "log_loss_vs_base": 0.008488421649001885,
+      "log_loss_vs_base_se": 0.005719267576721469,
+      "accuracy_vs_base": 0.0024630541871921183,
+      "accuracy_vs_base_se": 0.01226002132633452,
+      "brier_vs_base": 0.003130562788564939,
+      "brier_vs_base_se": 0.002580814718103342,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.031530985169941815,
+      "log_loss_vs_line_se": 0.013071066042844717,
+      "accuracy_vs_line": -0.007389162561576354,
+      "accuracy_vs_line_se": 0.020241607953792217
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5792167745628646,
+      "brier": 0.19705339403516736,
+      "accuracy": 0.7125205930807249,
+      "log_loss_vs_base": 0.005187670511265796,
+      "log_loss_vs_base_se": 0.0027838549521012356,
+      "accuracy_vs_base": 0.007413509060955519,
+      "accuracy_vs_base_se": 0.006548231834084012,
+      "brier_vs_base": 0.001686813578102742,
+      "brier_vs_base_se": 0.0012084453426229424,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.022105212012184287,
+      "log_loss_vs_line_se": 0.006430924899890191,
+      "accuracy_vs_line": 0.006589785831960461,
+      "accuracy_vs_line_se": 0.010801677622129224
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5933093255129386,
+     "brier": 0.20320231385370954,
+     "accuracy": 0.6910569105691057,
+     "log_loss_vs_base": 0.005185351808605856,
+     "log_loss_vs_base_se": 0.0028922958079378317,
+     "accuracy_vs_base": -0.0008130081300813008,
+     "accuracy_vs_base_se": 0.006589780400796058,
+     "brier_vs_base": 0.0017499315070993865,
+     "brier_vs_base_se": 0.0012657744893384594
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.6068442086321316,
+     "brier": 0.2100551835342112,
+     "accuracy": 0.6868327402135231,
+     "log_loss_vs_base": 0.009322551458031304,
+     "log_loss_vs_base_se": 0.005067573637333782,
+     "accuracy_vs_base": 0.028469750889679714,
+     "accuracy_vs_base_se": 0.013075931106085934,
+     "brier_vs_base": 0.003939028630300841,
+     "brier_vs_base_se": 0.0021475514631622535
+    },
+    "moved": {
+     "mean_abs": 0.03430904982937522,
+     "max_abs": 0.2686615397469739,
+     "over_5_points": 0.2316346790205162,
+     "picks_flipped": 0.050959629384513566
+    },
+    "seed_mean": 0.5956699442257515,
+    "seed_sd": 0.0002023699267307132
+   },
+   "sub_night_before": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5909752208873555,
+     "brier": 0.20270575641220523,
+     "accuracy": 0.6902713434811383,
+     "log_loss_vs_base": 0.0011035641552234363,
+     "log_loss_vs_base_se": 0.0018901796335466633,
+     "accuracy_vs_base": 0.004632693580410324,
+     "accuracy_vs_base_se": 0.005290207459675644,
+     "brier_vs_base": 0.0003860543511004307,
+     "brier_vs_base_se": 0.0008148478460289736
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5752440401751289,
+     "brier": 0.19566205825311864,
+     "accuracy": 0.7084019769357496,
+     "log_loss_vs_base": 0.0012149361235300018,
+     "log_loss_vs_base_se": 0.0020808890148530357,
+     "accuracy_vs_base": 0.0032948929159802307,
+     "accuracy_vs_base_se": 0.00583248253650318,
+     "brier_vs_base": 0.00029547779605399967,
+     "brier_vs_base_se": 0.000889669786492313,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.01813247762444849,
+     "log_loss_vs_line_se": 0.00594099589525269,
+     "accuracy_vs_line": 0.002471169686985173,
+     "accuracy_vs_line_se": 0.0106525568274244
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.563473220150831,
+      "brier": 0.19022020978926768,
+      "accuracy": 0.724009900990099,
+      "log_loss_vs_base": -0.001333733671902967,
+      "log_loss_vs_base_se": 0.0021791423045829815,
+      "accuracy_vs_base": 0.006188118811881188,
+      "accuracy_vs_base_se": 0.0071229606493655815,
+      "brier_vs_base": -0.0006477614976906153,
+      "brier_vs_base_se": 0.0009121176795110173,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.01250613587341069,
+      "log_loss_vs_line_se": 0.006408892406377465,
+      "accuracy_vs_line": 0.009900990099009901,
+      "accuracy_vs_line_se": 0.011906563104467452
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5574323052530229,
+      "brier": 0.1880666074113207,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.005328940903184504,
+      "log_loss_vs_base_se": 0.005960662082136378,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.013029160979148826,
+      "brier_vs_base": 0.0018057364803010794,
+      "brier_vs_base_se": 0.002579002463193435,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.01417545014307279,
+      "log_loss_vs_line_se": 0.017594654100350285,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028220384794819107
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6241872909790542,
+      "brier": 0.2180605001398428,
+      "accuracy": 0.6424870466321243,
+      "log_loss_vs_base": 0.0058319553162984004,
+      "log_loss_vs_base_se": 0.006658167315863616,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.015837794051635625,
+      "brier_vs_base": 0.0021453129126028595,
+      "brier_vs_base_se": 0.002986268171747023,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.028532903499144956,
+      "log_loss_vs_line_se": 0.01906400397276006,
+      "accuracy_vs_line": -0.03626943005181347,
+      "accuracy_vs_line_se": 0.02880001360494815
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6413165381417977,
+      "brier": 0.2248480270625546,
+      "accuracy": 0.5652173913043478,
+      "log_loss_vs_base": 0.011675842477948183,
+      "log_loss_vs_base_se": 0.014264413335614387,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.04434782608695652,
+      "brier_vs_base": 0.003619520656542181,
+      "brier_vs_base_se": 0.0061752910069097135,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.08768955437253254,
+      "log_loss_vs_line_se": 0.035666326523106334,
+      "accuracy_vs_line": -0.13043478260869565,
+      "accuracy_vs_line_se": 0.08086994433641849
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5986697115535344,
+      "brier": 0.2064921409102407,
+      "accuracy": 0.6773399014778325,
+      "log_loss_vs_base": 0.006287165667150294,
+      "log_loss_vs_base_se": 0.004414654399045709,
+      "accuracy_vs_base": -0.0024630541871921183,
+      "accuracy_vs_base_se": 0.010843269744980353,
+      "brier_vs_base": 0.0021726633855753017,
+      "brier_vs_base_se": 0.0019604608234939105,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.02932972918809022,
+      "log_loss_vs_line_se": 0.012052487765535566,
+      "accuracy_vs_line": -0.012315270935960592,
+      "accuracy_vs_line_se": 0.019976865115326734
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5752440401751289,
+      "brier": 0.19566205825311864,
+      "accuracy": 0.7084019769357496,
+      "log_loss_vs_base": 0.0012149361235300018,
+      "log_loss_vs_base_se": 0.0020808890148530357,
+      "accuracy_vs_base": 0.0032948929159802307,
+      "accuracy_vs_base_se": 0.00583248253650318,
+      "brier_vs_base": 0.00029547779605399967,
+      "brier_vs_base_se": 0.000889669786492313,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.01813247762444849,
+      "log_loss_vs_line_se": 0.00594099589525269,
+      "accuracy_vs_line": 0.002471169686985173,
+      "accuracy_vs_line_se": 0.0106525568274244
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5890722257356111,
+     "brier": 0.20179453291231067,
+     "accuracy": 0.6886178861788618,
+     "log_loss_vs_base": 0.0009482520312782984,
+     "log_loss_vs_base_se": 0.0021506772087237355,
+     "accuracy_vs_base": -0.0032520325203252032,
+     "accuracy_vs_base_se": 0.005463171149723446,
+     "brier_vs_base": 0.0003421505657004877,
+     "brier_vs_base_se": 0.0009316553913442038
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.5993050573166994,
+     "brier": 0.20669438596690376,
+     "accuracy": 0.697508896797153,
+     "log_loss_vs_base": 0.0017834001425989536,
+     "log_loss_vs_base_se": 0.0037535177583554345,
+     "accuracy_vs_base": 0.03914590747330961,
+     "accuracy_vs_base_se": 0.014533276277221834,
+     "brier_vs_base": 0.000578231062993419,
+     "brier_vs_base_se": 0.001594739464219212
+    },
+    "moved": {
+     "mean_abs": 0.02512737768321491,
+     "max_abs": 0.17362733920301437,
+     "over_5_points": 0.11383189940436797,
+     "picks_flipped": 0.04169424222369292
+    },
+    "seed_mean": 0.5912962517546159,
+    "seed_sd": 0.0004236318691619043
+   },
+   "sub_eve_status": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5905098539622815,
+     "brier": 0.20231354405864233,
+     "accuracy": 0.6902713434811383,
+     "log_loss_vs_base": 0.0006381972301494099,
+     "log_loss_vs_base_se": 0.0018797821308826224,
+     "accuracy_vs_base": 0.004632693580410324,
+     "accuracy_vs_base_se": 0.005233241652890324,
+     "brier_vs_base": -6.158002462503752e-06,
+     "brier_vs_base_se": 0.0008212721388179419
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5750030502766476,
+     "brier": 0.19540083546023138,
+     "accuracy": 0.7051070840197694,
+     "log_loss_vs_base": 0.0009739462250487386,
+     "log_loss_vs_base_se": 0.0020308143549887946,
+     "accuracy_vs_base": 0.0,
+     "accuracy_vs_base_se": 0.005668854509429075,
+     "brier_vs_base": 3.425500316676244e-05,
+     "brier_vs_base_se": 0.0008850234745143336,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.01789148772596723,
+     "log_loss_vs_line_se": 0.005896208410497826,
+     "accuracy_vs_line": -0.0008237232289950577,
+     "accuracy_vs_line_se": 0.01051725540643537
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5635262650059505,
+      "brier": 0.19004784682146295,
+      "accuracy": 0.7202970297029703,
+      "log_loss_vs_base": -0.0012806888167835016,
+      "log_loss_vs_base_se": 0.0022081420929621963,
+      "accuracy_vs_base": 0.0024752475247524753,
+      "accuracy_vs_base_se": 0.006569326399689118,
+      "brier_vs_base": -0.0008201244654953111,
+      "brier_vs_base_se": 0.0009397168565030616,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.012559180728530156,
+      "log_loss_vs_line_se": 0.006399284606111365,
+      "accuracy_vs_line": 0.006188118811881188,
+      "accuracy_vs_line_se": 0.01184133410545845
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5576731388826093,
+      "brier": 0.18818818326576067,
+      "accuracy": 0.7485029940119761,
+      "log_loss_vs_base": 0.005569774532770879,
+      "log_loss_vs_base_se": 0.005807484287704293,
+      "accuracy_vs_base": -0.005988023952095809,
+      "accuracy_vs_base_se": 0.013029160979148826,
+      "brier_vs_base": 0.0019273123347410034,
+      "brier_vs_base_se": 0.002542624549826495,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.014416283772659159,
+      "log_loss_vs_line_se": 0.017684895890085862,
+      "accuracy_vs_line": 0.04790419161676647,
+      "accuracy_vs_line_se": 0.028220384794819107
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.622861323955816,
+      "brier": 0.2171585589783049,
+      "accuracy": 0.6321243523316062,
+      "log_loss_vs_base": 0.004505988293060079,
+      "log_loss_vs_base_se": 0.006943908076871463,
+      "accuracy_vs_base": -0.010362694300518135,
+      "accuracy_vs_base_se": 0.016050781308278757,
+      "brier_vs_base": 0.0012433717510649872,
+      "brier_vs_base_se": 0.0031123463315199506,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.027206936475906645,
+      "log_loss_vs_line_se": 0.01901483343316806,
+      "accuracy_vs_line": -0.046632124352331605,
+      "accuracy_vs_line_se": 0.02794948987971869
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6387137216124781,
+      "brier": 0.22432446801704217,
+      "accuracy": 0.5869565217391305,
+      "log_loss_vs_base": 0.0090730259486284,
+      "log_loss_vs_base_se": 0.012217269389317113,
+      "accuracy_vs_base": 0.021739130434782608,
+      "accuracy_vs_base_se": 0.0504488817905119,
+      "brier_vs_base": 0.003095961611029805,
+      "brier_vs_base_se": 0.005674671892647217,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.08508673784321275,
+      "log_loss_vs_line_se": 0.03451322732669676,
+      "accuracy_vs_line": -0.10869565217391304,
+      "accuracy_vs_line_se": 0.07890847693099265
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5978435490419759,
+      "brier": 0.20605407393344538,
+      "accuracy": 0.6748768472906403,
+      "log_loss_vs_base": 0.005461003155591722,
+      "log_loss_vs_base_se": 0.004354561531202074,
+      "accuracy_vs_base": -0.0049261083743842365,
+      "accuracy_vs_base_se": 0.010879517223798667,
+      "brier_vs_base": 0.0017345964087799534,
+      "brier_vs_base_se": 0.001960516616098342,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.028503566676531648,
+      "log_loss_vs_line_se": 0.01199096743696911,
+      "accuracy_vs_line": -0.014778325123152709,
+      "accuracy_vs_line_se": 0.01931266888095717
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5750030502766476,
+      "brier": 0.19540083546023138,
+      "accuracy": 0.7051070840197694,
+      "log_loss_vs_base": 0.0009739462250487386,
+      "log_loss_vs_base_se": 0.0020308143549887946,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.005668854509429075,
+      "brier_vs_base": 3.425500316676244e-05,
+      "brier_vs_base_se": 0.0008850234745143336,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.01789148772596723,
+      "log_loss_vs_line_se": 0.005896208410497826,
+      "accuracy_vs_line": -0.0008237232289950577,
+      "accuracy_vs_line_se": 0.01051725540643537
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5885204894252402,
+     "brier": 0.20135853388066424,
+     "accuracy": 0.6910569105691057,
+     "log_loss_vs_base": 0.00039651572090733145,
+     "log_loss_vs_base_se": 0.002147696341320743,
+     "accuracy_vs_base": -0.0008130081300813008,
+     "accuracy_vs_base_se": 0.005595456013517292,
+     "brier_vs_base": -9.384846594591987e-05,
+     "brier_vs_base_se": 0.000939544274429972
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.5992177485550246,
+     "brier": 0.20649383772025426,
+     "accuracy": 0.6868327402135231,
+     "log_loss_vs_base": 0.0016960913809243416,
+     "log_loss_vs_base_se": 0.0035569810415706097,
+     "accuracy_vs_base": 0.028469750889679714,
+     "accuracy_vs_base_se": 0.013259968781160637,
+     "brier_vs_base": 0.0003776828163439079,
+     "brier_vs_base_se": 0.0015749396583650893
+    },
+    "moved": {
+     "mean_abs": 0.025318986363572774,
+     "max_abs": 0.20100669356575113,
+     "over_5_points": 0.12177365982792852,
+     "picks_flipped": 0.04169424222369292
+    },
+    "seed_mean": 0.5908993152951418,
+    "seed_sd": 0.0003260424013767097
+   },
+   "final_epl": {
+    "all": {
+     "games": 1511,
+     "log_loss": 0.5881411426693632,
+     "brier": 0.2015371097833815,
+     "accuracy": 0.6909331568497684,
+     "log_loss_vs_base": -0.0017305140627689244,
+     "log_loss_vs_base_se": 0.001043840165264581,
+     "accuracy_vs_base": 0.005294506949040371,
+     "accuracy_vs_base_se": 0.004032789832953105,
+     "brier_vs_base": -0.0007825922777232965,
+     "brier_vs_base_se": 0.0004432632270420875
+    },
+    "lined": {
+     "games": 1214,
+     "log_loss": 0.5723878176700262,
+     "brier": 0.1946240055872479,
+     "accuracy": 0.7084019769357496,
+     "log_loss_vs_base": -0.0016412863815726036,
+     "log_loss_vs_base_se": 0.0011412632011010642,
+     "accuracy_vs_base": 0.0032948929159802307,
+     "accuracy_vs_base_se": 0.004116758868713128,
+     "brier_vs_base": -0.0007425748698167179,
+     "brier_vs_base_se": 0.0004842897877722523,
+     "line_log_loss": 0.5571115625506803,
+     "line_accuracy": 0.7059308072487644,
+     "log_loss_vs_line": 0.015276255119345883,
+     "log_loss_vs_line_se": 0.005409726016242045,
+     "accuracy_vs_line": 0.002471169686985173,
+     "accuracy_vs_line_se": 0.010167238797691812
+    },
+    "groups": {
+     "no star out": {
+      "games": 808,
+      "log_loss": 0.5630699551224982,
+      "brier": 0.19013627249688833,
+      "accuracy": 0.7202970297029703,
+      "log_loss_vs_base": -0.0017369987002356934,
+      "log_loss_vs_base_se": 0.001342681020118998,
+      "accuracy_vs_base": 0.0024752475247524753,
+      "accuracy_vs_base_se": 0.005352654952926969,
+      "brier_vs_base": -0.0007316987900699702,
+      "brier_vs_base_se": 0.0005719665801741949,
+      "line_log_loss": 0.5509670842774202,
+      "line_accuracy": 0.7141089108910891,
+      "log_loss_vs_line": 0.012102870845077964,
+      "log_loss_vs_line_se": 0.00613518051258563,
+      "accuracy_vs_line": 0.006188118811881188,
+      "accuracy_vs_line_se": 0.0117151466088576
+     },
+     "home star out": {
+      "games": 167,
+      "log_loss": 0.5511204754951816,
+      "brier": 0.18560926842527084,
+      "accuracy": 0.7664670658682635,
+      "log_loss_vs_base": -0.000982888854656735,
+      "log_loss_vs_base_se": 0.00311257760677677,
+      "accuracy_vs_base": 0.011976047904191617,
+      "accuracy_vs_base_se": 0.011574092865484617,
+      "brier_vs_base": -0.0006516025057488355,
+      "brier_vs_base_se": 0.0013810461140904482,
+      "line_log_loss": 0.5432568551099501,
+      "line_accuracy": 0.7005988023952096,
+      "log_loss_vs_line": 0.007863620385231553,
+      "log_loss_vs_line_se": 0.015564510149372268,
+      "accuracy_vs_line": 0.0658682634730539,
+      "accuracy_vs_line_se": 0.027808893674365436
+     },
+     "away star out": {
+      "games": 193,
+      "log_loss": 0.6173925442025637,
+      "brier": 0.21525798557531542,
+      "accuracy": 0.6424870466321243,
+      "log_loss_vs_base": -0.0009627914601921431,
+      "log_loss_vs_base_se": 0.002949450405699193,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.010205412303296522,
+      "brier_vs_base": -0.0006572016519245115,
+      "brier_vs_base_se": 0.0012523692806728002,
+      "line_log_loss": 0.5956543874799093,
+      "line_accuracy": 0.6787564766839378,
+      "log_loss_vs_line": 0.021738156722654417,
+      "log_loss_vs_line_se": 0.01616274690863594,
+      "accuracy_vs_line": -0.03626943005181347,
+      "accuracy_vs_line_se": 0.025230025951413132
+     },
+     "both sides": {
+      "games": 46,
+      "log_loss": 0.6244436189922421,
+      "brier": 0.2196064252690673,
+      "accuracy": 0.5652173913043478,
+      "log_loss_vs_base": -0.0051970766716074365,
+      "log_loss_vs_base_se": 0.006507064727406054,
+      "accuracy_vs_base": 0.0,
+      "accuracy_vs_base_se": 0.0,
+      "brier_vs_base": -0.0016220811369450768,
+      "brier_vs_base_se": 0.002573455679752831,
+      "line_log_loss": 0.5536269837692653,
+      "line_accuracy": 0.6956521739130435,
+      "log_loss_vs_line": 0.07081663522297689,
+      "log_loss_vs_line_se": 0.030185072351295084,
+      "accuracy_vs_line": -0.13043478260869565,
+      "accuracy_vs_line_se": 0.06788497217403822
+     },
+     "any star out": {
+      "games": 406,
+      "log_loss": 0.5909317411636288,
+      "brier": 0.20355525764885024,
+      "accuracy": 0.6847290640394089,
+      "log_loss_vs_base": -0.0014508047227554206,
+      "log_loss_vs_base_se": 0.002036176351283633,
+      "accuracy_vs_base": 0.0049261083743842365,
+      "accuracy_vs_base_se": 0.0069326076304197385,
+      "brier_vs_base": -0.0007642198758151717,
+      "brier_vs_base_se": 0.0008753719616273991,
+      "line_log_loss": 0.5693399823654441,
+      "line_accuracy": 0.6896551724137931,
+      "log_loss_vs_line": 0.021591758798184507,
+      "log_loss_vs_line_se": 0.010305611625613807,
+      "accuracy_vs_line": -0.0049261083743842365,
+      "accuracy_vs_line_se": 0.017942577348972238
+     },
+     "all games": {
+      "games": 1214,
+      "log_loss": 0.5723878176700262,
+      "brier": 0.1946240055872479,
+      "accuracy": 0.7084019769357496,
+      "log_loss_vs_base": -0.0016412863815726036,
+      "log_loss_vs_base_se": 0.0011412632011010642,
+      "accuracy_vs_base": 0.0032948929159802307,
+      "accuracy_vs_base_se": 0.004116758868713128,
+      "brier_vs_base": -0.0007425748698167179,
+      "brier_vs_base_se": 0.0004842897877722523,
+      "line_log_loss": 0.5571115625506803,
+      "line_accuracy": 0.7059308072487644,
+      "log_loss_vs_line": 0.015276255119345883,
+      "log_loss_vs_line_se": 0.005409726016242045,
+      "accuracy_vs_line": 0.002471169686985173,
+      "accuracy_vs_line_se": 0.010167238797691812
+     }
+    },
+    "2025-26": {
+     "games": 1230,
+     "log_loss": 0.5865809855292564,
+     "brier": 0.20073692301811594,
+     "accuracy": 0.6926829268292682,
+     "log_loss_vs_base": -0.0015429881750763238,
+     "log_loss_vs_base_se": 0.0011482629957306368,
+     "accuracy_vs_base": 0.0008130081300813008,
+     "accuracy_vs_base_se": 0.004251831673037835,
+     "brier_vs_base": -0.000715459328494215,
+     "brier_vs_base_se": 0.0004888250235517169
+    },
+    "2026-27": {
+     "games": 281,
+     "log_loss": 0.5949703002577302,
+     "brier": 0.20503970665625193,
+     "accuracy": 0.6832740213523132,
+     "log_loss_vs_base": -0.0025513569163699863,
+     "log_loss_vs_base_se": 0.0023772704286161256,
+     "accuracy_vs_base": 0.02491103202846975,
+     "accuracy_vs_base_se": 0.010351896608940116,
+     "brier_vs_base": -0.001076448247658423,
+     "brier_vs_base_se": 0.000999559293066706
+    },
+    "moved": {
+     "mean_abs": 0.014394996881778073,
+     "max_abs": 0.061848312440439146,
+     "over_5_points": 0.009927200529450696,
+     "picks_flipped": 0.02382528127068167
+    },
+    "seed_mean": 0.5887307166238929,
+    "seed_sd": 0.0003974818474185846
+   }
+  },
+  "check": {
+   "columns_rebuilt": [
+    "home_veterans",
+    "home_all_stars",
+    "home_all_stars_exp",
+    "home_avail",
+    "away_veterans",
+    "away_all_stars",
+    "away_all_stars_exp",
+    "away_avail",
+    "home_bpm_total",
+    "home_bpm_top5",
+    "home_bpm_top3",
+    "home_bpm_single",
+    "home_bpm_top3_gap",
+    "home_bpm_star_gap",
+    "away_bpm_total",
+    "away_bpm_top5",
+    "away_bpm_top3",
+    "away_bpm_single",
+    "away_bpm_top3_gap",
+    "away_bpm_star_gap"
+   ],
+   "largest_gap_from_the_frame": 0.0,
+   "of_the_43": [
+    "home_all_stars_exp",
+    "home_avail",
+    "away_all_stars_exp",
+    "away_avail",
+    "home_bpm_total",
+    "home_bpm_top5",
+    "home_bpm_top3",
+    "home_bpm_single",
+    "away_bpm_total",
+    "away_bpm_top5",
+    "away_bpm_top3",
+    "away_bpm_single"
+   ]
+  },
+  "test_games": 1511,
+  "lined_games": 1214,
+  "saved_round2": {
+   "log_loss": 0.5899136254558418,
+   "refit_max_abs_gap": 0.013709545154653502
+  },
+  "seeds": [
+   2026,
+   2027,
+   2028,
+   2029,
+   2030
+  ],
+  "trees": 500
+ },
+ "complete": {
+  "both_seasons_to_date": [
+   {
+    "arm": "eve",
+    "label": "10:00 PM ET the night before",
+    "team_games": 3140,
+    "filed": 0.8130573248407643,
+    "out_already_out": 0.6805670763894126,
+    "status_matches_final": 0.6062721893491124,
+    "final_lines": 16900,
+    "final_out_lines": 13261,
+    "team_games_with_a_later_out": 0.5041401273885351,
+    "later_out_was": {
+     "Not listed": 0.7108120868744098,
+     "Questionable": 0.18673276676109538,
+     "Doubtful": 0.09490084985835694,
+     "Probable": 0.006373937677053824,
+     "Available": 0.0011803588290840415
+    }
+   },
+   {
+    "arm": "5am",
+    "label": "5:00 AM ET",
+    "team_games": 3140,
+    "filed": 0.814968152866242,
+    "out_already_out": 0.6819998491818113,
+    "status_matches_final": 0.6076331360946745,
+    "final_lines": 16900,
+    "final_out_lines": 13261,
+    "team_games_with_a_later_out": 0.5022292993630574,
+    "later_out_was": {
+     "Not listed": 0.7090348589044344,
+     "Questionable": 0.1882855110267963,
+     "Doubtful": 0.09509129713066161,
+     "Probable": 0.006402655916528338,
+     "Available": 0.0011856770215793219
+    }
+   },
+   {
+    "arm": "130pm",
+    "label": "1:30 PM ET",
+    "team_games": 3140,
+    "filed": 0.9028662420382165,
+    "out_already_out": 0.7991855817811628,
+    "status_matches_final": 0.7396449704142012,
+    "final_lines": 16900,
+    "final_out_lines": 13261,
+    "team_games_with_a_later_out": 0.36528662420382163,
+    "later_out_was": {
+     "Not listed": 0.580923770184003,
+     "Questionable": 0.2760045061960195,
+     "Doubtful": 0.13668794592564776,
+     "Probable": 0.005632745024408562,
+     "Available": 0.0007510326699211416
+    }
+   },
+   {
+    "arm": "430pm",
+    "label": "4:30 PM ET",
+    "team_games": 3140,
+    "filed": 0.990764331210191,
+    "out_already_out": 0.915466405248473,
+    "status_matches_final": 0.8631952662721893,
+    "final_lines": 16900,
+    "final_out_lines": 13261,
+    "team_games_with_a_later_out": 0.22420382165605096,
+    "later_out_was": {
+     "Questionable": 0.5396966993755575,
+     "Doubtful": 0.2863514719000892,
+     "Not listed": 0.1623550401427297,
+     "Probable": 0.009812667261373774,
+     "Available": 0.001784121320249777
+    }
+   },
+   {
+    "arm": "final",
+    "label": "1 hour before tip",
+    "team_games": 3140,
+    "filed": 0.9917197452229299,
+    "out_already_out": 1.0,
+    "status_matches_final": 1.0,
+    "final_lines": 16900,
+    "final_out_lines": 13261,
+    "team_games_with_a_later_out": 0.0,
+    "later_out_was": {}
+   }
+  ],
+  "test_games": [
+   {
+    "arm": "eve",
+    "label": "10:00 PM ET the night before",
+    "team_games": 3022,
+    "filed": 0.813368630046327,
+    "out_already_out": 0.6797867335737807,
+    "status_matches_final": 0.6049852652259332,
+    "final_lines": 16288,
+    "final_out_lines": 12754,
+    "team_games_with_a_later_out": 0.5043017868960953,
+    "later_out_was": {
+     "Not listed": 0.7088638589618022,
+     "Questionable": 0.18731635651322234,
+     "Doubtful": 0.09622918707149854,
+     "Probable": 0.006366307541625857,
+     "Available": 0.0012242899118511264
+    }
+   },
+   {
+    "arm": "5am",
+    "label": "5:00 AM ET",
+    "team_games": 3022,
+    "filed": 0.8153540701522171,
+    "out_already_out": 0.6812764622863415,
+    "status_matches_final": 0.606397347740668,
+    "final_lines": 16288,
+    "final_out_lines": 12754,
+    "team_games_with_a_later_out": 0.5023163467902052,
+    "later_out_was": {
+     "Not listed": 0.7070110701107011,
+     "Questionable": 0.18892988929889298,
+     "Doubtful": 0.0964329643296433,
+     "Probable": 0.0063960639606396065,
+     "Available": 0.0012300123001230013
+    }
+   },
+   {
+    "arm": "130pm",
+    "label": "1:30 PM ET",
+    "team_games": 3022,
+    "filed": 0.9037061548643283,
+    "out_already_out": 0.7992002509016779,
+    "status_matches_final": 0.7391944990176817,
+    "final_lines": 16288,
+    "final_out_lines": 12754,
+    "team_games_with_a_later_out": 0.36465916611515553,
+    "later_out_was": {
+     "Not listed": 0.5767278406872316,
+     "Questionable": 0.278016399843811,
+     "Doubtful": 0.1390081999219055,
+     "Probable": 0.005466614603670442,
+     "Available": 0.0007809449433814916
+    }
+   },
+   {
+    "arm": "430pm",
+    "label": "4:30 PM ET",
+    "team_games": 3022,
+    "filed": 0.9907346128391793,
+    "out_already_out": 0.9139093617688568,
+    "status_matches_final": 0.8612475442043221,
+    "final_lines": 16288,
+    "final_out_lines": 12754,
+    "team_games_with_a_later_out": 0.22700198544010589,
+    "later_out_was": {
+     "Questionable": 0.5400728597449909,
+     "Doubtful": 0.2887067395264117,
+     "Not listed": 0.16029143897996356,
+     "Probable": 0.009107468123861567,
+     "Available": 0.0018214936247723133
+    }
+   },
+   {
+    "arm": "final",
+    "label": "1 hour before tip",
+    "team_games": 3022,
+    "filed": 0.9917273328921244,
+    "out_already_out": 1.0,
+    "status_matches_final": 1.0,
+    "final_lines": 16288,
+    "final_out_lines": 12754,
+    "team_games_with_a_later_out": 0.0,
+    "later_out_was": {}
+   }
+  ],
+  "games_to_date": 1570,
+  "last_game": "2026-12-07",
+  "official_report_rates": [
+   {
+    "arm": "eve",
+    "label": "10:00 PM ET the night before",
+    "out_listed": 8072,
+    "out_played": 37,
+    "out_played_share": 0.004583746283448959,
+    "rotation_not_ruled_out": 20645,
+    "rotation_sat_unlisted": 2415,
+    "rotation_sat_unlisted_share": 0.11697747638653427,
+    "rotation_sat": 5936,
+    "rotation_sat_share_unlisted": 0.4068396226415094,
+    "top3_not_ruled_out": 7784,
+    "top3_sat_unlisted": 826,
+    "top3_sat_unlisted_share": 0.10611510791366907,
+    "top3_sat": 2104,
+    "top3_sat_share_unlisted": 0.3925855513307985
+   },
+   {
+    "arm": "5am",
+    "label": "5:00 AM ET",
+    "out_listed": 8084,
+    "out_played": 35,
+    "out_played_share": 0.004329539831766452,
+    "rotation_not_ruled_out": 20638,
+    "rotation_sat_unlisted": 2409,
+    "rotation_sat_unlisted_share": 0.11672642697935846,
+    "rotation_sat": 5936,
+    "rotation_sat_share_unlisted": 0.4058288409703504,
+    "top3_not_ruled_out": 7783,
+    "top3_sat_unlisted": 825,
+    "top3_sat_unlisted_share": 0.10600025697031992,
+    "top3_sat": 2104,
+    "top3_sat_share_unlisted": 0.3921102661596958
+   },
+   {
+    "arm": "130pm",
+    "label": "1:30 PM ET",
+    "out_listed": 9457,
+    "out_played": 19,
+    "out_played_share": 0.0020090937929575976,
+    "rotation_not_ruled_out": 19951,
+    "rotation_sat_unlisted": 1811,
+    "rotation_sat_unlisted_share": 0.09077239236128515,
+    "rotation_sat": 6029,
+    "rotation_sat_share_unlisted": 0.30038148946757337,
+    "top3_not_ruled_out": 7543,
+    "top3_sat_unlisted": 612,
+    "top3_sat_unlisted_share": 0.08113482699191303,
+    "top3_sat": 2135,
+    "top3_sat_share_unlisted": 0.2866510538641686
+   },
+   {
+    "arm": "430pm",
+    "label": "4:30 PM ET",
+    "out_listed": 10801,
+    "out_played": 10,
+    "out_played_share": 0.0009258401999814832,
+    "rotation_not_ruled_out": 19308,
+    "rotation_sat_unlisted": 1260,
+    "rotation_sat_unlisted_share": 0.06525792417650715,
+    "rotation_sat": 6127,
+    "rotation_sat_share_unlisted": 0.2056471356291823,
+    "top3_not_ruled_out": 7291,
+    "top3_sat_unlisted": 394,
+    "top3_sat_unlisted_share": 0.05403922644356055,
+    "top3_sat": 2169,
+    "top3_sat_share_unlisted": 0.18165053019824803
+   },
+   {
+    "arm": "final",
+    "label": "1 hour before tip",
+    "out_listed": 11853,
+    "out_played": 3,
+    "out_played_share": 0.0002531004808909137,
+    "rotation_not_ruled_out": 18919,
+    "rotation_sat_unlisted": 873,
+    "rotation_sat_unlisted_share": 0.04614408795390877,
+    "rotation_sat": 6130,
+    "rotation_sat_share_unlisted": 0.14241435562805874,
+    "top3_not_ruled_out": 7130,
+    "top3_sat_unlisted": 236,
+    "top3_sat_unlisted_share": 0.03309957924263675,
+    "top3_sat": 2172,
+    "top3_sat_share_unlisted": 0.10865561694290976
+   }
+  ]
+ },
+ "play": {
+  "rows": 9066,
+  "games": 1511,
+  "by_rank": [
+   {
+    "rows": "Top player",
+    "version": "history",
+    "n": 3022,
+    "play_rate": 0.6098610191925877,
+    "log_loss": 0.30105511910751476,
+    "brier": 0.08760816936944507,
+    "accuracy": 0.886829913964262
+   },
+   {
+    "rows": "Top player",
+    "version": "night_before",
+    "n": 3022,
+    "play_rate": 0.6098610191925877,
+    "log_loss": 0.1725187989919735,
+    "brier": 0.049898184256319714,
+    "accuracy": 0.9298477829252151
+   },
+   {
+    "rows": "Top player",
+    "version": "eve_status",
+    "n": 3022,
+    "play_rate": 0.6098610191925877,
+    "log_loss": 0.25945386936049114,
+    "brier": 0.08178859874946431,
+    "accuracy": 0.870946393117141
+   },
+   {
+    "rows": "Second player",
+    "version": "history",
+    "n": 3022,
+    "play_rate": 0.6952349437458637,
+    "log_loss": 0.3210554485534152,
+    "brier": 0.0958978709797529,
+    "accuracy": 0.8735936465916612
+   },
+   {
+    "rows": "Second player",
+    "version": "night_before",
+    "n": 3022,
+    "play_rate": 0.6952349437458637,
+    "log_loss": 0.20383388517479406,
+    "brier": 0.06034242794523723,
+    "accuracy": 0.914626075446724
+   },
+   {
+    "rows": "Second player",
+    "version": "eve_status",
+    "n": 3022,
+    "play_rate": 0.6952349437458637,
+    "log_loss": 0.32827223599239924,
+    "brier": 0.09980183418994537,
+    "accuracy": 0.8679682329583057
+   },
+   {
+    "rows": "Third player",
+    "version": "history",
+    "n": 3022,
+    "play_rate": 0.7068166776968895,
+    "log_loss": 0.3421730036545084,
+    "brier": 0.10198688259356299,
+    "accuracy": 0.8646591661151555
+   },
+   {
+    "rows": "Third player",
+    "version": "night_before",
+    "n": 3022,
+    "play_rate": 0.7068166776968895,
+    "log_loss": 0.23170865363354026,
+    "brier": 0.06772982103901427,
+    "accuracy": 0.9090006618133686
+   },
+   {
+    "rows": "Third player",
+    "version": "eve_status",
+    "n": 3022,
+    "play_rate": 0.7068166776968895,
+    "log_loss": 0.33130464855194314,
+    "brier": 0.10102246290426421,
+    "accuracy": 0.8636664460622104
+   },
+   {
+    "rows": "All three",
+    "version": "history",
+    "n": 9066,
+    "play_rate": 0.6706375468784469,
+    "log_loss": 0.32142785710514615,
+    "brier": 0.09516430764758699,
+    "accuracy": 0.8750275755570263
+   },
+   {
+    "rows": "All three",
+    "version": "night_before",
+    "n": 9066,
+    "play_rate": 0.6706375468784469,
+    "log_loss": 0.20268711260010258,
+    "brier": 0.05932347774685708,
+    "accuracy": 0.9178248400617692
+   },
+   {
+    "rows": "All three",
+    "version": "eve_status",
+    "n": 9066,
+    "play_rate": 0.6706375468784469,
+    "log_loss": 0.3063435846349446,
+    "brier": 0.09420429861455798,
+    "accuracy": 0.8675270240458858
+   }
+  ],
+  "by_eve_status": [
+   {
+    "status": "Out",
+    "n": 1730,
+    "play_rate": 0.0011560693641618498,
+    "history": 0.32118198880370047,
+    "night_before": 0.013049161134291467,
+    "eve_status": 0.011352302443411066
+   },
+   {
+    "status": "Doubtful",
+    "n": 65,
+    "play_rate": 0.046153846153846156,
+    "history": 0.8860544246866326,
+    "night_before": 0.23140644248687559,
+    "eve_status": 0.19514181253631194
+   },
+   {
+    "status": "Questionable",
+    "n": 513,
+    "play_rate": 0.5769980506822612,
+    "history": 1.2020952388557418,
+    "night_before": 0.6693302042087124,
+    "eve_status": 0.6818327197296729
+   },
+   {
+    "status": "Probable",
+    "n": 168,
+    "play_rate": 0.8988095238095238,
+    "history": 0.6190926700767808,
+    "night_before": 0.38406448652735314,
+    "eve_status": 0.33759730955463774
+   },
+   {
+    "status": "Available",
+    "n": 58,
+    "play_rate": 0.9310344827586207,
+    "history": 0.240591969147917,
+    "night_before": 0.17792407646708486,
+    "eve_status": 0.2574673768989506
+   },
+   {
+    "status": "Not listed",
+    "n": 4840,
+    "play_rate": 0.9324380165289257,
+    "history": 0.19208672817157238,
+    "night_before": 0.14945178468176779,
+    "eve_status": 0.24742096394385554
+   },
+   {
+    "status": "Team had not filed",
+    "n": 1692,
+    "play_rate": 0.6270685579196218,
+    "history": 0.37617615225374573,
+    "night_before": 0.38911904995156443,
+    "eve_status": 0.6655083514678157
+   }
+  ],
+  "by_final_status": [
+   {
+    "status": "Out",
+    "n": 2575,
+    "play_rate": 0.0,
+    "history": 0.5286293950395444,
+    "night_before": 0.2854028687020873,
+    "eve_status": 0.3820569788989862
+   },
+   {
+    "status": "Doubtful",
+    "n": 19,
+    "play_rate": 0.0,
+    "history": 1.2729822144874463,
+    "night_before": 0.7311271650212934,
+    "eve_status": 0.6749933726006091
+   },
+   {
+    "status": "Questionable",
+    "n": 222,
+    "play_rate": 0.7252252252252253,
+    "history": 1.0155498078346774,
+    "night_before": 0.8491887561268682,
+    "eve_status": 0.762899665612699
+   },
+   {
+    "status": "Probable",
+    "n": 115,
+    "play_rate": 0.9826086956521739,
+    "history": 0.46344359700872406,
+    "night_before": 0.3167624873695787,
+    "eve_status": 0.28144071689766614
+   },
+   {
+    "status": "Available",
+    "n": 414,
+    "play_rate": 0.9710144927536232,
+    "history": 0.6715176490229828,
+    "night_before": 0.39033344979877777,
+    "eve_status": 0.3610698917506446
+   },
+   {
+    "status": "Not listed",
+    "n": 5721,
+    "play_rate": 0.944590106624716,
+    "history": 0.16988310094779757,
+    "night_before": 0.12274286342682932,
+    "eve_status": 0.2498648837899123
+   }
+  ],
+  "calibration": {
+   "history": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1371,
+     "predicted": 0.04811592992339302,
+     "actual": 0.03865791393143691
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 520,
+     "predicted": 0.1433325032565823,
+     "actual": 0.1326923076923077
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 269,
+     "predicted": 0.24678784259523034,
+     "actual": 0.241635687732342
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 193,
+     "predicted": 0.3499392388662406,
+     "actual": 0.32642487046632124
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 180,
+     "predicted": 0.45219292736065786,
+     "actual": 0.5
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 271,
+     "predicted": 0.5531127870158865,
+     "actual": 0.6051660516605166
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 314,
+     "predicted": 0.6511171470079776,
+     "actual": 0.6019108280254777
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 391,
+     "predicted": 0.7547955098792722,
+     "actual": 0.6777493606138107
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 1163,
+     "predicted": 0.863006033339705,
+     "actual": 0.8435081685296647
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 4394,
+     "predicted": 0.9391953132556511,
+     "actual": 0.9424214838416022
+    }
+   ],
+   "night_before": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1994,
+     "predicted": 0.015894754484065757,
+     "actual": 0.006018054162487462
+    },
+    {
+     "bucket": "0.1 to 0.2",
+     "n": 180,
+     "predicted": 0.14574639654348995,
+     "actual": 0.07777777777777778
+    },
+    {
+     "bucket": "0.2 to 0.3",
+     "n": 137,
+     "predicted": 0.24374195308404842,
+     "actual": 0.18248175182481752
+    },
+    {
+     "bucket": "0.3 to 0.4",
+     "n": 123,
+     "predicted": 0.34800312046933296,
+     "actual": 0.3821138211382114
+    },
+    {
+     "bucket": "0.4 to 0.5",
+     "n": 149,
+     "predicted": 0.45309717417315093,
+     "actual": 0.4899328859060403
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 252,
+     "predicted": 0.5501164695752193,
+     "actual": 0.5396825396825397
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 273,
+     "predicted": 0.6522635285370983,
+     "actual": 0.608058608058608
+    },
+    {
+     "bucket": "0.7 to 0.8",
+     "n": 310,
+     "predicted": 0.7504328076886028,
+     "actual": 0.6612903225806451
+    },
+    {
+     "bucket": "0.8 to 0.9",
+     "n": 604,
+     "predicted": 0.8581444054638829,
+     "actual": 0.8278145695364238
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 5044,
+     "predicted": 0.9639135959232182,
+     "actual": 0.971847739888977
+    }
+   ],
+   "eve_status": [
+    {
+     "bucket": "0.0 to 0.1",
+     "n": 1795,
+     "predicted": 0.007744413730484039,
+     "actual": 0.002785515320334262
+    },
+    {
+     "bucket": "0.5 to 0.6",
+     "n": 513,
+     "predicted": 0.5881235150933206,
+     "actual": 0.5769980506822612
+    },
+    {
+     "bucket": "0.6 to 0.7",
+     "n": 1692,
+     "predicted": 0.6725969008756096,
+     "actual": 0.6270685579196218
+    },
+    {
+     "bucket": "0.9 to 1.0",
+     "n": 5066,
+     "predicted": 0.936283997232692,
+     "actual": 0.9313067508882747
+    }
+   ]
+  },
+  "versus": [
+   {
+    "a": "night_before",
+    "b": "history",
+    "difference": -0.11874074450504353,
+    "se": 0.0075363908313469665
+   },
+   {
+    "a": "night_before",
+    "b": "eve_status",
+    "difference": -0.10365647203484195,
+    "se": 0.014031090335668616
+   }
+  ],
+  "choice": {
+   "history": {
+    "kind": "boosting",
+    "validation": {
+     "logistic": 0.3354288908452461,
+     "boosting": 0.3183456130556178
+    }
+   },
+   "night_before": {
+    "kind": "boosting",
+    "validation": {
+     "logistic": 0.2385389815877335,
+     "boosting": 0.21674014317858972
+    }
+   },
+   "eve_status": {
+    "kind": "logistic",
+    "validation": {
+     "logistic": 0.30153877889805764,
+     "boosting": 0.30208469844236274
+    }
+   }
+  }
+ },
+ "leak": {
+  "games": [
+   401810845,
+   401810681,
+   401810847,
+   401909924,
+   401909903
+  ],
+  "read_times": [
+   {
+    "arm": "eve",
+    "team_games_with_a_report": 3022,
+    "reports_after_the_cut_off": 0,
+    "reports_inside_the_hour_before_tip": 0,
+    "closest_minutes_before_tip": 855.0
+   },
+   {
+    "arm": "5am",
+    "team_games_with_a_report": 3022,
+    "reports_after_the_cut_off": 0,
+    "reports_inside_the_hour_before_tip": 0,
+    "closest_minutes_before_tip": 690.0
+   },
+   {
+    "arm": "130pm",
+    "team_games_with_a_report": 3022,
+    "reports_after_the_cut_off": 0,
+    "reports_inside_the_hour_before_tip": 0,
+    "closest_minutes_before_tip": 60.0
+   },
+   {
+    "arm": "430pm",
+    "team_games_with_a_report": 3022,
+    "reports_after_the_cut_off": 0,
+    "reports_inside_the_hour_before_tip": 0,
+    "closest_minutes_before_tip": 60.0
+   },
+   {
+    "arm": "final",
+    "team_games_with_a_report": 3022,
+    "reports_after_the_cut_off": 0,
+    "reports_inside_the_hour_before_tip": 0,
+    "closest_minutes_before_tip": 60.0
+   }
+  ],
+  "timing_arms": {
+   "delete_later_reports": [
+    {
+     "game_id": 401810845,
+     "arm": "eve",
+     "cut_off": "2026-03-15 22:00:00",
+     "report_lines_deleted": 180484,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810845,
+     "arm": "5am",
+     "cut_off": "2026-03-16 05:00:00",
+     "report_lines_deleted": 180403,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810845,
+     "arm": "130pm",
+     "cut_off": "2026-03-16 13:30:00",
+     "report_lines_deleted": 180114,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810845,
+     "arm": "430pm",
+     "cut_off": "2026-03-16 16:30:00",
+     "report_lines_deleted": 179773,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "eve",
+     "cut_off": "2026-02-21 22:00:00",
+     "report_lines_deleted": 245082,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "5am",
+     "cut_off": "2026-02-22 05:00:00",
+     "report_lines_deleted": 244977,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "130pm",
+     "cut_off": "2026-02-22 13:30:00",
+     "report_lines_deleted": 244553,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "430pm",
+     "cut_off": "2026-02-22 16:30:00",
+     "report_lines_deleted": 243670,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810847,
+     "arm": "eve",
+     "cut_off": "2026-03-16 22:00:00",
+     "report_lines_deleted": 178073,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810847,
+     "arm": "5am",
+     "cut_off": "2026-03-17 05:00:00",
+     "report_lines_deleted": 177976,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810847,
+     "arm": "130pm",
+     "cut_off": "2026-03-17 13:30:00",
+     "report_lines_deleted": 177348,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810847,
+     "arm": "430pm",
+     "cut_off": "2026-03-17 16:30:00",
+     "report_lines_deleted": 176584,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909924,
+     "arm": "eve",
+     "cut_off": "2026-11-03 22:00:00",
+     "report_lines_deleted": 64896,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909924,
+     "arm": "5am",
+     "cut_off": "2026-11-04 05:00:00",
+     "report_lines_deleted": 64773,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909924,
+     "arm": "130pm",
+     "cut_off": "2026-11-04 13:30:00",
+     "report_lines_deleted": 64149,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909924,
+     "arm": "430pm",
+     "cut_off": "2026-11-04 16:30:00",
+     "report_lines_deleted": 63375,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909903,
+     "arm": "eve",
+     "cut_off": "2026-10-31 22:00:00",
+     "report_lines_deleted": 71133,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909903,
+     "arm": "5am",
+     "cut_off": "2026-11-01 05:00:00",
+     "report_lines_deleted": 71066,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909903,
+     "arm": "130pm",
+     "cut_off": "2026-11-01 13:30:00",
+     "report_lines_deleted": 70999,
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401909903,
+     "arm": "430pm",
+     "cut_off": "2026-11-01 14:30:00",
+     "report_lines_deleted": 70999,
+     "columns_checked": 20,
+     "changed": []
+    }
+   ],
+   "hide_one_game": [
+    {
+     "game_id": 401810845,
+     "arm": "eve",
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810845,
+     "arm": "final",
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810845,
+     "arm": "none",
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "eve",
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "final",
+     "columns_checked": 20,
+     "changed": []
+    },
+    {
+     "game_id": 401810681,
+     "arm": "none",
+     "columns_checked": 20,
+     "changed": []
+    }
+   ]
+  },
+  "walk_forward": {
+   "weekly_fits": 125,
+   "fits_with_a_training_row_from_the_same_week_or_later": 0,
+   "labels_flipped_from_week": "2025-12-15",
+   "chances_changed_up_to_that_week": 0,
+   "chances_changed_after_it": 12252
+  },
+  "sub_model_arms": {
+   "delete_later_reports": [
+    {
+     "game_id": 401810845,
+     "cut_off": "2026-03-15 22:00:00",
+     "report_lines_deleted": 180484,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401810681,
+     "cut_off": "2026-02-21 22:00:00",
+     "report_lines_deleted": 245082,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401810847,
+     "cut_off": "2026-03-16 22:00:00",
+     "report_lines_deleted": 178073,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401909924,
+     "cut_off": "2026-11-03 22:00:00",
+     "report_lines_deleted": 64896,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401909903,
+     "cut_off": "2026-10-31 22:00:00",
+     "report_lines_deleted": 71133,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    }
+   ],
+   "hide_one_game": [
+    {
+     "game_id": 401810845,
+     "label_hidden": true,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401810681,
+     "label_hidden": true,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401810847,
+     "label_hidden": true,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401909924,
+     "label_hidden": true,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    },
+    {
+     "game_id": 401909903,
+     "label_hidden": true,
+     "inputs": {
+      "rows": 6,
+      "checked": 106,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "swing": {
+      "rows": 6,
+      "checked": 7,
+      "changed": [],
+      "max_abs_change": 0.0
+     },
+     "chance_max_abs_change": 0.0,
+     "game_features_max_abs_change": 0.0
+    }
+   ],
+   "read_times": {
+    "team_games_with_a_night_before_report": 13023,
+    "reports_after_10pm_the_night_before": 0,
+    "latest_minutes_before_10pm": -0.0
+   },
+   "inputs_checked": 106,
+   "swing_columns_checked": [
+    "rating_swing",
+    "raw",
+    "n_swing",
+    "prior",
+    "swing",
+    "sat_before",
+    "played_before"
+   ]
+  },
+  "clean": true
+ },
+ "versus": {
+  "eve_matched": [
+   -0.0013767913018801134,
+   0.0015153834631266422
+  ],
+  "5am_matched": [
+   -0.001481644905036929,
+   0.0014504121051199957
+  ],
+  "130pm_matched": [
+   -5.525275437118605e-05,
+   0.0011811344047903806
+  ],
+  "430pm_matched": [
+   7.65538105971596e-05,
+   0.0008603680588985325
+  ],
+  "none_matched": [
+   -0.0028161093536018945,
+   0.0019633867147884594
+  ]
+ },
+ "versus_eve": {
+  "eve_matched": {
+   "all": [
+    -0.0013767913018801134,
+    0.0015153834631266422
+   ],
+   "lined": [
+    -0.0020304132743435383,
+    0.001629597621133284
+   ],
+   "any star out": [
+    -0.003717489490753781,
+    0.003034903969720743
+   ]
+  },
+  "sub_history": {
+   "all": [
+    0.0006926413548094822,
+    0.002486016183030109
+   ],
+   "lined": [
+    -0.0010522225148163976,
+    0.0027207356351145883
+   ],
+   "any star out": [
+    -0.003444905410722903,
+    0.005398054924129608
+   ]
+  },
+  "sub_night_before": {
+   "all": [
+    -0.004158728357322389,
+    0.0015761953466921035
+   ],
+   "lined": [
+    -0.005024986707498961,
+    0.0017613042419310839
+   ],
+   "any star out": [
+    -0.0056453761121795015,
+    0.003339985235772192
+   ]
+  },
+  "sub_eve_status": {
+   "all": [
+    -0.004623985384836444,
+    0.001589563932322526
+   ],
+   "lined": [
+    -0.005265843437273836,
+    0.0017138316291020414
+   ],
+   "any star out": [
+    -0.006470890299855761,
+    0.00323371467208
+   ]
+  },
+  "final_epl": {
+   "all": [
+    -0.006992428213819786,
+    0.0021263996518576284
+   ],
+   "lined": [
+    -0.007880915601716028,
+    0.0023308523621358734
+   ],
+   "any star out": [
+    -0.013383032223350815,
+    0.0055719677119652625
+   ]
+  }
+ },
+ "star_rows": {
+  "rows": 44418,
+  "same": 44354,
+  "only_here": 64
+ },
+ "b2b": {
+  "share": 0.17670416942422237,
+  "late_share": 0.11184645929847783
+ }
+}

@@ -21,7 +21,7 @@ import SlateMatchCard from '@/app/components/SlateMatchCard';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
-import { DASH, fmtPct, missing } from '@/app/lib/format';
+import { DASH, fmtPct, missing, simNote } from '@/app/lib/format';
 import { SOCCER_FEATURES } from '@/app/lib/modelFeatures';
 import {
   getSoccerLatest, orderedLeagueRankings, LEAGUE_ORDER, GLUED_LEAGUES,
@@ -608,6 +608,7 @@ function MlsForecastView({ forecast }: { forecast: SoccerMlsForecast }) {
       ))}
       <MlsConferenceTable forecast={forecast} conference="East" />
       <MlsConferenceTable forecast={forecast} conference="West" />
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>{simNote(forecast.sims)}</p>
       <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>
         Seed is the expected finish within the conference; Playoffs = top 9; 1 seed =
         finishing top of the conference; Conf = winning the conference and reaching MLS
@@ -752,6 +753,8 @@ function ForecastTab() {
           }
         />
       </div>
+
+      <p className="mt-3 text-[12px]" style={{ color: 'var(--th-faint)' }}>{simNote(sim.sims)}</p>
 
       <ModelFeatures model={SOCCER_FEATURES} sims={sim.sims} />
 

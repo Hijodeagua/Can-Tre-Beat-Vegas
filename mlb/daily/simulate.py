@@ -260,7 +260,7 @@ def simulate_season(ratings: dict[str, float], remaining: list[dict],
     mean_wins = wins.mean(axis=0)
     mean_losses = losses0 + games_left - (mean_wins - wins0)
 
-    return pd.DataFrame({
+    out = pd.DataFrame({
         "team": ALL_TEAMS,
         "elo": [round(ratings[t], 1) for t in ALL_TEAMS],
         "mean_wins": mean_wins.round(1),
@@ -269,3 +269,5 @@ def simulate_season(ratings: dict[str, float], remaining: list[dict],
         "playoff_pct": playoff.mean(axis=0).round(4),
         "top_seed_pct": top_seed.mean(axis=0).round(4),
     })
+    out.attrs["sims"] = int(n_sims)       # for the page's sampling-error line
+    return out

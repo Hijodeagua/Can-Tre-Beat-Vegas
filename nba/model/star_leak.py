@@ -8,8 +8,8 @@
    a week and everything after it changes no chance up to that week.
 3. **Hide one game.** With a game's result and box score removed, the raw
    files are rebuilt from scratch. That game's star rows, every input on
-   them, the swing estimates and the chance from a model refitted for its
-   week must not change.
+   them, the swing estimates, the chances from models refitted for its
+   week and the game-model features built from them must not change.
 4. **Hide everything from a date on.** Stronger: with every game on or
    after a date hidden, every star row dated up to and including that
    date must be unchanged (inputs and swing). This catches a feature that
@@ -104,15 +104,22 @@ def order_check(table: pd.DataFrame) -> dict:
             "chances_changed_after_it": int((~np.isclose(p[~early], q[~early], equal_nan=True)).sum())}
 
 
-def week_chance(table: pd.DataFrame, game_id: int, kind: str) -> np.ndarray:
-    """The full model's chance for one game's star rows, from a model
-    fitted on the labelled rows of earlier weeks (what the loop does)."""
-    cols = SP.version_columns("full")
+def week_chance(table: pd.DataFrame, game_id: int, kind: str, version: str = "full") -> np.ndarray:
+    """One version's chance for one game's star rows, from a model fitted
+    on the labelled rows of earlier weeks (what the loop does)."""
+    cols = SP.version_columns(version)
     x, y, week = SP.design(table, cols), table["played"].to_numpy(float), table["week"].to_numpy()
     rows = (table["game_id"] == game_id).to_numpy()
     w = week[rows][0]
     train = (week < w) & ~np.isnan(y)
     return SP.make_model(kind).fit(x[train], y[train]).predict_proba(x[rows])[:, 1]
+
+
+def game_features(table: pd.DataFrame, swing: pd.DataFrame, game_id: int, chances: dict[str, np.ndarray]) -> pd.Series:
+    """The new game-model columns of one game (home, away and difference)."""
+    rows = table[table["game_id"] == game_id]
+    feats = SW.team_features(rows, chances, swing[swing["game_id"] == game_id])
+    return feats.drop(columns="game_id").iloc[0].astype(float)
 
 
 def pick_games(table: pd.DataFrame, games: pd.DataFrame, n: int = HIDE_GAMES) -> list[int]:
@@ -132,7 +139,8 @@ def run(cache: Path, out: Path, rule: str = "rating") -> dict:
     from . import round5 as R5
     p = R5.paths(cache, rule)
     tuned = json.loads((p["rule"] / "swing_tune.json").read_text())
-    choice = json.loads((p["rule"] / "play_results.json").read_text())["choice"]["full"]["kind"]
+    kinds = {v: c["kind"] for v, c in json.loads((p["rule"] / "play_results.json").read_text())["choice"].items()}
+    choice = kinds["full"]
     raw = SD.load_raw(cache)
     table, swing = rebuild(raw, tuned, rule)
     stored = pd.read_parquet(p["stars"])
@@ -152,11 +160,19 @@ def run(cache: Path, out: Path, rule: str = "rating") -> dict:
                "label_hidden": bool(b["played"].isna().all()),
                "inputs": compare(a, b, inputs),
                "swing": compare(swing[swing["game_id"] == gid], alt_swing[alt_swing["game_id"] == gid], SWING_COLS)}
-        before, after = week_chance(table, gid, choice), week_chance(alt_table, gid, choice)
-        row["chance_max_abs_change"] = float(np.abs(before - after).max())
+        versions = ("full", "history", "report")
+        before = {v: week_chance(table, gid, kinds[v], v) for v in versions}
+        after = {v: week_chance(alt_table, gid, kinds[v], v) for v in versions}
+        row["chance_max_abs_change"] = float(max(np.abs(before[v] - after[v]).max() for v in versions))
+        fa, fb = game_features(table, swing, gid, before), game_features(alt_table, alt_swing, gid, after)
+        row["game_features_checked"] = int(len(fa))
+        row["game_features_max_abs_change"] = float(np.nan_to_num(np.abs(fa - fb.reindex(fa.index)).to_numpy()).max())
+        row["game_features_changed"] = [c for c in fa.index if not np.isclose(fa[c], fb.get(c, np.nan), rtol=0, atol=1e-9,
+                                                                             equal_nan=True)]
         hidden.append(row)
         print(f"hide {gid}: inputs changed {row['inputs']['changed']}, swing changed {row['swing']['changed']}, "
-              f"chance moved {row['chance_max_abs_change']:.2e}", flush=True)
+              f"chances moved {row['chance_max_abs_change']:.2e}, game features changed {row['game_features_changed']}",
+              flush=True)
     result["hide_one_game"] = hidden
 
     cuts = []
@@ -181,7 +197,7 @@ def run(cache: Path, out: Path, rule: str = "rating") -> dict:
         and result["walk_forward"]["fits_with_a_training_row_from_the_same_week_or_later"] == 0
         and result["walk_forward"]["chances_changed_up_to_that_week"] == 0
         and all(not r["inputs"]["changed"] and not r["swing"]["changed"] and r["chance_max_abs_change"] < 1e-9
-                for r in hidden)
+                and not r["game_features_changed"] for r in hidden)
         and all(not r["inputs"]["changed"] and not r["swing"]["changed"] for r in cuts))
     (p["rule"] / "leak.json").write_text(json.dumps(result, indent=1))
     print("clean" if result["clean"] else "LEAK FOUND")

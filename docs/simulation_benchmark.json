@@ -1,0 +1,750 @@
+{
+ "nba": {
+  "date": "2026-12-08",
+  "steps": [
+   {
+    "step": "season",
+    "note": "890 games left as of 2026-12-08, then the play-in and four rounds",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 1.34,
+      "base_mb": 1111,
+      "peak_mb": 1128,
+      "added_mb": 17
+     },
+     {
+      "sims": 50000,
+      "seconds": 8.99,
+      "base_mb": 1111,
+      "peak_mb": 1070,
+      "added_mb": 0
+     },
+     {
+      "sims": 100000,
+      "seconds": 19.36,
+      "base_mb": 1112,
+      "peak_mb": 1071,
+      "added_mb": 0
+     },
+     {
+      "sims": 250000,
+      "seconds": 50.39,
+      "base_mb": 1112,
+      "peak_mb": 1129,
+      "added_mb": 17
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 10000,
+     "seconds": 19.4,
+     "seconds_before": 1.3,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 180,
+     "within_2_se": 0.9611,
+     "within_3_se": 0.9944,
+     "largest_gap_in_se": 3.13,
+     "largest_gap": {
+      "team": "Golden State Warriors",
+      "field": "p_title",
+      "small": 0.0064,
+      "big": 0.0093
+     },
+     "largest_abs_gap": 0.0097,
+     "sums_at_the_big_size": {
+      "p_conf": 2.0,
+      "p_one_seed": 2.0,
+      "p_playin": 8.0,
+      "p_playoffs": 16.0,
+      "p_title": 1.0,
+      "p_top6": 12.0
+     }
+    }
+   },
+   {
+    "step": "NBA Cup",
+    "note": "the knockout rounds",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 0.11,
+      "base_mb": 1114,
+      "peak_mb": 1073,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 0.13,
+      "base_mb": 1114,
+      "peak_mb": 1073,
+      "added_mb": 0
+     },
+     {
+      "sims": 100000,
+      "seconds": 0.22,
+      "base_mb": 1114,
+      "peak_mb": 1073,
+      "added_mb": 0
+     },
+     {
+      "sims": 250000,
+      "seconds": 0.45,
+      "base_mb": 1114,
+      "peak_mb": 1073,
+      "added_mb": 0
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 10000,
+     "seconds": 0.2,
+     "seconds_before": 0.1,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 24,
+     "within_2_se": 1.0,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 0.71,
+     "largest_gap": {
+      "team": "Boston Celtics",
+      "field": "p_final",
+      "small": 0.5236,
+      "big": 0.5273
+     },
+     "largest_abs_gap": 0.0037,
+     "sums_at_the_big_size": {
+      "p_final": 2.0,
+      "p_semis": 4.0,
+      "p_title": 1.0
+     }
+    }
+   }
+  ],
+  "budget": {
+   "step_on_github": 58,
+   "todays_sims_at_old_sizes": 1.5,
+   "allowance": 243.4,
+   "heaviest_at_new_sizes": 19.6,
+   "heaviest_at_old_sizes": 1.5
+  }
+ },
+ "nfl": {
+  "date": "2026-12-08",
+  "steps": [
+   {
+    "step": "season",
+    "note": "80 regular-season games left as of 2026-12-08, then the bracket",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 0.35,
+      "base_mb": 249,
+      "peak_mb": 306,
+      "added_mb": 57
+     },
+     {
+      "sims": 50000,
+      "seconds": 2.52,
+      "base_mb": 249,
+      "peak_mb": 555,
+      "added_mb": 306
+     },
+     {
+      "sims": 100000,
+      "seconds": 4.81,
+      "base_mb": 249,
+      "peak_mb": 874,
+      "added_mb": 625
+     },
+     {
+      "sims": 250000,
+      "seconds": 13.97,
+      "base_mb": 249,
+      "peak_mb": 1807,
+      "added_mb": 1558
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 10000,
+     "seconds": 4.8,
+     "seconds_before": 0.3,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 160,
+     "within_2_se": 0.9812,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 2.15,
+     "largest_gap": {
+      "team": "NO",
+      "field": "p_sb",
+      "small": 0.0005,
+      "big": 0.0001
+     },
+     "largest_abs_gap": 0.0074,
+     "sums_at_the_big_size": {
+      "p_conf": 2.0,
+      "p_division": 8.0,
+      "p_playoffs": 14.0,
+      "p_sb": 1.0,
+      "p_top_seed": 2.0
+     }
+    }
+   },
+   {
+    "step": "season, from week 1",
+    "note": "all 272 games: the most a run ever does",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 0.64,
+      "base_mb": 249,
+      "peak_mb": 306,
+      "added_mb": 57
+     },
+     {
+      "sims": 50000,
+      "seconds": 4.03,
+      "base_mb": 249,
+      "peak_mb": 555,
+      "added_mb": 306
+     },
+     {
+      "sims": 100000,
+      "seconds": 10.01,
+      "base_mb": 249,
+      "peak_mb": 869,
+      "added_mb": 620
+     },
+     {
+      "sims": 250000,
+      "seconds": 24.47,
+      "base_mb": 249,
+      "peak_mb": 1808,
+      "added_mb": 1559
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 10000,
+     "seconds": 10.0,
+     "seconds_before": 0.6,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 160,
+     "within_2_se": 0.9688,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 2.64,
+     "largest_gap": {
+      "team": "MIA",
+      "field": "p_top_seed",
+      "small": 0.0222,
+      "big": 0.0183
+     },
+     "largest_abs_gap": 0.0078,
+     "sums_at_the_big_size": {
+      "p_conf": 2.0,
+      "p_division": 8.0,
+      "p_playoffs": 14.0,
+      "p_sb": 1.0,
+      "p_top_seed": 2.0
+     }
+    }
+   }
+  ],
+  "budget": {
+   "step_on_github": 55,
+   "todays_sims_at_old_sizes": 0.3,
+   "allowance": 245.3,
+   "heaviest_at_new_sizes": 10.0,
+   "heaviest_at_old_sizes": 0.6
+  }
+ },
+ "cfb": {
+  "date": "2026-12-08",
+  "steps": [
+   {
+    "step": "season, from week 1",
+    "note": "934 games left as of 2026-09-01: the most a run ever does",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 1.71,
+      "base_mb": 478,
+      "peak_mb": 623,
+      "added_mb": 145
+     },
+     {
+      "sims": 50000,
+      "seconds": 9.14,
+      "base_mb": 478,
+      "peak_mb": 1219,
+      "added_mb": 741
+     },
+     {
+      "sims": 100000,
+      "seconds": 15.6,
+      "base_mb": 478,
+      "peak_mb": 1969,
+      "added_mb": 1491
+     },
+     {
+      "sims": 250000,
+      "seconds": 44.61,
+      "base_mb": 478,
+      "peak_mb": 4229,
+      "added_mb": 3751
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 10000,
+     "seconds": 15.6,
+     "seconds_before": 1.7,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 548,
+     "within_2_se": 0.9836,
+     "within_3_se": 0.9982,
+     "largest_gap_in_se": 3.03,
+     "largest_gap": {
+      "team": "North Dakota State",
+      "field": "p_undefeated",
+      "small": 0.002,
+      "big": 0.0037
+     },
+     "largest_abs_gap": 0.0129,
+     "sums_at_the_big_size": {
+      "p_bowl": 86.748,
+      "p_ccg": 20.0,
+      "p_conf_title": 10.0,
+      "p_undefeated": 1.567
+     }
+    }
+   }
+  ],
+  "budget": {
+   "step_on_github": 81,
+   "todays_sims_at_old_sizes": 1.7,
+   "allowance": 220.7,
+   "heaviest_at_new_sizes": 15.6,
+   "heaviest_at_old_sizes": 1.7
+  }
+ },
+ "mlb": {
+  "date": "2026-12-08",
+  "steps": [
+   {
+    "step": "season, from opening day",
+    "note": "a made-up full season of 2,430 games from 0-0 (no schedule is published out of season): the most a run ever does",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 0.95,
+      "base_mb": 89,
+      "peak_mb": 113,
+      "added_mb": 24
+     },
+     {
+      "sims": 50000,
+      "seconds": 5.56,
+      "base_mb": 89,
+      "peak_mb": 174,
+      "added_mb": 85
+     },
+     {
+      "sims": 100000,
+      "seconds": 12.39,
+      "base_mb": 89,
+      "peak_mb": 250,
+      "added_mb": 161
+     },
+     {
+      "sims": 250000,
+      "seconds": 43.04,
+      "base_mb": 89,
+      "peak_mb": 476,
+      "added_mb": 387
+     }
+    ],
+    "chosen": {
+     "sims": 100000,
+     "was": 2000,
+     "seconds": 12.4,
+     "seconds_before": 0.2,
+     "reason": "the target fits"
+    },
+    "check": {
+     "small": 10000,
+     "big": 100000,
+     "probabilities": 90,
+     "within_2_se": 0.9889,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 2.5,
+     "largest_gap": {
+      "team": "TEX",
+      "field": "top_seed_pct",
+      "small": 0.0195,
+      "big": 0.0233
+     },
+     "largest_abs_gap": 0.009,
+     "sums_at_the_big_size": {
+      "division_pct": 6.0,
+      "playoff_pct": 12.0,
+      "top_seed_pct": 2.0
+     }
+    }
+   }
+  ],
+  "budget": {
+   "step_on_github": 60,
+   "todays_sims_at_old_sizes": 0.2,
+   "allowance": 240.2,
+   "heaviest_at_new_sizes": 12.4,
+   "heaviest_at_old_sizes": 0.2
+  }
+ },
+ "soccer": {
+  "date": "2026-12-08",
+  "steps": [
+   {
+    "step": "leagues",
+    "note": "epl 240, bundesliga 198, la_liga 231, serie_a 240, ligue_1 189 matches left",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 20.2,
+      "base_mb": 509,
+      "peak_mb": 509,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 97.1,
+      "base_mb": 506,
+      "peak_mb": 506,
+      "added_mb": 0
+     },
+     {
+      "sims": 100000,
+      "seconds": 199.5,
+      "base_mb": 515,
+      "peak_mb": 623,
+      "added_mb": 108
+     },
+     {
+      "sims": 250000,
+      "seconds": 498.7,
+      "extrapolated": true
+     }
+    ],
+    "chosen": {
+     "sims": 30000,
+     "was": 30000,
+     "seconds": 58.6,
+     "seconds_before": 58.6,
+     "reason": "the five-minute step leaves no room to grow"
+    },
+    "check": {
+     "small": 10000,
+     "big": 30000,
+     "probabilities": 384,
+     "within_2_se": 0.9948,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 2.08,
+     "largest_gap": {
+      "team": "epl: Newcastle United FC",
+      "field": "p_top4",
+      "small": 0.0499,
+      "big": 0.0448
+     },
+     "largest_abs_gap": 0.0095,
+     "sums_at_the_big_size": {
+      "p_relegation": 15.0,
+      "p_title": 5.0,
+      "p_top4": 20.0,
+      "p_uel": 10.0
+     }
+    }
+   },
+   {
+    "step": "leagues, from opening day",
+    "note": "all 1,752 matches of the five seasons: the most a run ever does",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 30.75,
+      "base_mb": 509,
+      "peak_mb": 506,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 153.26,
+      "base_mb": 509,
+      "peak_mb": 525,
+      "added_mb": 16
+     },
+     {
+      "sims": 100000,
+      "seconds": 306.5,
+      "extrapolated": true
+     },
+     {
+      "sims": 250000,
+      "seconds": 766.3,
+      "extrapolated": true
+     }
+    ],
+    "chosen": {
+     "sims": 30000,
+     "was": 30000,
+     "seconds": 92.0,
+     "seconds_before": 92.0,
+     "reason": "the five-minute step leaves no room to grow"
+    },
+    "check": {
+     "small": 10000,
+     "big": 30000,
+     "probabilities": 384,
+     "within_2_se": 0.9974,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 2.04,
+     "largest_gap": {
+      "team": "serie_a: US Lecce",
+      "field": "p_top4",
+      "small": 0.0,
+      "big": 0.0003
+     },
+     "largest_abs_gap": 0.0091,
+     "sums_at_the_big_size": {
+      "p_relegation": 15.0,
+      "p_title": 5.0,
+      "p_top4": 20.0,
+      "p_uel": 10.0
+     }
+    }
+   },
+   {
+    "step": "MLS forecast",
+    "note": "2026: only what is left of the MLS Cup bracket",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 1.26,
+      "base_mb": 514,
+      "peak_mb": 508,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 6.34,
+      "base_mb": 514,
+      "peak_mb": 506,
+      "added_mb": 0
+     },
+     {
+      "sims": 100000,
+      "seconds": 12.34,
+      "base_mb": 516,
+      "peak_mb": 508,
+      "added_mb": 0
+     },
+     {
+      "sims": 250000,
+      "seconds": 31.73,
+      "base_mb": 517,
+      "peak_mb": 509,
+      "added_mb": 0
+     }
+    ],
+    "chosen": {
+     "sims": 20000,
+     "was": 20000,
+     "seconds": 2.5,
+     "seconds_before": 2.5,
+     "reason": "the five-minute step leaves no room to grow"
+    },
+    "check": {
+     "small": 10000,
+     "big": 20000,
+     "probabilities": 240,
+     "within_2_se": 1.0,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 1.15,
+     "largest_gap": {
+      "team": "San Jose Earthquakes",
+      "field": "p_conf_semi",
+      "small": 0.5928,
+      "big": 0.5859
+     },
+     "largest_abs_gap": 0.0069,
+     "sums_at_the_big_size": {
+      "p_conf_final": 4.0,
+      "p_conf_semi": 8.0,
+      "p_conf_title": 2.0,
+      "p_cup": 1.0,
+      "p_playoffs": 18.0,
+      "p_shield": 1.0,
+      "p_top_seed": 2.0,
+      "p_wild_card": 4.0
+     }
+    }
+   },
+   {
+    "step": "MLS forecast, a month in",
+    "note": "2026 as it stood on 2026-03-23: 454 matches and the whole bracket still to play",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 27.05,
+      "base_mb": 509,
+      "peak_mb": 505,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 116.08,
+      "base_mb": 509,
+      "peak_mb": 595,
+      "added_mb": 86
+     },
+     {
+      "sims": 100000,
+      "seconds": 240.21,
+      "base_mb": 509,
+      "peak_mb": 686,
+      "added_mb": 177
+     },
+     {
+      "sims": 250000,
+      "seconds": 600.5,
+      "extrapolated": true
+     }
+    ],
+    "chosen": {
+     "sims": 20000,
+     "was": 20000,
+     "seconds": 49.3,
+     "seconds_before": 49.3,
+     "reason": "the five-minute step leaves no room to grow"
+    },
+    "check": {
+     "small": 10000,
+     "big": 20000,
+     "probabilities": 240,
+     "within_2_se": 1.0,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 1.89,
+     "largest_gap": {
+      "team": "New England Revolution",
+      "field": "p_conf_semi",
+      "small": 0.2076,
+      "big": 0.1983
+     },
+     "largest_abs_gap": 0.0094,
+     "sums_at_the_big_size": {
+      "p_conf_final": 4.0,
+      "p_conf_semi": 8.0,
+      "p_conf_title": 2.001,
+      "p_cup": 1.0,
+      "p_playoffs": 18.0,
+      "p_shield": 1.0,
+      "p_top_seed": 2.0,
+      "p_wild_card": 4.0
+     }
+    }
+   },
+   {
+    "step": "Champions League forecast",
+    "note": "league phase and the knockout bracket",
+    "rows": [
+     {
+      "sims": 10000,
+      "seconds": 4.7,
+      "base_mb": 521,
+      "peak_mb": 515,
+      "added_mb": 0
+     },
+     {
+      "sims": 50000,
+      "seconds": 22.93,
+      "base_mb": 521,
+      "peak_mb": 514,
+      "added_mb": 0
+     },
+     {
+      "sims": 100000,
+      "seconds": 45.25,
+      "base_mb": 521,
+      "peak_mb": 514,
+      "added_mb": 0
+     },
+     {
+      "sims": 250000,
+      "seconds": 114.57,
+      "base_mb": 521,
+      "peak_mb": 514,
+      "added_mb": 0
+     }
+    ],
+    "chosen": {
+     "sims": 10000,
+     "was": 10000,
+     "seconds": 4.7,
+     "seconds_before": 4.7,
+     "reason": "the five-minute step leaves no room to grow"
+    },
+    "check": {
+     "small": 10000,
+     "big": 10000,
+     "probabilities": 288,
+     "within_2_se": 1.0,
+     "within_3_se": 1.0,
+     "largest_gap_in_se": 0.0,
+     "largest_gap": {
+      "team": "AEK Athens",
+      "field": "p_eliminated",
+      "small": 0.9759,
+      "big": 0.9759
+     },
+     "largest_abs_gap": 0.0,
+     "sums_at_the_big_size": {
+      "p_eliminated": 12.0,
+      "p_final": 2.0,
+      "p_playoff": 16.0,
+      "p_qf": 8.0,
+      "p_r16": 16.0,
+      "p_sf": 4.0,
+      "p_title": 1.0,
+      "p_top8": 8.0
+     }
+    }
+   }
+  ],
+  "budget": {
+   "step_on_github": 217,
+   "todays_sims_at_old_sizes": 65.9,
+   "allowance": 148.9,
+   "heaviest_at_new_sizes": 146.0,
+   "heaviest_at_old_sizes": 146.0
+  }
+ }
+}

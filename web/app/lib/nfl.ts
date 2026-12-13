@@ -146,6 +146,11 @@ export interface NflFutures {
   remaining_games?: number;
   status?: string;
   teams?: NflFuturesTeam[];
+  /** The run date the season was simulated on. The simulation runs once
+   * a week (the first run after Monday night) and other days reuse it. */
+  simulated_on?: string;
+  /** True when today's run reused an earlier day's simulation. */
+  reused?: boolean;
 }
 
 /** Every team's current-season Elo trajectory: the preseason rating, the

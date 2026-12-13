@@ -1,0 +1,12 @@
+{
+ "what": "Settings the live sub-model arm uses (nba/daily/stars.py). Chosen on the training seasons.",
+ "swing": {
+  "decay": 0.5,
+  "k": 40.0
+ },
+ "learners": {
+  "history": "boosting",
+  "night_before": "boosting",
+  "eve_status": "logistic"
+ }
+}
