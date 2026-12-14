@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Soccer player profiles — Can Tre Beat Vegas',
   description:
     'Player profiles for Europe’s top 5 leagues and MLS: who the player is, percentile ranks ' +
-    'against positional peers, the most similar players, and side-by-side comparison.',
+    'against positional peers, the most similar players, and a stat scatter of the whole position pool.',
 };
 
 export default function SoccerPlayersPage() {

@@ -3,14 +3,13 @@
 /**
  * The soccer player profile page, read top to bottom like a reference
  * site's player page: who he is (header), how he ranks (percentile
- * table), who he plays like (similar players), and an optional
- * side-by-side comparison.
+ * table), who he plays like (similar players), and a stat scatter of
+ * his whole position pool (StatScatter.tsx).
  *
- * State lives in the URL: `?p=<key>` is the subject and `&c=<key>,<key>`
- * the comparison players, where a key is `<season>:<league>:<id>`. The
- * older `?p=a,b,c` form still loads - first key is the subject, the rest
- * go to the comparison. Season files and bio.json are fetched on demand
- * (see app/lib/players.ts).
+ * State lives in the URL: `?p=<key>` is the subject, where a key is
+ * `<season>:<league>:<id>`; the scatter keeps its own `s*` params. The
+ * older `?p=a,b,c` form still loads its first key. Season files and
+ * bio.json are fetched on demand (see app/lib/players.ts).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -21,10 +20,8 @@ import {
   type BioFile, type MinutesRule, type Mode, type PlayerBio, type PlayerIndex, type PlayerSeason,
   type StatDef,
 } from '@/app/lib/players';
+import StatScatter from './StatScatter';
 
-/** Subject plus up to four comparison players. */
-const MAX_PLAYERS = 5;
-const MAX_COMPARE = MAX_PLAYERS - 1;
 const MINUTES_OPTIONS: MinutesRule[] = ['auto', 300, 600, 900, 1500];
 /**
  * Shown when the page is opened with no player in the URL: this player's
@@ -42,20 +39,16 @@ function defaultSubject(rows: PlayerSeason[]): PlayerSeason | null {
 }
 const DASH = '—';
 
-function readUrl(): { subject: string | null; compare: string[] } {
-  if (typeof window === 'undefined') return { subject: null, compare: [] };
-  const q = new URLSearchParams(window.location.search);
-  const split = (v: string | null) => (v ? v.split(',').filter(Boolean) : []);
-  const [subject, ...legacy] = split(q.get('p'));
-  const compare = [...split(q.get('c')), ...legacy].filter((k) => k !== subject);
-  return { subject: subject ?? null, compare: Array.from(new Set(compare)).slice(0, MAX_COMPARE) };
+/** `?p=<key>`; the older `?p=a,b,c` form still loads its first key. */
+function readUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  const p = new URLSearchParams(window.location.search).get('p');
+  return p ? p.split(',').filter(Boolean)[0] ?? null : null;
 }
 
-function writeUrl(subject: string, compare: string[]) {
+function writeUrl(subject: string) {
   const url = new URL(window.location.href);
   url.searchParams.set('p', subject);
-  if (compare.length) url.searchParams.set('c', compare.join(','));
-  else url.searchParams.delete('c');
   // The keys are plain [0-9a-z_:,] - keep them readable rather than %-encoded.
   window.history.replaceState(null, '', url.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ','));
 }
@@ -204,7 +197,7 @@ function PlayerSearch({
           disabled={disabled || failed}
           value={query}
           placeholder={
-            disabled ? `Remove a player to add another (max ${MAX_PLAYERS})`
+            disabled ? 'Search is unavailable'
               : failed ? 'This season failed to load'
                 : players ? 'Search a player or club…' : 'Loading season…'
           }
@@ -620,19 +613,15 @@ export default function ProfileClient() {
   const [error, setError] = useState<string | null>(null);
   const [subjectKey, setSubjectKey] = useState<string | null>(null);
   const [needsDefault, setNeedsDefault] = useState(false);
-  const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [seasons, setSeasons] = useState<Record<number, PlayerSeason[]>>({});
   const [mode, setMode] = useState<Mode>('p90');
   const [minutes, setMinutes] = useState<MinutesRule>('auto');
-  const [compareOpen, setCompareOpen] = useState(false);
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const url = readUrl();
-    setSubjectKey(url.subject);
-    setNeedsDefault(url.subject === null);
-    setCompareKeys(url.compare);
-    setCompareOpen(url.compare.length > 0);
+    setSubjectKey(url);
+    setNeedsDefault(url === null);
     loadIndex().then(setIndex, (e: Error) => setError(e.message));
     loadBios().then(setBioFile);
   }, []);
@@ -656,13 +645,13 @@ export default function ProfileClient() {
   }, [needsDefault, index]);
 
   useEffect(() => {
-    if (subjectKey) writeUrl(subjectKey, compareKeys);
-  }, [subjectKey, compareKeys]);
+    if (subjectKey) writeUrl(subjectKey);
+  }, [subjectKey]);
 
   // Every season a selected player belongs to has to be in memory.
   const wantedKeys = useMemo(
-    () => (subjectKey ? [subjectKey, ...compareKeys] : compareKeys),
-    [subjectKey, compareKeys],
+    () => (subjectKey ? [subjectKey] : []),
+    [subjectKey],
   );
   useEffect(() => {
     if (!index) return;
@@ -689,9 +678,8 @@ export default function ProfileClient() {
     };
     return {
       subject: subjectKey ? one(subjectKey) : null,
-      compare: compareKeys.map(one).filter((r): r is Ranked => r !== null),
     };
-  }, [subjectKey, compareKeys, seasons, minutes]);
+  }, [subjectKey, seasons, minutes]);
   const subject = rank.subject;
 
   const report = useMemo(() => {
@@ -725,16 +713,9 @@ export default function ProfileClient() {
 
   const leagueName = (k: string) => index.leagues[k] ?? k;
   const open = (key: string) => {
-    setCompareKeys((prev) => prev.filter((k) => k !== key));
     setSubjectKey(key);
     top.current?.scrollIntoView({ block: 'start' });
   };
-  const addCompare = (p: PlayerSeason) => {
-    setCompareKeys((prev) =>
-      prev.includes(p.key) || p.key === subjectKey || prev.length >= MAX_COMPARE ? prev : [...prev, p.key]);
-    setCompareOpen(true);
-  };
-  const taken = new Set(wantedKeys);
   const subjectSeasonKnown = subjectKey !== null && index.seasons.some((s) => s.key === seasonOf(subjectKey));
   const subjectLoading = needsDefault ||
     (subjectKey !== null && subjectSeasonKnown && !seasons[seasonOf(subjectKey)]);
@@ -867,7 +848,6 @@ export default function ProfileClient() {
                           {s.short ?? s.label}
                         </th>
                       ))}
-                      <th scope="col" aria-label="Compare" className="px-3 py-2" />
                     </tr>
                   </thead>
                   <tbody>
@@ -878,77 +858,25 @@ export default function ProfileClient() {
                       profile={profileCols.map((i) => similar.subject[i])}
                       highlight
                     />
-                    {similar.similar.map(({ player, score, profile }) => {
-                      const used = taken.has(player.key);
-                      const full = compareKeys.length >= MAX_COMPARE;
-                      return (
-                        <SimilarRow
-                          key={player.key}
-                          player={player}
-                          leagueName={leagueName}
-                          subjectLeague={subject.player.league}
-                          profile={profileCols.map((i) => profile[i])}
-                          score={score}
-                          onOpen={() => open(player.key)}
-                          action={
-                            <button
-                              type="button"
-                              disabled={used || full}
-                              onClick={() => addCompare(player)}
-                              className="rounded-md border px-2.5 py-1 text-[13px]"
-                              style={{
-                                ...border,
-                                color: used || full ? 'var(--th-faint)' : 'var(--th-ink)',
-                                background: 'var(--th-inset)',
-                              }}
-                            >
-                              {used ? 'Added' : 'Compare'}
-                            </button>
-                          }
-                        />
-                      );
-                    })}
+                    {similar.similar.map(({ player, score, profile }) => (
+                      <SimilarRow
+                        key={player.key}
+                        player={player}
+                        leagueName={leagueName}
+                        subjectLeague={subject.player.league}
+                        profile={profileCols.map((i) => profile[i])}
+                        score={score}
+                        onOpen={() => open(player.key)}
+                      />
+                    ))}
                   </tbody>
                 </table>
               </div>
             </section>
           )}
 
-          {/* E. optional comparison */}
-          <details
-            className="mt-8 rounded-lg border"
-            style={{ ...border, background: 'var(--th-card)' }}
-            open={compareOpen}
-            onToggle={(e) => setCompareOpen((e.target as HTMLDetailsElement).open)}
-          >
-            <summary className="cursor-pointer px-4 py-3 text-[15px] font-semibold" style={{ color: 'var(--th-ink)' }}>
-              Compare with other players
-              <span className="ml-2 text-[13px] font-normal" style={{ color: 'var(--th-muted)' }}>
-                {compareKeys.length ? `${compareKeys.length} added` : `add up to ${MAX_COMPARE}`}
-              </span>
-            </summary>
-            <div className="border-t px-4 pb-4 pt-3" style={border}>
-              <PlayerSearch
-                index={index}
-                disabled={compareKeys.length >= MAX_COMPARE}
-                taken={taken}
-                onAdd={addCompare}
-              />
-              {rank.compare.length === 0 ? (
-                <p className="mb-0 mt-3 text-[13px]" style={{ color: 'var(--th-muted)' }}>
-                  Search above, or press Compare on a similar player, to put someone next to{' '}
-                  {subject.player.name}. Add the same player from another season to see how he changed.
-                </p>
-              ) : (
-                <CompareTable
-                  columns={[subject, ...rank.compare]}
-                  mode={mode}
-                  leagueName={leagueName}
-                  onRemove={(key) => setCompareKeys((prev) => prev.filter((k) => k !== key))}
-                />
-              )}
-            </div>
-          </details>
+          {/* E. stat scatter (replaces the one-on-one comparison) */}
+          <StatScatter index={index} subject={subject.player} onOpen={open} />
 
           <p className="mt-6 text-[12px] leading-normal" style={{ color: 'var(--th-muted)' }}>
             Top-5 players are ranked against the top 5 leagues; MLS players against MLS only
@@ -978,7 +906,7 @@ export default function ProfileClient() {
 /* ------------------------------------------------------------------ */
 
 function SimilarRow({
-  player, leagueName, subjectLeague, profile, score, onOpen, action, highlight,
+  player, leagueName, subjectLeague, profile, score, onOpen, highlight,
 }: {
   player: PlayerSeason;
   leagueName: (k: string) => string;
@@ -986,7 +914,6 @@ function SimilarRow({
   profile: (number | null)[];
   score?: number;
   onOpen?: () => void;
-  action?: React.ReactNode;
   highlight?: boolean;
 }) {
   const border = { borderColor: 'var(--th-border)' };
@@ -1025,110 +952,6 @@ function SimilarRow({
           <PctChip pct={pct} />
         </td>
       ))}
-      <td className="border-t px-3 py-2 text-right" style={border}>{action}</td>
     </tr>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* E. comparison table                                                 */
-/* ------------------------------------------------------------------ */
-
-function CompareTable({
-  columns, mode, leagueName, onRemove,
-}: {
-  columns: Ranked[];
-  mode: Mode;
-  leagueName: (k: string) => string;
-  onRemove: (key: string) => void;
-}) {
-  const border = { borderColor: 'var(--th-border)' };
-  const sections = Array.from(new Set(STATS.map((s) => s.section)))
-    .map((section) => ({
-      section,
-      rows: STATS.filter((s) => s.section === section)
-        .map((s) => ({ s, values: columns.map((c) => statValue(s, c.player, mode)) }))
-        .filter((r) => r.values.some((v) => v !== null)),
-    }))
-    .filter((x) => x.rows.length > 0);
-
-  return (
-    <div className="mt-4 overflow-x-auto rounded-lg border" style={border}>
-      <table className="w-full border-collapse text-[14px]" style={{ color: 'var(--th-ink)' }}>
-        <thead>
-          <tr>
-            <th
-              scope="col"
-              className="sticky left-0 z-10 min-w-[120px] border-b px-3 py-3 text-left align-bottom text-[12px] font-medium"
-              style={{ ...border, background: 'var(--th-card)', color: 'var(--th-faint)' }}
-            >
-              {mode === 'p90' ? 'Per 90' : 'Totals'}
-              <br />
-              chip = percentile
-            </th>
-            {columns.map((c, i) => (
-              <th key={c.player.key} scope="col" className="min-w-[150px] border-b border-l px-3 py-3 text-left align-top font-normal" style={border}>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-[15px] font-semibold leading-tight">{c.player.name}</span>
-                  {i > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => onRemove(c.player.key)}
-                      aria-label={`Remove ${c.player.name}`}
-                      className="rounded-sm px-1.5 text-[16px] leading-none"
-                      style={{ color: 'var(--th-faint)' }}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-                <div className="mt-1 text-[12px]" style={{ color: 'var(--th-muted)' }}>
-                  {c.player.team} · {c.player.seasonLabel}
-                </div>
-                <div className="mt-1"><LeagueBadge league={c.player.league} name={leagueName(c.player.league)} /></div>
-                <div className="mt-1 text-[11px]" style={{ color: 'var(--th-faint)' }}>{poolLine(c, leagueName)}</div>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {sections.map(({ section, rows }) => (
-            <SectionBlock key={section} title={section} span={columns.length + 1}>
-              {rows.map(({ s, values }) => {
-                const known = values.filter((v): v is number => v !== null);
-                const best = known.length > 1 ? (s.lowerBetter ? Math.min(...known) : Math.max(...known)) : null;
-                const allLevel = known.length > 1 && known.every((v) => v === known[0]);
-                return (
-                  <tr key={s.key}>
-                    <th
-                      scope="row"
-                      title={s.hint}
-                      className="sticky left-0 z-10 border-b px-3 py-2 text-left text-[13px] font-medium"
-                      style={{ ...border, background: 'var(--th-card)', color: 'var(--th-muted)' }}
-                    >
-                      {s.label}
-                    </th>
-                    {columns.map((c, i) => {
-                      const v = values[i];
-                      const pct = c.player.group ? percentile(s, c.player, c.pool, mode) : null;
-                      return (
-                        <td key={c.player.key} className="border-b border-l px-3 py-2" style={border}>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="tabular-nums" style={{ fontWeight: best !== null && !allLevel && v === best ? 700 : 400 }}>
-                              {fmtStat(s, v, mode)}
-                            </span>
-                            {s.noRank || v === null ? null : <PctChip pct={pct} />}
-                          </div>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </SectionBlock>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
