@@ -254,16 +254,15 @@ def match_probs(fx, model: Model, params, qualify):
     return out
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--sims", type=int, default=50_000)
-    ap.add_argument("--seed", type=int, default=2027)
-    args = ap.parse_args()
-
+def build_forecast(sims: int = 50_000, seed: int = 2027, as_of: str | None = None) -> dict:
+    """The forecast payload. With `as_of`, only results before that date are
+    used, for ratings and for locked-in 2027 results alike (freeze.py uses it
+    so a late pre-tournament snapshot never sees World Cup matches)."""
+    args = argparse.Namespace(sims=sims, seed=seed)
     fx, br, ref = load_inputs()
     cfg = tuned_config()
     params = json.loads(PARAMS_PATH.read_text())
-    engine, hist, _ = run_history(cfg)
+    engine, hist, _ = run_history(cfg, end=as_of)
     conf = confederations()
 
     field = [m for g in fx["groups"].values() for m in g if m not in fx["playoffs"]]
@@ -274,6 +273,8 @@ def main() -> None:
     elo = {t: engine.ratings[t] for t in field}
     model = Model(field, elo, params, cfg.home_advantage)
     played = played_results()
+    if as_of:
+        played = {k: v for k, v in played.items() if v["date"] < as_of}
     probs = simulate(fx, br, model, args.sims, args.seed, played)
 
     group_of = {}
@@ -295,7 +296,7 @@ def main() -> None:
             "team": t, "group": g, "playoff_slot": po,
             "confederation": conf.get(t),
             "elo": round(elo[t], 1), "matches": engine.matches[t],
-            "provisional": engine.matches[t] < 15,
+            "provisional": engine.is_provisional(t),
             "recent_matches": int(((hist.home_team == t) | (hist.away_team == t))[hist.date >= "2024-12-05"].sum()),
             "last_match": max(hist.loc[(hist.home_team == t) | (hist.away_team == t), "date"]),
             "fifa_rank": fifa.get(t, {}).get("rank"), "fifa_points": fifa.get(t, {}).get("points"),
@@ -335,6 +336,18 @@ def main() -> None:
         "teams": teams,
         "group_matches": match_probs(fx, model, params, qualify),
     }
+    if as_of:
+        payload["as_of"] = as_of
+    return payload
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sims", type=int, default=50_000)
+    ap.add_argument("--seed", type=int, default=2027)
+    args = ap.parse_args()
+    payload = build_forecast(args.sims, args.seed)
+    teams = payload["teams"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
     print(f"{args.sims:,} sims -> {OUT}\n")

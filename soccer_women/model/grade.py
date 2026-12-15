@@ -32,8 +32,8 @@ FINAL_DATE = "2027-07-25"
 def grade_snapshot(snap: dict, played: dict) -> dict:
     matches = []
     for (stage, pair), r in sorted(played.items(), key=lambda kv: kv[1]["date"]):
-        if stage == "playoff" or r["date"] < OPENER:
-            continue
+        if stage == "playoff" or r["date"] < OPENER or r["date"] <= snap["data_through"]:
+            continue  # never grade a match the snapshot's ratings already saw
         home, away = sorted(pair, key=lambda t: (t != snap["host"], t))
         if home not in snap["elo"] or away not in snap["elo"]:
             continue

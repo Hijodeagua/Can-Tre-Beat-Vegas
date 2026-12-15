@@ -180,7 +180,7 @@ def test_grade_scores_played_matches():
     from soccer_women.model.grade import grade_snapshot
 
     _, _, _, model, params = _toy_model()
-    snap = {"label": "t", "frozenAt": "x", "data_through": "x", "host": "Brazil",
+    snap = {"label": "t", "frozenAt": "x", "data_through": "2027-06-20", "host": "Brazil",
             "home_advantage": 100.0, "goal_model": {k: params[k] for k in ("a", "b", "rho")},
             "elo": {t: 2000.0 for t in model.teams} | {"Spain": 2400.0},
             "teams": [{"team": "Spain", "p_champion": 0.3, "market_espn": 0.26,
@@ -197,3 +197,32 @@ def test_grade_scores_played_matches():
     assert first["pick_correct"] and first["log_loss"] < np.log(3)
     assert g["champion"] == {"team": "Spain", "p_champion": 0.3,
                              "market_espn": 0.26, "market_kalshi": 0.39}
+
+
+def test_freeze_refuses_a_forecast_that_saw_the_tournament(tmp_path):
+    from soccer_women.model.freeze import freeze
+
+    fc = {"generatedAt": "x", "data_through": "2027-06-25"}
+    with pytest.raises(SystemExit):
+        freeze("pre-tournament", path=tmp_path / "frozen.json", fc=fc)
+    assert not (tmp_path / "frozen.json").exists()
+
+
+def test_build_forecast_as_of_uses_only_earlier_results():
+    from soccer_women.model.simulate import build_forecast
+
+    fc = build_forecast(sims=500, seed=1, as_of="2026-06-01")
+    assert fc["data_through"] < "2026-06-01"
+    assert fc["as_of"] == "2026-06-01"
+
+
+def test_grade_skips_matches_the_snapshot_already_saw():
+    from soccer_women.model.grade import grade_snapshot
+
+    _, _, _, model, params = _toy_model()
+    snap = {"label": "late", "frozenAt": "x", "data_through": "2027-06-26", "host": "Brazil",
+            "home_advantage": 100.0, "goal_model": {k: params[k] for k in ("a", "b", "rho")},
+            "elo": {t: 2000.0 for t in model.teams}, "teams": []}
+    played = {("group", frozenset(("Spain", "Australia"))):
+              {"Spain": 2, "Australia": 0, "winner": "Spain", "date": "2027-06-26"}}
+    assert grade_snapshot(snap, played)["summary"] is None

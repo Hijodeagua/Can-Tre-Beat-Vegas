@@ -136,7 +136,7 @@ class WomenElo:
         return self.ratings[team]
 
     def is_provisional(self, team: str) -> bool:
-        return self.matches.get(team, 0) < 15
+        return self.matches.get(team, 0) < self.cfg.provisional_matches
 
     # -- core --------------------------------------------------------------
     def update(self, d: str, home: str, away: str, hs: int, as_: int,
