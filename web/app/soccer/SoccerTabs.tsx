@@ -18,6 +18,7 @@ import EloTrendChart from '@/app/components/EloTrendChart';
 import MlsBracket from '@/app/components/MlsBracket';
 import UclForecast from '@/app/components/UclForecast';
 import SlateMatchCard from '@/app/components/SlateMatchCard';
+import WomensWorldCup from '@/app/components/WomensWorldCup';
 import ModelFeatures from '@/app/components/ModelFeatures';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
@@ -36,6 +37,7 @@ const TABS = [
   { slug: 'forecast', label: 'Forecasts' },
   { slug: 'slate', label: "Today's Slate" },
   { slug: 'ratings', label: 'Club Ratings' },
+  { slug: 'womens-wc', label: "Women's World Cup" },
 ] as const;
 
 type TabSlug = (typeof TABS)[number]['slug'];
@@ -943,6 +945,7 @@ export default function SoccerTabs() {
       {tab === 'forecast' && <ForecastTab />}
       {tab === 'slate' && <SlateTab />}
       {tab === 'ratings' && <RatingsTab />}
+      {tab === 'womens-wc' && <WomensWorldCup />}
     </div>
   );
 }

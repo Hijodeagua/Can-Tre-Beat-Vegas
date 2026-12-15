@@ -1,0 +1,32 @@
+{
+  "a": 0.22868043156449835,
+  "b": 0.21467033394513924,
+  "rho": 0.13,
+  "n_matches": 654,
+  "fit_window": "2011-01-01..2023-12-31 major finals (WC, Olympics, continental)",
+  "base_goals_per_team_even": 1.257,
+  "observed_draw_rate": 0.17,
+  "predicted_draw_rate": 0.158,
+  "elo_config": {
+    "start_date": "1971-01-01",
+    "base": 1500.0,
+    "home_advantage": 120.0,
+    "k": {
+      "world_cup": 60.0,
+      "olympics": 60.0,
+      "continental": 50.0,
+      "finalissima": 40.0,
+      "qualifier": 40.0,
+      "nations": 30.0,
+      "invitational": 20.0,
+      "regional": 20.0,
+      "friendly": 15.0
+    },
+    "mov": "log",
+    "mov_cap": null,
+    "provisional_matches": 15,
+    "provisional_k_mult": 1.5,
+    "seed_debutants": true,
+    "inactivity_regress": 0.0
+  }
+}
