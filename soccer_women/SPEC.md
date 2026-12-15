@@ -14,6 +14,7 @@ python -m soccer_women.data.clean           # aliases, issue #3 fixes, reports/t
 python -m soccer_women.model.backtest       # grid + walk-forward backtest -> reports/, artifacts/tuned_config.json
 python -m soccer_women.model.goals          # Poisson + Dixon-Coles fit -> artifacts/params.json
 python -m soccer_women.model.export_ratings # artifacts/elo_ratings_women.json
+python -m soccer_women.model.export_history # month-by-month Elo since Dec 2018 -> womens_elo_history.json
 python -m soccer_women.model.simulate       # web/public/data/soccer/womens_wc_2027.json (played 2027 results locked in)
 python -m soccer_women.model.freeze --auto  # snapshot -> womens_wc_2027_frozen.json (pre-tournament on/after 23 Jun 2027)
 python -m soccer_women.model.grade          # frozen picks vs results -> womens_wc_2027_accuracy.json
@@ -26,7 +27,8 @@ pre-tournament snapshot is due, or it is run by hand. The grid and goal fit
 are run by hand.
 
 Site: the "Women's World Cup" tab on `/vegas/soccer`, and
-`/vegas/soccer/womens` with the forecast, frozen picks (a "post-draw"
+`/vegas/soccer/womens` with the forecast, an Elo-over-time chart (since 2018
+or since 2022), frozen picks (a "post-draw"
 snapshot from 15 Dec 2026, then "pre-tournament") and accuracy, graded from
 24 June 2027.
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { accentVars, sportByKey } from '@/app/lib/sports';
 import WomensWorldCup from '@/app/components/WomensWorldCup';
+import WomensEloHistory from '@/app/components/WomensEloHistory';
 import { Accuracy, FrozenPicks } from '@/app/components/WomensWcTracking';
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function WomensWorldCupPage() {
       </div>
       <WomensWorldCup showPageLink={false} />
       <div className="mt-10 space-y-10">
+        <WomensEloHistory />
         <FrozenPicks />
         <Accuracy />
       </div>
