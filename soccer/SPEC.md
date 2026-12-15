@@ -7,7 +7,9 @@ next-48-hours slate and (later) a full tournament Monte Carlo simulation.
 
 *Club football lives next door: the top-5 European league Elo models
 (Premier League, Bundesliga, La Liga, Serie A, Ligue 1) are specified in
-[`clubs/SPEC.md`](clubs/SPEC.md).*
+[`clubs/SPEC.md`](clubs/SPEC.md). The women's international Elo and the
+2027 Women's World Cup forecast are in
+[`../soccer_women/SPEC.md`](../soccer_women/SPEC.md).*
 
 ## Core idea
 

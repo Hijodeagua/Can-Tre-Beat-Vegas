@@ -1,0 +1,1503 @@
+{
+  "generatedAt": "2026-12-15T06:07:26+00:00",
+  "source": "Can-Tre-Beat-Vegas women's soccer Elo (soccer_women/model/elo.py)",
+  "startDate": "1971-01-01",
+  "baseRating": 1500.0,
+  "homeAdvantage": 120.0,
+  "minMatches": 5,
+  "matchesProcessed": 11678,
+  "dataThrough": "2026-12-05",
+  "ratings": [
+    {
+      "team": "Spain",
+      "elo": 2425.0,
+      "matches": 281,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "United States",
+      "elo": 2303.3,
+      "matches": 604,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "England",
+      "elo": 2301.4,
+      "matches": 382,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Japan",
+      "elo": 2280.2,
+      "matches": 403,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Germany",
+      "elo": 2261.8,
+      "matches": 426,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "France",
+      "elo": 2254.0,
+      "matches": 374,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Brazil",
+      "elo": 2233.1,
+      "matches": 325,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Canada",
+      "elo": 2194.2,
+      "matches": 358,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Sweden",
+      "elo": 2157.0,
+      "matches": 492,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Denmark",
+      "elo": 2132.0,
+      "matches": 438,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Netherlands",
+      "elo": 2121.4,
+      "matches": 343,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Italy",
+      "elo": 2100.1,
+      "matches": 399,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "North Korea",
+      "elo": 2087.2,
+      "matches": 200,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Norway",
+      "elo": 2069.5,
+      "matches": 476,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Australia",
+      "elo": 2059.8,
+      "matches": 325,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Colombia",
+      "elo": 2008.6,
+      "matches": 151,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "China",
+      "elo": 1977.3,
+      "matches": 479,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Mexico",
+      "elo": 1972.3,
+      "matches": 297,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Great Britain",
+      "elo": 1951.5,
+      "matches": 8,
+      "confederation": NaN,
+      "provisional": true
+    },
+    {
+      "team": "Iceland",
+      "elo": 1949.1,
+      "matches": 279,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Republic of Ireland",
+      "elo": 1946.2,
+      "matches": 240,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Nigeria",
+      "elo": 1938.0,
+      "matches": 212,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "South Africa",
+      "elo": 1935.0,
+      "matches": 244,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Belgium",
+      "elo": 1923.8,
+      "matches": 258,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Scotland",
+      "elo": 1918.4,
+      "matches": 264,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "South Korea",
+      "elo": 1918.2,
+      "matches": 317,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Cameroon",
+      "elo": 1899.6,
+      "matches": 143,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Ghana",
+      "elo": 1884.6,
+      "matches": 152,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Russia",
+      "elo": 1880.7,
+      "matches": 238,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Finland",
+      "elo": 1873.4,
+      "matches": 353,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Austria",
+      "elo": 1871.2,
+      "matches": 201,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Argentina",
+      "elo": 1870.0,
+      "matches": 158,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Portugal",
+      "elo": 1854.4,
+      "matches": 307,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Ivory Coast",
+      "elo": 1844.2,
+      "matches": 89,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Switzerland",
+      "elo": 1841.2,
+      "matches": 279,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Morocco",
+      "elo": 1832.2,
+      "matches": 98,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Zambia",
+      "elo": 1828.9,
+      "matches": 140,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Algeria",
+      "elo": 1826.3,
+      "matches": 99,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Haiti",
+      "elo": 1826.2,
+      "matches": 114,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Malawi",
+      "elo": 1823.0,
+      "matches": 74,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Jamaica",
+      "elo": 1818.7,
+      "matches": 134,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "New Zealand",
+      "elo": 1800.7,
+      "matches": 232,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Poland",
+      "elo": 1797.4,
+      "matches": 209,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Panama",
+      "elo": 1767.3,
+      "matches": 95,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Costa Rica",
+      "elo": 1765.9,
+      "matches": 217,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Wales",
+      "elo": 1763.1,
+      "matches": 217,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Senegal",
+      "elo": 1751.2,
+      "matches": 90,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Tanzania",
+      "elo": 1733.7,
+      "matches": 111,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Puerto Rico",
+      "elo": 1726.4,
+      "matches": 56,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Ukraine",
+      "elo": 1710.1,
+      "matches": 192,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Taiwan",
+      "elo": 1699.3,
+      "matches": 235,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Czech Republic",
+      "elo": 1692.5,
+      "matches": 200,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Burkina Faso",
+      "elo": 1692.4,
+      "matches": 39,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Vietnam",
+      "elo": 1690.6,
+      "matches": 255,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Philippines",
+      "elo": 1685.6,
+      "matches": 191,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Venezuela",
+      "elo": 1681.1,
+      "matches": 87,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Kenya",
+      "elo": 1673.7,
+      "matches": 75,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Mali",
+      "elo": 1672.2,
+      "matches": 98,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Slovenia",
+      "elo": 1672.2,
+      "matches": 136,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Ethiopia",
+      "elo": 1666.1,
+      "matches": 67,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Serbia",
+      "elo": 1661.7,
+      "matches": 163,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Cuba",
+      "elo": 1660.5,
+      "matches": 51,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "El Salvador",
+      "elo": 1657.6,
+      "matches": 73,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Dominican Republic",
+      "elo": 1649.3,
+      "matches": 56,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Paraguay",
+      "elo": 1644.5,
+      "matches": 73,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Uganda",
+      "elo": 1638.8,
+      "matches": 61,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Czechoslovakia",
+      "elo": 1630.5,
+      "matches": 23,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Guyana",
+      "elo": 1625.3,
+      "matches": 37,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Uzbekistan",
+      "elo": 1622.0,
+      "matches": 121,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Cape Verde",
+      "elo": 1599.3,
+      "matches": 18,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Thailand",
+      "elo": 1597.6,
+      "matches": 306,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Liberia",
+      "elo": 1596.8,
+      "matches": 12,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Chile",
+      "elo": 1589.4,
+      "matches": 149,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Myanmar",
+      "elo": 1586.2,
+      "matches": 194,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Benin",
+      "elo": 1585.8,
+      "matches": 23,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Papua New Guinea",
+      "elo": 1580.8,
+      "matches": 110,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Togo",
+      "elo": 1577.8,
+      "matches": 20,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Central African Republic",
+      "elo": 1577.2,
+      "matches": 14,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Congo",
+      "elo": 1576.9,
+      "matches": 26,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Bermuda",
+      "elo": 1573.6,
+      "matches": 33,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Equatorial Guinea",
+      "elo": 1573.2,
+      "matches": 59,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Namibia",
+      "elo": 1572.5,
+      "matches": 60,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Gambia",
+      "elo": 1564.8,
+      "matches": 25,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Chad",
+      "elo": 1564.0,
+      "matches": 12,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Zimbabwe",
+      "elo": 1558.8,
+      "matches": 94,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Turkey",
+      "elo": 1551.6,
+      "matches": 130,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Botswana",
+      "elo": 1549.4,
+      "matches": 80,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Guatemala",
+      "elo": 1548.5,
+      "matches": 98,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Trinidad and Tobago",
+      "elo": 1546.3,
+      "matches": 130,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "DR Congo",
+      "elo": 1542.9,
+      "matches": 55,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Hungary",
+      "elo": 1539.1,
+      "matches": 223,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Tunisia",
+      "elo": 1537.4,
+      "matches": 61,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Uruguay",
+      "elo": 1536.8,
+      "matches": 73,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Burundi",
+      "elo": 1531.7,
+      "matches": 26,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Nicaragua",
+      "elo": 1518.8,
+      "matches": 76,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Belarus",
+      "elo": 1517.5,
+      "matches": 154,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Ecuador",
+      "elo": 1515.3,
+      "matches": 82,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Madagascar",
+      "elo": 1505.1,
+      "matches": 23,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Northern Ireland",
+      "elo": 1488.8,
+      "matches": 189,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Angola",
+      "elo": 1477.8,
+      "matches": 37,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Aruba",
+      "elo": 1474.9,
+      "matches": 38,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Réunion",
+      "elo": 1474.9,
+      "matches": 9,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "India",
+      "elo": 1471.6,
+      "matches": 152,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Egypt",
+      "elo": 1470.9,
+      "matches": 51,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Mauritania",
+      "elo": 1470.4,
+      "matches": 12,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Iran",
+      "elo": 1466.6,
+      "matches": 76,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Eritrea",
+      "elo": 1463.8,
+      "matches": 10,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Slovakia",
+      "elo": 1463.5,
+      "matches": 188,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Saint Lucia",
+      "elo": 1462.5,
+      "matches": 32,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Romania",
+      "elo": 1460.9,
+      "matches": 202,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Rwanda",
+      "elo": 1454.1,
+      "matches": 19,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Suriname",
+      "elo": 1453.0,
+      "matches": 44,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Comoros",
+      "elo": 1451.6,
+      "matches": 25,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Gabon",
+      "elo": 1450.2,
+      "matches": 23,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Greece",
+      "elo": 1445.8,
+      "matches": 166,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Saint Kitts and Nevis",
+      "elo": 1437.8,
+      "matches": 32,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Curaçao",
+      "elo": 1436.7,
+      "matches": 23,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Guinea-Bissau",
+      "elo": 1434.5,
+      "matches": 16,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Jordan",
+      "elo": 1434.2,
+      "matches": 129,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Belize",
+      "elo": 1432.7,
+      "matches": 29,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Mozambique",
+      "elo": 1432.4,
+      "matches": 40,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Samoa",
+      "elo": 1429.2,
+      "matches": 47,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Solomon Islands",
+      "elo": 1422.9,
+      "matches": 56,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Nepal",
+      "elo": 1415.7,
+      "matches": 93,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Martinique",
+      "elo": 1408.0,
+      "matches": 18,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Bangladesh",
+      "elo": 1407.9,
+      "matches": 67,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "South Sudan",
+      "elo": 1407.0,
+      "matches": 21,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "São Tomé and Príncipe",
+      "elo": 1405.5,
+      "matches": 7,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Croatia",
+      "elo": 1404.4,
+      "matches": 167,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Israel",
+      "elo": 1398.6,
+      "matches": 144,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Honduras",
+      "elo": 1394.2,
+      "matches": 47,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Fiji",
+      "elo": 1393.4,
+      "matches": 77,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "elo": 1390.7,
+      "matches": 146,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Grenada",
+      "elo": 1387.1,
+      "matches": 27,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Albania",
+      "elo": 1385.8,
+      "matches": 88,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Saint Vincent and the Grenadines",
+      "elo": 1385.4,
+      "matches": 29,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Vanuatu",
+      "elo": 1380.8,
+      "matches": 45,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Hong Kong",
+      "elo": 1379.4,
+      "matches": 154,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Niger",
+      "elo": 1375.7,
+      "matches": 10,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Barbados",
+      "elo": 1364.7,
+      "matches": 31,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Sierra Leone",
+      "elo": 1364.2,
+      "matches": 19,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Zanzibar",
+      "elo": 1360.4,
+      "matches": 9,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Guadeloupe",
+      "elo": 1348.9,
+      "matches": 7,
+      "confederation": "CONCACAF",
+      "provisional": true
+    },
+    {
+      "team": "Kosovo",
+      "elo": 1344.1,
+      "matches": 63,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Bonaire",
+      "elo": 1343.8,
+      "matches": 6,
+      "confederation": "CONCACAF",
+      "provisional": true
+    },
+    {
+      "team": "Peru",
+      "elo": 1342.0,
+      "matches": 73,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Azerbaijan",
+      "elo": 1342.0,
+      "matches": 69,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Eswatini",
+      "elo": 1340.1,
+      "matches": 33,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Lesotho",
+      "elo": 1330.7,
+      "matches": 35,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Djibouti",
+      "elo": 1323.6,
+      "matches": 15,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "United States Virgin Islands",
+      "elo": 1323.6,
+      "matches": 34,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Montenegro",
+      "elo": 1304.6,
+      "matches": 79,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Bahamas",
+      "elo": 1295.9,
+      "matches": 7,
+      "confederation": "CONCACAF",
+      "provisional": true
+    },
+    {
+      "team": "Guam",
+      "elo": 1295.1,
+      "matches": 66,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Lebanon",
+      "elo": 1289.4,
+      "matches": 58,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Guinea",
+      "elo": 1289.0,
+      "matches": 33,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Kiribati",
+      "elo": 1282.3,
+      "matches": 6,
+      "confederation": "OFC",
+      "provisional": true
+    },
+    {
+      "team": "Cambodia",
+      "elo": 1276.2,
+      "matches": 30,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Antigua and Barbuda",
+      "elo": 1274.5,
+      "matches": 38,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Lithuania",
+      "elo": 1269.2,
+      "matches": 135,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Saudi Arabia",
+      "elo": 1269.2,
+      "matches": 43,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "British Virgin Islands",
+      "elo": 1268.5,
+      "matches": 11,
+      "confederation": "CONCACAF",
+      "provisional": true
+    },
+    {
+      "team": "New Caledonia",
+      "elo": 1264.0,
+      "matches": 43,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Malaysia",
+      "elo": 1262.0,
+      "matches": 130,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Pakistan",
+      "elo": 1262.0,
+      "matches": 34,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Anguilla",
+      "elo": 1256.4,
+      "matches": 20,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "American Samoa",
+      "elo": 1252.4,
+      "matches": 30,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Mauritius",
+      "elo": 1250.0,
+      "matches": 22,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Seychelles",
+      "elo": 1248.7,
+      "matches": 16,
+      "confederation": "CAF",
+      "provisional": false
+    },
+    {
+      "team": "Tahiti",
+      "elo": 1243.4,
+      "matches": 37,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Libya",
+      "elo": 1241.0,
+      "matches": 7,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Dominica",
+      "elo": 1233.3,
+      "matches": 37,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Kuwait",
+      "elo": 1221.4,
+      "matches": 5,
+      "confederation": "AFC",
+      "provisional": true
+    },
+    {
+      "team": "Turkmenistan",
+      "elo": 1220.7,
+      "matches": 11,
+      "confederation": "AFC",
+      "provisional": true
+    },
+    {
+      "team": "Indonesia",
+      "elo": 1219.1,
+      "matches": 113,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Northern Mariana Islands",
+      "elo": 1218.6,
+      "matches": 19,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "United Arab Emirates",
+      "elo": 1214.9,
+      "matches": 37,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Estonia",
+      "elo": 1212.2,
+      "matches": 198,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Palestine",
+      "elo": 1212.1,
+      "matches": 69,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Bhutan",
+      "elo": 1208.7,
+      "matches": 39,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Cayman Islands",
+      "elo": 1206.1,
+      "matches": 22,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Malta",
+      "elo": 1201.9,
+      "matches": 119,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Kyrgyzstan",
+      "elo": 1198.7,
+      "matches": 31,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Latvia",
+      "elo": 1196.2,
+      "matches": 130,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Sudan",
+      "elo": 1188.0,
+      "matches": 6,
+      "confederation": "CAF",
+      "provisional": true
+    },
+    {
+      "team": "Cook Islands",
+      "elo": 1178.5,
+      "matches": 44,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Kazakhstan",
+      "elo": 1170.2,
+      "matches": 123,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Syria",
+      "elo": 1169.3,
+      "matches": 25,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Afghanistan",
+      "elo": 1165.5,
+      "matches": 20,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Bahrain",
+      "elo": 1160.6,
+      "matches": 51,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Iraq",
+      "elo": 1156.4,
+      "matches": 21,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Luxembourg",
+      "elo": 1155.7,
+      "matches": 59,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Tonga",
+      "elo": 1155.0,
+      "matches": 54,
+      "confederation": "OFC",
+      "provisional": false
+    },
+    {
+      "team": "Faroe Islands",
+      "elo": 1141.0,
+      "matches": 103,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Moldova",
+      "elo": 1140.1,
+      "matches": 89,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Bolivia",
+      "elo": 1133.7,
+      "matches": 53,
+      "confederation": "CONMEBOL",
+      "provisional": false
+    },
+    {
+      "team": "Laos",
+      "elo": 1119.8,
+      "matches": 57,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Bulgaria",
+      "elo": 1116.9,
+      "matches": 105,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Singapore",
+      "elo": 1111.3,
+      "matches": 116,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Macau",
+      "elo": 1110.1,
+      "matches": 11,
+      "confederation": "AFC",
+      "provisional": true
+    },
+    {
+      "team": "Timor-Leste",
+      "elo": 1104.2,
+      "matches": 26,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Sri Lanka",
+      "elo": 1080.8,
+      "matches": 39,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Mongolia",
+      "elo": 1078.0,
+      "matches": 23,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Cyprus",
+      "elo": 1068.9,
+      "matches": 61,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Georgia",
+      "elo": 1063.0,
+      "matches": 80,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Tajikistan",
+      "elo": 1048.4,
+      "matches": 30,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "North Macedonia",
+      "elo": 1044.4,
+      "matches": 92,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Turks and Caicos Islands",
+      "elo": 1042.5,
+      "matches": 18,
+      "confederation": "CONCACAF",
+      "provisional": false
+    },
+    {
+      "team": "Armenia",
+      "elo": 1026.4,
+      "matches": 67,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Liechtenstein",
+      "elo": 968.5,
+      "matches": 20,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Maldives",
+      "elo": 958.5,
+      "matches": 57,
+      "confederation": "AFC",
+      "provisional": false
+    },
+    {
+      "team": "Andorra",
+      "elo": 954.7,
+      "matches": 39,
+      "confederation": "UEFA",
+      "provisional": false
+    },
+    {
+      "team": "Gibraltar",
+      "elo": 896.5,
+      "matches": 20,
+      "confederation": "UEFA",
+      "provisional": false
+    }
+  ]
+}
