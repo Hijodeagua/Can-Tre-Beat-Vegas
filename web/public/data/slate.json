@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T02:43:43Z",
+  "generated_at": "2026-12-15T07:16:49Z",
   "window_hours": 48,
   "sports": [
     {
       "key": "nfl",
       "name": "NFL",
       "snapshot": {
-        "file": "odds_api_data_2026-12-14-0951.csv",
-        "pulled_at_et": "2026-12-14 04:51:21"
+        "file": "odds_api_data_2026-12-15-0716.csv",
+        "pulled_at_et": "2026-12-15 02:16:47"
       },
       "games": []
     },
@@ -15,115 +15,225 @@
       "key": "nba",
       "name": "NBA",
       "snapshot": {
-        "file": "nba_odds_api_data_2026-12-14-0951.csv",
-        "pulled_at_et": "2026-12-14 04:51:21"
+        "file": "nba_odds_api_data_2026-12-15-0716.csv",
+        "pulled_at_et": "2026-12-15 02:16:47"
       },
       "games": [
         {
-          "game_id": "d14b3874b13c4a8222d11b881936eb0f",
-          "commence_et": "2026-12-14 22:10",
-          "home_team": "Los Angeles Lakers",
-          "away_team": "New Orleans Pelicans",
+          "game_id": "e57194a2289b9f9bbc6466242a468a0b",
+          "commence_et": "2026-12-15 20:11",
+          "home_team": "Cleveland Cavaliers",
+          "away_team": "San Antonio Spurs",
           "consensus": {
-            "home_ml": -265.89,
-            "away_ml": 217.0,
-            "home_spread": -6.67,
-            "home_spread_odds": -111.44,
-            "away_spread_odds": -108.0,
-            "total": 228.33,
-            "over_odds": -61.11,
-            "under_odds": -114.33,
-            "home_win_prob": 0.697301692236507
+            "home_ml": 161.75,
+            "away_ml": -194.0,
+            "home_spread": 4.56,
+            "home_spread_odds": -107.0,
+            "away_spread_odds": -112.33,
+            "total": 225.72,
+            "over_odds": -108.89,
+            "under_odds": -110.44,
+            "home_win_prob": 0.36667726788019384
           },
           "books": [
             {
               "book": "FanDuel",
-              "home_ml": -275.0,
-              "away_ml": 225.0,
-              "home_spread_odds": -115.0,
-              "away_spread_odds": -105.0,
+              "home_ml": 160.0,
+              "away_ml": -190.0,
+              "home_spread_odds": -108.0,
+              "away_spread_odds": -112.0,
               "over_odds": -105.0,
               "under_odds": -115.0
-            },
-            {
-              "book": "BetRivers",
-              "home_ml": -275.0,
-              "away_ml": 210.0,
-              "home_spread_odds": -117.0,
-              "away_spread_odds": -106.0,
-              "over_odds": 106.0,
-              "under_odds": -130.0
-            },
-            {
-              "book": "BetOnline.ag",
-              "home_ml": -260.0,
-              "away_ml": 215.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -103.0,
-              "under_odds": -117.0
-            },
-            {
-              "book": "DraftKings",
-              "home_ml": -265.0,
-              "away_ml": 217.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
-              "over_odds": -113.0,
-              "under_odds": -107.0
-            },
-            {
-              "book": "LowVig.ag",
-              "home_ml": -258.0,
-              "away_ml": 218.0,
-              "home_spread_odds": -106.0,
-              "away_spread_odds": -106.0,
-              "over_odds": 100.0,
-              "under_odds": -115.0
-            },
-            {
-              "book": "BetMGM",
-              "home_ml": -275.0,
-              "away_ml": 225.0,
-              "home_spread_odds": -115.0,
-              "away_spread_odds": -105.0,
-              "over_odds": -110.0,
-              "under_odds": -110.0
             },
             {
               "book": "MyBookie.ag",
-              "home_ml": -265.0,
-              "away_ml": 210.0,
+              "home_ml": 156.0,
+              "away_ml": -193.0,
               "home_spread_odds": -110.0,
               "away_spread_odds": -110.0,
               "over_odds": -110.0,
               "under_odds": -110.0
             },
             {
-              "book": "Bovada",
-              "home_ml": -260.0,
-              "away_ml": 215.0,
-              "home_spread_odds": -110.0,
-              "away_spread_odds": -110.0,
+              "book": "BetRivers",
+              "home_ml": 160.0,
+              "away_ml": -200.0,
+              "home_spread_odds": -109.0,
+              "away_spread_odds": -113.0,
+              "over_odds": -108.0,
+              "under_odds": -114.0
+            },
+            {
+              "book": "DraftKings",
+              "home_ml": 162.0,
+              "away_ml": -194.0,
+              "home_spread_odds": -105.0,
+              "away_spread_odds": -115.0,
               "over_odds": -110.0,
               "under_odds": -110.0
+            },
+            {
+              "book": "BetOnline.ag",
+              "home_ml": 165.0,
+              "away_ml": -190.0,
+              "home_spread_odds": -105.0,
+              "away_spread_odds": -115.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "LowVig.ag",
+              "home_ml": 166.0,
+              "away_ml": -190.0,
+              "home_spread_odds": -101.0,
+              "away_spread_odds": -111.0,
+              "over_odds": -107.0,
+              "under_odds": -107.0
             },
             {
               "book": "BetUS",
-              "home_ml": -260.0,
-              "away_ml": 218.0,
+              "home_ml": null,
+              "away_ml": null,
+              "home_spread_odds": -105.0,
+              "away_spread_odds": -115.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "BetMGM",
+              "home_ml": 160.0,
+              "away_ml": -200.0,
+              "home_spread_odds": -105.0,
+              "away_spread_odds": -115.0,
+              "over_odds": -110.0,
+              "under_odds": -108.0
+            },
+            {
+              "book": "Bovada",
+              "home_ml": 165.0,
+              "away_ml": -195.0,
+              "home_spread_odds": -115.0,
+              "away_spread_odds": -105.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            }
+          ],
+          "line_movement": {
+            "first_seen": "2026-12-15 02:16:47",
+            "spread": 4.56,
+            "total": 225.72,
+            "home_ml": 161.75,
+            "away_ml": -194.0,
+            "spread_delta": 0.0,
+            "total_delta": 0.0
+          },
+          "model": null
+        },
+        {
+          "game_id": "bade1318616ed803656414ff90a37fb5",
+          "commence_et": "2026-12-15 23:10",
+          "home_team": "Portland Trail Blazers",
+          "away_team": "Denver Nuggets",
+          "consensus": {
+            "home_ml": 102.38,
+            "away_ml": -122.25,
+            "home_spread": 1.33,
+            "home_spread_odds": -109.11,
+            "away_spread_odds": -110.0,
+            "total": 231.78,
+            "over_odds": -111.78,
+            "under_odds": -108.56,
+            "home_win_prob": 0.4732151193348458
+          },
+          "books": [
+            {
+              "book": "FanDuel",
+              "home_ml": 102.0,
+              "away_ml": -120.0,
               "home_spread_odds": -110.0,
               "away_spread_odds": -110.0,
               "over_odds": -105.0,
               "under_odds": -115.0
+            },
+            {
+              "book": "MyBookie.ag",
+              "home_ml": 100.0,
+              "away_ml": -122.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -110.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "BetRivers",
+              "home_ml": 108.0,
+              "away_ml": -132.0,
+              "home_spread_odds": -107.0,
+              "away_spread_odds": -115.0,
+              "over_odds": -118.0,
+              "under_odds": -112.0
+            },
+            {
+              "book": "DraftKings",
+              "home_ml": 102.0,
+              "away_ml": -121.0,
+              "home_spread_odds": -113.0,
+              "away_spread_odds": -107.0,
+              "over_odds": -115.0,
+              "under_odds": -105.0
+            },
+            {
+              "book": "BetOnline.ag",
+              "home_ml": 100.0,
+              "away_ml": -120.0,
+              "home_spread_odds": -108.0,
+              "away_spread_odds": -112.0,
+              "over_odds": -115.0,
+              "under_odds": -105.0
+            },
+            {
+              "book": "LowVig.ag",
+              "home_ml": 102.0,
+              "away_ml": -118.0,
+              "home_spread_odds": -104.0,
+              "away_spread_odds": -108.0,
+              "over_odds": -113.0,
+              "under_odds": -102.0
+            },
+            {
+              "book": "BetUS",
+              "home_ml": null,
+              "away_ml": null,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -110.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
+            },
+            {
+              "book": "BetMGM",
+              "home_ml": 100.0,
+              "away_ml": -120.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -108.0,
+              "over_odds": -110.0,
+              "under_odds": -108.0
+            },
+            {
+              "book": "Bovada",
+              "home_ml": 105.0,
+              "away_ml": -125.0,
+              "home_spread_odds": -110.0,
+              "away_spread_odds": -110.0,
+              "over_odds": -110.0,
+              "under_odds": -110.0
             }
           ],
           "line_movement": {
-            "first_seen": "2026-12-14 04:51:21",
-            "spread": -6.67,
-            "total": 228.33,
-            "home_ml": -265.89,
-            "away_ml": 217.0,
+            "first_seen": "2026-12-15 02:16:47",
+            "spread": 1.33,
+            "total": 231.78,
+            "home_ml": 102.38,
+            "away_ml": -122.25,
             "spread_delta": 0.0,
             "total_delta": 0.0
           },
