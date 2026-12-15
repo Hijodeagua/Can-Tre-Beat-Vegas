@@ -127,7 +127,39 @@ def rank_group(rng, slots, results):
     return np.argsort(-key, axis=1)
 
 
-def simulate(fx, br, model: Model, n_sims: int, seed: int):
+GROUP_END = "2027-07-09"
+
+
+def played_results(df=None, shootouts=None) -> dict:
+    """Played 2027 matches (play-offs from 2027-01-01, finals from June),
+    keyed by (stage, frozenset of teams). stage is "playoff", "group" or the
+    match date for knockouts. Value: {team: goals, "winner": team or None}."""
+    from soccer_women.data.clean import load_shootouts
+    df = load_clean() if df is None else df
+    so = load_shootouts() if shootouts is None else shootouts
+    so_win = {(d, frozenset((h, a))): w for d, h, a, w in
+              zip(so["date"], so["home_team"], so["away_team"], so["winner"])}
+    rows = df[((df["tournament"] == "FIFA World Cup qualification") & (df["date"] >= "2027-01-01")) |
+              ((df["tournament"] == "FIFA World Cup") & (df["date"] >= "2027-06-01"))]
+    out = {}
+    for d, h, a, hs, as_, t in zip(rows["date"], rows["home_team"], rows["away_team"],
+                                   rows["home_score"], rows["away_score"], rows["tournament"]):
+        pair = frozenset((h, a))
+        if t != "FIFA World Cup":
+            stage = "playoff"
+        elif d < GROUP_END:
+            stage = "group"
+        else:
+            stage = d
+        winner = h if hs > as_ else a if as_ > hs else so_win.get((d, pair))
+        out[(stage, pair)] = {h: int(hs), a: int(as_), "winner": winner, "date": d}
+    return out
+
+
+def simulate(fx, br, model: Model, n_sims: int, seed: int, played: dict | None = None):
+    """`played` (from played_results) locks in real results: play-off
+    winners, group scores and knockout winners replace sampled ones."""
+    played = played or {}
     rng = np.random.default_rng(seed)
     idx = model.idx
     n_teams = len(model.teams)
@@ -141,6 +173,9 @@ def simulate(fx, br, model: Model, n_sims: int, seed: int):
     for code, po in fx["playoffs"].items():
         h = np.full(n_sims, idx[po["teams"][0]]); a = np.full(n_sims, idx[po["teams"][1]])
         w, _ = model.knockout(rng, h, a)
+        real = played.get(("playoff", frozenset(po["teams"])))
+        if real and real["winner"]:
+            w = np.full(n_sims, idx[real["winner"]])
         slot[code] = w
         bump("qualify", w)
 
@@ -159,6 +194,12 @@ def simulate(fx, br, model: Model, n_sims: int, seed: int):
                 continue
             si, sj = members.index(f["home"]), members.index(f["away"])
             hg, ag = model.scores(rng, arrs[:, si], arrs[:, sj])
+            hi, ai = arrs[0, si], arrs[0, sj]
+            if (arrs[:, si] == hi).all() and (arrs[:, sj] == ai).all():
+                real = played.get(("group", frozenset((model.teams[hi], model.teams[ai]))))
+                if real:
+                    hg = np.full(n_sims, real[model.teams[hi]])
+                    ag = np.full(n_sims, real[model.teams[ai]])
             results.append((si, sj, hg, ag))
         order = rank_group(rng, arrs, results)
         rows = np.arange(n_sims)
@@ -169,7 +210,17 @@ def simulate(fx, br, model: Model, n_sims: int, seed: int):
 
     stage_key = {"round_of_16": "qf", "quarter_final": "sf", "semi_final": "final"}
     for m in sorted(br["matches"], key=lambda m: m["match"]):
-        w, l = model.knockout(rng, pos[m["home"]], pos[m["away"]])
+        h, a = pos[m["home"]], pos[m["away"]]
+        w, l = model.knockout(rng, h, a)
+        for (stage, pair), real in played.items():
+            if stage != m["date"] or not real["winner"]:
+                continue
+            t1, t2 = (idx[t] for t in pair)
+            mask = ((h == t1) & (a == t2)) | ((h == t2) & (a == t1))
+            win = idx[real["winner"]]
+            lose = t1 if win == t2 else t2
+            w = np.where(mask, win, w)
+            l = np.where(mask, lose, l)
         pos[f"W{m['match']}"] = w
         pos[f"L{m['match']}"] = l
         if m["stage"] in stage_key:
@@ -222,7 +273,8 @@ def main() -> None:
         raise SystemExit(f"No Elo rating for {missing}: check aliases.json")
     elo = {t: engine.ratings[t] for t in field}
     model = Model(field, elo, params, cfg.home_advantage)
-    probs = simulate(fx, br, model, args.sims, args.seed)
+    played = played_results()
+    probs = simulate(fx, br, model, args.sims, args.seed, played)
 
     group_of = {}
     for g, ms in fx["groups"].items():
@@ -273,6 +325,7 @@ def main() -> None:
         "markets_note": {"espn": ref["markets"]["espn_post_draw"]["as_of"] + ": " + ref["markets"]["espn_post_draw"]["note"],
                          "kalshi": ref["markets"]["kalshi"]["as_of"] + ": " + ref["markets"]["kalshi"]["note"]},
         "stale_teams": stale,
+        "played_2027": len(played),
         "notes": [
             "Brazil gets home advantage in every match; all other matches are neutral.",
             "Play-off slots (Austria v El Salvador, Venezuela v South Africa, Haiti v Ghana) are simulated until the February 2027 play-offs are played.",

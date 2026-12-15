@@ -1,0 +1,85 @@
+# Daily women's international Elo + 2027 Women's World Cup forecast:
+# pulls martj42/womens-international-results and, when it changed (or on a
+# manual run, or the day the pre-tournament snapshot is due), replays the
+# tuned Elo, re-runs the 50,000-sim Monte Carlo with played 2027 results
+# locked in, freezes the pre-tournament snapshot on/after 23 Jun 2027,
+# grades frozen picks, and commits the site JSON. Runs after the 10:00 UTC
+# men's/club soccer job.
+# The parameter grid (soccer_women.model.backtest) and the goal-model fit
+# (soccer_women.model.goals) are not re-run here; run them by hand when the
+# method changes.
+
+name: Women's World Cup Daily
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # daily 11:00 UTC, after soccer-daily (10:00)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: womens-wc-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  womens-wc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Refresh results
+        id: fetch
+        run: |
+          set -euo pipefail
+          python -m soccer_women.data.fetch_results
+          FROZEN=web/public/data/soccer/womens_wc_2027_frozen.json
+          DUE=$( [ "$(date -u +%F)" \> "2027-06-22" ] && ! grep -q '"pre-tournament"' "$FROZEN" && echo yes || echo no )
+          if [ -n "$(git status --porcelain soccer_women/data/raw/)" ] || [ "$DUE" = yes ] \
+             || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new results; skipping."
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clean, rate, simulate, freeze, grade
+        if: steps.fetch.outputs.run == 'yes'
+        run: |
+          set -euo pipefail
+          python -m soccer_women.data.clean
+          python -m pytest -q tests/test_womens_elo.py
+          python -m soccer_women.model.export_ratings
+          python -m soccer_women.model.simulate
+          python -m soccer_women.model.freeze --auto
+          python -m soccer_women.model.grade
+
+      - name: Commit and push outputs
+        if: steps.fetch.outputs.run == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add soccer_women/data/raw/ soccer_women/reports/tournaments.txt \
+                  soccer_women/model/artifacts/elo_ratings_women.json \
+                  web/public/data/soccer/womens_wc_2027*.json
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "Women's WC daily: $(date -u +%F)"
+            bash .github/scripts/git-push-retry.sh main
+          else
+            echo "No changes to commit."
+          fi

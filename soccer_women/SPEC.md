@@ -14,13 +14,21 @@ python -m soccer_women.data.clean           # aliases, issue #3 fixes, reports/t
 python -m soccer_women.model.backtest       # grid + walk-forward backtest -> reports/, artifacts/tuned_config.json
 python -m soccer_women.model.goals          # Poisson + Dixon-Coles fit -> artifacts/params.json
 python -m soccer_women.model.export_ratings # artifacts/elo_ratings_women.json
-python -m soccer_women.model.simulate       # web/public/data/soccer/womens_wc_2027.json
+python -m soccer_women.model.simulate       # web/public/data/soccer/womens_wc_2027.json (played 2027 results locked in)
+python -m soccer_women.model.freeze --auto  # snapshot -> womens_wc_2027_frozen.json (pre-tournament on/after 23 Jun 2027)
+python -m soccer_women.model.grade          # frozen picks vs results -> womens_wc_2027_accuracy.json
 ODDS_API_KEY=... python -m soccer_women.data.fetch_odds   # optional, by hand
 ```
 
-`.github/workflows/womens-wc-weekly.yml` runs fetch, clean, tests, export and
-simulate every Monday and commits the outputs. The grid and goal fit are run
-by hand.
+`.github/workflows/womens-wc-daily.yml` runs daily at 11:00 UTC (after the
+soccer job). It does the full run only when the results feed changed, the
+pre-tournament snapshot is due, or it is run by hand. The grid and goal fit
+are run by hand.
+
+Site: the "Women's World Cup" tab on `/vegas/soccer`, and
+`/vegas/soccer/womens` with the forecast, frozen picks (a "post-draw"
+snapshot from 15 Dec 2026, then "pre-tournament") and accuracy, graded from
+24 June 2027.
 
 ## Data
 
@@ -90,7 +98,6 @@ ranking snapshots aren't in the repo.
 - Bookmaker baseline for 2019 / 2023 (needs historical women's odds).
 - Tournament-level backtest (log loss of P(champion), P(semi-final)).
 - Squad-quality features (EA FC covers too few women's national teams).
-- The World_Cup_Tickets site (`/worldcup`) isn't in this project's repos,
-  so the `/womens` route there is not built. `artifacts/elo_ratings_women.json`
-  is in the same shape as the men's export for when it is.
+- TW chose (15 Dec 2026) to keep the women's pages in this repo rather than
+  World_Cup_Tickets.
 - Fair-play tiebreaker isn't modelled (lots instead).

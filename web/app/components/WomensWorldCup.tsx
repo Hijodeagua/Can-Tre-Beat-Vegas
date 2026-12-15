@@ -5,6 +5,7 @@
  * Data: public/data/soccer/womens_wc_2027.json, written by
  * `python -m soccer_women.model.simulate`.
  */
+import Link from 'next/link';
 import { useState } from 'react';
 import SortableThemedTable from '@/app/components/SortableThemedTable';
 import ThemedTable from '@/app/components/ThemedTable';
@@ -188,13 +189,20 @@ function GroupMatches() {
   );
 }
 
-export default function WomensWorldCup() {
+export default function WomensWorldCup({ showPageLink = true }: { showPageLink?: boolean }) {
   return (
     <div className="mt-6 space-y-8">
       <section>
         <h3 className="pixel m-0 text-[11px]" style={{ color: 'var(--th-ink)' }}>
           2027 WOMEN&apos;S WORLD CUP · BRAZIL · 24 JUN – 25 JUL
         </h3>
+        {showPageLink && (
+          <p className="mt-1 text-[13px]">
+            <Link href="/soccer/womens" style={{ color: 'var(--th-ink)' }}>
+              Frozen picks and accuracy →
+            </Link>
+          </p>
+        )}
         <div className="mt-3">
           <TitleOdds />
         </div>

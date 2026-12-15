@@ -145,3 +145,55 @@ def test_backtest_beats_fifa_replica():
     model = score(predict_events(tuned_config(), df, evs))
     fifa = score(predict_events(FIFA_REPLICA, df, evs))
     assert model["log_loss"] < fifa["log_loss"]
+
+
+# -- tournament tracking: locked-in results, freeze, grade ---------------------
+def _toy_model():
+    from soccer_women.model import simulate as sim
+    from soccer_women.model.goals import PARAMS_PATH
+
+    fx, br, _ = sim.load_inputs()
+    params = json.loads(PARAMS_PATH.read_text())
+    field = [m for g in fx["groups"].values() for m in g if m not in fx["playoffs"]]
+    field += [t for po in fx["playoffs"].values() for t in po["teams"]]
+    elo = {t: 1900.0 for t in field}
+    return sim, fx, br, sim.Model(field, elo, params, 100.0), params
+
+
+def test_played_results_are_locked_in():
+    sim, fx, br, model, _ = _toy_model()
+    i = model.idx
+    played = {
+        ("playoff", frozenset(("Austria", "El Salvador"))):
+            {"Austria": 0, "El Salvador": 1, "winner": "El Salvador", "date": "2027-02-20"},
+        ("group", frozenset(("Spain", "Australia"))):
+            {"Spain": 0, "Australia": 5, "winner": "Australia", "date": "2027-06-26"},
+    }
+    p = sim.simulate(fx, br, model, 3000, seed=3, played=played)
+    assert p["qualify"][i["El Salvador"]] == 1.0
+    assert p["qualify"][i["Austria"]] == 0.0
+    # A 5-0 loss leaves Spain clearly worse off than Australia among equals.
+    assert p["group_win"][i["Australia"]] > p["group_win"][i["Spain"]] + 0.2
+
+
+def test_grade_scores_played_matches():
+    from soccer_women.model.grade import grade_snapshot
+
+    _, _, _, model, params = _toy_model()
+    snap = {"label": "t", "frozenAt": "x", "data_through": "x", "host": "Brazil",
+            "home_advantage": 100.0, "goal_model": {k: params[k] for k in ("a", "b", "rho")},
+            "elo": {t: 2000.0 for t in model.teams} | {"Spain": 2400.0},
+            "teams": [{"team": "Spain", "p_champion": 0.3, "market_espn": 0.26,
+                       "market_kalshi": 0.39}]}
+    played = {
+        ("group", frozenset(("Spain", "Australia"))):
+            {"Spain": 2, "Australia": 0, "winner": "Spain", "date": "2027-06-26"},
+        ("2027-07-25", frozenset(("Spain", "England"))):
+            {"Spain": 1, "England": 1, "winner": "Spain", "date": "2027-07-25"},
+    }
+    g = grade_snapshot(snap, played)
+    assert g["summary"]["n"] == 2
+    first = next(m for m in g["matches"] if m["date"] == "2027-06-26")
+    assert first["pick_correct"] and first["log_loss"] < np.log(3)
+    assert g["champion"] == {"team": "Spain", "p_champion": 0.3,
+                             "market_espn": 0.26, "market_kalshi": 0.39}
