@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-15T10:24:24+00:00",
+ "generated_at": "2026-12-15T11:29:27+00:00",
  "run_date": "2026-12-15",
  "run": "am",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-15T10:21:52Z",
+  "started_utc": "2026-12-15T11:26:03Z",
   "label": "am",
   "event": "schedule",
-  "cron": "47 12 * * *",
-  "delay_min": 1294.9,
+  "cron": "17 14 * * *",
+  "delay_min": 1269.1,
   "live": true,
-  "scheduled_utc": "2026-12-14T12:47:00Z"
+  "scheduled_utc": "2026-12-14T14:17:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -493,43 +493,7 @@
    "model_am": "forest"
   }
  ],
- "graded_today": [
-  {
-   "game_id": 401910114,
-   "date": "2026-12-14",
-   "season": 2027,
-   "home_team": "Los Angeles Lakers",
-   "away_team": "New Orleans Pelicans",
-   "home_abbr": "LAL",
-   "away_abbr": "NOP",
-   "cup_round": "",
-   "run": "pm",
-   "model": "forest",
-   "pick": "Los Angeles Lakers",
-   "p_home": 0.7219,
-   "pick_prob": 0.7219,
-   "p_home_elo": 0.8285,
-   "close_p_home": 0.6973,
-   "model_line": 7.4,
-   "market_line": 6.67,
-   "home_score": 111.0,
-   "away_score": 103.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.3259,
-   "brier": 0.0773,
-   "elo_log_loss": 0.1881,
-   "elo_brier": 0.0294,
-   "close_log_loss": 0.3605,
-   "close_brier": 0.0916,
-   "d_ll_elo": 0.1377,
-   "d_ll_close": -0.0347,
-   "margin_err": 0.6,
-   "graded_on": "2026-12-15"
-  }
- ],
+ "graded_today": [],
  "graded_recent": [
   {
    "game_id": 401937079,
@@ -2336,10 +2300,22 @@
      "label": "am",
      "games": 2,
      "email": "morning run: held for an afternoon run"
+    },
+    {
+     "started_utc": "2026-12-15T11:26:03Z",
+     "started_et": "2026-12-15 06:26",
+     "event": "schedule",
+     "cron": "17 14 * * *",
+     "scheduled_utc": "2026-12-14T14:17:00Z",
+     "delay_min": 1269.1,
+     "slate_date": "2026-12-15",
+     "label": "am",
+     "games": 2,
+     "email": "morning run: held for an afternoon run"
     }
    ],
-   "scheduled_runs": 3,
-   "median_delay_min": 1200.0,
+   "scheduled_runs": 4,
+   "median_delay_min": 1234.0,
    "max_delay_min": 1295.0
   }
  },
