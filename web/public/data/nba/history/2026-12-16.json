@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-16T07:01:12+00:00",
+ "generated_at": "2026-12-16T07:31:51+00:00",
  "run_date": "2026-12-16",
  "run": "am",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-16T06:58:46Z",
+  "started_utc": "2026-12-16T07:29:27Z",
   "label": "am",
   "event": "schedule",
-  "cron": "17 14 * * *",
-  "delay_min": 1001.8,
+  "cron": "43 15 * * *",
+  "delay_min": 946.5,
   "live": true,
-  "scheduled_utc": "2026-12-15T14:17:00Z"
+  "scheduled_utc": "2026-12-15T15:43:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -867,43 +867,7 @@
    "model_am": "forest"
   }
  ],
- "graded_today": [
-  {
-   "game_id": 401910116,
-   "date": "2026-12-15",
-   "season": 2027,
-   "home_team": "Portland Trail Blazers",
-   "away_team": "Denver Nuggets",
-   "home_abbr": "POR",
-   "away_abbr": "DEN",
-   "cup_round": "",
-   "run": "pm",
-   "model": "forest",
-   "pick": "Portland Trail Blazers",
-   "p_home": 0.5913,
-   "pick_prob": 0.5913,
-   "p_home_elo": 0.5725,
-   "close_p_home": 0.4661,
-   "model_line": 3.0,
-   "market_line": -1.56,
-   "home_score": 111.0,
-   "away_score": 120.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": true,
-   "log_loss": 0.8948,
-   "brier": 0.3496,
-   "elo_log_loss": 0.8498,
-   "elo_brier": 0.3278,
-   "close_log_loss": 0.6276,
-   "close_brier": 0.2173,
-   "d_ll_elo": 0.045,
-   "d_ll_close": 0.2672,
-   "margin_err": 12.0,
-   "graded_on": "2026-12-16"
-  }
- ],
+ "graded_today": [],
  "graded_recent": [
   {
    "game_id": 401937110,
@@ -2735,9 +2699,21 @@
      "label": "am",
      "games": 13,
      "email": "morning run: held for an afternoon run"
+    },
+    {
+     "started_utc": "2026-12-16T07:29:27Z",
+     "started_et": "2026-12-16 02:29",
+     "event": "schedule",
+     "cron": "43 15 * * *",
+     "scheduled_utc": "2026-12-15T15:43:00Z",
+     "delay_min": 946.5,
+     "slate_date": "2026-12-16",
+     "label": "am",
+     "games": 13,
+     "email": "morning run: held for an afternoon run"
     }
    ],
-   "scheduled_runs": 10,
+   "scheduled_runs": 11,
    "median_delay_min": 1200.0,
    "max_delay_min": 1295.0
   }
