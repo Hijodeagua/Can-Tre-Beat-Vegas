@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-17T18:07:29+00:00",
+ "generated_at": "2026-12-17T19:02:28+00:00",
  "run_date": "2026-12-17",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-17T18:04:59Z",
+  "started_utc": "2026-12-17T19:00:00Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "47 12 * * *",
-  "delay_min": 318.0,
+  "cron": "17 14 * * *",
+  "delay_min": 283.0,
   "live": true,
-  "scheduled_utc": "2026-12-17T12:47:00Z"
+  "scheduled_utc": "2026-12-17T14:17:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -2744,18 +2744,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-16T02:37:53Z",
-     "started_et": "2026-12-15 21:37",
-     "event": "schedule",
-     "cron": "37 6 * * *",
-     "scheduled_utc": "2026-12-15T06:37:00Z",
-     "delay_min": 1200.9,
-     "slate_date": "2026-12-15",
-     "label": "pm",
-     "games": 1,
-     "email": "send"
-    },
-    {
      "started_utc": "2026-12-16T06:08:43Z",
      "started_et": "2026-12-16 01:08",
      "event": "schedule",
@@ -2886,10 +2874,22 @@
      "label": "pm",
      "games": 3,
      "email": "send"
+    },
+    {
+     "started_utc": "2026-12-17T19:00:00Z",
+     "started_et": "2026-12-17 14:00",
+     "event": "schedule",
+     "cron": "17 14 * * *",
+     "scheduled_utc": "2026-12-17T14:17:00Z",
+     "delay_min": 283.0,
+     "slate_date": "2026-12-17",
+     "label": "pm",
+     "games": 3,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 20,
-   "median_delay_min": 974.0,
+   "scheduled_runs": 21,
+   "median_delay_min": 946.0,
    "max_delay_min": 1295.0
   }
  },
