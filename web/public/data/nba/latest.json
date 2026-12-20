@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-20T17:34:10+00:00",
+ "generated_at": "2026-12-20T18:24:18+00:00",
  "run_date": "2026-12-20",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-20T17:30:54Z",
+  "started_utc": "2026-12-20T18:21:12Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "47 12 * * *",
-  "delay_min": 283.9,
+  "cron": "17 14 * * *",
+  "delay_min": 244.2,
   "live": true,
-  "scheduled_utc": "2026-12-20T12:47:00Z"
+  "scheduled_utc": "2026-12-20T14:17:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -576,16 +576,16 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1561.4,
    "away_elo": 1316.0,
-   "p_home": 0.866,
+   "p_home": 0.8748,
    "p_home_elo": 0.8493,
    "pick": "Miami Heat",
-   "pick_prob": 0.866,
-   "model_line": 13.9,
+   "pick_prob": 0.8748,
+   "model_line": 14.4,
    "elo_line": 13.3,
    "market_p_home": 0.8346,
    "market_line": 13.5,
    "market_pulled": "2026-12-20 10:31",
-   "home_avail": 0.89,
+   "home_avail": 0.942,
    "away_avail": 0.815,
    "home_star_status": "No top player listed",
    "away_star_status": "Keegan Murray (Out)",
@@ -712,10 +712,10 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1335.3,
    "away_elo": 1474.1,
-   "p_home": 0.3615,
+   "p_home": 0.3622,
    "p_home_elo": 0.3817,
    "pick": "Golden State Warriors",
-   "pick_prob": 0.6385,
+   "pick_prob": 0.6378,
    "model_line": -4.2,
    "elo_line": -4.5,
    "market_p_home": 0.3731,
@@ -2882,18 +2882,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-18T13:18:32Z",
-     "started_et": "2026-12-18 08:18",
-     "event": "schedule",
-     "cron": "37 6 * * *",
-     "scheduled_utc": "2026-12-18T06:37:00Z",
-     "delay_min": 401.5,
-     "slate_date": "2026-12-18",
-     "label": "am",
-     "games": 12,
-     "email": "morning run: held for an afternoon run"
-    },
-    {
      "started_utc": "2026-12-18T17:54:30Z",
      "started_et": "2026-12-18 12:54",
      "event": "schedule",
@@ -3024,10 +3012,22 @@
      "label": "pm",
      "games": 10,
      "email": "send"
+    },
+    {
+     "started_utc": "2026-12-20T18:21:12Z",
+     "started_et": "2026-12-20 13:21",
+     "event": "schedule",
+     "cron": "17 14 * * *",
+     "scheduled_utc": "2026-12-20T14:17:00Z",
+     "delay_min": 244.2,
+     "slate_date": "2026-12-20",
+     "label": "pm",
+     "games": 10,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 37,
-   "median_delay_min": 373.0,
+   "scheduled_runs": 38,
+   "median_delay_min": 370.0,
    "max_delay_min": 1295.0
   }
  },
@@ -3771,7 +3771,7 @@
    "newest": "2026-12-20",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 119,
+   "rows": 117,
    "fresh": true
   }
  },
@@ -8067,43 +8067,43 @@
     ],
     [
      "2026-12-21",
-     1485.5,
+     1521.2,
      1484.1,
      1522.5
     ],
     [
      "2027-01-06",
-     1526.9,
+     1574.9,
      1470.2,
      1544.5
     ],
     [
      "2027-01-20",
-     1508.1,
+     1608.8,
      1459.0,
      1560.7
     ],
     [
      "2027-02-04",
-     1519.8,
+     1586.2,
      1450.4,
      1568.4
     ],
     [
      "2027-02-25",
-     1514.6,
+     1532.1,
      1442.8,
      1575.1
     ],
     [
      "2027-03-12",
-     1515.1,
+     1495.0,
      1436.5,
      1583.9
     ],
     [
      "2027-03-26",
-     1510.7,
+     1494.7,
      1430.0,
      1587.2
     ],
@@ -8515,43 +8515,43 @@
     ],
     [
      "2026-12-21",
-     1499.8,
+     1502.0,
      1498.1,
      1523.8
     ],
     [
      "2027-01-06",
-     1464.1,
+     1472.3,
      1470.9,
      1550.0
     ],
     [
      "2027-01-20",
-     1471.7,
+     1473.9,
      1456.7,
      1559.8
     ],
     [
      "2027-02-04",
-     1482.9,
+     1492.9,
      1445.1,
      1568.0
     ],
     [
      "2027-02-25",
-     1468.0,
+     1499.8,
      1437.2,
      1575.3
     ],
     [
      "2027-03-12",
-     1469.8,
+     1516.5,
      1433.7,
      1583.4
     ],
     [
      "2027-03-26",
-     1510.0,
+     1510.2,
      1427.9,
      1588.7
     ],
