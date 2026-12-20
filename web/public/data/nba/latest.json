@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-20T19:38:04+00:00",
+ "generated_at": "2026-12-20T23:27:07+00:00",
  "run_date": "2026-12-20",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-20T19:36:17Z",
+  "started_utc": "2026-12-20T23:24:35Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "43 15 * * *",
-  "delay_min": 233.3,
+  "cron": "7 20 * * *",
+  "delay_min": 197.6,
   "live": true,
-  "scheduled_utc": "2026-12-20T15:43:00Z"
+  "scheduled_utc": "2026-12-20T20:07:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -434,7 +434,7 @@
    "home_abbr": "BKN",
    "away_abbr": "WAS",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -468,7 +468,7 @@
    "home_abbr": "TOR",
    "away_abbr": "HOU",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -502,7 +502,7 @@
    "home_abbr": "MEM",
    "away_abbr": "PHX",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -536,7 +536,7 @@
    "home_abbr": "CLE",
    "away_abbr": "UTA",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -570,7 +570,7 @@
    "home_abbr": "MIA",
    "away_abbr": "SAC",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -746,18 +746,18 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1420.4,
    "away_elo": 1447.4,
-   "p_home": 0.309,
+   "p_home": 0.3181,
    "p_home_elo": 0.5402,
    "pick": "Indiana Pacers",
-   "pick_prob": 0.691,
-   "model_line": -6.0,
+   "pick_prob": 0.6819,
+   "model_line": -5.7,
    "elo_line": 0.7,
    "market_p_home": 0.3606,
    "market_line": -5.11,
    "market_pulled": "2026-12-20 10:31",
-   "home_avail": 0.551,
+   "home_avail": 0.589,
    "away_avail": 0.744,
-   "home_star_status": "Brandon Ingram (Questionable), Aaron Gordon (Out), Bradley Beal (Out)",
+   "home_star_status": "Aaron Gordon (Out), Bradley Beal (Out)",
    "away_star_status": "Tyrese Haliburton (Out)",
    "star_status_placeholder": true,
    "p_home_am": 0.3081,
@@ -2882,18 +2882,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-18T18:52:40Z",
-     "started_et": "2026-12-18 13:52",
-     "event": "schedule",
-     "cron": "17 14 * * *",
-     "scheduled_utc": "2026-12-18T14:17:00Z",
-     "delay_min": 275.7,
-     "slate_date": "2026-12-18",
-     "label": "pm",
-     "games": 12,
-     "email": "already sent today"
-    },
-    {
      "started_utc": "2026-12-18T20:04:30Z",
      "started_et": "2026-12-18 15:04",
      "event": "schedule",
@@ -3024,10 +3012,22 @@
      "label": "pm",
      "games": 10,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-20T23:24:35Z",
+     "started_et": "2026-12-20 18:24",
+     "event": "schedule",
+     "cron": "7 20 * * *",
+     "scheduled_utc": "2026-12-20T20:07:00Z",
+     "delay_min": 197.6,
+     "slate_date": "2026-12-20",
+     "label": "pm",
+     "games": 5,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 39,
-   "median_delay_min": 367.0,
+   "scheduled_runs": 40,
+   "median_delay_min": 342.0,
    "max_delay_min": 1295.0
   }
  },
@@ -3771,7 +3771,7 @@
    "newest": "2026-12-20",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 115,
+   "rows": 116,
    "fresh": true
   }
  },
