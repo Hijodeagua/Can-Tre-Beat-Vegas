@@ -1,0 +1,52 @@
+name: xg-source-probe
+on:
+  push:
+    branches: [claude/project-thread-wwaxxg-xg]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: |
+          UA="Mozilla/5.0"
+          show(){ echo "=== $1"; curl -sL -m 25 -A "$UA" -o /tmp/o -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$1"; python3 -I - "$2" <<'P'
+          import re,sys,html
+          t=open('/tmp/o',errors='replace').read(); t=re.sub(r'(?s)<(script|style).*?</\1>',' ',t); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t)))
+          last=-999;n=0
+          for m in re.finditer(sys.argv[1],t,re.I):
+              if m.start()-last<260: continue
+              last=m.start();n+=1
+              print(' *',t[max(0,last-130):last+260])
+              if n>=9: break
+          P
+          }
+          show https://pitchapi.dev/ 'expected goals|xG|free|PPDA|season|source|licen'
+          show https://pitchapi.dev/terms 'licen|redistribut|machine|store|cache|betting|source|commercial'
+          show https://pitchapi.dev/pricing 'free|xG|request'
+          show https://pitchapi.dev/docs 'xG|ppda|xpts|deep|league|season'
+          show https://pitchapi.dev/coverage 'premier league|la liga|bundesliga|serie a|ligue 1'
+          show https://api.pitchapi.dev/openapi.json 'xg|ppda|key'
+          show https://highlightly.net/pricing 'free|expected goals|xG|season'
+          show https://highlightly.net/documentation/football/ 'expected goals|xG|free|basic plan'
+          show https://highlightly.net/terms 'store|redistribut|machine|scrap|commercial'
+          show https://www.api-football.com/pricing 'free|season|statistics'
+          show https://www.api-football.com/documentation-v3 'expected_goals|free plan|seasons? available'
+          show https://www.football-charts.com/alternatives/understat 'free|csv|npxG|source|league|API'
+          show https://sports.bzzoiro.com/free-football-api/ 'xG|expected_goals|season|solo'
+          show https://www.sportmonks.com/football-api/xg-data/ 'free|price|add-on|€'
+          show https://www.sofascore.com/terms-and-conditions 'scrap|automated|consent'
+          show https://www.fotmob.com/terms 'scrap|automated|robot|systematic'
+          show https://www.fotmob.com/robots.txt 'api|GPTBot|disallow: /$'
+          show https://www.sofascore.com/robots.txt 'api|disallow'
+          show https://fbref.com/en/comps/9/schedule/ 'xG|just a moment'
+          curl -s -m 25 -A "$UA" https://fantasy.premierleague.com/api/bootstrap-static/ -o /tmp/b; curl -s -m 25 -A "$UA" https://fantasy.premierleague.com/api/event/12/live/ -o /tmp/l
+          python3 -I - <<'P'
+          import json
+          try:
+              b=json.load(open('/tmp/b')); l=json.load(open('/tmp/l'))
+              print('=== FPL teams',len(b['teams']),'finished GWs',sum(e['finished'] for e in b['events']),'last deadline',[e['deadline_time'] for e in b['events'] if e['finished']][-1:])
+              s=[e['stats'] for e in l['elements'] if e['stats']['minutes']]; print('GW12 players',len(s),'sum xG',round(sum(float(x['expected_goals']) for x in s),2),'goals',sum(x['goals_scored'] for x in s))
+          except Exception as e: print('FPL failed',e,open('/tmp/b').read()[:200])
+          P
