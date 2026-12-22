@@ -22,31 +22,14 @@ jobs:
               if n>=9: break
           P
           }
-          show https://pitchapi.dev/ 'expected goals|xG|free|PPDA|season|source|licen'
-          show https://pitchapi.dev/terms 'licen|redistribut|machine|store|cache|betting|source|commercial'
-          show https://pitchapi.dev/pricing 'free|xG|request'
-          show https://pitchapi.dev/docs 'xG|ppda|xpts|deep|league|season'
-          show https://pitchapi.dev/coverage 'premier league|la liga|bundesliga|serie a|ligue 1'
-          show https://api.pitchapi.dev/openapi.json 'xg|ppda|key'
-          show https://highlightly.net/pricing 'free|expected goals|xG|season'
-          show https://highlightly.net/documentation/football/ 'expected goals|xG|free|basic plan'
-          show https://highlightly.net/terms 'store|redistribut|machine|scrap|commercial'
-          show https://www.api-football.com/pricing 'free|season|statistics'
-          show https://www.api-football.com/documentation-v3 'expected_goals|free plan|seasons? available'
-          show https://www.football-charts.com/alternatives/understat 'free|csv|npxG|source|league|API'
-          show https://sports.bzzoiro.com/free-football-api/ 'xG|expected_goals|season|solo'
-          show https://www.sportmonks.com/football-api/xg-data/ 'free|price|add-on|€'
-          show https://www.sofascore.com/terms-and-conditions 'scrap|automated|consent'
-          show https://www.fotmob.com/terms 'scrap|automated|robot|systematic'
-          show https://www.fotmob.com/robots.txt 'api|GPTBot|disallow: /$'
-          show https://www.sofascore.com/robots.txt 'api|disallow'
-          show https://fbref.com/en/comps/9/schedule/ 'xG|just a moment'
-          curl -s -m 25 -A "$UA" https://fantasy.premierleague.com/api/bootstrap-static/ -o /tmp/b; curl -s -m 25 -A "$UA" https://fantasy.premierleague.com/api/event/12/live/ -o /tmp/l
-          python3 -I - <<'P'
-          import json
-          try:
-              b=json.load(open('/tmp/b')); l=json.load(open('/tmp/l'))
-              print('=== FPL teams',len(b['teams']),'finished GWs',sum(e['finished'] for e in b['events']),'last deadline',[e['deadline_time'] for e in b['events'] if e['finished']][-1:])
-              s=[e['stats'] for e in l['elements'] if e['stats']['minutes']]; print('GW12 players',len(s),'sum xG',round(sum(float(x['expected_goals']) for x in s),2),'goals',sum(x['goals_scored'] for x in s))
-          except Exception as e: print('FPL failed',e,open('/tmp/b').read()[:200])
-          P
+          show https://pitchapi.dev/llms.txt 'xg|ppda|deep|final third|box|penalt|league|source|key'
+          show https://pitchapi.dev/metrics 'ppda|deep|penalty|npxg|expected points|xpts|final third|box entr'
+          show https://pitchapi.dev/leagues 'premier league|laliga|bundesliga|serie a|ligue 1|championship'
+          show https://pitchapi.dev/about 'source|collect|provider|feed|who|data'
+          show https://pitchapi.dev/changelog '202[56]'
+          show https://www.football-charts.com/pricing 'free|key|per month|csv'
+          show https://www.football-charts.com/terms 'store|redistribut|machine|scrap|commercial|source'
+          show https://sports.bzzoiro.com/terms/ 'store|redistribut|machine|scrap|commercial|source|train'
+          show https://sports.bzzoiro.com/pricing/ 'xg|expected_goals|solo|free'
+          curl -sL -m 25 https://api.football-charts.com/api/v1/xg-tables -o /tmp/fc -w 'fc %{http_code}\n'; head -c 600 /tmp/fc; echo
+          curl -sL -m 25 https://pitchapi.dev/llms.txt | head -c 6000
