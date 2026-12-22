@@ -144,7 +144,8 @@ class TestOverlay:
                "home_score": "", "away_score": ""}
 
     def _apply(self, earlier=()):
-        espn, _ = parse(event("Arsenal", "Chelsea"))
+        espn = [{**r, "home_score": str(r["home_score"]), "away_score": str(r["away_score"])}
+                for r in parse(event("Arsenal", "Chelsea"))[0]]     # as read back from the CSV
         return ro.apply([dict(self.FIXTURE)],
                         [("football-data", list(earlier)), ("espn", espn)], log=lambda *_: None)
 
