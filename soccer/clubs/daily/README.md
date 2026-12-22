@@ -24,10 +24,10 @@ publish the site JSON, and render the twice-weekly update email.
 ## Data flow for a run dated D (UTC)
 
 1. `fetch_xg` (a shim over `data/understat.py`) + `fd_results` +
-   `fetch_results` + `fetch_uefa` + `fetch_mls` + `results_overlay` +
+   `espn_results` + `fetch_results` + `fetch_uefa` + `fetch_mls` + `results_overlay` +
    `fetch_shots` refresh the committed CSVs (best-effort; the 10:00 UTC
    schedule means the prior evening's European matches are final and
-   upstream has usually caught up). Order matters: the two secondary
+   upstream has usually caught up). Order matters: the three secondary
    results sources refresh first so `fetch_results` can overlay their
    finals onto the openfootball fixture list it rewrites `results.csv`
    from; `fetch_mls` — which only ever touches its own rows — runs after
@@ -130,12 +130,14 @@ publish the site JSON, and render the twice-weekly update email.
   publishes every league's full-season fixture list and most finals, but
   it stalled on 2026-09-20 for 2026-27 (no played match in any of the six
   leagues after that date) and every run stayed green for six weeks.
-- **Overlay: Understat + football-data.co.uk** (`data/results_overlay.py`).
+- **Overlay: Understat + football-data.co.uk + ESPN** (`data/results_overlay.py`).
   Understat's processed table (`understat_matches.csv`, the xG feed) carries
   finals for the five top flights; football-data.co.uk (`data/fd_results.py`
   → `fd_results.csv`, the same publisher the shots feed uses) carries the
-  Championship as well. Precedence is openfootball → Understat →
-  football-data: a later source never overwrites an earlier score, only
+  Championship as well; ESPN's public scoreboard (`data/espn_results.py` →
+  `espn_results.csv`) carries the same six leagues and is final at full
+  time, which covers the days football-data is behind. Precedence is
+  openfootball → Understat → football-data → ESPN: a later source never overwrites an earlier score, only
   cross-checks it. A source row matches a fixture on the exact
   (league, date, home, away) key, or on the same pairing within
   `WINDOW_DAYS` (7) — openfootball lists provisional dates that the leagues

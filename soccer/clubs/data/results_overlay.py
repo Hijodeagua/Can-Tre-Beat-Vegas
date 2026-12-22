@@ -7,7 +7,7 @@ for most of its history, every final. It stalled on 2026-09-20 for the
 2026-27 season (no played match in any of the six leagues after that
 date, upstream last touched 2026-09-22), which froze the Elo, the grades,
 the forecasts and the emails at that point while every pipeline run
-stayed green. Two secondary sources carry the scores it is missing:
+stayed green. Three secondary sources carry the scores it is missing:
 
 - **Understat** (`understat_matches.csv`, refreshed by `fetch_xg` /
   `understat.py` every run): final scores for the five top flights, the
@@ -15,13 +15,16 @@ stayed green. Two secondary sources carry the scores it is missing:
   second divisions.
 - **football-data.co.uk** (`fd_results.csv`, refreshed by `fd_results.py`):
   the publisher the shots feed already uses, which also posts the
-  Championship (E1). It is the only overlay for that league.
+  Championship (E1).
+- **ESPN** (`espn_results.csv`, refreshed by `espn_results.py`): the public
+  scoreboard, final at full time, for the same six leagues. It covers the
+  days football-data is behind.
 
 The merge is deterministic and never duplicates a fixture:
 
 1. Sources are applied in a fixed precedence - openfootball (primary),
-   then Understat, then football-data. A later source never overwrites a
-   score an earlier one supplied; it only cross-checks it.
+   then Understat, then football-data, then ESPN. A later source never
+   overwrites a score an earlier one supplied; it only cross-checks it.
 2. A source row is matched to the primary fixture on the exact
    (league, date, home, away) key. If the fixture is still unplayed, the
    score is filled in.
@@ -62,6 +65,7 @@ DATA_DIR = Path(__file__).resolve().parent
 RESULTS_CSV = DATA_DIR / "results.csv"
 UNDERSTAT_CSV = DATA_DIR / "understat_matches.csv"
 FD_CSV = DATA_DIR / "fd_results.csv"
+ESPN_CSV = DATA_DIR / "espn_results.csv"
 REPORT_JSON = DATA_DIR / "results_overlay_report.json"
 
 COLUMNS = [
@@ -80,6 +84,7 @@ TOP_FLIGHTS = ("epl", "la_liga", "bundesliga", "serie_a", "ligue_1")
 SOURCE_LEAGUES: dict[str, tuple[str, ...]] = {
     "understat": TOP_FLIGHTS,
     "football-data": TOP_FLIGHTS + ("championship",),
+    "espn": TOP_FLIGHTS + ("championship",),
 }
 
 
@@ -122,7 +127,8 @@ def understat_rows(path: Path = UNDERSTAT_CSV) -> list[dict]:
 
 
 def fd_rows(path: Path = FD_CSV) -> list[dict]:
-    """Final scores from the committed football-data.co.uk table."""
+    """Final scores from a committed table in `fd_results.csv`'s columns
+    (football-data.co.uk's and ESPN's)."""
     if not path.exists():
         return []
     out = []
@@ -140,7 +146,8 @@ def fd_rows(path: Path = FD_CSV) -> list[dict]:
 
 
 def default_sources() -> list[tuple[str, list[dict]]]:
-    return [("understat", understat_rows()), ("football-data", fd_rows())]
+    return [("understat", understat_rows()), ("football-data", fd_rows()),
+            ("espn", fd_rows(ESPN_CSV))]
 
 
 # --------------------------------------------------------------------------
