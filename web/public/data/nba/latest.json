@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-21T22:47:24+00:00",
+ "generated_at": "2026-12-22T02:07:07+00:00",
  "run_date": "2026-12-21",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-21T22:45:23Z",
+  "started_utc": "2026-12-22T02:04:34Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "43 15 * * *",
-  "delay_min": 422.4,
+  "cron": "7 20 * * *",
+  "delay_min": 357.6,
   "live": true,
-  "scheduled_utc": "2026-12-21T15:43:00Z"
+  "scheduled_utc": "2026-12-21T20:07:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -434,7 +434,7 @@
    "home_abbr": "CHA",
    "away_abbr": "PHI",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -468,7 +468,7 @@
    "home_abbr": "CLE",
    "away_abbr": "NYK",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -502,7 +502,7 @@
    "home_abbr": "ORL",
    "away_abbr": "SAC",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -536,7 +536,7 @@
    "home_abbr": "BKN",
    "away_abbr": "POR",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -570,7 +570,7 @@
    "home_abbr": "MIA",
    "away_abbr": "CHI",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -604,7 +604,7 @@
    "home_abbr": "MIN",
    "away_abbr": "PHX",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -638,7 +638,7 @@
    "home_abbr": "NOP",
    "away_abbr": "MEM",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -672,7 +672,7 @@
    "home_abbr": "SAS",
    "away_abbr": "MIL",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -3040,18 +3040,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-19T18:23:33Z",
-     "started_et": "2026-12-19 13:23",
-     "event": "schedule",
-     "cron": "17 14 * * *",
-     "scheduled_utc": "2026-12-19T14:17:00Z",
-     "delay_min": 246.6,
-     "slate_date": "2026-12-19",
-     "label": "pm",
-     "games": 4,
-     "email": "already sent today"
-    },
-    {
      "started_utc": "2026-12-19T19:18:40Z",
      "started_et": "2026-12-19 14:18",
      "event": "schedule",
@@ -3182,10 +3170,22 @@
      "label": "pm",
      "games": 10,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-22T02:04:34Z",
+     "started_et": "2026-12-21 21:04",
+     "event": "schedule",
+     "cron": "7 20 * * *",
+     "scheduled_utc": "2026-12-21T20:07:00Z",
+     "delay_min": 357.6,
+     "slate_date": "2026-12-21",
+     "label": "pm",
+     "games": 2,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 45,
-   "median_delay_min": 373.0,
+   "scheduled_runs": 46,
+   "median_delay_min": 370.0,
    "max_delay_min": 1295.0
   }
  },
