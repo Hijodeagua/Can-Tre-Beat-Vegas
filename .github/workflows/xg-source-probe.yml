@@ -10,26 +10,5 @@ jobs:
     timeout-minutes: 12
     steps:
       - run: |
-          UA="Mozilla/5.0"
-          show(){ echo "=== $1"; curl -sL -m 25 -A "$UA" -o /tmp/o -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$1"; python3 -I - "$2" <<'P'
-          import re,sys,html
-          t=open('/tmp/o',errors='replace').read(); t=re.sub(r'(?s)<(script|style).*?</\1>',' ',t); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t)))
-          last=-999;n=0
-          for m in re.finditer(sys.argv[1],t,re.I):
-              if m.start()-last<260: continue
-              last=m.start();n+=1
-              print(' *',t[max(0,last-130):last+260])
-              if n>=9: break
-          P
-          }
-          show https://pitchapi.dev/llms.txt 'xg|ppda|deep|final third|box|penalt|league|source|key'
-          show https://pitchapi.dev/metrics 'ppda|deep|penalty|npxg|expected points|xpts|final third|box entr'
-          show https://pitchapi.dev/leagues 'premier league|laliga|bundesliga|serie a|ligue 1|championship'
-          show https://pitchapi.dev/about 'source|collect|provider|feed|who|data'
-          show https://pitchapi.dev/changelog '202[56]'
-          show https://www.football-charts.com/pricing 'free|key|per month|csv'
-          show https://www.football-charts.com/terms 'store|redistribut|machine|scrap|commercial|source'
-          show https://sports.bzzoiro.com/terms/ 'store|redistribut|machine|scrap|commercial|source|train'
-          show https://sports.bzzoiro.com/pricing/ 'xg|expected_goals|solo|free'
-          curl -sL -m 25 https://api.football-charts.com/api/v1/xg-tables -o /tmp/fc -w 'fc %{http_code}\n'; head -c 600 /tmp/fc; echo
-          curl -sL -m 25 https://pitchapi.dev/llms.txt | head -c 6000
+          curl -sL -m 30 https://pitchapi.dev/llms-full.txt -o /tmp/f; wc -c /tmp/f
+          echo "=== lines"; grep -n -i -E 'ppda|deep|expected point|xpts|penalt|final.third|box_entr|into the box|within 20|situation|field.tilt|season.*free|2026/2027' /tmp/f | cut -c1-420 | head -70
