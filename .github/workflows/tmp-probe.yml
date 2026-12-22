@@ -16,14 +16,29 @@ jobs:
         with: {python-version: "3.11", cache: pip}
       - run: pip install -q -r requirements.txt
       - name: Before the fix
-        run: git fetch -q --depth 1 origin main && git show FETCH_HEAD:mlb/daily/update_games.py > /tmp/old.py && PYTHONPATH=. python -c "
-          import importlib.util as u; s=u.spec_from_file_location('old','/tmp/old.py'); m=u.module_from_spec(s); s.loader.exec_module(m)
-          try: m.update('2026-12-20')
-          except Exception as e: print('BEFORE', repr(e), e.url)"
+        run: |
+          git fetch -q --depth 1 origin main
+          git show FETCH_HEAD:mlb/daily/update_games.py > /tmp/old.py
+          cat > /tmp/b.py <<'P'
+          import sys, importlib.util as u
+          sys.path.insert(0, ".")
+          s = u.spec_from_file_location("old", "/tmp/old.py"); m = u.module_from_spec(s); s.loader.exec_module(m)
+          try:
+              m.update("2026-12-20"); print("BEFORE no error")
+          except Exception as e:
+              print("BEFORE", repr(e), getattr(e, "url", ""))
+          P
+          python /tmp/b.py
       - name: After the fix, live statsapi, no email, no commit
         run: |
           git checkout -q -- .
           python -m mlb.build_starts_statsapi | tail -3
           python -m mlb.daily.run --date 2026-12-21 --skip-db
           python -m data_jobs.build_summary | tail -3
-          git status --short; git diff --stat
+          echo "CHANGED"; git status --short; git diff --stat
+      - name: Terms pages
+        if: always()
+        run: |
+          curl -sSL -m 40 -A "Mozilla/5.0" "https://www.football-data.co.uk/data.php" | sed 's/<[^>]*>/ /g' | grep -iE 'private individuals' | tr -s ' '
+          curl -sSL -m 40 -A "Mozilla/5.0" "https://www.football-data.co.uk/notes.txt" | tail -40
+          for p in terms docs; do echo "PITCH $p"; curl -sSL -m 40 -A "Mozilla/5.0" "https://pitchapi.dev/$p" | sed 's/<script.*<\/script>//g; s/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-3500; echo; done
