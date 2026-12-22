@@ -13,31 +13,47 @@ jobs:
           K: ${{ secrets.PITCHAPI_KEY }}
         run: |
           cat > p.py <<"PYEOF"
-          import json,os,re,urllib.request as u
+          import json,os,time,threading,urllib.request as u
+          from concurrent.futures import ThreadPoolExecutor
+          lock=threading.Lock(); nxt=[0.0]; errs={}
           def get(p):
-              r=u.Request("https://api.pitchapi.dev"+p,headers={"X-API-KEY":os.environ["K"].strip(),"User-Agent":"python"})
-              try:
-                  with u.urlopen(r,timeout=30) as f: return json.load(f)
-              except u.HTTPError as e: return {"HTTP":e.code,"b":e.read().decode()[:300]}
-          L=get("/v1/leagues"); D=L.get("data") or L
-          D=D if isinstance(D,list) else D.get("leagues",D)
-          print("leagues",len(D),json.dumps(D[0])[:600])
-          ids={}
-          for l in D:
-              s=json.dumps(l)
-              if re.search(r'"(Premier League|LaLiga|Bundesliga|Serie A|Ligue 1|Championship)"',s): print(s[:330])
-              if '"LaLiga"' in s: ids['es']=l["id"]
-          M=get(f"/v1/leagues/{ids['es']}/matches?season=2026/2027"); print(json.dumps(M)[:1500])
-          def find(o):
-              if isinstance(o,dict):
-                  if str(o.get("id","")).startswith("m_"): return o["id"]
-                  o=o.values()
-              if isinstance(o,(list,type({}.values()))):
-                  for x in o:
-                      r=find(x)
-                      if r: return r
-          m=find(M)
-          for p in ("","/stats","/shots","/advanced"): print("==",p,json.dumps(get(f"/v1/matches/{m}{p}"))[:3800])
-          d=u.urlopen(u.Request("https://pitchapi.dev/openapi.json",headers={"User-Agent":"python"})); o=json.load(d); print("PATHS"," ".join(o["paths"]))
+              for k in range(5):
+                  with lock:
+                      t=max(time.time(),nxt[0]); nxt[0]=t+0.105
+                  time.sleep(max(0,t-time.time()))
+                  try:
+                      with u.urlopen(u.Request("https://api.pitchapi.dev"+p,headers={"X-API-KEY":os.environ["K"].strip(),"User-Agent":"python"}),timeout=30) as f: return json.load(f)["data"]
+                  except u.HTTPError as e:
+                      if e.code in (429,500,502,503): time.sleep(5*(k+1)); continue
+                      errs[(p.split("/")[-1],e.code)]=errs.get((p.split("/")[-1],e.code),0)+1; return None
+                  except Exception: time.sleep(2)
+              return None
+          LG={"epl":"l_4WFCIZ","la_liga":"l_0ErfuF","bundesliga":"l_1Isor4","serie_a":"l_0ALvwF","ligue_1":"l_3FJFUl"}
+          W=["expected_goals","expected_goals_non_penalty"]
+          def one(a):
+              lg,m=a; i=m["id"]; r=[lg,m["date"],i,m["home_team"]["name"],m["away_team"]["name"],m["score_home"],m["score_away"]]
+              s=get(f"/v1/matches/{i}/stats"); d={}
+              for p in (s or {}).get("periods",[]):
+                  if p["period"]=="All":
+                      for g in p["groups"]:
+                          for x in g["items"]: d[x["key"]]=(x["home"],x["away"])
+              for k in W: r+=list(d.get(k,("","")))
+              ad=get(f"/v1/matches/{i}/advanced"); T={t["team"]["id"]:t for t in (ad or {}).get("teams",[])}
+              for side in("home_team","away_team"):
+                  t=T.get(m[side]["id"]); 
+                  r+=[t["defending"].get("opponent_passes"),t["defending"].get("defensive_actions"),t["passing"].get("passes_into_box"),t["carrying"].get("carries_into_box"),t["territory"].get("box_entries"),t["territory"].get("final_third_entries")] if t else [""]*6
+              sh=get(f"/v1/matches/{i}/shots"); H=[];A=[];HP=0;AP=0
+              for p in (sh or {}).get("periods",[]):
+                  if "enalt" in p["period"]: continue
+                  for x in p["shots"]:
+                      (H if x["team_id"]==m["home_team"]["id"] else A).append(str(x.get("expected_goals")))
+              r+=[" ".join(H)," ".join(A)]
+              return r
+          J=[]
+          for lg,i in LG.items():
+              d=get(f"/v1/leagues/{i}/matches?season=2026/2027"); n=[m for m in d["matches"] if m["status"]=="finished"]; print("LG",lg,len(d["matches"]),len(n),n[-1]["date"],flush=True); J+=[(lg,m) for m in n]
+          with ThreadPoolExecutor(12) as ex:
+              for r in ex.map(one,J): print("ROW|"+"|".join("" if x is None else str(x) for x in r))
+          print("ERRS",errs)
           PYEOF
           python -u p.py
