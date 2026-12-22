@@ -77,6 +77,8 @@ def refresh_data() -> None:
         "soccer.clubs.data.fetch_mls",
         "soccer.clubs.data.results_overlay",
         "soccer.clubs.data.fetch_shots",
+        # xG, npxG, xPts and PPDA since Understat went down; also snaps onto results.csv finals.
+        "soccer.clubs.data.pitch_xg",
     ):
         proc = subprocess.run([sys.executable, "-m", mod], check=False)
         if proc.returncode != 0:

@@ -148,7 +148,7 @@ def feed_status(run_date: str, results: pd.DataFrame | None = None) -> dict[str,
         return min(guard, FEED_TOLERANCE_IN_SEASON_DAYS) if in_season else guard
 
     return {
-        "xg": freshness.check("understat xG (xg_matches.csv)",
+        "xg": freshness.check("xG (Understat, PitchAPI since it went down)",
                               _load(xg.xg_available, xg.load_xg), "date", run_date,
                               tol(xg.MAX_AGE_DAYS)),
         "shots": freshness.check("football-data shots (shots_matches.csv)",
