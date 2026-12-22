@@ -1,15 +1,15 @@
 {
  "model": "basketball",
  "title": "Basketball (NBA odds only, no model)",
- "date": "2026-12-15",
+ "date": "2026-12-22",
  "kind": "draft",
- "generated_at": "2026-12-15T13:52:55+00:00",
- "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1090 snapshot files from 2025-10-27 to 2026-12-15, newest pull 2026-12-15 02:16, 2 games in the latest file across 9 books.",
+ "generated_at": "2026-12-22T00:29:31+00:00",
+ "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1104 snapshot files from 2025-10-27 to 2026-12-21, newest pull 2026-12-21 14:39, 10 games in the latest file across 9 books.",
  "status": {
   "state": "none",
-  "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1090 snapshot files from 2025-10-27 to 2026-12-15, newest pull 2026-12-15 02:16, 2 games in the latest file across 9 books.",
+  "summary": "Basketball has no predictive model in this repo. What exists is the NBA half of the unified odds snapshot: 1104 snapshot files from 2025-10-27 to 2026-12-21, newest pull 2026-12-21 14:39, 10 games in the latest file across 9 books.",
   "source": "data/nba",
-  "as_of": "2026-12-15 02:16",
+  "as_of": "2026-12-21 14:39",
   "blocks": [
    {
     "kind": "warn",
@@ -25,15 +25,15 @@
      ],
      [
       "Odds snapshots on disk",
-      "1090 files, 2025-10-27 → 2026-12-15"
+      "1104 files, 2025-10-27 → 2026-12-21"
      ],
      [
       "Newest snapshot pulled (ET)",
-      "2026-12-15 02:16"
+      "2026-12-21 14:39"
      ],
      [
       "Games in newest snapshot",
-      2
+      10
      ],
      [
       "Bookmakers in newest snapshot",
@@ -45,15 +45,15 @@
      ],
      [
       "Cross-sport summary entry",
-      "status in_season, record 27-18, last graded 2026-12-14"
+      "status in_season, record 56-33, last graded 2026-12-20"
      ],
      [
       "Site slate block (48h window)",
-      "2 games, snapshot 2026-12-15 02:16:47"
+      "10 games, snapshot 2026-12-21 14:39:46"
      ]
     ],
     "source": "data/nba, web/public/data/summary.json, web/public/data/slate.json",
-    "as_of": "2026-12-15 02:16"
+    "as_of": "2026-12-21 14:39"
    },
    {
     "kind": "table",
@@ -69,13 +69,13 @@
      [
       "unified-odds.yml",
       "success",
-      "2026-12-15 07:15",
-      "2026-12-15 07:15",
+      "2026-12-21 19:38",
+      "2026-12-21 19:38",
       "0/10"
      ]
     ],
     "source": "reports/model_review/_runs/unified-odds.yml.json (gh run list)",
-    "as_of": "2026-12-15"
+    "as_of": "2026-12-22"
    },
    {
     "kind": "bullets",
@@ -89,7 +89,7 @@
  "features": {
   "summary": "There is no model to describe. This is what a basketball board would need, from docs/MODEL_SOURCES.md.",
   "source": "docs/MODEL_SOURCES.md",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-22",
   "blocks": [
    {
     "kind": "bullets",
@@ -105,7 +105,7 @@
  "findings": {
   "summary": "Odds-feed observations only.",
   "source": "data/nba/nba_odds_api_data_latest.csv",
-  "as_of": "2026-12-15 02:16",
+  "as_of": "2026-12-21 14:39",
   "blocks": [
    {
     "kind": "table",
@@ -119,18 +119,74 @@
     ],
     "rows": [
      [
-      "2026-12-15 20:11",
-      "San Antonio Spurs @ Cleveland Cavaliers",
-      4.56,
-      225.72,
-      "38.2%"
+      "2026-12-21 19:10",
+      "Philadelphia 76ers @ Charlotte Hornets",
+      1.5,
+      214.78,
+      "48.9%"
      ],
      [
-      "2026-12-15 23:10",
-      "Denver Nuggets @ Portland Trail Blazers",
-      1.33,
-      231.78,
-      "49.4%"
+      "2026-12-21 19:10",
+      "New York Knicks @ Cleveland Cavaliers",
+      -1.5,
+      219.5,
+      "54.9%"
+     ],
+     [
+      "2026-12-21 19:10",
+      "Sacramento Kings @ Orlando Magic",
+      -11.89,
+      216.67,
+      "84.1%"
+     ],
+     [
+      "2026-12-21 19:40",
+      "Portland Trail Blazers @ Brooklyn Nets",
+      9.39,
+      218.67,
+      "26.4%"
+     ],
+     [
+      "2026-12-21 19:40",
+      "Chicago Bulls @ Miami Heat",
+      -7.67,
+      235.39,
+      "73.7%"
+     ],
+     [
+      "2026-12-21 20:10",
+      "Memphis Grizzlies @ New Orleans Pelicans",
+      4.5,
+      225.83,
+      "38.7%"
+     ],
+     [
+      "2026-12-21 20:10",
+      "Milwaukee Bucks @ San Antonio Spurs",
+      -10.5,
+      223.89,
+      "82.7%"
+     ],
+     [
+      "2026-12-21 20:10",
+      "Phoenix Suns @ Minnesota Timberwolves",
+      -8.61,
+      221.83,
+      "77.0%"
+     ],
+     [
+      "2026-12-21 22:10",
+      "Indiana Pacers @ Los Angeles Lakers",
+      -10.11,
+      229.83,
+      "80.6%"
+     ],
+     [
+      "2026-12-21 22:40",
+      "Denver Nuggets @ Los Angeles Clippers",
+      9.56,
+      234.0,
+      "24.0%"
      ]
     ],
     "note": "Win probability is the de-vigged-free conversion of the average home moneyline; it is the market's number, not a model's."
@@ -140,7 +196,7 @@
  "report_card": {
   "summary": "No report card: nothing is predicted, so nothing is graded. Accuracy, log loss, Brier and calibration do not exist for basketball.",
   "source": "web/public/data/summary.json",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-21",
   "blocks": [
    {
     "kind": "kv",
@@ -172,7 +228,7 @@
     "kind": "bullets",
     "items": [
      "Decide whether basketball stays an odds-tracking page or gets a model (open question for TW).",
-     "If it gets one: the odds archive already holds 1090 snapshots since 2025-10-27, so a closing-line benchmark exists from day one."
+     "If it gets one: the odds archive already holds 1104 snapshots since 2025-10-27, so a closing-line benchmark exists from day one."
     ]
    }
   ]
