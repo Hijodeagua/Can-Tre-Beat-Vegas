@@ -7,9 +7,9 @@ For a run dated D (default: today, UTC — a 10:00 UTC run grades the prior
 evening's European slate in full):
 
 1. Refresh results.csv (league fixtures + finals) and uefa_results.csv
-   from openfootball, with finals overlaid from Understat (top flights)
-   and football-data.co.uk (top flights + Championship) — best-effort;
-   committed data carries a failed fetch.
+   from openfootball, with finals overlaid from Understat (top flights),
+   football-data.co.uk and ESPN (top flights + Championship) —
+   best-effort; committed data carries a failed fetch.
 2. Rebuild the glued Elo state (leagues + UEFA cross-league matches) and
    refit the outcome + score models from it.
 3. Grade every previously persisted slate row whose result has now landed;
@@ -54,8 +54,9 @@ def refresh_data() -> None:
     """Run the fetchers as subprocesses so their exit codes can't kill the
     run — the committed CSVs are the fallback.
 
-    Order matters. The two secondary results sources (Understat via
-    fetch_xg, football-data.co.uk via fd_results) refresh first so
+    Order matters. The secondary results sources (Understat via fetch_xg,
+    football-data.co.uk via fd_results, ESPN via espn_results) refresh
+    first so
     fetch_results can overlay their finals onto the openfootball fixture
     list it rewrites results.csv from. fetch_mls MUST run after
     fetch_results: the latter owns results.csv outright and would drop
@@ -66,6 +67,7 @@ def refresh_data() -> None:
     for mod in (
         "soccer.clubs.data.fetch_xg",
         "soccer.clubs.data.fd_results",
+        "soccer.clubs.data.espn_results",
         "soccer.clubs.data.fetch_results",
         "soccer.clubs.data.fetch_uefa",
         # This season's Champions League fixtures and results. Its own

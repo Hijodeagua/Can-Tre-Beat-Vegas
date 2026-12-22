@@ -10,48 +10,33 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: ESPN
-        shell: python
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: ESPN module for real
         run: |
-          import json, urllib.request
-          B="https://site.api.espn.com/apis/site/v2/sports/soccer"
-          def get(u):
-              r=urllib.request.Request(u,headers={"Accept":"application/json","User-Agent":"can-tre-beat-vegas results probe"})
-              return json.load(urllib.request.urlopen(r,timeout=60))
-          for s in ["eng.1","eng.2","esp.1","ger.1","ita.1","fra.1"]:
-              for y in (2026,2027):
-                  try: d=get(f"{B}/{s}/scoreboard?dates={y}&limit=1000")
-                  except Exception as e: print("ERR",s,y,repr(e)); continue
-                  lg=(d.get("leagues") or [{}])[0]
-                  ev=d.get("events",[])
-                  print("BOARD",s,y,lg.get("name"),lg.get("slug"),len(ev))
-                  for e in ev:
-                      if (e.get("season") or {}).get("year")!=2026: continue
-                      c=e["competitions"][0]; t={x["homeAway"]:x for x in c["competitors"]}
-                      st=c["status"]["type"]
-                      print("EV",json.dumps([s,e["id"],e["date"],e["season"].get("slug"),st["name"],st.get("completed"),t["home"]["team"]["displayName"],t["away"]["team"]["displayName"],t["home"].get("score"),t["away"].get("score")],ensure_ascii=False))
-              try:
-                  d=get(f"{B}/{s}/teams"); print("TEAMS",s,json.dumps([x["team"]["displayName"] for x in d["sports"][0]["leagues"][0]["teams"]],ensure_ascii=False))
-              except Exception as e: print("ERR teams",s,repr(e))
-      - name: Understat
-        if: always()
-        shell: bash
-        run: |
-          for u in https://understat.com/ https://understat.com/league/EPL https://understat.com/league/EPL/2025 https://understat.com/match/26602 "https://understat.com/getLeagueData/EPL/2026" "https://understat.com/getLeagueData/La_liga/2026"; do
-            echo "=== $u"; curl -sS -m 40 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" -H "Referer: https://understat.com/league/EPL/2026" -D /tmp/h -o /tmp/b -w '%{http_code} %{size_download} %{url_effective}\n' "$u"; grep -iE '^(HTTP|server|content-type|last-modified|location|date)' /tmp/h; md5sum /tmp/b; done
-          echo "--- visible text of last body"
-          python3 - <<'P'
-          import re; t=open('/tmp/b',encoding='utf-8',errors='replace').read()
-          t=re.sub(r'(?s)<(script|style|svg).*?</\1>',' ',t); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))[:1500])
-          P
+          python -m soccer.clubs.data.espn_results
+          echo "ESPNCSV $(gzip -c soccer/clubs/data/espn_results.csv | base64 -w0)"
       - name: football-data
         if: always()
-        shell: bash
         run: |
-          for d in E0 E1 SP1 D1 I1 F1; do curl -sS -m 40 -A "Mozilla/5.0" -D /tmp/h -o /tmp/$d.csv "https://www.football-data.co.uk/mmz4281/2627/$d.csv"; echo "== $d $(grep -i last-modified /tmp/h) rows $(wc -l < /tmp/$d.csv)"; head -1 /tmp/$d.csv | cut -c1-400; tail -2 /tmp/$d.csv | cut -c1-80; head -1 /tmp/$d.csv | tr ',' '\n' | grep -i xg; done; true
-      - name: statsapi
+          python -m soccer.clubs.data.fd_results || true
+          echo "FDCSV $(gzip -c soccer/clubs/data/fd_results.csv | base64 -w0)"
+          mkdir /tmp/fd; for d in E0 E1 SP1 D1 I1 F1; do curl -sSL -m 40 -A "Mozilla/5.0" -D /tmp/h -o /tmp/fd/$d.csv "https://www.football-data.co.uk/mmz4281/2627/$d.csv" || true; echo "== $d $(grep -iE '^HTTP|last-modified' /tmp/h | tr -d '\r' | tr '\n' ' ') rows $(wc -l < /tmp/fd/$d.csv)"; head -1 /tmp/fd/$d.csv | cut -c1-260; done
+          curl -sSL -m 40 -A "Mozilla/5.0" -o /tmp/fd/E0_2526.csv "https://www.football-data.co.uk/mmz4281/2526/E0.csv" || true
+          head -1 /tmp/fd/E0_2526.csv | tr ',' '\n' | grep -i xg || echo "no xG columns in 2025-26 E0"
+          python - <<'P'
+          import csv,glob,json
+          for f in sorted(glob.glob('/tmp/fd/*.csv')):
+              if '2526' in f: continue
+              for r in csv.DictReader(open(f,encoding='utf-8-sig',errors='replace')):
+                  xg={k:v for k,v in r.items() if k and 'xg' in k.lower()}
+                  print("FDXG",json.dumps([f[8:-4],r.get("Date"),r.get("HomeTeam"),r.get("AwayTeam"),r.get("FTHG"),r.get("FTAG"),xg]))
+          P
+          for p in notes.txt data.php disclaimer.php; do echo "PAGE $p"; curl -sSL -m 40 -A "Mozilla/5.0" "https://www.football-data.co.uk/$p" | sed 's/<[^>]*>/ /g' | grep -iE 'xg|expected goal|free|permi|copyright|commercial|source|licen|terms' | cut -c1-400 | head -40; done
+      - name: xG alternatives reachable
         if: always()
-        shell: bash
         run: |
-          curl -sS -m 40 -w '\n%{http_code}\n' "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=R&startDate=2026-12-20&endDate=2026-11-30&hydrate=probablePitcher"
-          curl -sS -m 40 -w '\n%{http_code}\n' "https://statsapi.mlb.com/api/v1/seasons/2027?sportId=1"
+          for u in https://fbref.com/en/comps/9/schedule/ https://www.pitchapi.com/ https://pitchapi.com/ https://pitchapi.dev/; do echo "$u $(curl -sSL -m 30 -A 'Mozilla/5.0' -o /tmp/x -w '%{http_code} %{size_download}' "$u" 2>&1)"; sed 's/<[^>]*>/ /g' /tmp/x 2>/dev/null | tr -s ' \n' ' ' | cut -c1-700; rm -f /tmp/x; done
