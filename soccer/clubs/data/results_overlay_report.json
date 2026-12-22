@@ -1,10 +1,11 @@
 {
- "generated_at": "2026-12-21T19:45:04+00:00",
+ "generated_at": "2026-12-22T07:07:17+00:00",
  "window_days": 7,
  "precedence": [
   "openfootball",
   "understat",
-  "football-data"
+  "football-data",
+  "espn"
  ],
  "sources": {
   "understat": {
@@ -17,12 +18,21 @@
    "skipped_league": 0
   },
   "football-data": {
-   "rows": 957,
+   "rows": 1008,
    "filled": 0,
    "redated": 0,
-   "agree": 955,
+   "agree": 1006,
    "conflicts": 0,
    "unmatched": 2,
+   "skipped_league": 0
+  },
+  "espn": {
+   "rows": 1008,
+   "filled": 0,
+   "redated": 0,
+   "agree": 1005,
+   "conflicts": 0,
+   "unmatched": 3,
    "skipped_league": 0
   }
  },
@@ -30,7 +40,7 @@
   "ligue_1": {
    "filled": 0,
    "redated": 0,
-   "agree": 4436,
+   "agree": 4562,
    "conflicts": 2,
    "unmatched": 2,
    "newest_filled": null
@@ -38,7 +48,7 @@
   "epl": {
    "filled": 0,
    "redated": 0,
-   "agree": 4798,
+   "agree": 4968,
    "conflicts": 0,
    "unmatched": 0,
    "newest_filled": null
@@ -46,7 +56,7 @@
   "bundesliga": {
    "filled": 0,
    "redated": 0,
-   "agree": 3859,
+   "agree": 3994,
    "conflicts": 1,
    "unmatched": 0,
    "newest_filled": null
@@ -54,15 +64,15 @@
   "la_liga": {
    "filled": 0,
    "redated": 0,
-   "agree": 4825,
+   "agree": 5004,
    "conflicts": 0,
-   "unmatched": 2,
+   "unmatched": 5,
    "newest_filled": null
   },
   "serie_a": {
    "filled": 0,
    "redated": 0,
-   "agree": 4803,
+   "agree": 4973,
    "conflicts": 2,
    "unmatched": 1,
    "newest_filled": null
@@ -70,7 +80,7 @@
   "championship": {
    "filled": 0,
    "redated": 0,
-   "agree": 252,
+   "agree": 528,
    "conflicts": 0,
    "unmatched": 0,
    "newest_filled": null
@@ -233,8 +243,47 @@
     4
    ],
    "kind": "no_fixture"
+  },
+  {
+   "source": "espn",
+   "league": "la_liga",
+   "season": "2026-27",
+   "date": "2026-12-02",
+   "home_team": "FC Barcelona",
+   "away_team": "Club Atlético de Madrid",
+   "source_score": [
+    2,
+    1
+   ],
+   "kind": "no_fixture"
+  },
+  {
+   "source": "espn",
+   "league": "la_liga",
+   "season": "2026-27",
+   "date": "2026-12-02",
+   "home_team": "Real Sociedad de Fútbol",
+   "away_team": "Real Madrid CF",
+   "source_score": [
+    0,
+    4
+   ],
+   "kind": "no_fixture"
+  },
+  {
+   "source": "espn",
+   "league": "la_liga",
+   "season": "2026-27",
+   "date": "2026-12-09",
+   "home_team": "Rayo Vallecano de Madrid",
+   "away_team": "Athletic Club",
+   "source_score": [
+    0,
+    5
+   ],
+   "kind": "no_fixture"
   }
  ],
- "played_before": 59838,
- "played_after": 59838
+ "played_before": 59889,
+ "played_after": 59889
 }
