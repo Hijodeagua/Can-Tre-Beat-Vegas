@@ -1,0 +1,67 @@
+name: xg-source-probe
+on:
+  push:
+    branches: [claude/project-thread-wwaxxg-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install -q playwright && playwright install --with-deps chromium >/dev/null 2>&1
+          cat > p.py <<"PYEOF"
+          import asyncio,re
+          from playwright.async_api import async_playwright
+          U="""https://theanalyst.com/competition/premier-league/stats
+          https://theanalyst.com/competition/la-liga/stats
+          https://theanalyst.com/terms-and-conditions
+          https://theanalyst.com/robots.txt
+          https://best11scouting.streamlit.app/Men's_App
+          https://www.whoscored.com/statistics
+          https://www.whoscored.com/robots.txt
+          https://www.whoscored.com/termsofuse
+          https://www.the-afc.com/en/club/afc_champions_league_elite.html
+          https://www.scoresway.com/en_GB/soccer/competitions
+          https://www.scoresway.com/robots.txt
+          https://markstats.club/
+          https://markstats.club/england/2026-27/
+          https://markstats.club/england/2026-2027/
+          https://markstats.club/england/2025-26/
+          https://markstats.club/robots.txt
+          https://playback90.streamlit.app/
+          https://post-recovery-analysis.streamlit.app/
+          https://carrying-profiles.streamlit.app/
+          https://defending-profiles.streamlit.app/""".split("\n")
+          K=r"xG|expected goals|2026.?.?27|2025.?.?26|scrap|automated|licen|data (from|by|via|source)|opta|last updated|reproduc|asleep|zzz|disallow"
+          async def go(b,s,u):
+              async with s:
+                  c=await b.new_context(); p=await c.new_page(); js=[]; out=["=== "+u]
+                  def on(r):
+                      if "json" in r.headers.get("content-type","") : js.append((r.status,r.url[:170]))
+                  p.on("response",on)
+                  try:
+                      r=await p.goto(u,timeout=30000,wait_until="domcontentloaded"); out.append(f"HTTP {r.status} {p.url}")
+                      await p.wait_for_timeout(16000 if "streamlit" in u else 9000)
+                      t=""
+                      for f in p.frames:
+                          try: t+=" "+await f.evaluate("document.body?document.body.innerText:''")
+                          except Exception: pass
+                      t=re.sub(r"\s+"," ",t); out.append(f"len {len(t)} | {t[:500]}")
+                      last=-999;n=0
+                      for m in re.finditer(K,t,re.I):
+                          if m.start()-last<200: continue
+                          last=m.start();n+=1; out.append(" * "+t[max(0,last-90):last+190])
+                          if n>=9: break
+                      if "analyst" in u or "markstats" in u:
+                          out+=[" json "+str(j) for j in js[:14]]
+                          ls=await p.eval_on_selector_all("a","e=>e.map(x=>x.href)"); out.append(" links "+" ".join(sorted({l for l in ls if re.search(r'term|privacy|legal|england|spain|xg|stat|about|patreon',l)})[:30]))
+                  except Exception as e: out.append("ERR "+str(e)[:200])
+                  await c.close(); print("\n".join(out),flush=True)
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(); s=asyncio.Semaphore(5); await asyncio.gather(*[go(b,s,u) for u in U])
+          asyncio.run(main())
+          PYEOF
+          python p.py
