@@ -297,9 +297,21 @@ def games_files(tmp_path, monkeypatch):
     f"{CURRENT_SEASON + 1}-03-01"])
 def test_update_past_season_end_makes_no_backwards_request(games_files, through):
     out = update_games.update(through)
-    assert games_files == [(f"{CURRENT_SEASON}-09-27", through)]
+    # Capped, or a new season's games would be saved as this season's.
+    assert games_files == [(f"{CURRENT_SEASON}-09-27", update_games.SEASON_END)]
     assert out["remaining_scheduled"] == 0 and out["total_games"] == 1
     assert update_games.read_schedule() == []
+
+
+@pytest.mark.parametrize("through", [f"{CURRENT_SEASON}-01-15", f"{CURRENT_SEASON}-03-20"])
+def test_update_before_the_first_game_of_a_new_season(games_files, through):
+    last_year = CURRENT_SEASON - 1
+    update_games.GAMES_CSV.write_text(
+        "date,season,game_num,away,home,away_fr,home_fr,away_score,home_score\n"
+        f"{last_year}-09-27,{last_year},1,NYM,WSN,NYM,WSN,4,6\n", encoding="utf-8")
+    out = update_games.update(through)
+    assert games_files[0] == (min(f"{CURRENT_SEASON}-03-01", through), through)
+    assert out["finals_added"] == 0 and out["total_games"] == 1
 
 
 def test_update_on_season_end_still_asks_for_the_schedule(games_files):

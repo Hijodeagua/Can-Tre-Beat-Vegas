@@ -101,17 +101,22 @@ def read_games() -> list[dict]:
         return list(csv.DictReader(fh))
 
 
-def last_recorded_date(rows: list[dict]) -> str:
-    return max(r["date"] for r in rows if int(r["season"]) == CURRENT_SEASON)
+def finals_start(rows: list[dict], through_date: str) -> str:
+    """Where to resume fetching finals: the season's newest recorded game,
+    or March 1 (never past `through_date`) before the season's first one."""
+    return max((r["date"] for r in rows if int(r["season"]) == CURRENT_SEASON),
+               default=min(f"{CURRENT_SEASON}-03-01", through_date))
 
 
 def update(through_date: str) -> dict:
     """Pull finals through `through_date` (inclusive) and the remaining
     schedule from `through_date` forward. Returns a small summary dict."""
     rows = read_games()
-    fetch_start = last_recorded_date(rows)
+    # Every row is saved as a CURRENT_SEASON game, so finals stop at the
+    # season's end: next year's games wait until CURRENT_SEASON is moved.
+    fetch_start = finals_start(rows, through_date)
 
-    finals, _ = parse_games(fetch_schedule(fetch_start, through_date))
+    finals, _ = parse_games(fetch_schedule(fetch_start, min(through_date, SEASON_END)))
     # Replace the refetched tail rather than appending, so re-runs are clean.
     kept = [
         r for r in rows
