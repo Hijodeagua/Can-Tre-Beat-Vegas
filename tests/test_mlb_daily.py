@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mlb.daily import grade, simulate
-from mlb.daily.config import ALL_TEAMS, DIVISIONS
+from mlb.daily import grade, run, simulate, update_games
+from mlb.daily.config import ALL_TEAMS, CURRENT_SEASON, DIVISIONS
 from mlb.daily.update_games import parse_games
 
 
@@ -264,3 +264,56 @@ def test_missing_slate_returns_none():
     assert grade.grade_day("1999-01-01", pd.DataFrame(
         columns=["date", "away_fr", "home_fr", "game_num",
                  "away_score", "home_score"])) is None
+
+
+@pytest.fixture
+def games_files(tmp_path, monkeypatch):
+    """A one-game committed season, and a schedule file with a stale row."""
+    games = tmp_path / "games.csv"
+    games.write_text(
+        "date,season,game_num,away,home,away_fr,home_fr,away_score,home_score\n"
+        f"{CURRENT_SEASON}-09-27,{CURRENT_SEASON},1,NYM,WSN,NYM,WSN,4,6\n",
+        encoding="utf-8")
+    monkeypatch.setattr(update_games, "GAMES_CSV", games)
+    monkeypatch.setattr(update_games, "SCHEDULE_CSV", tmp_path / "schedule.csv")
+    calls = []
+
+    def fake_fetch(start, end):
+        # statsapi: 400 "endDate must be after startDate"
+        assert start <= end, f"HTTP 400: start {start} is after end {end}"
+        calls.append((start, end))
+        if start == f"{CURRENT_SEASON}-09-27":
+            return {"dates": [{"date": start, "games": [
+                _api_game("New York Mets", "Washington Nationals",
+                          away_score=4, home_score=6)]}]}
+        return {"dates": []}
+
+    monkeypatch.setattr(update_games, "fetch_schedule", fake_fetch)
+    return calls
+
+
+@pytest.mark.parametrize("through", [
+    f"{CURRENT_SEASON}-12-01", f"{CURRENT_SEASON}-12-21",
+    f"{CURRENT_SEASON + 1}-03-01"])
+def test_update_past_season_end_makes_no_backwards_request(games_files, through):
+    out = update_games.update(through)
+    assert games_files == [(f"{CURRENT_SEASON}-09-27", through)]
+    assert out["remaining_scheduled"] == 0 and out["total_games"] == 1
+    assert update_games.read_schedule() == []
+
+
+def test_update_on_season_end_still_asks_for_the_schedule(games_files):
+    update_games.update(update_games.SEASON_END)
+    assert games_files[-1] == (update_games.SEASON_END, update_games.SEASON_END)
+
+
+def test_emails_are_suppressed_only_after_season_end():
+    def sendable(run_date):
+        emails = {"futures": {"send": True}, "grade": {"send": False}}
+        out = run.suppress_offseason_emails(emails, run_date)
+        return [t for t, e in out.items() if e["send"]]
+
+    assert sendable(f"{CURRENT_SEASON}-07-01") == ["futures"]
+    assert sendable(update_games.SEASON_END) == ["futures"]
+    assert sendable(f"{CURRENT_SEASON}-12-01") == []
+    assert sendable(f"{CURRENT_SEASON + 1}-03-25") == []

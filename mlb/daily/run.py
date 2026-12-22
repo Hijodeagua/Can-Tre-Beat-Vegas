@@ -29,7 +29,7 @@ import pandas as pd
 
 from mlb.daily import export_site, grade, scoring, simulate, sp_state, update_games
 from mlb.daily.config import (
-    ACTIVE_MODEL, GAME_SIMS, MODEL_V1, MODEL_V2, REPORTS_DIR, SEASON_SIMS,
+    ACTIVE_MODEL, CURRENT_SEASON, GAME_SIMS, MODEL_V1, MODEL_V2, REPORTS_DIR, SEASON_SIMS,
     SHADOW_MODEL, predictions_dir,
 )
 from mlb.daily.emails import futures_html, grade_html, slate_html
@@ -38,6 +38,20 @@ from mlb.daily.ratings import build_state
 
 def eastern_today() -> str:
     return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def suppress_offseason_emails(emails: dict, run_date: str) -> dict:
+    """Mark every email unsendable once the season is over. The futures
+    email is rendered on every run, so without this a manual or
+    push-triggered run in the winter would mail the same final table."""
+    if not update_games.is_offseason(run_date):
+        return emails
+    for entry in emails.values():
+        entry["send"] = False
+    print(f"::warning::{run_date} is after the {CURRENT_SEASON} season ended "
+          f"({update_games.SEASON_END}); emails suppressed. Update "
+          f"CURRENT_SEASON in mlb/daily/config.py for the next season.")
+    return emails
 
 
 def build_slate_for_version(model_version: str, ratings: dict,
@@ -219,6 +233,7 @@ def main(argv=None) -> int:
         entry["date"] = email_date(t, run_date, yesterday)
     emails = publish("mlb", emails)
     emails = plan(emails, run_date, yesterday)
+    emails = suppress_offseason_emails(emails, run_date)
 
     manifest = {"date": run_date, "graded_date": yesterday, "emails": emails}
     (REPORTS_DIR / "manifest_latest.json").write_text(

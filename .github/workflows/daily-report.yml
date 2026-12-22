@@ -11,7 +11,9 @@ on:
   schedule:
     # 10:00 UTC = 6:00 AM ET (DST) - overnight games are final, first pitch
     # is hours away. The run dated D grades D-1 and predicts D's slate.
-    - cron: "0 10 * * *"
+    # March to November only: there is nothing to predict in the winter, and
+    # the season in mlb/daily/config.py ends on Nov 30.
+    - cron: "0 10 * 3-11 *"
 
   # Fires once immediately when the pipeline lands on main (and on any later
   # fix to it), so the first emails go out on merge rather than waiting for

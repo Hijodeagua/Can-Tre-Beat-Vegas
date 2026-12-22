@@ -33,6 +33,12 @@ SEASON_END = f"{CURRENT_SEASON}-11-30"
 GAME_KEY = ("date", "away", "home", "game_num")
 
 
+def is_offseason(run_date: str) -> bool:
+    """Whether a run date falls after CURRENT_SEASON's last possible game.
+    Stays true until CURRENT_SEASON is moved to the next year."""
+    return run_date > SEASON_END
+
+
 def fetch_schedule(start: str, end: str) -> dict:
     url = SCHEDULE_URL.format(start=start, end=end)
     with urllib.request.urlopen(url, timeout=60) as r:
@@ -124,8 +130,12 @@ def update(through_date: str) -> dict:
 
     # Remaining schedule: everything not yet final from the day after
     # `through_date` onward, plus any unfinished games on through_date itself.
+    # Past SEASON_END there is nothing left to ask for, and statsapi answers a
+    # start date after the end date with HTTP 400, so the request is skipped.
     day_after = (date.fromisoformat(through_date) + timedelta(days=1)).isoformat()
-    _, upcoming = parse_games(fetch_schedule(through_date, SEASON_END))
+    upcoming: list[dict] = []
+    if through_date <= SEASON_END:
+        _, upcoming = parse_games(fetch_schedule(through_date, SEASON_END))
     write_schedule(upcoming)
 
     return {

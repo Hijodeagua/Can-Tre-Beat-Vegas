@@ -1,0 +1,29 @@
+# TEMPORARY read-only check; removed before merge.
+name: tmp-mlb-check
+on:
+  push:
+    branches: [claude/project-thread-wwaxxg-mlb]
+    paths: [".github/workflows/tmp-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: Before the fix
+        run: git fetch -q --depth 1 origin main && git show FETCH_HEAD:mlb/daily/update_games.py > /tmp/old.py && PYTHONPATH=. python -c "
+          import importlib.util as u; s=u.spec_from_file_location('old','/tmp/old.py'); m=u.module_from_spec(s); s.loader.exec_module(m)
+          try: m.update('2026-12-20')
+          except Exception as e: print('BEFORE', repr(e), e.url)"
+      - name: After the fix, live statsapi, no email, no commit
+        run: |
+          git checkout -q -- .
+          python -m mlb.build_starts_statsapi | tail -3
+          python -m mlb.daily.run --date 2026-12-21 --skip-db
+          python -m data_jobs.build_summary | tail -3
+          git status --short; git diff --stat
