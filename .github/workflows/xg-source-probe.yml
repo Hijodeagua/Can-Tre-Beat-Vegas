@@ -1,0 +1,43 @@
+name: xg-source-probe
+on:
+  push:
+    branches: [claude/project-thread-wwaxxg-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - env:
+          K: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          cat > p.py <<"PYEOF"
+          import json,os,re,urllib.request as u
+          def get(p):
+              r=u.Request("https://api.pitchapi.dev"+p,headers={"X-API-KEY":os.environ["K"].strip(),"User-Agent":"python"})
+              try:
+                  with u.urlopen(r,timeout=30) as f: return json.load(f)
+              except u.HTTPError as e: return {"HTTP":e.code,"b":e.read().decode()[:300]}
+          L=get("/v1/leagues"); D=L.get("data") or L
+          D=D if isinstance(D,list) else D.get("leagues",D)
+          print("leagues",len(D),json.dumps(D[0])[:600])
+          ids={}
+          for l in D:
+              s=json.dumps(l)
+              if re.search(r'"(Premier League|LaLiga|Bundesliga|Serie A|Ligue 1|Championship)"',s): print(s[:330])
+              if '"LaLiga"' in s: ids['es']=l["id"]
+          M=get(f"/v1/leagues/{ids['es']}/matches?season=2026/2027"); print(json.dumps(M)[:1500])
+          def find(o):
+              if isinstance(o,dict):
+                  if str(o.get("id","")).startswith("m_"): return o["id"]
+                  o=o.values()
+              if isinstance(o,(list,type({}.values()))):
+                  for x in o:
+                      r=find(x)
+                      if r: return r
+          m=find(M)
+          for p in ("","/stats","/shots","/advanced"): print("==",p,json.dumps(get(f"/v1/matches/{m}{p}"))[:3800])
+          d=u.urlopen(u.Request("https://pitchapi.dev/openapi.json",headers={"User-Agent":"python"})); o=json.load(d); print("PATHS"," ".join(o["paths"]))
+          PYEOF
+          python -u p.py
