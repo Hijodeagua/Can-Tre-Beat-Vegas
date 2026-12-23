@@ -19,7 +19,8 @@ matches of 2026-27 both cover). The file keeps PitchAPI's own numbers and
   where Understat left them.
 
 Understat always wins: `load_scaled` returns only matches played after its
-last one. When the site is back and its rows are fetched, this layer drops
+last one, plus the ones it missed on that last day, which it went down
+partway through. When the site is back and its rows are fetched, this layer drops
 out by itself.
 
 The free key (PITCHAPI_KEY) reads the current and the previous season, up to
@@ -261,17 +262,20 @@ def parse_match(league: str, season: str, match: dict, stats: dict, advanced: di
 
 
 def load_scaled(path: Path = OUT_CSV, understat_path: Path = understat.OUT_CSV) -> pd.DataFrame:
-    """The matches played after Understat's last one in the same league, on
-    Understat's scale. Earlier matches are Understat's even where it lacks
-    one, so a match the two sources date or orient differently is never
-    used twice."""
+    """The matches Understat doesn't have from its last day in the same league
+    onward, on Understat's scale. Pairings are compared both ways round, so a
+    match the two sources orient differently is never used twice. Before that
+    day the record is Understat's even where it lacks a match."""
     if not path.exists():
         return pd.DataFrame(columns=COLUMNS)
     df = pd.read_csv(path)
     if understat_path.exists():
-        u = pd.read_csv(understat_path, usecols=["league", "date"])
+        u = pd.read_csv(understat_path, usecols=["league", "date", "home_team", "away_team"])
         newest = df["league"].map(u.groupby("league")["date"].max()).fillna("")
-        df = df[df["date"] > newest].copy()
+        have = {(r.league, r.date, frozenset((r.home_team, r.away_team))) for r in u.itertuples()}
+        missed = pd.Series([(r.league, r.date, frozenset((r.home_team, r.away_team))) not in have
+                            for r in df.itertuples()], index=df.index, dtype=bool)
+        df = df[(df["date"] > newest) | ((df["date"] == newest) & missed)].copy()
     for side in ("home", "away"):
         for m in ("xg", "npxg", "xpts"):
             slope, intercept = SCALE[m]
@@ -288,6 +292,21 @@ def _committed(out: Path) -> list[dict]:
         return []
     with out.open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def redate(out: Path, index: dict[tuple, tuple[str, int, int]]) -> int:
+    """Move committed rows onto their match's current results.csv date and
+    return how many moved. Older rows are not refetched, results.csv still
+    corrects dates, and the model joins on the exact date."""
+    rows, moved = _committed(out), 0
+    for r in rows:
+        hit = index.get((r["league"], r["season"], r["home_team"], r["away_team"]))
+        if hit and r["date"] != hit[0]:
+            r["date"] = hit[0]
+            moved += 1
+    if moved:
+        write(rows, out)
+    return moved
 
 
 def write(rows: list[dict], out: Path = OUT_CSV) -> int:
@@ -333,15 +352,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--all", action="store_true", help="refetch the whole season")
     args = ap.parse_args(argv)
 
+    index = _results_index()
+    moved = redate(OUT_CSV, index)
+    if moved:
+        print(f"Moved {moved} committed matches to their corrected date")
     key = os.environ.get(KEY_ENV, "").strip()
     if not key:
-        print(f"{KEY_ENV} is not set; keeping the committed pitch_xg.csv untouched.")
+        print(f"{KEY_ENV} is not set; keeping the committed numbers.")
         return 1
     today = date.today()
     season = season_for_date(today.isoformat())
     recent = (today - timedelta(days=REFRESH_DAYS)).isoformat()
     skip = set() if args.all else {r["match_id"] for r in _committed(OUT_CSV) if r["date"] < recent}
-    index = _results_index()
     print("Fetching match xG, npxG, xPts and PPDA from PitchAPI…")
     all_rows: list[dict] = []
     failed = 0

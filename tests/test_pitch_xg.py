@@ -73,6 +73,7 @@ def test_failed_runs_leave_the_committed_file_alone(tmp_path, monkeypatch):
     out = tmp_path / "pitch_xg.csv"
     out.write_text("untouched")
     monkeypatch.setattr(pitch_xg, "OUT_CSV", out)
+    monkeypatch.setattr(pitch_xg, "_committed", lambda path: [])
     monkeypatch.delenv(pitch_xg.KEY_ENV, raising=False)
     assert pitch_xg.main([]) == 1
 
@@ -80,7 +81,6 @@ def test_failed_runs_leave_the_committed_file_alone(tmp_path, monkeypatch):
         raise pitch_xg.Unavailable(f"{path}: HTTP 403")
     monkeypatch.setenv(pitch_xg.KEY_ENV, "k")
     monkeypatch.setattr(pitch_xg, "_get", down)
-    monkeypatch.setattr(pitch_xg, "_committed", lambda path: [])
     assert pitch_xg.main([]) == 1
     assert out.read_text() == "untouched"
 
@@ -94,13 +94,41 @@ def test_write_replaces_refetched_matches_and_keeps_the_rest(tmp_path):
     assert df["xg_home"].to_dict() == {"m_1": 9.0, "m_2": 1.5}
 
 
+def test_a_corrected_date_moves_the_committed_row_even_without_a_fetch(tmp_path, monkeypatch):
+    out = tmp_path / "pitch_xg.csv"
+    row = pitch_xg.parse_match("epl", "2026-27", _match(), STATS, ADVANCED, SHOTS)
+    pitch_xg.write([row], out)
+    monkeypatch.setattr(pitch_xg, "OUT_CSV", out)
+    monkeypatch.setattr(pitch_xg, "_results_index", lambda: {
+        ("epl", "2026-27", "Arsenal FC", "Chelsea FC"): ("2026-11-03", 2, 1)})
+    monkeypatch.delenv(pitch_xg.KEY_ENV, raising=False)
+    assert pitch_xg.main([]) == 1
+    df = pd.read_csv(out)
+    assert df["date"].tolist() == ["2026-11-03"] and df["xg_home"].tolist() == [1.5]
+
+
+def test_matches_understat_missed_on_its_last_day_are_used_once(tmp_path):
+    base = pitch_xg.parse_match("epl", "2026-27", _match(day="2026-11-01"), STATS, ADVANCED, SHOTS)
+    rows = [{**base, "match_id": f"{h}{a}{d}", "home_team": h, "away_team": a, "date": d} for h, a, d in (
+        ("A", "B", "2026-11-01"),       # Understat has it
+        ("C", "D", "2026-11-01"),       # Understat has it the other way round
+        ("E", "F", "2026-11-01"),       # missed
+        ("G", "H", "2026-10-31"))]      # missed, but before its last day
+    ours, theirs = tmp_path / "p.csv", tmp_path / "us.csv"
+    pitch_xg.write(rows, ours)
+    pd.DataFrame({"league": "epl", "date": "2026-11-01", "home_team": ["A", "D"],
+                  "away_team": ["B", "C"]}).to_csv(theirs, index=False)
+    assert pitch_xg.load_scaled(ours, theirs)["home_team"].tolist() == ["E"]
+
+
 def test_only_matches_after_understat_stopped_are_used_and_scaled(tmp_path):
     base = pitch_xg.parse_match("epl", "2026-27", _match(), STATS, ADVANCED, SHOTS)
     rows = [{**base, "league": lg, "date": d, "match_id": f"{lg}{d}"} for lg, d in
             (("epl", "2026-10-31"), ("epl", "2026-11-02"), ("serie_a", "2026-11-02"))]
     ours, theirs = tmp_path / "p.csv", tmp_path / "us.csv"
     pitch_xg.write(rows, ours)
-    pd.DataFrame({"league": ["epl", "serie_a"], "date": ["2026-10-31", "2026-11-08"]}).to_csv(theirs, index=False)
+    pd.DataFrame({"league": ["epl", "serie_a"], "date": ["2026-10-31", "2026-11-08"],
+                  "home_team": "Arsenal FC", "away_team": "Chelsea FC"}).to_csv(theirs, index=False)
     out = pitch_xg.load_scaled(ours, theirs)
     assert list(zip(out["league"], out["date"])) == [("epl", "2026-11-02")]
     slope, intercept = pitch_xg.SCALE["xg"]

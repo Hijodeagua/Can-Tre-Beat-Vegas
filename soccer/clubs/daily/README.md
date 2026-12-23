@@ -130,8 +130,8 @@ Understat has served a maintenance page since early November 2026.
 `data/pitch_xg.py` keeps xG, npxG, xPts and PPDA moving from PitchAPI
 (`pitch_xg.csv`, PitchAPI's own numbers; needs the `PITCHAPI_KEY` secret).
 `load_scaled()` puts them on Understat's scale and returns only matches
-dated after Understat's newest one in that league, so Understat wins again
-as soon as it returns. Deep completions have no equivalent: the inputs
+Understat lacks from its newest day in that league onward, so Understat
+wins again as soon as it returns. Deep completions have no equivalent: the inputs
 built on them stay as they were, and `understat_advanced` keeps reporting
 STALE. Without the key, or if PitchAPI is down, the committed file is kept
 and the `xg` feed goes stale on its usual threshold.
