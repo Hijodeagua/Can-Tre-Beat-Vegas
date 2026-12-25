@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T19:04:42+00:00",
+ "generated_at": "2026-12-25T19:52:32+00:00",
  "run_date": "2026-12-25",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-25T19:02:14Z",
+  "started_utc": "2026-12-25T19:48:53Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "47 12 * * *",
-  "delay_min": 375.2,
+  "cron": "17 14 * * *",
+  "delay_min": 331.9,
   "live": true,
-  "scheduled_utc": "2026-12-25T12:47:00Z"
+  "scheduled_utc": "2026-12-25T14:17:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -468,7 +468,7 @@
    "home_abbr": "BOS",
    "away_abbr": "MIA",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -542,18 +542,18 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1584.7,
    "away_elo": 1568.9,
-   "p_home": 0.541,
+   "p_home": 0.5328,
    "p_home_elo": 0.6005,
    "pick": "Minnesota Timberwolves",
-   "pick_prob": 0.541,
-   "model_line": 1.4,
+   "pick_prob": 0.5328,
+   "model_line": 1.1,
    "elo_line": 2.6,
    "market_p_home": 0.6234,
    "market_line": 4.5,
    "market_pulled": "2026-12-25 12:00",
-   "home_avail": 0.627,
+   "home_avail": 0.522,
    "away_avail": 0.62,
-   "home_star_status": "Jonathan Kuminga (Questionable)",
+   "home_star_status": "Jonathan Kuminga (Out)",
    "away_star_status": "Ajay Mitchell (Out)",
    "star_status_placeholder": true,
    "p_home_am": null,
@@ -3197,18 +3197,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-23T14:16:54Z",
-     "started_et": "2026-12-23 09:16",
-     "event": "schedule",
-     "cron": "37 6 * * *",
-     "scheduled_utc": "2026-12-23T06:37:00Z",
-     "delay_min": 459.9,
-     "slate_date": "2026-12-23",
-     "label": "am",
-     "games": 15,
-     "email": "morning run: held for an afternoon run"
-    },
-    {
      "started_utc": "2026-12-23T19:19:51Z",
      "started_et": "2026-12-23 14:19",
      "event": "schedule",
@@ -3339,9 +3327,21 @@
      "label": "pm",
      "games": 4,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-25T19:48:53Z",
+     "started_et": "2026-12-25 14:48",
+     "event": "schedule",
+     "cron": "17 14 * * *",
+     "scheduled_utc": "2026-12-25T14:17:00Z",
+     "delay_min": 331.9,
+     "slate_date": "2026-12-25",
+     "label": "pm",
+     "games": 3,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 67,
+   "scheduled_runs": 68,
    "median_delay_min": 358.0,
    "max_delay_min": 1295.0
   }
