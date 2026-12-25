@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T20:55:38+00:00",
+ "generated_at": "2026-12-25T23:56:04+00:00",
  "run_date": "2026-12-25",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-25T20:53:12Z",
+  "started_utc": "2026-12-25T23:53:39Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "43 15 * * *",
-  "delay_min": 310.2,
+  "cron": "7 20 * * *",
+  "delay_min": 226.7,
   "live": true,
-  "scheduled_utc": "2026-12-25T15:43:00Z"
+  "scheduled_utc": "2026-12-25T20:07:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -502,7 +502,7 @@
    "home_abbr": "LAL",
    "away_abbr": "PHI",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -542,16 +542,16 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1584.7,
    "away_elo": 1568.9,
-   "p_home": 0.5328,
+   "p_home": 0.534,
    "p_home_elo": 0.6005,
    "pick": "Minnesota Timberwolves",
-   "pick_prob": 0.5328,
-   "model_line": 1.1,
+   "pick_prob": 0.534,
+   "model_line": 1.2,
    "elo_line": 2.6,
    "market_p_home": 0.6234,
    "market_line": 4.5,
    "market_pulled": "2026-12-25 12:00",
-   "home_avail": 0.522,
+   "home_avail": 0.527,
    "away_avail": 0.62,
    "home_star_status": "Jonathan Kuminga (Out)",
    "away_star_status": "Ajay Mitchell (Out)",
@@ -3197,18 +3197,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-23T19:56:55Z",
-     "started_et": "2026-12-23 14:56",
-     "event": "schedule",
-     "cron": "17 14 * * *",
-     "scheduled_utc": "2026-12-23T14:17:00Z",
-     "delay_min": 339.9,
-     "slate_date": "2026-12-23",
-     "label": "pm",
-     "games": 15,
-     "email": "already sent today"
-    },
-    {
      "started_utc": "2026-12-23T20:55:22Z",
      "started_et": "2026-12-23 15:55",
      "event": "schedule",
@@ -3339,10 +3327,22 @@
      "label": "pm",
      "games": 3,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-25T23:53:39Z",
+     "started_et": "2026-12-25 18:53",
+     "event": "schedule",
+     "cron": "7 20 * * *",
+     "scheduled_utc": "2026-12-25T20:07:00Z",
+     "delay_min": 226.7,
+     "slate_date": "2026-12-25",
+     "label": "pm",
+     "games": 2,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 69,
-   "median_delay_min": 358.0,
+   "scheduled_runs": 70,
+   "median_delay_min": 350.0,
    "max_delay_min": 1295.0
   }
  },
@@ -4086,7 +4086,7 @@
    "newest": "2026-12-25",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 114,
+   "rows": 111,
    "fresh": true
   }
  },
