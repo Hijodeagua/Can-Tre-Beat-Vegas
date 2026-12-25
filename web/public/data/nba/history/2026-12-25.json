@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T19:52:32+00:00",
+ "generated_at": "2026-12-25T20:55:38+00:00",
  "run_date": "2026-12-25",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-25T19:48:53Z",
+  "started_utc": "2026-12-25T20:53:12Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "17 14 * * *",
-  "delay_min": 331.9,
+  "cron": "43 15 * * *",
+  "delay_min": 310.2,
   "live": true,
-  "scheduled_utc": "2026-12-25T14:17:00Z"
+  "scheduled_utc": "2026-12-25T15:43:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -576,19 +576,19 @@
    "injury_source": "ESPN injuries feed",
    "home_elo": 1466.3,
    "away_elo": 1572.2,
-   "p_home": 0.2957,
+   "p_home": 0.2913,
    "p_home_elo": 0.4272,
    "pick": "Denver Nuggets",
-   "pick_prob": 0.7043,
-   "model_line": -6.4,
+   "pick_prob": 0.7087,
+   "model_line": -6.6,
    "elo_line": -3.0,
    "market_p_home": 0.3651,
    "market_line": -4.72,
    "market_pulled": "2026-12-25 12:00",
    "home_avail": 0.362,
-   "away_avail": 0.876,
+   "away_avail": 0.744,
    "home_star_status": "Moses Moody (Out), Jimmy Butler III (Out), Stephen Curry (Questionable)",
-   "away_star_status": "No top player listed",
+   "away_star_status": "Rui Hachimura (Out)",
    "star_status_placeholder": true,
    "p_home_am": null,
    "pick_am": "",
@@ -3197,18 +3197,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-23T19:19:51Z",
-     "started_et": "2026-12-23 14:19",
-     "event": "schedule",
-     "cron": "47 12 * * *",
-     "scheduled_utc": "2026-12-23T12:47:00Z",
-     "delay_min": 392.9,
-     "slate_date": "2026-12-23",
-     "label": "pm",
-     "games": 15,
-     "email": "send"
-    },
-    {
      "started_utc": "2026-12-23T19:56:55Z",
      "started_et": "2026-12-23 14:56",
      "event": "schedule",
@@ -3339,9 +3327,21 @@
      "label": "pm",
      "games": 3,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-25T20:53:12Z",
+     "started_et": "2026-12-25 15:53",
+     "event": "schedule",
+     "cron": "43 15 * * *",
+     "scheduled_utc": "2026-12-25T15:43:00Z",
+     "delay_min": 310.2,
+     "slate_date": "2026-12-25",
+     "label": "pm",
+     "games": 3,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 68,
+   "scheduled_runs": 69,
    "median_delay_min": 358.0,
    "max_delay_min": 1295.0
   }
