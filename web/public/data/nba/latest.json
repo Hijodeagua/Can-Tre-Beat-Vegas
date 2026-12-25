@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T14:18:51+00:00",
+ "generated_at": "2026-12-25T19:04:42+00:00",
  "run_date": "2026-12-25",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-25T14:16:09Z",
+  "started_utc": "2026-12-25T19:02:14Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "37 6 * * *",
-  "delay_min": 459.2,
+  "cron": "47 12 * * *",
+  "delay_min": 375.2,
   "live": true,
-  "scheduled_utc": "2026-12-25T06:37:00Z"
+  "scheduled_utc": "2026-12-25T12:47:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -434,7 +434,7 @@
    "home_abbr": "NYK",
    "away_abbr": "SAS",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "ESPN injuries feed",
@@ -480,9 +480,9 @@
    "pick_prob": 0.6246,
    "model_line": 4.0,
    "elo_line": 8.4,
-   "market_p_home": 0.671,
+   "market_p_home": 0.6685,
    "market_line": 6.5,
-   "market_pulled": "2026-12-24 21:11",
+   "market_pulled": "2026-12-25 12:00",
    "home_avail": 0.947,
    "away_avail": 0.94,
    "home_star_status": "No top player listed",
@@ -514,9 +514,9 @@
    "pick_prob": 0.6123,
    "model_line": 3.6,
    "elo_line": 7.3,
-   "market_p_home": 0.2809,
-   "market_line": -1.19,
-   "market_pulled": "2026-12-24 21:11",
+   "market_p_home": 0.5062,
+   "market_line": 0.11,
+   "market_pulled": "2026-12-25 12:00",
    "home_avail": 0.788,
    "away_avail": 0.833,
    "home_star_status": "Luka Doncic (Out)",
@@ -548,9 +548,9 @@
    "pick_prob": 0.541,
    "model_line": 1.4,
    "elo_line": 2.6,
-   "market_p_home": 0.6483,
-   "market_line": 5.33,
-   "market_pulled": "2026-12-24 21:11",
+   "market_p_home": 0.6234,
+   "market_line": 4.5,
+   "market_pulled": "2026-12-25 12:00",
    "home_avail": 0.627,
    "away_avail": 0.62,
    "home_star_status": "Jonathan Kuminga (Questionable)",
@@ -582,9 +582,9 @@
    "pick_prob": 0.7043,
    "model_line": -6.4,
    "elo_line": -3.0,
-   "market_p_home": 0.371,
-   "market_line": -4.56,
-   "market_pulled": "2026-12-24 21:11",
+   "market_p_home": 0.3651,
+   "market_line": -4.72,
+   "market_pulled": "2026-12-25 12:00",
    "home_avail": 0.362,
    "away_avail": 0.876,
    "home_star_status": "Moses Moody (Out), Jimmy Butler III (Out), Stephen Curry (Questionable)",
@@ -3197,18 +3197,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-23T00:23:08Z",
-     "started_et": "2026-12-22 19:23",
-     "event": "schedule",
-     "cron": "7 20 * * *",
-     "scheduled_utc": "2026-12-22T20:07:00Z",
-     "delay_min": 256.1,
-     "slate_date": "2026-12-22",
-     "label": "pm",
-     "games": 2,
-     "email": "already sent today"
-    },
-    {
      "started_utc": "2026-12-23T14:16:54Z",
      "started_et": "2026-12-23 09:16",
      "event": "schedule",
@@ -3339,9 +3327,21 @@
      "label": "pm",
      "games": 5,
      "email": "send"
+    },
+    {
+     "started_utc": "2026-12-25T19:02:14Z",
+     "started_et": "2026-12-25 14:02",
+     "event": "schedule",
+     "cron": "47 12 * * *",
+     "scheduled_utc": "2026-12-25T12:47:00Z",
+     "delay_min": 375.2,
+     "slate_date": "2026-12-25",
+     "label": "pm",
+     "games": 4,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 66,
+   "scheduled_runs": 67,
    "median_delay_min": 358.0,
    "max_delay_min": 1295.0
   }
@@ -4086,7 +4086,7 @@
    "newest": "2026-12-25",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 115,
+   "rows": 114,
    "fresh": true
   }
  },
