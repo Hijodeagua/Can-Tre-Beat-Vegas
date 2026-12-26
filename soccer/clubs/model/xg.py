@@ -32,6 +32,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from soccer.clubs.data import fd_xg
 from soccer.clubs.model.form import MatchValues, RollingForm, attach, replay
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -49,7 +50,11 @@ def xg_available() -> bool:
 
 
 def load_xg() -> pd.DataFrame:
-    return pd.read_csv(XG_CSV)
+    """Understat's matches, then football-data.co.uk's rescaled ones for the
+    matches since Understat's last (see data/fd_xg.py)."""
+    table = pd.read_csv(XG_CSV)
+    since = fd_xg.load_scaled()
+    return pd.concat([table, since[list(table.columns)]], ignore_index=True) if len(since) else table
 
 
 # The rolling window, warm-up minimum, staleness guard and pre-match
