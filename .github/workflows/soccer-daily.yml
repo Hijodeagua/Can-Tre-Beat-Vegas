@@ -98,6 +98,8 @@ jobs:
       - name: Run daily pipeline
         id: pipeline
         shell: bash
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: |
           set -euo pipefail
           RUN_DATE="${{ github.event.inputs.run_date }}"

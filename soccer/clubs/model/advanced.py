@@ -53,7 +53,7 @@ import numpy as np
 import pandas as pd
 
 from common import pregame
-from soccer.clubs.data import understat
+from soccer.clubs.data import pitch_xg, understat
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 SHOTS_CSV = DATA_DIR / "shots_matches.csv"
@@ -69,6 +69,10 @@ UEFA_DAYS = 7
 # A feed that has not covered a club's last match within this many days
 # is treated as stale for that club: its form is NaN, not a year-old number.
 MAX_AGE_DAYS = 130
+
+# `source` of match rows that carry everything Understat has except deep
+# completions.
+STAND_IN = "pitchapi"
 
 METRICS = ["xg", "npxg", "xpts", "ppda", "deep", "shots", "sot", "goals"]
 
@@ -113,9 +117,11 @@ def match_metrics(processed: pd.DataFrame | None = None,
 
     Processed Understat rows win; legacy xG rows fill matches the
     processed table lacks (xG only, everything else NaN); shots on target
-    join by (league, date, home, away).
+    join by (league, date, home, away). Matches since Understat's last one
+    carry PitchAPI's xG, npxG, xPts and PPDA (source STAND_IN).
     """
     key = ["league", "date", "home_team", "away_team"]
+    stand_in = pitch_xg.load_scaled() if processed is None else pd.DataFrame(columns=pitch_xg.COLUMNS)
     proc = understat.load_processed() if processed is None else processed
     proc = proc.copy()
     if legacy_xg is None:
@@ -129,6 +135,10 @@ def match_metrics(processed: pd.DataFrame | None = None,
     fill["match_id"] = ""
     matches = pd.concat([proc[understat.COLUMNS], fill[understat.COLUMNS]], ignore_index=True)
     matches["source"] = ["understat"] * len(proc) + ["legacy_xg"] * len(fill)
+
+    if len(stand_in):
+        stand_in = stand_in.reindex(columns=understat.COLUMNS).assign(match_id="", source=STAND_IN)
+        matches = pd.concat([matches, stand_in], ignore_index=True)
 
     shots = load_shots() if shots is None else shots
     if len(shots):
@@ -267,25 +277,9 @@ ALL_ADVANCED_SIDES = [f"{side}_{c}" for c in SIDE_FORM_COLS
                       for side in ("home", "away")]
 
 
-def attach_advanced(history: pd.DataFrame, matches: pd.DataFrame | None = None,
-                    calendar: pd.DataFrame | None = None,
-                    keep_sides: bool = False) -> pd.DataFrame:
-    """Add every advanced pregame column to a table of matches to predict
-    (league, date, home_team, away_team). Rows not in the match-metrics
-    table (unplayed fixtures, uncovered leagues) still get features from
-    the sides' earlier matches; a side with too little or too stale
-    coverage gets NaN.
-
-    The model trains on differentials, so by default the per-side values
-    are subtracted and thrown away. `keep_sides=True` also keeps them as
-    `home_<col>` / `away_<col>` — what a published match card needs, since
-    "xG for form +0.4" says nothing about whether that is two good attacks
-    or two bad ones. It is off by default so the training frame keeps
-    exactly the columns it always had.
-    """
-    history = history.copy()
-    matches = match_metrics() if matches is None else matches
-
+def _pregame_form(history: pd.DataFrame, matches: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Each club's form going into every match in `matches` and `history`,
+    with stale form blanked, and the names of the form columns."""
     # Virtual rows for anything the metrics table doesn't cover, so the
     # shifted form has a row to land on.
     key = ["league", "date", "home_team", "away_team"]
@@ -320,11 +314,45 @@ def attach_advanced(history: pd.DataFrame, matches: pd.DataFrame | None = None,
     stale = (form["date_dt"] - form["prev_dt"]).dt.days > MAX_AGE_DAYS
     formcols = [c for c in form.columns if c.endswith(("_r10", "_ewm", "_split"))]
     form.loc[stale | form["prev_dt"].isna(), formcols] = np.nan
+    return form, formcols
+
+
+def attach_advanced(history: pd.DataFrame, matches: pd.DataFrame | None = None,
+                    calendar: pd.DataFrame | None = None,
+                    keep_sides: bool = False) -> pd.DataFrame:
+    """Add every advanced pregame column to a table of matches to predict
+    (league, date, home_team, away_team). Rows not in the match-metrics
+    table (unplayed fixtures, uncovered leagues) still get features from
+    the sides' earlier matches; a side with too little or too stale
+    coverage gets NaN.
+
+    The model trains on differentials, so by default the per-side values
+    are subtracted and thrown away. `keep_sides=True` also keeps them as
+    `home_<col>` / `away_<col>` — what a published match card needs, since
+    "xG for form +0.4" says nothing about whether that is two good attacks
+    or two bad ones. It is off by default so the training frame keeps
+    exactly the columns it always had.
+    """
+    history = history.copy()
+    matches = match_metrics() if matches is None else matches
+
+    # Deep completions are computed without the stand-in rows: those have
+    # none, and as empty rows they would push the last real values out of the
+    # window.
+    form, formcols = _pregame_form(history, matches)
+    deep_cols = [c for c in formcols if c.startswith("deep_")]
+    deep_form = form
+    if (matches["source"] == STAND_IN).any():
+        deep_form, _ = _pregame_form(history, matches[matches["source"] != STAND_IN])
 
     def side(prefix: str, team_col: str, is_home: int) -> pd.DataFrame:
-        f = form[form["is_home"] == is_home][["league", "date", "team"] + formcols]
         # One row per club-date, whatever the source tables held.
-        f = f.drop_duplicates(["league", "date", "team"], keep="first")
+        def rows_of(table: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+            t = table[table["is_home"] == is_home][["league", "date", "team"] + cols]
+            return t.drop_duplicates(["league", "date", "team"], keep="first")
+
+        f = rows_of(form, [c for c in formcols if c not in deep_cols]).merge(
+            rows_of(deep_form, deep_cols), on=["league", "date", "team"], how="outer")
         f = f.rename(columns={c: f"{prefix}_{c}" for c in formcols})
         return history[["league", "date", team_col]].merge(
             f, left_on=["league", "date", team_col], right_on=["league", "date", "team"],

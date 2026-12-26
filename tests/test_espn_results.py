@@ -182,4 +182,4 @@ def test_daily_run_survives_a_failed_fetch_and_fetches_before_the_merge(monkeypa
     monkeypatch.setattr(run.subprocess, "run", lambda cmd, **kw: ran.append(cmd[-1]) or Failed())
     run.refresh_data()
     assert ran.index("soccer.clubs.data.espn_results") < ran.index("soccer.clubs.data.fetch_results")
-    assert ran[-1] == "soccer.clubs.data.fetch_shots"       # nothing aborted the list
+    assert ran[-1] == "soccer.clubs.data.pitch_xg" # nothing aborted the list

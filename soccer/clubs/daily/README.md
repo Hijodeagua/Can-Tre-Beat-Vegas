@@ -25,7 +25,7 @@ publish the site JSON, and render the twice-weekly update email.
 
 1. `fetch_xg` (a shim over `data/understat.py`) + `fd_results` +
    `espn_results` + `fetch_results` + `fetch_uefa` + `fetch_mls` + `results_overlay` +
-   `fetch_shots` refresh the committed CSVs (best-effort; the 10:00 UTC
+   `fetch_shots` + `pitch_xg` refresh the committed CSVs (best-effort; the 10:00 UTC
    schedule means the prior evening's European matches are final and
    upstream has usually caught up). Order matters: the three secondary
    results sources refresh first so `fetch_results` can overlay their
@@ -33,8 +33,8 @@ publish the site JSON, and render the twice-weekly update email.
    from; `fetch_mls` — which only ever touches its own rows — runs after
    it, or MLS would be silently dropped; `results_overlay` runs again on
    the committed file so a failed openfootball fetch still gets the day's
-   finals; `fetch_shots` goes last because it snaps onto `results.csv`
-   finals. `state.feed_status` then logs each form feed's freshness and
+   finals; `fetch_shots` and `pitch_xg` go last because they snap onto
+   `results.csv` finals. `state.feed_status` then logs each form feed's freshness and
    `state.results_status` each league's results freshness (below).
 2. The glued replay (`model/europe.py`) rebuilds every league pool from
    scratch — deterministic, no incremental state to corrupt — and the
@@ -123,6 +123,18 @@ publish the site JSON, and render the twice-weekly update email.
   weekly models check (`data_jobs/reports/models_check.py`,
   `.github/workflows/weekly-models-check.yml`) covers cross-model
   performance and feature importances.
+
+## xG while Understat is down
+
+Understat has served a maintenance page since early November 2026.
+`data/pitch_xg.py` keeps xG, npxG, xPts and PPDA moving from PitchAPI
+(`pitch_xg.csv`, PitchAPI's own numbers; needs the `PITCHAPI_KEY` secret).
+`load_scaled()` puts them on Understat's scale and returns only matches
+Understat lacks from its newest day in that league onward, so Understat
+wins again as soon as it returns. Deep completions have no equivalent: the inputs
+built on them stay as they were, and `understat_advanced` keeps reporting
+STALE. Without the key, or if PitchAPI is down, the committed file is kept
+and the `xg` feed goes stale on its usual threshold.
 
 ## Results sources and freshness
 
