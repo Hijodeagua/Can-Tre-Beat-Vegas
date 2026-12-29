@@ -1,12 +1,17 @@
 """Player grades: lineups, injuries, and no peeking at the game being graded."""
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from NFL.daily import playoff_grades as sheet
 from NFL.data import player_grades as pg
+from NFL.data import unit_grades as ug
+from NFL.model import advanced as adv
 from NFL.model import eval_grades as eg
 
 
@@ -69,10 +74,10 @@ class Units(unittest.TestCase):
         self.assertEqual(got.loc[got.unit.eq("QB") & got.starter, "pid"].tolist(), ["q2"])
 
     def test_named_quarterback(self):
-        got = sheet.set_quarterbacks(self.d, {"KC": "One"})
+        got = ug.set_quarterbacks(self.d, {"KC": "One"})
         self.assertEqual(got.loc[got.unit.eq("QB") & got.starter, "pid"].tolist(), ["q1"])
         with self.assertRaises(ValueError):
-            sheet.set_quarterbacks(self.d, {"KC": "Nobody"})
+            ug.set_quarterbacks(self.d, {"KC": "Nobody"})
 
     def test_sheet_lists_starters_fill_ins_and_injured(self):
         p, u = sheet.sheet(self.d.assign(reputation=0.0, performance=1.0, trust=0.0), {"KC": 1.0}, {"KC": "g"})
@@ -100,6 +105,31 @@ class Model(unittest.TestCase):
             m2, _ = eg.held_out(changed, ["lf", "QB_mean"])
             k = t["season"].eq(season).to_numpy()
             np.testing.assert_allclose(m[k], m2[k])
+
+
+class LiveInputs(unittest.TestCase):
+    def setUp(self):
+        self.d = lineup([[g, t, u, f"{t}{u}", f"{t} {u}", None, v, True, True, False]
+                         for g in ("g", "h") for t, q, o in (("KC", 80.0, 70.0), ("LV", 50.0, 60.0))
+                         for u, v in (("QB", q), ("OL", o))]).assign(season=2026, week=17)
+
+    def test_table_and_gaps(self):
+        t = ug.table(self.d)
+        self.assertEqual(t[t.game_id.eq("g") & t.team.eq("KC")][["qb_grade", "rest_grade"]].values.tolist(), [[80.0, 70.0]])
+        games = pd.DataFrame({"game_id": ["g", "old"], "home_team": ["LV", "KC"], "away_team": ["KC", "LV"]})
+        got = adv.add_grades(games, t)
+        self.assertEqual(got.loc[0, ["qb_grade_net", "rest_grade_net"]].tolist(), [-30.0, -10.0])
+        self.assertTrue(got.loc[1, ["qb_grade_net", "rest_grade_net"]].isna().all())
+
+    def test_override_reaches_only_its_game_and_a_typo_is_skipped(self):
+        extra = self.d[self.d.unit.eq("QB") & self.d.team.eq("KC")].assign(full_name="New Guy", starter=False)
+        d = pd.concat([self.d, extra], ignore_index=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "o.json"
+            path.write_text(json.dumps({"g": {"KC": "Guy"}, "h": {"KC": "Nobody"}}))
+            got = ug.apply_overrides(d, path)
+        qb = got[got.unit.eq("QB") & got.team.eq("KC") & got.starter].set_index("game_id")["full_name"]
+        self.assertEqual(qb.to_dict(), {"g": "New Guy", "h": "KC QB"})
 
 
 if __name__ == "__main__":

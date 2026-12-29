@@ -89,6 +89,14 @@ jobs:
         shell: bash
         run: python -m NFL.data.pbp --current
 
+      # Quarterback and lineup grades the forecast reads. Best-effort: a
+      # failed refresh leaves yesterday's committed file in use.
+      - name: Refresh unit grades
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        run: python -W ignore -m NFL.data.unit_grades
+
       - name: Run daily pipeline
         id: pipeline
         shell: bash
@@ -135,8 +143,8 @@ jobs:
           python -m NFL.daily.shadow || echo "::warning::NFL shadow ledger not updated"
           python -m common.roster_report || echo "::warning::roster report not written"
 
-      # Starter grades for the playoff contenders (/nfl?tab=starters). A
-      # report: no pick reads it. A failure leaves the last sheet, with its date.
+      # Starter grades for the playoff contenders (/nfl?tab=starters).
+      # A failure leaves the last sheet, with its date.
       - name: Refresh starter grades
         continue-on-error: true
         timeout-minutes: 10

@@ -273,6 +273,24 @@ class TestSecondStage:
         # No raw Elo supplied -> None too: the Elo inputs are required.
         assert stage.p_home("GOOD", "B", 0.55, 2024, 9) is None
 
+    def test_grades_join_the_live_row_as_they_do_in_training(self):
+        tg = _team_games(seasons=(2022, 2023, 2024), weeks=8)
+        h = self._history(tg)
+        sides = pd.concat([h[["game_id", "season", "week", f"{x}_team"]].rename(columns={f"{x}_team": "team"})
+                           for x in ("home", "away")])
+        grades = sides.assign(qb_grade=[60.0 + 20 * (t == "GOOD") for t in sides.team],
+                              rest_grade=[65.0 + i % 3 for i in range(len(sides))])
+        stage = adv.SecondStage(tg, h, grades=grades)
+        assert stage.features[-2:] == list(adv.GRADE_FEATURES)
+        g = h[(h.season == 2024) & (h.week == 8)].iloc[0]
+        row = stage.feature_row(g.home_team, g.away_team, 0.55, 2024, 8, 1600.0, 1500.0)
+        want = adv.add_grades(h[h.game_id == g.game_id], grades).iloc[0]
+        for f in adv.GRADE_FEATURES:
+            assert row[f] == want[f]
+        # An ungraded week still gets a forecast.
+        assert np.isnan(stage.feature_row("GOOD", "B", 0.55, 2024, 9, 1600.0, 1500.0)["qb_grade_net"])
+        assert 0 < stage.p_home("GOOD", "B", 0.55, 2024, 9, elo_home=1600.0, elo_away=1500.0) < 1
+
     def test_freshness_reads_stale_when_the_spine_is_ahead(self):
         tg = _team_games(seasons=(2024,), weeks=4)
         games = pd.DataFrame({"date": ["2024-09-07", "2024-10-20"], "completed": [True, True]})

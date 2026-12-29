@@ -92,8 +92,11 @@ Pick and forecast: `NFL/daily/{predict,simulate}.py`.
 **Win probability — random forest over Elo plus every efficiency
 feature** (`NFL/model/advanced.py`, `common/learners.py`; refit in-run
 from the replay history joined to `data/nfl/team_games.csv`, 2002 → last
-completed week, ties excluded). 41 inputs:
+completed week, ties excluded). Every efficiency input plus two starter grades:
 
+* **Starter grades** (2018 on), home minus away: the starting quarterback,
+  and the average of the other 21 expected starters with injured players
+  out ([PLAYER_GRADES.md](PLAYER_GRADES.md))
 * **Elo logit**, **Home Elo**, **Away Elo** — the Elo probability and the
   two ratings as their own columns (a favourite by 75+ Elo wins 79% of
   the time above 1575 and 59% below 1425 — the forest can use that, the

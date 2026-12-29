@@ -106,6 +106,11 @@ CORE_EWM = ["home_off_epa_ewm", "away_off_epa_ewm", "home_def_epa_ewm", "away_de
 RAW_ELO = ["elo_home_pre", "elo_away_pre"]
 PRODUCTION_FEATURES = (ELO + RAW_ELO + CORE_EPA + SUCCESS + SPLITS + DRIVE
                        + RED_ZONE_THIRD + PACE_ST + CORE_EWM)
+# Starter grades (NFL/data/unit_grades.py), home minus away: the quarterback
+# and the average of the other 21. Added to the forest when the file is there.
+# Walk-forward they beat PRODUCTION_FEATURES alone in 2019-23 and in 2024-26,
+# with final injury reports and with Tuesday's information: docs/PLAYER_GRADES.md.
+GRADE_FEATURES = {"qb_grade_net": "qb_grade", "rest_grade_net": "rest_grade"}
 PRODUCTION_METRICS = ADJ_METRICS
 PRODUCTION_LEARNER = "random_forest"
 PRODUCTION_C = 0.03            # the logistic's C, when that is the learner
@@ -327,6 +332,15 @@ def aggregates_freshness(tg: pd.DataFrame, games: pd.DataFrame,
                            tg, "date", anchor, tolerance_days)
 
 
+def add_grades(table: pd.DataFrame, grades: pd.DataFrame) -> pd.DataFrame:
+    """The grade gaps, joined on the game. NaN where a side has no grade
+    (every season before 2018)."""
+    g = grades.assign(team=grades["team"].map(canonical)).set_index(["game_id", "team"])
+    sides = [g.reindex(pd.MultiIndex.from_arrays([table["game_id"], table[s].map(canonical)]))
+             for s in ("home_team", "away_team")]
+    return table.assign(**{f: sides[0][c].to_numpy() - sides[1][c].to_numpy() for f, c in GRADE_FEATURES.items()})
+
+
 class SecondStage:
     """Elo + every pregame efficiency feature -> home win probability, fit
     in-run on the replay history joined to the aggregates (2002 onward,
@@ -335,9 +349,15 @@ class SecondStage:
     falls back to Elo."""
 
     def __init__(self, tg: pd.DataFrame, history: pd.DataFrame,
-                 features: list[str] | None = None, learner: str = PRODUCTION_LEARNER):
+                 features: list[str] | None = None, learner: str = PRODUCTION_LEARNER,
+                 grades: pd.DataFrame | None = None):
         self.tg = tg
         self.features = list(features or PRODUCTION_FEATURES)
+        self._grades = None
+        if grades is not None and len(grades):
+            self.features += list(GRADE_FEATURES)
+            self._grades = (grades.assign(team=grades["team"].map(canonical))
+                            .drop_duplicates(["season", "week", "team"], keep="last").set_index(["season", "week", "team"]))
         self.learner = learner
         self._obs = _observations(tg)
         self._snapshots: dict[tuple[int, int], pd.DataFrame] = {}
@@ -345,6 +365,8 @@ class SecondStage:
         ratings = adjusted_ratings(tg, metrics=PRODUCTION_METRICS)
         form = ewm_form(tg)
         table = build_game_table(history, tg, ratings, form)
+        if self._grades is not None:
+            table = add_grades(table, grades)
         train = table[(table["season"] >= 2002) & (table["home_win"] != 0.5)]
         # Only the Elo inputs are required; a NaN efficiency column is a
         # missing feed the learner handles (median for the logistic and
@@ -392,6 +414,11 @@ class SecondStage:
             row["rz_td_matchup_net"] = row["rz_td_per_trip_matchup_net"]
         if "explosive_rate_matchup_net" in row:
             row["explosive_matchup_net"] = row["explosive_rate_matchup_net"]
+        if self._grades is not None:
+            sides = [(int(season), int(week), k) for k in (hk, ak)]
+            known = all(k in self._grades.index for k in sides)
+            for f, c in GRADE_FEATURES.items():
+                row[f] = float(self._grades.at[sides[0], c] - self._grades.at[sides[1], c]) if known else np.nan
         return row
 
     def p_home(self, home: str, away: str, p_elo: float,

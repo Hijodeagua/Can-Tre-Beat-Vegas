@@ -59,7 +59,7 @@ export default function StarterGrades() {
         <span className="rounded-sm px-1.5 font-semibold" style={tone(data.star_from)}>{data.star_from}+</span>{' '}
         is a star, about 1 in 12 starters.{' '}
         <span className="rounded-sm px-1.5 font-semibold" style={tone(0)}>Under {data.weak_below}</span>{' '}
-        is a weak spot, about 1 in 6. These grades do not change our picks. Updated {data.as_of}.
+        is a weak spot, about 1 in 6. Our win odds use the quarterback grade and the average of the other 21. Updated {data.as_of}.
       </p>
 
       <label htmlFor="starter-team" className="mt-4 block text-[14px] font-semibold">Team</label>

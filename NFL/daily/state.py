@@ -16,6 +16,7 @@ import pandas as pd
 
 from common.freshness import FreshnessReport, gate
 from NFL.daily import scoring
+from NFL.data import unit_grades
 from NFL.elo.engine import NflEloEngine, load_games, replay
 from NFL.elo.teams import TEAMS
 from NFL.model import advanced
@@ -123,11 +124,12 @@ def build_second_stage(games: pd.DataFrame, history: pd.DataFrame,
         print("   second stage OFF: forecasts are Elo only")
         return None, feeds
     try:
-        stage = advanced.SecondStage(tg, history)
+        stage = advanced.SecondStage(tg, history, grades=unit_grades.load())
     except Exception as exc:          # a broken feed must not kill the run
         print(f"   second stage OFF ({exc!r}): forecasts are Elo only")
         return None, feeds
     print(f"   second stage ON: {stage.learner} on {len(stage.features)} features "
-          f"(Elo + raw Elos + every efficiency feature), fit on {stage.n_train} games "
+          f"(Elo + raw Elos + every efficiency feature"
+          f"{' + starter grades' if stage._grades is not None else ''}), fit on {stage.n_train} games "
           f"{stage.seasons[0]}-{stage.seasons[1]}")
     return stage, feeds

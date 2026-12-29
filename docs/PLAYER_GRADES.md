@@ -1,10 +1,12 @@
 # NFL player grades
 
 Every expected starter gets a pregame grade, and the grades are averaged by
-unit. This is a test and a report. **No live pick uses it.** The contenders'
-lineups are on the site at `/vegas/nfl?tab=starters`, refreshed by the NFL daily job.
+unit. **The live forest reads two of them:** the starting quarterback's grade and
+the average of the other 21 starters, home minus away. The contenders' lineups are on the site at `/vegas/nfl?tab=starters`, refreshed by the NFL daily job.
 
 - `NFL/data/player_grades.py`: the grades and the expected lineup
+- `NFL/data/unit_grades.py`: the two live inputs → `data/nfl/unit_grades.csv`, refreshed before each daily forecast
+- `NFL/model/eval_grade_inputs.py`: the test of those inputs → `data/nfl/grade_inputs_eval.json`
 - `NFL/model/eval_grades.py`: the tests → `data/nfl/player_grades_eval.json`
 - `NFL/daily/playoff_grades.py`: the contenders' lineups → `data/nfl/playoff_starters.csv`, `data/nfl/playoff_units.csv`
 
@@ -31,6 +33,41 @@ and about 17% of starters. That is a loose use of the word, so the site uses 80+
 
 There is no public blocking stat for one lineman. His performance number is how
 the team protected and ran in the games he played, plus his penalties. No PFF.
+
+## In the live forest
+
+Each season predicted by a forest fit on every season before it. Log loss,
+with the gain over the forest without grades in standard errors:
+
+| | 2019-23 (1,385) | 2024-26 (806) | Playoffs (89) |
+|---|---|---|---|
+| Without grades | 0.6392 | 0.6155 | 0.6280 |
+| Final injury reports | 0.6375 (+2.7) | 0.6121 (+2.3) | 0.6292 (-0.4) |
+| Tuesday, starting QB known | 0.6377 (+2.4) | 0.6139 (+1.2) | 0.6310 (-0.9) |
+| Tuesday, QB guessed | 0.6379 (+2.1) | 0.6142 (+1.0) | 0.6316 (-1.1) |
+
+The official pick locks on Tuesday, so the Tuesday rows are the fair guide to
+the graded record. There is no sign of a playoff gain. Seasons before 2018 have
+no grades; the forest fills those with the median gap.
+
+A separate step on top of the forest did better in 2019-23 (0.6252) but was
+worse than no grades in 2024-26 with Tuesday's information (0.6186), so the
+grades went into the forest.
+
+### Against the older quarterback number
+
+The live forest had no quarterback input before this, only team passing
+efficiency. The v2 research model has `qb_epa_prior`: passing EPA per attempt in
+the quarterback's last season with 50 attempts. Unknown quarterbacks are set to
+the 0.0 that `elo_variants.py` uses.
+
+| | Grade | `qb_epa_prior` |
+|---|---|---|
+| Correlation with his passing EPA per dropback in the game | 0.29 | 0.19 |
+| Points per standard deviation beyond the forest, 2018-23 (t) | 2.1 (5.1) | 0.6 (1.6) |
+| The same, 2024-26 | 2.5 (4.1) | 0.6 (1.2) |
+| The same, games with a new starter | 3.6 (5.2) | 1.1 (1.8) |
+| Starts with a value | all | 86% |
 
 ## Results
 

@@ -5,8 +5,9 @@ who is out, for each contender's next game.
     python -m NFL.daily.playoff_grades [--qb PIT=Allar ...]
 
 Writes data/nfl/playoff_starters.csv, data/nfl/playoff_units.csv and the
-site's web/public/data/nfl/starter_grades.json. It is a report and changes no
-pick. The NFL daily job runs it last.
+site's web/public/data/nfl/starter_grades.json. It is a report. The live
+model reads its grades from `NFL/data/unit_grades.py`, not from here. The NFL
+daily job runs this last.
 
 When a coach has named a starting quarterback and the schedule file has not
 caught up, put him in data/nfl/qb_overrides.json under the game id, or pass
@@ -27,27 +28,16 @@ from NFL.elo import teams as nfl_teams
 from NFL.daily import simulate
 from NFL.daily.state import build_state
 from NFL.data.player_grades import UNITS
+from NFL.data.unit_grades import apply_overrides, set_quarterbacks
 from NFL.elo.engine import REPO_ROOT, load_games
 from NFL.model import eval_grades as eg
 
 STARTERS = REPO_ROOT / "data" / "nfl" / "playoff_starters.csv"
 TEAMS = REPO_ROOT / "data" / "nfl" / "playoff_units.csv"
 SITE = REPO_ROOT / "web" / "public" / "data" / "nfl" / "starter_grades.json"
-OVERRIDES = REPO_ROOT / "data" / "nfl" / "qb_overrides.json"
 MIN_CHANCE = 0.01
 # The site's label. 75 is only the best sixth of starters; 80 is about 1 in 12.
 SITE_STAR = 80.0
-
-
-def set_quarterbacks(d: pd.DataFrame, named: dict[str, str]) -> pd.DataFrame:
-    d = d.copy()
-    for team, name in named.items():
-        qb = d["team"].eq(team) & d["unit"].eq("QB")
-        him = qb & d["full_name"].str.endswith(name)
-        if him.groupby(d["game_id"]).sum()[d.loc[qb, "game_id"].unique()].ne(1).any():
-            raise ValueError(f"--qb {team}={name}: need exactly one match")
-        d.loc[qb, "starter"] = him
-    return d
 
 
 def next_games(games: pd.DataFrame, teams: list[str]) -> dict[str, str]:
@@ -103,9 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     if not upcoming:
         print("no contender has a game left; the committed sheet stays")
         return 0
-    announced = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
-    named = {t: q for g in upcoming.values() for t, q in announced.get(g, {}).items() if upcoming.get(t) == g} | named
-    d = eg.load_grades(games)
+    d = apply_overrides(eg.load_grades(games))
     d = d[d["game_id"].isin(set(upcoming.values()))]
     starters, units = sheet(set_quarterbacks(d, named), chance, upcoming)
     rt.write_csv(starters, STARTERS)

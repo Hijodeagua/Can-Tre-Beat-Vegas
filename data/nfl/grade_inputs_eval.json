@@ -1,0 +1,68 @@
+{
+ "2019-23": {
+  "games": 1385,
+  "without grades": {
+   "log_loss": 0.6392,
+   "accuracy": 0.63
+  },
+  "final reports": {
+   "log_loss": 0.6375,
+   "se": 2.66,
+   "accuracy": 0.631
+  },
+  "Tuesday, starting QB known": {
+   "log_loss": 0.6377,
+   "se": 2.42,
+   "accuracy": 0.632
+  },
+  "Tuesday, QB guessed": {
+   "log_loss": 0.6379,
+   "se": 2.08,
+   "accuracy": 0.631
+  }
+ },
+ "2024-26": {
+  "games": 806,
+  "without grades": {
+   "log_loss": 0.6155,
+   "accuracy": 0.658
+  },
+  "final reports": {
+   "log_loss": 0.6121,
+   "se": 2.34,
+   "accuracy": 0.674
+  },
+  "Tuesday, starting QB known": {
+   "log_loss": 0.6139,
+   "se": 1.17,
+   "accuracy": 0.669
+  },
+  "Tuesday, QB guessed": {
+   "log_loss": 0.6142,
+   "se": 0.97,
+   "accuracy": 0.665
+  }
+ },
+ "playoffs": {
+  "games": 89,
+  "without grades": {
+   "log_loss": 0.628,
+   "accuracy": 0.618
+  },
+  "final reports": {
+   "log_loss": 0.6292,
+   "se": -0.43,
+   "accuracy": 0.629
+  },
+  "Tuesday, starting QB known": {
+   "log_loss": 0.631,
+   "se": -0.92,
+   "accuracy": 0.618
+  },
+  "Tuesday, QB guessed": {
+   "log_loss": 0.6316,
+   "se": -1.1,
+   "accuracy": 0.607
+  }
+ }
+}

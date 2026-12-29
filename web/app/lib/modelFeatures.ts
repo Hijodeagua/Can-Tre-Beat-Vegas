@@ -110,6 +110,10 @@ export const NFL_FEATURES: ForecastModel = {
       detail: 'PROE (all and neutral), pass rate, neutral pace, drives, plays/yards per drive, series success, red-zone trips/points/EPA, third-down EPA/distance/short/long, sack rate for and against, net special-teams EPA, raw EPA for and against',
     },
     {
+      name: 'Starter grades (2018 on)',
+      detail: 'home minus away, for the starting quarterback and for the average of the other 21 expected starters, with injured players out: 60% performance, 30% contract, draft slot and honors, 10% playing time',
+    },
+    {
       name: 'Fallback',
       detail: 'Elo alone when the play-by-play feed is more than 10 days behind or a side has no rating',
     },
