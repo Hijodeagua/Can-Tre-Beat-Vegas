@@ -111,20 +111,29 @@ def combinations(table, groups, live_groups, first, start, recent, trees=300, up
 
 
 def one_feature(table, features, base, first, start, recent, trees=600, jobs=4) -> dict:
-    """Change in log loss from each feature. Positive means it helps. `noise`
-    is what changing only the forest's random seed does (one standard
-    deviation of the difference between two runs)."""
-    seeds = range(1, 6)
-    work = ([("full", features, SEED), ("base", base, SEED)] + [(f"seed{s}", features, s) for s in seeds]
+    """Change in log loss from each feature. Positive means it helps. The
+    full and base sets are the average of six forests that differ only in
+    random seed, or one lucky seed would make every feature look useful.
+    `noise` is one standard deviation of what the seed alone does."""
+    seeds = range(6)
+    work = ([(f"{n}{s}", fs, s) for n, fs in (("full", features), ("base", base)) for s in seeds]
             + [(f"drop:{f}", [x for x in features if x != f], SEED) for f in features]
             + [(f"add:{f}", base + [f], SEED) for f in features if f not in base])
     got = dict(Parallel(n_jobs=jobs, verbose=1)(
         delayed(lambda n, fs, s: (n, _walk(table, fs, first, start, trees, s)["p"]))(*w) for w in work))
     y, masks = table.loc[table["season"] >= first, "y"].to_numpy(), windows(table, first, recent)
     loss = {n: {w: float(_losses(y[m], p[m]).mean()) for w, m in masks.items()} for n, p in got.items()}
-    return {"noise": {w: round(float(np.std([loss["full"][w]] + [loss[f"seed{s}"][w] for s in seeds], ddof=1) * 2 ** 0.5), 5) for w in masks},
-            "drop": {f: {w: round(loss[f"drop:{f}"][w] - loss["full"][w], 5) for w in masks} for f in features},
-            "add": {f: {w: round(loss["base"][w] - loss[f"add:{f}"][w], 5) for w in masks} for f in features if f not in base}}
+    return seed_adjusted(loss, features, base, seeds)
+
+
+def seed_adjusted(loss: dict, features: list[str], base: list[str], seeds) -> dict:
+    ws = list(loss["full0"])
+    runs = {n: {w: [loss[f"{n}{s}"][w] for s in seeds] for w in ws} for n in ("full", "base")}
+    mean = {n: {w: float(np.mean(v)) for w, v in r.items()} for n, r in runs.items()}
+    noise = {n: {w: round(float(np.std(v, ddof=1) * (1 + 1 / len(v)) ** 0.5), 5) for w, v in r.items()} for n, r in runs.items()}
+    return {"noise": {"drop": noise["full"], "add": noise["base"]},
+            "drop": {f: {w: round(loss[f"drop:{f}"][w] - mean["full"][w], 5) for w in ws} for f in features},
+            "add": {f: {w: round(mean["base"][w] - loss[f"add:{f}"][w], 5) for w in ws} for f in features if f not in base}}
 
 
 def importance(table, features, first, start, recent, trees=500, repeats=10, sample=400, jobs=4) -> dict:
