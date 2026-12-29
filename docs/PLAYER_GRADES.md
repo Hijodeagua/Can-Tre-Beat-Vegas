@@ -54,6 +54,30 @@ A separate step on top of the forest did better in 2019-23 (0.6252) but was
 worse than no grades in 2024-26 with Tuesday's information (0.6186), so the
 grades went into the forest.
 
+### Unit grades, and how many inputs to use
+
+`python -m NFL.model.eval_feature_count` → `data/nfl/feature_count_eval.json`.
+Log loss, single forests of 500 trees:
+
+| | Inputs | 2019-23 | 2024-26 |
+|---|---|---|---|
+| Live | 49 | 0.6399 | 0.6166 |
+| Two grades | 51 | 0.6384 | 0.6111 |
+| Two grades + unit averages, gaps | 58 | 0.6360 | 0.6123 |
+| Two grades + unit averages, raw | 67 | 0.6360 | 0.6124 |
+| Two grades + best and worst lineman and receiver, gaps | 55 | 0.6370 | 0.6123 |
+| Two grades + offense against the defense it faces, gaps | 56 | 0.6351 | 0.6114 |
+
+Extra unit grades helped in 2019-23 and added nothing in 2024-26. Raw values
+did not beat gaps.
+
+For the number of inputs, 101 candidates were cut a few at a time and each size
+was scored on seasons that did not choose the inputs. All 2,191 games: 101
+inputs 0.6263, 51 0.6248, 40 0.6250, 25 0.6260, 12 0.6280, 7 0.6256, 2 0.6318.
+The curve is flat and sizes from 7 to 101 are within noise. Capping the
+variance inflation factor did worse: a cap of 5 scored 0.6283, a cap of 2
+0.6381. The live set was left alone.
+
 ### Against the older quarterback number
 
 The live forest had no quarterback input before this, only team passing
