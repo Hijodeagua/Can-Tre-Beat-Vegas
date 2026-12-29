@@ -121,6 +121,11 @@ has no rating; the slate's `model` column says which
 (`elo+efficiency:random_forest` or `elo`). Full tables:
 [ADVANCED_METRICS.md](ADVANCED_METRICS.md).
 
+What each input is worth, by SHAP and permutation, and how the forecast
+changes for every on/off mix of the input groups:
+`python -m NFL.model.explain` → `data/nfl/model_explorer.json`. The method is
+in `common/model_explorer.py` and works for any sport's forest.
+
 **Elo** — the rating carries every situational edge:
 
 * **Home Elo** — team Elo, plus home advantage (+48, and **zero** at a
