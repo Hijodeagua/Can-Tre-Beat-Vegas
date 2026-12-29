@@ -57,6 +57,8 @@ Peters' reserve status could not be confirmed from what was found.
   `league_deadline`.
 - Honors come from earlier seasons, plus the preseason Top 100. The Top 100
   file ends at 2025, so that list stands in for 2026.
+- An upcoming NFL game stays blank until the team's latest finished game is in
+  the snap counts, so a feed running behind cannot pass old lineups as current.
 - A row is frozen at kickoff. A failed download blanks upcoming rows and leaves
   played rows, and the forecast, as they were.
 

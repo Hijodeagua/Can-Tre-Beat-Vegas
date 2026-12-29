@@ -188,6 +188,25 @@ class TestNflMissing:
         final, _ = run_nfl(g, now=sat, updated=sat, **kw)
         assert row(final, 6)["ol_out"] == 1
 
+    @pytest.mark.parametrize("lagging", [("KC", "BUF"), ("KC",)])
+    def test_snaps_one_game_behind_blank_the_next_game(self, lagging):
+        g = nfl_games(weeks=6, played=5)
+        kw = dict(rosters=nfl_rosters(6), injuries=nfl_injuries(6))
+        sat = pd.Timestamp("2024-10-12T12:00:00Z")
+        s = nfl_snaps(g)
+        s = s[~((s["week"] == 5) & s["team"].isin(lagging))]
+        t, people = run_nfl(g, now=sat, updated=sat, snaps=s, **kw)
+        for team in ("KC", "BUF"):
+            r = row(t, 6, team)
+            late = team in lagging
+            assert bool(r["source_ok"]) is not late
+            assert all(pd.isna(r[c]) is late for c in ("ol_out", "stars_out", "stars_out_qb", "young_snap_share"))
+        # The same hole in a played game's window does not blank that row.
+        past, _ = run_nfl(g, now=pd.Timestamp("2024-10-20T00:00:00Z"), snaps=s, **kw)
+        assert row(past, 6)["ol_out"] == 0
+        current, _ = run_nfl(g, now=sat, updated=sat, **kw)
+        assert row(current, 6)["source_ok"]
+
     def test_feed_stamp_is_eastern(self):
         assert nfl.parse_stamp('{"last_updated":"2026-12-28 12:01:26 EST"}') == pd.Timestamp("2026-12-28T17:01:26Z")
         assert nfl.parse_stamp("not json") is None

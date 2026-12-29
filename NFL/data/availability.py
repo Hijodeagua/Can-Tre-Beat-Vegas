@@ -14,6 +14,8 @@ What each number may see, for a game in week W:
 
 - **Snaps**: only games played before this one. Same-game snaps are never
   read, because a starter hurt in the first quarter would look absent.
+  An upcoming game stays blank until the team's latest finished game is in
+  the file, so a feed that runs behind never passes off old lineups as new.
 - **Injury report**: week W's report, and only rows stamped before kickoff.
 - **Roster status**: week W's roster (the latest earlier week of the season
   until week W's is published).
@@ -290,7 +292,10 @@ def _team_row(t, key, history, snaps_by, roster_by, injury_by, have_injuries, se
     # --- regular linemen, from the previous three games only ----------------
     window = history[-WINDOW:]
     seen = [(s, snaps_by[(gid, t.team)]) for s, gid in window if (gid, t.team) in snaps_by]
-    enough = len(seen) >= max(1, len(window) - 1) and bool(window)
+    # One missing game in the window is fine for a past row. For a game still
+    # ahead, the missing game must not be the latest: the feed is behind.
+    behind = upcoming and bool(history) and (history[-1][1], t.team) not in snaps_by
+    enough = len(seen) >= max(1, len(window) - 1) and bool(window) and not behind
     regulars: list[tuple[str, float]] = []
     if enough and ros:
         share: dict[str, float] = defaultdict(float)
@@ -345,7 +350,7 @@ def _team_row(t, key, history, snaps_by, roster_by, injury_by, have_injuries, se
                            "draft_number": ros[pid].draft_number})
 
     # --- best players ---------------------------------------------------------
-    if ros and history:
+    if ros and history and not behind:
         def score(pid) -> float:
             shares = recent[pid][-STAR_GAMES:] if pid in recent else []
             return honor.get(pfr_of.get(pid), 0.0) + (sum(shares) / len(shares) if shares else 0.0)
@@ -443,7 +448,7 @@ def main() -> int:
         dates = feeds["snaps"].merge(games[["game_id", "date"]], on="game_id")
         report = freshness.check("nflverse snap counts", dates, "date", played["date"].max(),
                                  SNAP_TOLERANCE_DAYS)
-        freshness.gate(report)
+        freshness.gate(report)      # the log line; `_team_row` blanks each team that is behind
     print(f"   injury feed last refreshed {rt.iso(feeds['injuries_updated'])}; run at {rt.iso(now)}")
 
     table, people = build(games, feeds["snaps"], feeds["rosters"], feeds["injuries"],
