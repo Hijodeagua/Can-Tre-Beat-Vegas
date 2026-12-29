@@ -1,7 +1,8 @@
 # NFL player grades
 
 Every expected starter gets a pregame grade, and the grades are averaged by
-unit. This is a test and a report. **No live pick uses it.**
+unit. This is a test and a report. **No live pick uses it.** The contenders'
+lineups are on the site at `/vegas/nfl?tab=starters`, refreshed by the NFL daily job.
 
 - `NFL/data/player_grades.py`: the grades and the expected lineup
 - `NFL/model/eval_grades.py`: the tests → `data/nfl/player_grades_eval.json`
@@ -9,17 +10,24 @@ unit. This is a test and a report. **No live pick uses it.**
 
 ```
 python -m NFL.model.eval_grades
-python -m NFL.daily.playoff_grades --qb PIT=Allar
+python -m NFL.daily.playoff_grades
 ```
 
-Use `--qb` when a coach has named a starter and the schedule file is behind.
+When a coach has named a starter and the schedule file is behind, add him to
+`data/nfl/qb_overrides.json` under the game id.
 
 ## The grade
 
 65 is an average starter at the position. 10 points is one standard deviation.
 40% reputation (contract, draft slot, honors), 40% performance (stats per snap,
 recent games counting more), 20% trust (share of snaps). The weights were set
-in advance, not fitted. A player ruled out is removed and the next man starts.
+in advance, not fitted. Players are compared with every projected starter at
+their position since 2018, so this is not an all-time scale. Grades stop at 35
+and 95. A player ruled out is removed and the next man starts.
+
+The tests below call 75+ a star, which is one standard deviation above average
+and about 17% of starters. That is a loose use of the word, so the site uses 80+
+(about 9%). Under 55, about 17% of starters, is weak in both.
 
 There is no public blocking stat for one lineman. His performance number is how
 the team protected and ran in the games he played, plus his penalties. No PFF.

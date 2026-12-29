@@ -80,6 +80,13 @@ class Units(unittest.TestCase):
                                                           "Al Sub": "fill-in", "Lee Star": "out"})
         self.assertEqual(len(u), 1)
 
+    def test_site_file(self):
+        d = self.d.assign(game_id="2026_17_KC_LAC", reputation=0.0, performance=1.0, trust=0.0)
+        p, u = sheet.sheet(d, {"KC": 1.0}, {"KC": "2026_17_KC_LAC"})
+        t = sheet.site_payload(p, u.fillna(0), "2026-12-29")["teams"][0]
+        self.assertEqual((t["opponent"], t["home"], t["week"], t["qb"], t["weak"], t["stars"]), ("LAC", False, 17, 50.0, 1, 0))
+        self.assertEqual(len(t["players"]), 5)      # the injured are listed but not counted
+
 
 class Model(unittest.TestCase):
     def test_held_out_never_uses_its_own_season_or_later_check_seasons(self):

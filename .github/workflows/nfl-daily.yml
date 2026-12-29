@@ -135,6 +135,14 @@ jobs:
           python -m NFL.daily.shadow || echo "::warning::NFL shadow ledger not updated"
           python -m common.roster_report || echo "::warning::roster report not written"
 
+      # Starter grades for the playoff contenders (/nfl?tab=starters). A
+      # report: no pick reads it. A failure leaves the last sheet, with its date.
+      - name: Refresh starter grades
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        run: python -W ignore -m NFL.daily.playoff_grades || echo "::warning::starter grades not refreshed"
+
       - name: Commit and push outputs
         shell: bash
         run: |

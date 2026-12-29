@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Four-tab view of the NFL daily pipeline output, mirroring `CfbTabs.tsx`.
+ * Five-tab view of the NFL daily pipeline output, mirroring `CfbTabs.tsx`.
  * All data comes from `public/data/nfl/latest.json`.
  *
  * Power Rankings is the 32-team board with each team's preseason rank
@@ -9,7 +9,8 @@
  * divisions on one Elo scale. Forecasts is the rest-of-season Monte
  * Carlo — expected wins, division / playoff / #1 seed / conference /
  * Super Bowl odds — with the daily-updating Elo trend chart. This Week is
- * the slate with the model's own line; Grades is the ledger.
+ * the slate with the model's own line; Grades is the ledger. Starter
+ * Grades (`StarterGrades.tsx`) reads its own file.
  */
 import { useEffect, useState } from 'react';
 import EloTrendChart from '@/app/components/EloTrendChart';
@@ -22,12 +23,14 @@ import {
   fmtEloLine, fmtWlt, getNflLatest, matchupLabel, orderedDivisions,
   type NflSlateRow, type NflWindowStats,
 } from '@/app/lib/nfl';
+import StarterGrades from './StarterGrades';
 
 const TABS = [
   { slug: 'ratings', label: 'Power Rankings' },
   { slug: 'forecast', label: 'Forecasts' },
   { slug: 'slate', label: 'This Week' },
-  { slug: 'grades', label: 'Grades' },
+  { slug: 'starters', label: 'Starter Grades' },
+  { slug: 'grades', label: 'Model Record' },
 ] as const;
 
 type TabSlug = (typeof TABS)[number]['slug'];
@@ -504,6 +507,7 @@ export default function NflTabs() {
       {tab === 'ratings' && <RatingsTab />}
       {tab === 'forecast' && <ForecastTab />}
       {tab === 'slate' && <SlateTab />}
+      {tab === 'starters' && <StarterGrades />}
       {tab === 'grades' && <GradesTab />}
     </div>
   );
