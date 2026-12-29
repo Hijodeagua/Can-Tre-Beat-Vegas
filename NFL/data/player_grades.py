@@ -6,7 +6,7 @@ start once its injured players are taken out.
 
 A grade uses only what was known before that game. It is on a scale where the
 average projected starter at a position group is about 65 and 10 points is one
-standard deviation. Three parts, with weights fixed in advance (WEIGHTS), not
+standard deviation. Three parts, with weights chosen by judgment (WEIGHTS), not
 fitted to results:
 
 - **reputation**: contract size as a share of the cap, draft slot (fading over
@@ -37,7 +37,7 @@ from NFL.elo.engine import REPO_ROOT
 from NFL.elo.teams import canonical
 from NFL.model.v2 import squad
 
-WEIGHTS = {"reputation": 0.40, "performance": 0.40, "trust": 0.20}
+WEIGHTS = {"reputation": 0.30, "performance": 0.60, "trust": 0.10}
 UNITS = {"QB": 1, "OL": 5, "RB": 1, "WR": 3, "TE": 1, "FRONT": 4, "LB": 2, "DB": 5}
 HALF_LIFE = 12.0           # player games
 SHRINK = {"QB": 250.0, "RB": 150.0, "WR": 350.0, "TE": 350.0, "OL": 400.0,
