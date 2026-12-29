@@ -16,6 +16,9 @@ The Elo logistic is fit on 2018-2023. The forest is refit for each test
 season on every season from 2002 to the one before it, as the live forest
 is. The tracker starts in 2018, so earlier seasons carry no signal (0).
 
+3. What the shadow ledgers log: that forest's probability, moved by each
+   chosen penalty the way `NFL/daily/shadow.py` moves the shipped one.
+
 Betting lines are not an input anywhere. Nothing here changes a live pick.
 
     python -m NFL.model.eval_availability
@@ -29,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from common import evaluate, signal_eval
+from common import evaluate, shadow, signal_eval
 from NFL.data.availability import load_tracker
 from NFL.elo.engine import NflEloEngine, load_games, load_params, replay
 from NFL.model import advanced as adv
@@ -82,6 +85,30 @@ def penalty_sweep(games: pd.DataFrame, counts: dict, grid: list[float]) -> dict:
     return {"table": table, "chosen": best["penalty"]}
 
 
+def shadow_check(table: pd.DataFrame, games: pd.DataFrame, tracker: pd.DataFrame, chosen: dict[str, float]) -> list[dict]:
+    """The shadow forecast itself, backtested. `chosen` is {tracker column:
+    Elo per player out}. A game with an unknown count is left unmoved."""
+    tests = {name: table[table["season"].between(*w)] for name, w in (("test_2024_25", TEST), ("live_2026", LIVE))}
+    forest = signal_eval._walk_forward("forest", table, tests, adv.PRODUCTION_FEATURES, FOREST_FROM)
+    plain = replay(games)[1].set_index("game_id")["p_home"]
+    rows = []
+    for column, pen in chosen.items():
+        engine = NflEloEngine(**{**load_params(), "ol_out_penalty": pen})
+        moved = replay(games, engine, ol_out=out_counts(tracker, column))[1].set_index("game_id")["p_home"]
+        known = tracker.dropna(subset=[column]).groupby("game_id").size().eq(2)
+        for name, t in tests.items():
+            p = [shadow.shift(f, moved[g], plain[g]) if known.get(g, False) else f
+                 for f, g in zip(forest[name], t["game_id"])]
+            y = t["y"].to_numpy()
+            ref, got = evaluate.score_binary(y, forest[name]), evaluate.score_binary(y, np.array(p))
+            rows.append({"adjustment": column, "penalty": pen, "window": name, "n": got.n,
+                         "forest_log_loss": round(ref.log_loss, 5), "forest_brier": round(ref.brier, 5),
+                         "log_loss": round(got.log_loss, 5), "brier": round(got.brier, 5),
+                         "gain": round(ref.log_loss - got.log_loss, 5),
+                         "gain_se": round(evaluate.paired_se(ref, got), 2)})
+    return rows
+
+
 def main() -> None:
     games, tracker = load_games(), load_tracker()
     sweeps = {}
@@ -102,6 +129,8 @@ def main() -> None:
                               [("test_2024_25", FIT, TEST), ("live_2026", FIT, LIVE)],
                               together=TOGETHER, walk_from={"forest": FOREST_FROM})
     print(res.to_string(index=False))
+    check = shadow_check(table, games, tracker, {c: s["chosen"] for c, s in sweeps.items()})
+    print(pd.DataFrame(check).to_string(index=False))
     tried = (f"{len(SIGNALS)} signals and one combination, each on 2 bases, plus penalty grids of "
              f"{len(GRID)} (linemen) and {len(QB_GRID)} (quarterbacks) steps")
     print("tried:", tried)
@@ -109,6 +138,7 @@ def main() -> None:
                                "forest_fit": f"{FOREST_FROM} to the season before each test season",
                                "tried": tried, "ol_out_penalty": sweeps["ol_out"],
                                "qb_out_penalty": sweeps["stars_out_qb"],
+                               "shadow_check": check,
                                "signals": json.loads(res.to_json(orient="records"))}, indent=1) + "\n")
     print(f"wrote {OUT}")
 
