@@ -11,6 +11,10 @@ Two bases:
 - `forest`: the production random forest on every production feature. Its
   probabilities move a little with the random seed, so each fit is the
   average of SEEDS forests, with the same seeds on both sides.
+
+A base named in `walk_from` is refit for every test season on all seasons
+from that year up to the one before it, which is how the live forests
+train. Other bases use the fit seasons written in the window.
 """
 
 from __future__ import annotations
@@ -54,30 +58,52 @@ def _predict(kind: str, train: pd.DataFrame, tests: dict, features: list[str]) -
     return total
 
 
+def _walk_forward(kind: str, table: pd.DataFrame, tests: dict, features: list[str], start: int) -> dict:
+    """Each test season predicted by a fit on `start` through the season before."""
+    out = {k: np.full(len(t), np.nan) for k, t in tests.items()}
+    for season in sorted(set().union(*(t["season"].unique() for t in tests.values()))):
+        part = {k: t[t["season"] == season] for k, t in tests.items() if (t["season"] == season).any()}
+        got = _predict(kind, table[table["season"].between(start, season - 1)], part, features)
+        for k, p in got.items():
+            out[k][(tests[k]["season"] == season).to_numpy()] = p
+    return out
+
+
 def compare(table: pd.DataFrame, signals: list[str], base_features: dict[str, list[str]],
             windows: list[tuple[str, tuple, tuple]],
-            combos: dict[str, list[str]] | None = None) -> pd.DataFrame:
-    """`windows` is [(label, (fit_from, fit_to), (test_from, test_to))].
-    Returns one row per base, window and signal, plus `all together` and any
-    named `combos`.
+            combos: dict[str, list[str]] | None = None,
+            walk_from: dict[str, int] | None = None,
+            together: list[str] | None = None) -> pd.DataFrame:
+    """`windows` is [(label, (fit_from, fit_to), (test_from, test_to))], with
+    an optional fourth item naming a boolean column the test games must meet.
+    Returns one row per base, window and signal, plus `all together` (every
+    signal, or just those in `together`) and any named `combos`.
     `gain` is the drop in log loss (positive is better) and `gain_se` the
     same in standard errors of the per-game differences."""
     rows = []
-    sets = [(s, [f"d_{s}"]) for s in signals] + [("all together", [f"d_{s}" for s in signals])]
+    sets = [(s, [f"d_{s}"]) for s in signals] + [("all together", [f"d_{s}" for s in together or signals])]
     sets += [(name, [f"d_{s}" for s in members]) for name, members in (combos or {}).items()]
     fits: dict[tuple, dict] = {}
-    for label, fit, test in windows:
-        fits.setdefault(fit, {})[label] = table[table["season"].between(*test)]
+    for label, fit, test, *only in windows:
+        scope = table["season"].between(*test)
+        for column in only:
+            scope &= table[column].astype(bool)
+        fits.setdefault(fit, {})[label] = table[scope]
     for kind, base in base_features.items():
+        start = (walk_from or {}).get(kind)
         for fit, tests in fits.items():
-            train = table[table["season"].between(*fit)]
-            ref = _predict(kind, train, tests, base)
+            def run(features):
+                if start is None:
+                    return _predict(kind, table[table["season"].between(*fit)], tests, features)
+                return _walk_forward(kind, table, tests, features, start)
+
+            ref = run(base)
             ref = {k: evaluate.score_binary(tests[k]["y"].to_numpy(), p) for k, p in ref.items()}
             for k, sc in ref.items():
                 rows.append({"base": kind, "window": k, "signal": "(none)", "n": sc.n, "covered": None,
                              "log_loss": sc.log_loss, "brier": sc.brier, "gain": 0.0, "gain_se": None})
             for name, extra in sets:
-                got = _predict(kind, train, tests, base + extra)
+                got = run(base + extra)
                 for k, p in got.items():
                     sc = evaluate.score_binary(tests[k]["y"].to_numpy(), p)
                     cov = float(tests[k][f"has_{name}"].mean()) if f"has_{name}" in tests[k] else None

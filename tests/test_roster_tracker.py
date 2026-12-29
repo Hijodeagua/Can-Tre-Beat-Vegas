@@ -3,12 +3,15 @@ missing feed does. Small invented leagues, no network."""
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 import pytest
 
+from CFB.daily import shadow as cfb_shadow
 from CFB.data import availability as cfb
-from common import roster_report, shadow
+from common import roster_report, shadow, signal_eval
 from common import roster_tracker as rt
+from NFL.daily import shadow as nfl_shadow
 from NFL.data import availability as nfl
 from NFL.elo.engine import NflEloEngine, load_games, load_params, replay
 
@@ -122,6 +125,14 @@ class TestNflOut:
         r = row(t, 5)
         assert r["stars_out"] >= 1 and r["star_score_missing"] > 0
         assert r["star_score_available"] + r["star_score_missing"] == pytest.approx(5.0)
+
+    def test_star_quarterback_is_counted_on_its_own(self, monkeypatch):
+        # An honored quarterback is always in the top five.
+        monkeypatch.setattr(nfl, "honors", lambda season, awards: {"KCQ": 3.0})
+        t, _ = run_nfl(nfl_games(), injuries=nfl_injuries(status={
+            (4, "KCL1"): "Out", (5, "KCQ"): "Out", (5, "KCL1"): "Out"}))
+        assert row(t, 5)["stars_out_qb"] == 1 and row(t, 5)["stars_out"] == 2
+        assert row(t, 4)["stars_out_qb"] == 0 and row(t, 4)["stars_out"] == 1
 
 
 class TestNflLeakage:
@@ -346,6 +357,66 @@ class TestShadow:
     def test_no_adjustment_is_exact(self):
         assert shadow.shift(0.6123, 0.55, 0.55) == 0.6123
         assert shadow.shift(0.5, 0.6, 0.5) == pytest.approx(0.6)
+
+
+class TestNflShadow:
+    def world(self, home, away, ok=True):
+        games = load_games()
+        games = games[games["season"] == 2025]
+        g = games.iloc[-1]
+        slate = pd.DataFrame([{"game_id": "next", "season": 2026, "week": 1, "home_team": g["home_team"],
+                               "away_team": g["away_team"], "neutral": False, "home_rest": 7, "away_rest": 7,
+                               "p_home": 0.6}])
+        tracker = pd.DataFrame([{"game_id": "next", "team": t, "kickoff": "2026-09-10T00:00:00Z", "ol_out": 0.0,
+                                 "stars_out_qb": v, "source_ok": ok} for t, v in ((g["home_team"], home), (g["away_team"], away))])
+        return slate, games, tracker, NOW, nfl_shadow.QUARTERBACK
+
+    def test_missing_quarterback_lowers_his_side_only(self):
+        assert nfl_shadow.rows_for(*self.world(1.0, 0.0))[0]["p_shadow"] < 0.6
+        assert nfl_shadow.rows_for(*self.world(0.0, 1.0))[0]["p_shadow"] > 0.6
+        same = nfl_shadow.rows_for(*self.world(0.0, 0.0))[0]
+        assert same["p_shadow"] == 0.6 and same["p_current"] == 0.6
+
+    def test_unknown_is_blank(self):
+        assert nfl_shadow.rows_for(*self.world(None, 0.0))[0]["p_shadow"] is None
+        assert nfl_shadow.rows_for(*self.world(1.0, 0.0, ok=False))[0]["p_shadow"] is None
+
+    def test_each_adjustment_has_its_own_ledger(self):
+        assert nfl_shadow.LINEMEN.ledger != nfl_shadow.QUARTERBACK.ledger
+
+
+class TestCfbShadowWeeks:
+    def test_only_regular_season_weeks_one_to_five_get_a_number(self, monkeypatch):
+        """A bowl is week 1 of the postseason, so week alone is not enough."""
+        cases = [(1, "regular", 1), (2, "regular", 5), (3, "regular", 6), (4, "postseason", 1)]
+        slate = pd.DataFrame([{"game_id": i, "season": 2026, "week": w, "season_type": s, "home_team": "H",
+                               "away_team": "A", "home_fcs": False, "away_fcs": False, "p_home": 0.6}
+                              for i, s, w in cases])
+        tracker = pd.DataFrame({"game_id": [1, 2, 3, 4], "kickoff": "2026-09-05T17:00:00Z"})
+        asked = []
+
+        def fake(rows, games, tracker):
+            asked.extend(rows["game_id"])
+            return {g: (0.7, 0.6, "gap") for g in rows["game_id"]}
+        monkeypatch.setattr(cfb_shadow, "_probabilities", fake)
+        out = cfb_shadow.rows_for(slate, None, tracker, NOW)
+        assert asked == [1, 2]
+        assert [r["p_shadow"] is not None for r in out] == [True, True, False, False]
+        assert {r["adjustment"] for r in out} == {"fr_class_grade"}
+
+
+def test_walk_forward_fits_on_every_earlier_season_and_no_later_one(monkeypatch):
+    table = pd.DataFrame({"season": np.repeat([2002, 2023, 2024, 2025, 2026], 4), "y": [0, 1] * 10,
+                          "x": np.arange(20.0), "d_s": 0.0})
+    fits = []
+
+    def fake(kind, train, tests, features):
+        fits.append((sorted(train["season"].unique()), sorted({s for t in tests.values() for s in t["season"]})))
+        return {k: np.full(len(t), 0.5) for k, t in tests.items()}
+    monkeypatch.setattr(signal_eval, "_predict", fake)
+    signal_eval.compare(table, ["s"], {"forest": ["x"]}, [("test", (2018, 2023), (2024, 2025))],
+                        walk_from={"forest": 2002})
+    assert fits[:2] == [([2002, 2023], [2024]), ([2002, 2023, 2024], [2025])]
 
 
 class TestReport:

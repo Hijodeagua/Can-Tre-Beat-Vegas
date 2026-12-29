@@ -29,6 +29,9 @@ Definitions:
 - **Out**: Out or Doubtful on the report, or on a reserve list.
   Questionable is stored in the player file and does not count. Game-day
   inactives do not count either: they post 90 minutes before kickoff.
+- **Best players out** (`stars_out`): how many of the team's top five are
+  out. `stars_out_qb` is the part of that count who are quarterbacks. A
+  quarterback outside the top five is not in either number.
 - **Rookie**: `years_exp == 0`. Shares use this season's games only.
 
 `as_of` is when the row's information was known, always before kickoff.
@@ -82,7 +85,7 @@ COLUMNS = KEYS + [
     "game_id", "opponent", "kickoff",
     "ol_out", "ol_out_names", "ol_regulars", "ol_returning_starters",
     "young_snap_share", "young_snap_share_ol", "young_quality",
-    "stars_out", "stars_out_names", "star_score_available", "star_score_missing",
+    "stars_out", "stars_out_qb", "stars_out_names", "star_score_available", "star_score_missing",
     "as_of", "as_of_basis", "source_ok",
 ]
 PLAYER_COLUMNS = KEYS + ["role", "player_id", "name", "pos", "value", "status", "out",
@@ -348,7 +351,7 @@ def _team_row(t, key, history, snaps_by, roster_by, injury_by, have_injuries, se
             return honor.get(pfr_of.get(pid), 0.0) + (sum(shares) / len(shares) if shares else 0.0)
         stars = sorted(((p, score(p)) for p, r in ros.items() if r.position not in SPECIALISTS),
                        key=lambda x: (-x[1], x[0]))[:N_STARS]
-        gone, here, away = [], 0.0, 0.0
+        gone, gone_qb, here, away = [], 0, 0.0, 0.0
         for rank, (pid, v) in enumerate(stars, 1):
             out, why = is_out(pid)
             people.append({**base, "role": f"STAR{rank}", "player_id": pid,
@@ -356,10 +359,11 @@ def _team_row(t, key, history, snaps_by, roster_by, injury_by, have_injuries, se
                            "value": round(v, 3), **listed(out, why)})
             if out:
                 gone.append(ros[pid].full_name); away += v
+                gone_qb += ros[pid].position == "QB"
             else:
                 here += v
         if known:
-            row.update(stars_out=len(gone), stars_out_names="; ".join(gone),
+            row.update(stars_out=len(gone), stars_out_qb=gone_qb, stars_out_names="; ".join(gone),
                        star_score_available=round(here, 3), star_score_missing=round(away, 3))
 
     if upcoming:
