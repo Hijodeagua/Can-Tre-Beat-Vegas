@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-29T02:57:56+00:00",
- "run_date": "2026-12-28",
- "run": "pm",
+ "generated_at": "2026-12-29T15:28:56+00:00",
+ "run_date": "2026-12-29",
+ "run": "am",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-29T02:55:10Z",
-  "label": "pm",
+  "started_utc": "2026-12-29T15:24:49Z",
+  "label": "am",
   "event": "schedule",
-  "cron": "7 20 * * *",
-  "delay_min": 408.2,
+  "cron": "37 6 * * *",
+  "delay_min": 527.8,
   "live": true,
-  "scheduled_utc": "2026-12-28T20:07:00Z"
+  "scheduled_utc": "2026-12-29T06:37:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -68,9 +68,9 @@
    "m_rtg_home_g10",
    "m_rtg_away_g10"
   ],
-  "train_games": 5397,
+  "train_games": 5401,
   "fallback_reason": null,
-  "injury_source": "official report",
+  "injury_source": "ESPN injuries feed",
   "backtest": {
    "games": 1511,
    "log_loss": 0.5899,
@@ -100,7 +100,7 @@
    "elo": 1701.1,
    "wins": 28,
    "losses": 6,
-   "elo_change_7d": 14.9,
+   "elo_change_7d": 13.6,
    "rank": 1
   },
   {
@@ -108,10 +108,10 @@
    "abbr": "BOS",
    "conference": "East",
    "division": "Atlantic",
-   "elo": 1684.0,
-   "wins": 23,
+   "elo": 1687.6,
+   "wins": 24,
    "losses": 8,
-   "elo_change_7d": 12.0,
+   "elo_change_7d": 15.6,
    "rank": 2
   },
   {
@@ -155,29 +155,29 @@
    "elo": 1589.3,
    "wins": 24,
    "losses": 8,
-   "elo_change_7d": -37.9,
+   "elo_change_7d": -39.1,
    "rank": 6
-  },
-  {
-   "team": "Denver Nuggets",
-   "abbr": "DEN",
-   "conference": "West",
-   "division": "Northwest",
-   "elo": 1585.9,
-   "wins": 18,
-   "losses": 12,
-   "elo_change_7d": 51.0,
-   "rank": 7
   },
   {
    "team": "Minnesota Timberwolves",
    "abbr": "MIN",
    "conference": "West",
    "division": "Northwest",
-   "elo": 1572.1,
-   "wins": 21,
+   "elo": 1583.9,
+   "wins": 22,
    "losses": 12,
-   "elo_change_7d": -18.7,
+   "elo_change_7d": 2.2,
+   "rank": 7
+  },
+  {
+   "team": "Denver Nuggets",
+   "abbr": "DEN",
+   "conference": "West",
+   "division": "Northwest",
+   "elo": 1574.1,
+   "wins": 18,
+   "losses": 13,
+   "elo_change_7d": 23.3,
    "rank": 8
   },
   {
@@ -199,7 +199,7 @@
    "elo": 1531.2,
    "wins": 16,
    "losses": 16,
-   "elo_change_7d": -26.1,
+   "elo_change_7d": -19.0,
    "rank": 10
   },
   {
@@ -210,7 +210,7 @@
    "elo": 1523.7,
    "wins": 22,
    "losses": 12,
-   "elo_change_7d": 27.2,
+   "elo_change_7d": 20.5,
    "rank": 11
   },
   {
@@ -221,7 +221,7 @@
    "elo": 1521.0,
    "wins": 17,
    "losses": 14,
-   "elo_change_7d": 0.8,
+   "elo_change_7d": -4.8,
    "rank": 12
   },
   {
@@ -243,7 +243,7 @@
    "elo": 1516.6,
    "wins": 21,
    "losses": 11,
-   "elo_change_7d": 6.4,
+   "elo_change_7d": 14.6,
    "rank": 14
   },
   {
@@ -254,7 +254,7 @@
    "elo": 1514.8,
    "wins": 20,
    "losses": 12,
-   "elo_change_7d": -48.8,
+   "elo_change_7d": -51.5,
    "rank": 15
   },
   {
@@ -265,19 +265,8 @@
    "elo": 1514.5,
    "wins": 13,
    "losses": 18,
-   "elo_change_7d": 38.7,
+   "elo_change_7d": 30.5,
    "rank": 16
-  },
-  {
-   "team": "Cleveland Cavaliers",
-   "abbr": "CLE",
-   "conference": "East",
-   "division": "Central",
-   "elo": 1509.0,
-   "wins": 15,
-   "losses": 17,
-   "elo_change_7d": 19.0,
-   "rank": 17
   },
   {
    "team": "Portland Trail Blazers",
@@ -287,7 +276,18 @@
    "elo": 1507.3,
    "wins": 17,
    "losses": 15,
-   "elo_change_7d": -35.0,
+   "elo_change_7d": -18.0,
+   "rank": 17
+  },
+  {
+   "team": "Cleveland Cavaliers",
+   "abbr": "CLE",
+   "conference": "East",
+   "division": "Central",
+   "elo": 1505.4,
+   "wins": 15,
+   "losses": 18,
+   "elo_change_7d": 8.3,
    "rank": 18
   },
   {
@@ -295,10 +295,10 @@
    "abbr": "PHX",
    "conference": "West",
    "division": "Pacific",
-   "elo": 1501.5,
-   "wins": 15,
+   "elo": 1504.6,
+   "wins": 16,
    "losses": 16,
-   "elo_change_7d": -22.7,
+   "elo_change_7d": -28.8,
    "rank": 19
   },
   {
@@ -309,7 +309,7 @@
    "elo": 1476.8,
    "wins": 14,
    "losses": 18,
-   "elo_change_7d": 21.4,
+   "elo_change_7d": 22.6,
    "rank": 20
   },
   {
@@ -317,10 +317,10 @@
    "abbr": "TOR",
    "conference": "East",
    "division": "Atlantic",
-   "elo": 1466.2,
-   "wins": 12,
+   "elo": 1470.8,
+   "wins": 13,
    "losses": 19,
-   "elo_change_7d": -30.5,
+   "elo_change_7d": -25.8,
    "rank": 21
   },
   {
@@ -328,10 +328,10 @@
    "abbr": "GSW",
    "conference": "West",
    "division": "Pacific",
-   "elo": 1464.3,
+   "elo": 1461.2,
    "wins": 16,
-   "losses": 16,
-   "elo_change_7d": -17.5,
+   "losses": 17,
+   "elo_change_7d": -20.6,
    "rank": 22
   },
   {
@@ -342,7 +342,7 @@
    "elo": 1454.2,
    "wins": 13,
    "losses": 18,
-   "elo_change_7d": 24.9,
+   "elo_change_7d": 27.6,
    "rank": 23
   },
   {
@@ -353,7 +353,7 @@
    "elo": 1388.5,
    "wins": 6,
    "losses": 25,
-   "elo_change_7d": -23.9,
+   "elo_change_7d": -7.9,
    "rank": 24
   },
   {
@@ -364,7 +364,7 @@
    "elo": 1388.1,
    "wins": 12,
    "losses": 20,
-   "elo_change_7d": 15.0,
+   "elo_change_7d": -2.0,
    "rank": 25
   },
   {
@@ -394,10 +394,10 @@
    "abbr": "NOP",
    "conference": "West",
    "division": "Southwest",
-   "elo": 1347.2,
+   "elo": 1342.6,
    "wins": 8,
-   "losses": 25,
-   "elo_change_7d": -14.1,
+   "losses": 26,
+   "elo_change_7d": -12.0,
    "rank": 28
   },
   {
@@ -408,7 +408,7 @@
    "elo": 1318.9,
    "wins": 5,
    "losses": 28,
-   "elo_change_7d": -8.7,
+   "elo_change_7d": -7.4,
    "rank": 29
   },
   {
@@ -419,500 +419,461 @@
    "elo": 1299.3,
    "wins": 4,
    "losses": 26,
-   "elo_change_7d": -14.4,
+   "elo_change_7d": -8.8,
    "rank": 30
   }
  ],
  "slate": [
   {
+   "game_id": 401910211,
+   "date": "2026-12-29",
+   "tip_et": "19:00",
+   "season": 2027,
+   "home_team": "Atlanta Hawks",
+   "away_team": "Chicago Bulls",
+   "home_abbr": "ATL",
+   "away_abbr": "CHI",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1561.9,
+   "away_elo": 1454.2,
+   "p_home": 0.5981,
+   "p_home_elo": 0.7184,
+   "pick": "Atlanta Hawks",
+   "pick_prob": 0.5981,
+   "model_line": 3.2,
+   "elo_line": 6.9,
+   "market_p_home": 0.6548,
+   "market_line": 5.5,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.633,
+   "away_avail": 0.781,
+   "home_star_status": "Jalen Johnson (Out)",
+   "away_star_status": "No top player listed",
+   "star_status_placeholder": true,
+   "p_home_am": 0.5981,
+   "pick_am": "Atlanta Hawks",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910212,
+   "date": "2026-12-29",
+   "tip_et": "19:00",
+   "season": 2027,
+   "home_team": "Charlotte Hornets",
+   "away_team": "Orlando Magic",
+   "home_abbr": "CHA",
+   "away_abbr": "ORL",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1514.5,
+   "away_elo": 1521.0,
+   "p_home": 0.4908,
+   "p_home_elo": 0.5693,
+   "pick": "Orlando Magic",
+   "pick_prob": 0.5092,
+   "model_line": -0.1,
+   "elo_line": 1.6,
+   "market_p_home": 0.5795,
+   "market_line": 0.69,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.598,
+   "away_avail": 0.609,
+   "home_star_status": "Coby White (Out), Kon Knueppel (Out)",
+   "away_star_status": "Franz Wagner (Out), Paolo Banchero (Out)",
+   "star_status_placeholder": true,
+   "p_home_am": 0.4908,
+   "pick_am": "Orlando Magic",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910213,
+   "date": "2026-12-29",
+   "tip_et": "19:00",
+   "season": 2027,
+   "home_team": "Indiana Pacers",
+   "away_team": "LA Clippers",
+   "home_abbr": "IND",
+   "away_abbr": "LAC",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1476.8,
+   "away_elo": 1388.5,
+   "p_home": 0.768,
+   "p_home_elo": 0.6953,
+   "pick": "Indiana Pacers",
+   "pick_prob": 0.768,
+   "model_line": 9.1,
+   "elo_line": 6.0,
+   "market_p_home": 0.7018,
+   "market_line": 6.75,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.717,
+   "away_avail": 0.683,
+   "home_star_status": "Pascal Siakam (Questionable)",
+   "away_star_status": "Darius Garland (Questionable), Bradley Beal (Out)",
+   "star_status_placeholder": true,
+   "p_home_am": 0.768,
+   "pick_am": "Indiana Pacers",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910214,
+   "date": "2026-12-29",
+   "tip_et": "20:00",
+   "season": 2027,
+   "home_team": "Dallas Mavericks",
+   "away_team": "Miami Heat",
+   "home_abbr": "DAL",
+   "away_abbr": "MIA",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1518.7,
+   "away_elo": 1514.8,
+   "p_home": 0.4941,
+   "p_home_elo": 0.5839,
+   "pick": "Miami Heat",
+   "pick_prob": 0.5059,
+   "model_line": 0.0,
+   "elo_line": 2.1,
+   "market_p_home": 0.5299,
+   "market_line": -1.31,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.7,
+   "away_avail": 0.936,
+   "home_star_status": "Kyrie Irving (Out), P.J. Washington (Out)",
+   "away_star_status": "No top player listed",
+   "star_status_placeholder": true,
+   "p_home_am": 0.4941,
+   "pick_am": "Miami Heat",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910215,
+   "date": "2026-12-29",
+   "tip_et": "20:00",
+   "season": 2027,
+   "home_team": "Memphis Grizzlies",
+   "away_team": "San Antonio Spurs",
+   "home_abbr": "MEM",
+   "away_abbr": "SAS",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1523.7,
+   "away_elo": 1701.1,
+   "p_home": 0.3378,
+   "p_home_elo": 0.3308,
+   "pick": "San Antonio Spurs",
+   "pick_prob": 0.6622,
+   "model_line": -5.0,
+   "elo_line": -6.3,
+   "market_p_home": 0.3541,
+   "market_line": -5.5,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.762,
+   "away_avail": 0.826,
+   "home_star_status": "Ty Jerome (Out), Kris Murray (Questionable)",
+   "away_star_status": "Victor Wembanyama (Questionable)",
+   "star_status_placeholder": true,
+   "p_home_am": 0.3378,
+   "pick_am": "San Antonio Spurs",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910216,
+   "date": "2026-12-29",
+   "tip_et": "20:00",
+   "season": 2027,
+   "home_team": "Oklahoma City Thunder",
+   "away_team": "Milwaukee Bucks",
+   "home_abbr": "OKC",
+   "away_abbr": "MIL",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1594.8,
+   "away_elo": 1318.9,
+   "p_home": 0.8785,
+   "p_home_elo": 0.8705,
+   "pick": "Oklahoma City Thunder",
+   "pick_prob": 0.8785,
+   "model_line": 14.6,
+   "elo_line": 14.6,
+   "market_p_home": 0.8262,
+   "market_line": 12.19,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.625,
+   "away_avail": 0.615,
+   "home_star_status": "Ajay Mitchell (Out)",
+   "away_star_status": "Kyle Kuzma (Out)",
+   "star_status_placeholder": true,
+   "p_home_am": 0.8785,
+   "pick_am": "Oklahoma City Thunder",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910217,
+   "date": "2026-12-29",
+   "tip_et": "22:00",
+   "season": 2027,
+   "home_team": "Portland Trail Blazers",
+   "away_team": "Brooklyn Nets",
+   "home_abbr": "POR",
+   "away_abbr": "BKN",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1507.3,
+   "away_elo": 1388.1,
+   "p_home": 0.6674,
+   "p_home_elo": 0.7316,
+   "pick": "Portland Trail Blazers",
+   "pick_prob": 0.6674,
+   "model_line": 5.4,
+   "elo_line": 7.4,
+   "market_p_home": 0.6836,
+   "market_line": 6.31,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.713,
+   "away_avail": 0.85,
+   "home_star_status": "Damian Lillard (Out)",
+   "away_star_status": "No top player listed",
+   "star_status_placeholder": true,
+   "p_home_am": 0.6674,
+   "pick_am": "Portland Trail Blazers",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910218,
+   "date": "2026-12-29",
+   "tip_et": "22:00",
+   "season": 2027,
+   "home_team": "Sacramento Kings",
+   "away_team": "Philadelphia 76ers",
+   "home_abbr": "SAC",
+   "away_abbr": "PHI",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1299.3,
+   "away_elo": 1516.6,
+   "p_home": 0.204,
+   "p_home_elo": 0.2821,
+   "pick": "Philadelphia 76ers",
+   "pick_prob": 0.796,
+   "model_line": -10.1,
+   "elo_line": -8.1,
+   "market_p_home": 0.2608,
+   "market_line": -8.5,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.804,
+   "away_avail": 0.915,
+   "home_star_status": "Keegan Murray (Out)",
+   "away_star_status": "LeBron James (Questionable), Joel Embiid (Questionable)",
+   "star_status_placeholder": true,
+   "p_home_am": 0.204,
+   "pick_am": "Philadelphia 76ers",
+   "model_am": "forest"
+  },
+  {
+   "game_id": 401910219,
+   "date": "2026-12-29",
+   "tip_et": "22:30",
+   "season": 2027,
+   "home_team": "Los Angeles Lakers",
+   "away_team": "Houston Rockets",
+   "home_abbr": "LAL",
+   "away_abbr": "HOU",
+   "neutral": false,
+   "cup_round": "",
+   "run": "am",
+   "model": "forest",
+   "injury_source": "ESPN injuries feed",
+   "home_elo": 1589.3,
+   "away_elo": 1626.5,
+   "p_home": 0.4793,
+   "p_home_elo": 0.5256,
+   "pick": "Houston Rockets",
+   "pick_prob": 0.5207,
+   "model_line": -0.5,
+   "elo_line": 0.2,
+   "market_p_home": 0.4655,
+   "market_line": -1.5,
+   "market_pulled": "2026-12-28 23:08",
+   "home_avail": 0.927,
+   "away_avail": 0.958,
+   "home_star_status": "Luka Doncic (Questionable)",
+   "away_star_status": "No top player listed",
+   "star_status_placeholder": true,
+   "p_home_am": 0.4793,
+   "pick_am": "Houston Rockets",
+   "model_am": "forest"
+  }
+ ],
+ "graded_today": [
+  {
    "game_id": 401910207,
    "date": "2026-12-28",
-   "tip_et": "19:30",
    "season": 2027,
    "home_team": "Toronto Raptors",
    "away_team": "New Orleans Pelicans",
    "home_abbr": "TOR",
    "away_abbr": "NOP",
-   "neutral": false,
-   "cup_round": null,
+   "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1466.2,
-   "away_elo": 1347.2,
-   "p_home": 0.6673,
-   "p_home_elo": 0.7314,
    "pick": "Toronto Raptors",
+   "p_home": 0.6673,
    "pick_prob": 0.6673,
+   "p_home_elo": 0.7314,
+   "close_p_home": 0.6086,
    "model_line": 5.5,
-   "elo_line": 7.4,
-   "market_p_home": 0.6086,
    "market_line": 4.11,
-   "market_pulled": "2026-12-28 15:35",
-   "home_avail": 0.652,
-   "away_avail": 0.944,
-   "home_star_status": "Scottie Barnes (Out), Kawhi Leonard (Out)",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": null,
-   "pick_am": "",
-   "model_am": ""
+   "home_score": 108.0,
+   "away_score": 95.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.4045,
+   "brier": 0.1107,
+   "elo_log_loss": 0.3128,
+   "elo_brier": 0.0721,
+   "close_log_loss": 0.4966,
+   "close_brier": 0.1532,
+   "d_ll_elo": 0.0917,
+   "d_ll_close": -0.0921,
+   "margin_err": 7.5,
+   "graded_on": "2026-12-29"
   },
   {
    "game_id": 401910208,
    "date": "2026-12-28",
-   "tip_et": "20:00",
    "season": 2027,
    "home_team": "Boston Celtics",
    "away_team": "Cleveland Cavaliers",
    "home_abbr": "BOS",
    "away_abbr": "CLE",
-   "neutral": false,
-   "cup_round": null,
+   "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1684.0,
-   "away_elo": 1509.0,
-   "p_home": 0.7491,
-   "p_home_elo": 0.7898,
    "pick": "Boston Celtics",
+   "p_home": 0.7491,
    "pick_prob": 0.7491,
+   "p_home_elo": 0.7898,
+   "close_p_home": 0.7698,
    "model_line": 8.4,
-   "elo_line": 10.0,
-   "market_p_home": 0.7698,
    "market_line": 10.11,
-   "market_pulled": "2026-12-28 15:35",
-   "home_avail": 0.945,
-   "away_avail": 0.964,
-   "home_star_status": "No top player listed",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": null,
-   "pick_am": "",
-   "model_am": ""
+   "home_score": 134.0,
+   "away_score": 120.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.2889,
+   "brier": 0.063,
+   "elo_log_loss": 0.236,
+   "elo_brier": 0.0442,
+   "close_log_loss": 0.2616,
+   "close_brier": 0.053,
+   "d_ll_elo": 0.0529,
+   "d_ll_close": 0.0273,
+   "margin_err": 5.6,
+   "graded_on": "2026-12-29"
   },
   {
    "game_id": 401910209,
    "date": "2026-12-28",
-   "tip_et": "21:00",
    "season": 2027,
    "home_team": "Phoenix Suns",
    "away_team": "Golden State Warriors",
    "home_abbr": "PHX",
    "away_abbr": "GSW",
-   "neutral": false,
-   "cup_round": null,
+   "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1501.5,
-   "away_elo": 1464.3,
-   "p_home": 0.5251,
-   "p_home_elo": 0.6297,
    "pick": "Phoenix Suns",
+   "p_home": 0.5251,
    "pick_prob": 0.5251,
+   "p_home_elo": 0.6297,
+   "close_p_home": 0.7555,
    "model_line": 0.9,
-   "elo_line": 3.6,
-   "market_p_home": 0.7555,
    "market_line": 9.39,
-   "market_pulled": "2026-12-28 15:35",
-   "home_avail": 0.817,
-   "away_avail": 0.947,
-   "home_star_status": "Dillon Brooks (Out)",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": null,
-   "pick_am": "",
-   "model_am": ""
+   "home_score": 110.0,
+   "away_score": 107.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.6442,
+   "brier": 0.2255,
+   "elo_log_loss": 0.4625,
+   "elo_brier": 0.1371,
+   "close_log_loss": 0.2804,
+   "close_brier": 0.0598,
+   "d_ll_elo": 0.1817,
+   "d_ll_close": 0.3638,
+   "margin_err": 2.1,
+   "graded_on": "2026-12-29"
   },
   {
    "game_id": 401910210,
    "date": "2026-12-28",
-   "tip_et": "22:30",
    "season": 2027,
    "home_team": "Denver Nuggets",
    "away_team": "Minnesota Timberwolves",
    "home_abbr": "DEN",
    "away_abbr": "MIN",
-   "neutral": false,
    "cup_round": "",
    "run": "pm",
    "model": "forest",
-   "injury_source": "official report",
-   "home_elo": 1585.9,
-   "away_elo": 1572.1,
-   "p_home": 0.5852,
-   "p_home_elo": 0.5976,
    "pick": "Denver Nuggets",
+   "p_home": 0.5852,
    "pick_prob": 0.5852,
+   "p_home_elo": 0.5976,
+   "close_p_home": 0.6654,
    "model_line": 2.8,
-   "elo_line": 2.6,
-   "market_p_home": 0.6654,
    "market_line": 5.67,
-   "market_pulled": "2026-12-28 15:35",
-   "home_avail": 0.951,
-   "away_avail": 0.978,
-   "home_star_status": "No top player listed",
-   "away_star_status": "No top player listed",
-   "star_status_placeholder": true,
-   "p_home_am": null,
-   "pick_am": "",
-   "model_am": ""
+   "home_score": 101.0,
+   "away_score": 113.0,
+   "home_win": 0.0,
+   "pick_correct": false,
+   "elo_correct": false,
+   "close_correct": false,
+   "log_loss": 0.88,
+   "brier": 0.3425,
+   "elo_log_loss": 0.9103,
+   "elo_brier": 0.3571,
+   "close_log_loss": 1.0949,
+   "close_brier": 0.4428,
+   "d_ll_elo": -0.0303,
+   "d_ll_close": -0.2149,
+   "margin_err": 14.8,
+   "graded_on": "2026-12-29"
   }
  ],
- "graded_today": [],
  "graded_recent": [
-  {
-   "game_id": 401910162,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Brooklyn Nets",
-   "away_team": "Portland Trail Blazers",
-   "home_abbr": "BKN",
-   "away_abbr": "POR",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Portland Trail Blazers",
-   "p_home": 0.3059,
-   "pick_prob": 0.6941,
-   "p_home_elo": 0.3412,
-   "close_p_home": 0.2534,
-   "model_line": -6.1,
-   "market_line": -9.39,
-   "home_score": 112.0,
-   "away_score": 95.0,
-   "home_win": 1.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.1845,
-   "brier": 0.4818,
-   "elo_log_loss": 1.0753,
-   "elo_brier": 0.434,
-   "close_log_loss": 1.3729,
-   "close_brier": 0.5574,
-   "d_ll_elo": 0.1092,
-   "d_ll_close": -0.1884,
-   "margin_err": 23.1,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910159,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Charlotte Hornets",
-   "away_team": "Philadelphia 76ers",
-   "home_abbr": "CHA",
-   "away_abbr": "PHI",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Charlotte Hornets",
-   "p_home": 0.5043,
-   "pick_prob": 0.5043,
-   "p_home_elo": 0.5297,
-   "close_p_home": 0.4691,
-   "model_line": 0.3,
-   "market_line": -1.5,
-   "home_score": 107.0,
-   "away_score": 96.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": false,
-   "log_loss": 0.6846,
-   "brier": 0.2457,
-   "elo_log_loss": 0.6354,
-   "elo_brier": 0.2212,
-   "close_log_loss": 0.7569,
-   "close_brier": 0.2818,
-   "d_ll_elo": 0.0491,
-   "d_ll_close": -0.0723,
-   "margin_err": 10.7,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910160,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Cleveland Cavaliers",
-   "away_team": "New York Knicks",
-   "home_abbr": "CLE",
-   "away_abbr": "NYK",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "New York Knicks",
-   "p_home": 0.4698,
-   "pick_prob": 0.5302,
-   "p_home_elo": 0.4823,
-   "close_p_home": 0.5254,
-   "model_line": -0.8,
-   "market_line": 1.5,
-   "home_score": 107.0,
-   "away_score": 100.0,
-   "home_win": 1.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": true,
-   "log_loss": 0.7554,
-   "brier": 0.2811,
-   "elo_log_loss": 0.7292,
-   "elo_brier": 0.268,
-   "close_log_loss": 0.6436,
-   "close_brier": 0.2252,
-   "d_ll_elo": 0.0263,
-   "d_ll_close": 0.1119,
-   "margin_err": 7.8,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910168,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "LA Clippers",
-   "away_team": "Denver Nuggets",
-   "home_abbr": "LAC",
-   "away_abbr": "DEN",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Denver Nuggets",
-   "p_home": 0.3205,
-   "pick_prob": 0.6795,
-   "p_home_elo": 0.404,
-   "close_p_home": 0.2125,
-   "model_line": -5.6,
-   "market_line": -9.56,
-   "home_score": 88.0,
-   "away_score": 126.0,
-   "home_win": 0.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.3864,
-   "brier": 0.1027,
-   "elo_log_loss": 0.5175,
-   "elo_brier": 0.1632,
-   "close_log_loss": 0.2389,
-   "close_brier": 0.0452,
-   "d_ll_elo": -0.1311,
-   "d_ll_close": 0.1475,
-   "margin_err": 32.4,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910167,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Los Angeles Lakers",
-   "away_team": "Indiana Pacers",
-   "home_abbr": "LAL",
-   "away_abbr": "IND",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Los Angeles Lakers",
-   "p_home": 0.6698,
-   "pick_prob": 0.6698,
-   "p_home_elo": 0.7868,
-   "close_p_home": 0.7724,
-   "model_line": 5.5,
-   "market_line": 10.11,
-   "home_score": 109.0,
-   "away_score": 108.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.4008,
-   "brier": 0.109,
-   "elo_log_loss": 0.2398,
-   "elo_brier": 0.0455,
-   "close_log_loss": 0.2582,
-   "close_brier": 0.0518,
-   "d_ll_elo": 0.161,
-   "d_ll_close": 0.1425,
-   "margin_err": 4.5,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910163,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Miami Heat",
-   "away_team": "Chicago Bulls",
-   "home_abbr": "MIA",
-   "away_abbr": "CHI",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Miami Heat",
-   "p_home": 0.7354,
-   "pick_prob": 0.7354,
-   "p_home_elo": 0.7484,
-   "close_p_home": 0.7072,
-   "model_line": 7.9,
-   "market_line": 7.67,
-   "home_score": 128.0,
-   "away_score": 122.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.3073,
-   "brier": 0.07,
-   "elo_log_loss": 0.2898,
-   "elo_brier": 0.0633,
-   "close_log_loss": 0.3464,
-   "close_brier": 0.0857,
-   "d_ll_elo": 0.0175,
-   "d_ll_close": -0.0391,
-   "margin_err": 1.9,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910164,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Minnesota Timberwolves",
-   "away_team": "Phoenix Suns",
-   "home_abbr": "MIN",
-   "away_abbr": "PHX",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Minnesota Timberwolves",
-   "p_home": 0.6382,
-   "pick_prob": 0.6382,
-   "p_home_elo": 0.6682,
-   "close_p_home": 0.7395,
-   "model_line": 4.5,
-   "market_line": 8.61,
-   "home_score": 113.0,
-   "away_score": 119.0,
-   "home_win": 0.0,
-   "pick_correct": false,
-   "elo_correct": false,
-   "close_correct": false,
-   "log_loss": 1.0167,
-   "brier": 0.4073,
-   "elo_log_loss": 1.1032,
-   "elo_brier": 0.4465,
-   "close_log_loss": 1.3451,
-   "close_brier": 0.5468,
-   "d_ll_elo": -0.0866,
-   "d_ll_close": -0.3284,
-   "margin_err": 10.5,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910165,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "New Orleans Pelicans",
-   "away_team": "Memphis Grizzlies",
-   "home_abbr": "NOP",
-   "away_abbr": "MEM",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Memphis Grizzlies",
-   "p_home": 0.3936,
-   "pick_prob": 0.6064,
-   "p_home_elo": 0.3867,
-   "close_p_home": 0.3724,
-   "model_line": -3.2,
-   "market_line": -4.5,
-   "home_score": 90.0,
-   "away_score": 102.0,
-   "home_win": 0.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.5002,
-   "brier": 0.1549,
-   "elo_log_loss": 0.4889,
-   "elo_brier": 0.1495,
-   "close_log_loss": 0.4659,
-   "close_brier": 0.1387,
-   "d_ll_elo": 0.0113,
-   "d_ll_close": 0.0344,
-   "margin_err": 8.8,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910161,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "Orlando Magic",
-   "away_team": "Sacramento Kings",
-   "home_abbr": "ORL",
-   "away_abbr": "SAC",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "Orlando Magic",
-   "p_home": 0.8643,
-   "pick_prob": 0.8643,
-   "p_home_elo": 0.8184,
-   "close_p_home": 0.8061,
-   "model_line": 13.7,
-   "market_line": 11.89,
-   "home_score": 136.0,
-   "away_score": 103.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.1458,
-   "brier": 0.0184,
-   "elo_log_loss": 0.2004,
-   "elo_brier": 0.033,
-   "close_log_loss": 0.2156,
-   "close_brier": 0.0376,
-   "d_ll_elo": -0.0546,
-   "d_ll_close": -0.0697,
-   "margin_err": 19.3,
-   "graded_on": "2026-12-22"
-  },
-  {
-   "game_id": 401910166,
-   "date": "2026-12-21",
-   "season": 2027,
-   "home_team": "San Antonio Spurs",
-   "away_team": "Milwaukee Bucks",
-   "home_abbr": "SAS",
-   "away_abbr": "MIL",
-   "cup_round": null,
-   "run": "pm",
-   "model": "forest",
-   "pick": "San Antonio Spurs",
-   "p_home": 0.9015,
-   "pick_prob": 0.9015,
-   "p_home_elo": 0.9153,
-   "close_p_home": 0.7931,
-   "model_line": 16.1,
-   "market_line": 10.5,
-   "home_score": 118.0,
-   "away_score": 103.0,
-   "home_win": 1.0,
-   "pick_correct": true,
-   "elo_correct": true,
-   "close_correct": true,
-   "log_loss": 0.1037,
-   "brier": 0.0097,
-   "elo_log_loss": 0.0885,
-   "elo_brier": 0.0072,
-   "close_log_loss": 0.2318,
-   "close_brier": 0.0428,
-   "d_ll_elo": 0.0152,
-   "d_ll_close": -0.1281,
-   "margin_err": 1.1,
-   "graded_on": "2026-12-22"
-  },
   {
    "game_id": 401910171,
    "date": "2026-12-22",
@@ -2417,42 +2378,182 @@
    "d_ll_close": 0.0423,
    "margin_err": 31.5,
    "graded_on": "2026-12-28"
+  },
+  {
+   "game_id": 401910208,
+   "date": "2026-12-28",
+   "season": 2027,
+   "home_team": "Boston Celtics",
+   "away_team": "Cleveland Cavaliers",
+   "home_abbr": "BOS",
+   "away_abbr": "CLE",
+   "cup_round": null,
+   "run": "pm",
+   "model": "forest",
+   "pick": "Boston Celtics",
+   "p_home": 0.7491,
+   "pick_prob": 0.7491,
+   "p_home_elo": 0.7898,
+   "close_p_home": 0.7698,
+   "model_line": 8.4,
+   "market_line": 10.11,
+   "home_score": 134.0,
+   "away_score": 120.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.2889,
+   "brier": 0.063,
+   "elo_log_loss": 0.236,
+   "elo_brier": 0.0442,
+   "close_log_loss": 0.2616,
+   "close_brier": 0.053,
+   "d_ll_elo": 0.0529,
+   "d_ll_close": 0.0273,
+   "margin_err": 5.6,
+   "graded_on": "2026-12-29"
+  },
+  {
+   "game_id": 401910210,
+   "date": "2026-12-28",
+   "season": 2027,
+   "home_team": "Denver Nuggets",
+   "away_team": "Minnesota Timberwolves",
+   "home_abbr": "DEN",
+   "away_abbr": "MIN",
+   "cup_round": null,
+   "run": "pm",
+   "model": "forest",
+   "pick": "Denver Nuggets",
+   "p_home": 0.5852,
+   "pick_prob": 0.5852,
+   "p_home_elo": 0.5976,
+   "close_p_home": 0.6654,
+   "model_line": 2.8,
+   "market_line": 5.67,
+   "home_score": 101.0,
+   "away_score": 113.0,
+   "home_win": 0.0,
+   "pick_correct": false,
+   "elo_correct": false,
+   "close_correct": false,
+   "log_loss": 0.88,
+   "brier": 0.3425,
+   "elo_log_loss": 0.9103,
+   "elo_brier": 0.3571,
+   "close_log_loss": 1.0949,
+   "close_brier": 0.4428,
+   "d_ll_elo": -0.0303,
+   "d_ll_close": -0.2149,
+   "margin_err": 14.8,
+   "graded_on": "2026-12-29"
+  },
+  {
+   "game_id": 401910209,
+   "date": "2026-12-28",
+   "season": 2027,
+   "home_team": "Phoenix Suns",
+   "away_team": "Golden State Warriors",
+   "home_abbr": "PHX",
+   "away_abbr": "GSW",
+   "cup_round": null,
+   "run": "pm",
+   "model": "forest",
+   "pick": "Phoenix Suns",
+   "p_home": 0.5251,
+   "pick_prob": 0.5251,
+   "p_home_elo": 0.6297,
+   "close_p_home": 0.7555,
+   "model_line": 0.9,
+   "market_line": 9.39,
+   "home_score": 110.0,
+   "away_score": 107.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.6442,
+   "brier": 0.2255,
+   "elo_log_loss": 0.4625,
+   "elo_brier": 0.1371,
+   "close_log_loss": 0.2804,
+   "close_brier": 0.0598,
+   "d_ll_elo": 0.1817,
+   "d_ll_close": 0.3638,
+   "margin_err": 2.1,
+   "graded_on": "2026-12-29"
+  },
+  {
+   "game_id": 401910207,
+   "date": "2026-12-28",
+   "season": 2027,
+   "home_team": "Toronto Raptors",
+   "away_team": "New Orleans Pelicans",
+   "home_abbr": "TOR",
+   "away_abbr": "NOP",
+   "cup_round": null,
+   "run": "pm",
+   "model": "forest",
+   "pick": "Toronto Raptors",
+   "p_home": 0.6673,
+   "pick_prob": 0.6673,
+   "p_home_elo": 0.7314,
+   "close_p_home": 0.6086,
+   "model_line": 5.5,
+   "market_line": 4.11,
+   "home_score": 108.0,
+   "away_score": 95.0,
+   "home_win": 1.0,
+   "pick_correct": true,
+   "elo_correct": true,
+   "close_correct": true,
+   "log_loss": 0.4045,
+   "brier": 0.1107,
+   "elo_log_loss": 0.3128,
+   "elo_brier": 0.0721,
+   "close_log_loss": 0.4966,
+   "close_brier": 0.1532,
+   "d_ll_elo": 0.0917,
+   "d_ll_close": -0.0921,
+   "margin_err": 7.5,
+   "graded_on": "2026-12-29"
   }
  ],
  "ledger": {
-  "graded": 467,
-  "correct": 312,
-  "accuracy": 0.6681,
-  "log_loss": 0.6291,
-  "brier": 0.2196,
-  "elo_accuracy": 0.6296,
-  "elo_log_loss": 0.6381,
-  "elo_brier": 0.2239,
+  "graded": 471,
+  "correct": 315,
+  "accuracy": 0.6688,
+  "log_loss": 0.6285,
+  "brier": 0.2193,
+  "elo_accuracy": 0.6306,
+  "elo_log_loss": 0.6368,
+  "elo_brier": 0.2233,
   "avg_margin_err": 11.2,
-  "forest_games": 467,
+  "forest_games": 471,
   "vs_elo": {
-   "n": 467,
-   "mean": -0.00898,
-   "se": 0.00809
+   "n": 471,
+   "mean": -0.00828,
+   "se": 0.00804
   },
-  "with_line": 446,
+  "with_line": 450,
   "on_line_games": {
-   "accuracy": 0.6682,
-   "log_loss": 0.6316,
-   "brier": 0.2206,
-   "elo_accuracy": 0.6278,
-   "elo_log_loss": 0.6405,
-   "close_accuracy": 0.6704,
-   "close_log_loss": 0.6074,
-   "close_brier": 0.21
+   "accuracy": 0.6689,
+   "log_loss": 0.631,
+   "brier": 0.2203,
+   "elo_accuracy": 0.6289,
+   "elo_log_loss": 0.6391,
+   "close_accuracy": 0.6711,
+   "close_log_loss": 0.6068,
+   "close_brier": 0.2098
   },
   "vs_close": {
-   "n": 446,
-   "mean": 0.02421,
-   "se": 0.00902
+   "n": 450,
+   "mean": 0.02418,
+   "se": 0.00899
   },
   "first_date": "2026-10-20",
-  "last_date": "2026-12-27",
+  "last_date": "2026-12-28",
   "by_month": {
    "2026-10": {
     "graded": 88,
@@ -2521,126 +2622,126 @@
     }
    },
    "2026-12": {
-    "graded": 164,
-    "correct": 103,
-    "accuracy": 0.628,
-    "log_loss": 0.6657,
-    "brier": 0.2354,
-    "elo_accuracy": 0.622,
-    "elo_log_loss": 0.6666,
-    "elo_brier": 0.2361,
-    "avg_margin_err": 11.4,
-    "forest_games": 164,
+    "graded": 168,
+    "correct": 106,
+    "accuracy": 0.631,
+    "log_loss": 0.6631,
+    "brier": 0.2342,
+    "elo_accuracy": 0.625,
+    "elo_log_loss": 0.6622,
+    "elo_brier": 0.2341,
+    "avg_margin_err": 11.3,
+    "forest_games": 168,
     "vs_elo": {
-     "n": 164,
-     "mean": -0.00091,
-     "se": 0.01488
+     "n": 168,
+     "mean": 0.00088,
+     "se": 0.01458
     },
-    "with_line": 164,
+    "with_line": 168,
     "on_line_games": {
-     "accuracy": 0.628,
-     "log_loss": 0.6657,
-     "brier": 0.2354,
-     "elo_accuracy": 0.622,
-     "elo_log_loss": 0.6666,
-     "close_accuracy": 0.6646,
-     "close_log_loss": 0.6387,
-     "close_brier": 0.2231
+     "accuracy": 0.631,
+     "log_loss": 0.6631,
+     "brier": 0.2342,
+     "elo_accuracy": 0.625,
+     "elo_log_loss": 0.6622,
+     "close_accuracy": 0.6667,
+     "close_log_loss": 0.6362,
+     "close_brier": 0.222
     },
     "vs_close": {
-     "n": 164,
-     "mean": 0.02699,
-     "se": 0.01544
+     "n": 168,
+     "mean": 0.02685,
+     "se": 0.01529
     }
    }
   },
   "rolling": {
    "7d": {
-    "graded": 53,
-    "correct": 33,
-    "accuracy": 0.6226,
-    "log_loss": 0.6499,
-    "brier": 0.2284,
-    "elo_accuracy": 0.6415,
-    "elo_log_loss": 0.6389,
-    "elo_brier": 0.225,
-    "avg_margin_err": 13.0,
-    "forest_games": 53,
+    "graded": 47,
+    "correct": 29,
+    "accuracy": 0.617,
+    "log_loss": 0.6634,
+    "brier": 0.2333,
+    "elo_accuracy": 0.6383,
+    "elo_log_loss": 0.6472,
+    "elo_brier": 0.2277,
+    "avg_margin_err": 12.7,
+    "forest_games": 47,
     "vs_elo": {
-     "n": 53,
-     "mean": 0.01097,
-     "se": 0.02953
+     "n": 47,
+     "mean": 0.01617,
+     "se": 0.03313
     },
-    "with_line": 53,
+    "with_line": 47,
     "on_line_games": {
-     "accuracy": 0.6226,
-     "log_loss": 0.6499,
-     "brier": 0.2284,
-     "elo_accuracy": 0.6415,
-     "elo_log_loss": 0.6389,
-     "close_accuracy": 0.6792,
-     "close_log_loss": 0.628,
-     "close_brier": 0.2165
+     "accuracy": 0.617,
+     "log_loss": 0.6634,
+     "brier": 0.2333,
+     "elo_accuracy": 0.6383,
+     "elo_log_loss": 0.6472,
+     "close_accuracy": 0.6809,
+     "close_log_loss": 0.6285,
+     "close_brier": 0.2164
     },
     "vs_close": {
-     "n": 53,
-     "mean": 0.02194,
-     "se": 0.02895
+     "n": 47,
+     "mean": 0.03482,
+     "se": 0.03218
     }
    },
    "30d": {
-    "graded": 186,
+    "graded": 185,
     "correct": 117,
-    "accuracy": 0.629,
-    "log_loss": 0.6732,
-    "brier": 0.2384,
-    "elo_accuracy": 0.6237,
-    "elo_log_loss": 0.6729,
-    "elo_brier": 0.2385,
-    "avg_margin_err": 11.5,
-    "forest_games": 186,
+    "accuracy": 0.6324,
+    "log_loss": 0.665,
+    "brier": 0.235,
+    "elo_accuracy": 0.627,
+    "elo_log_loss": 0.6641,
+    "elo_brier": 0.2347,
+    "avg_margin_err": 11.3,
+    "forest_games": 185,
     "vs_elo": {
-     "n": 186,
-     "mean": 0.00033,
-     "se": 0.01378
+     "n": 185,
+     "mean": 0.00092,
+     "se": 0.01367
     },
-    "with_line": 186,
+    "with_line": 185,
     "on_line_games": {
-     "accuracy": 0.629,
-     "log_loss": 0.6732,
-     "brier": 0.2384,
-     "elo_accuracy": 0.6237,
-     "elo_log_loss": 0.6729,
-     "close_accuracy": 0.6613,
-     "close_log_loss": 0.6446,
-     "close_brier": 0.2257
+     "accuracy": 0.6324,
+     "log_loss": 0.665,
+     "brier": 0.235,
+     "elo_accuracy": 0.627,
+     "elo_log_loss": 0.6641,
+     "close_accuracy": 0.6649,
+     "close_log_loss": 0.6369,
+     "close_brier": 0.2223
     },
     "vs_close": {
-     "n": 186,
-     "mean": 0.02863,
-     "se": 0.01411
+     "n": 185,
+     "mean": 0.02811,
+     "se": 0.01435
     }
    }
   }
  },
  "tracker": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "games": {
-   "graded": 126,
+   "graded": 130,
    "first_date": "2026-12-05",
-   "last_date": "2026-12-27",
+   "last_date": "2026-12-28",
    "arms": [
     {
      "arm": "eve",
      "label": "Night-before pick",
-     "games": 98,
-     "log_loss": 0.6248,
-     "accuracy": 0.6429,
-     "brier": 0.2186,
+     "games": 102,
+     "log_loss": 0.6224,
+     "accuracy": 0.6471,
+     "brier": 0.2175,
      "vs_last": {
-      "games": 98,
-      "mean": -0.0188,
-      "se": 0.0126
+      "games": 102,
+      "mean": -0.0176,
+      "se": 0.0122
      }
     },
     {
@@ -2659,79 +2760,79 @@
     {
      "arm": "last",
      "label": "Last pick before tip",
-     "games": 126,
-     "log_loss": 0.6559,
-     "accuracy": 0.619,
-     "brier": 0.2314
+     "games": 130,
+     "log_loss": 0.6527,
+     "accuracy": 0.6231,
+     "brier": 0.23
     },
     {
      "arm": "sub",
      "label": "History-only sub-model",
-     "games": 112,
-     "log_loss": 0.6093,
-     "accuracy": 0.6429,
-     "brier": 0.2119,
+     "games": 116,
+     "log_loss": 0.6069,
+     "accuracy": 0.6466,
+     "brier": 0.2108,
      "vs_last": {
-      "games": 112,
-      "mean": -0.0255,
-      "se": 0.0144
+      "games": 116,
+      "mean": -0.0251,
+      "se": 0.0139
      }
     },
     {
      "arm": "sub_eve",
      "label": "History-only sub-model, night before",
-     "games": 98,
-     "log_loss": 0.6155,
-     "accuracy": 0.6429,
-     "brier": 0.2143,
+     "games": 102,
+     "log_loss": 0.6122,
+     "accuracy": 0.6471,
+     "brier": 0.2128,
      "vs_last": {
-      "games": 98,
-      "mean": -0.028,
-      "se": 0.0161
+      "games": 102,
+      "mean": -0.0278,
+      "se": 0.0155
      }
     },
     {
      "arm": "blend",
      "label": "Blend of last pick and sub-model",
-     "games": 112,
-     "log_loss": 0.6157,
-     "accuracy": 0.6429,
-     "brier": 0.2149,
+     "games": 116,
+     "log_loss": 0.6131,
+     "accuracy": 0.6466,
+     "brier": 0.2137,
      "vs_last": {
-      "games": 112,
-      "mean": -0.0191,
-      "se": 0.0109
+      "games": 116,
+      "mean": -0.0189,
+      "se": 0.0106
      }
     },
     {
      "arm": "elo",
      "label": "Elo alone",
-     "games": 126,
-     "log_loss": 0.6604,
-     "accuracy": 0.6349,
-     "brier": 0.2334,
+     "games": 130,
+     "log_loss": 0.6549,
+     "accuracy": 0.6385,
+     "brier": 0.231,
      "vs_last": {
-      "games": 126,
-      "mean": 0.0046,
-      "se": 0.0176
+      "games": 130,
+      "mean": 0.0021,
+      "se": 0.0171
      }
     },
     {
      "arm": "close",
      "label": "Closing line",
-     "games": 126,
-     "log_loss": 0.6392,
-     "accuracy": 0.6746,
-     "brier": 0.2224,
+     "games": 130,
+     "log_loss": 0.636,
+     "accuracy": 0.6769,
+     "brier": 0.221,
      "vs_last": {
-      "games": 126,
-      "mean": -0.0166,
-      "se": 0.0197
+      "games": 130,
+      "mean": -0.0168,
+      "se": 0.0194
      }
     }
    ],
    "last_pick_came_from": {
-    "afternoon": 115,
+    "afternoon": 119,
     "night before": 10,
     "morning": 1
    },
@@ -2741,27 +2842,27 @@
   "feed": [
    {
     "when": "night before",
-    "team_games": 196,
+    "team_games": 204,
     "median_minutes_to_tip": 1475.0,
     "out_played": {
-     "n": 457,
-     "share": 0.1138,
-     "se": 0.0149
+     "n": 473,
+     "share": 0.1121,
+     "se": 0.0145
     },
     "rotation_sat_unlisted": {
-     "n": 1282,
-     "share": 0.0827,
-     "se": 0.0077
+     "n": 1337,
+     "share": 0.0823,
+     "se": 0.0075
     },
     "top3_sat_unlisted": {
-     "n": 497,
-     "share": 0.0744,
-     "se": 0.0118
+     "n": 518,
+     "share": 0.0734,
+     "se": 0.0115
     },
     "official_agreement": {
-     "n": 740,
-     "share": 0.4392,
-     "se": 0.0182
+     "n": 767,
+     "share": 0.4289,
+     "se": 0.0179
     }
    },
    {
@@ -2791,52 +2892,52 @@
    },
    {
     "when": "afternoon",
-    "team_games": 230,
-    "median_minutes_to_tip": 243.0,
+    "team_games": 238,
+    "median_minutes_to_tip": 241.0,
     "out_played": {
-     "n": 1860,
-     "share": 0.05,
-     "se": 0.0051
+     "n": 1938,
+     "share": 0.0485,
+     "se": 0.0049
     },
     "rotation_sat_unlisted": {
-     "n": 4820,
-     "share": 0.0525,
-     "se": 0.0032
+     "n": 5044,
+     "share": 0.0511,
+     "se": 0.0031
     },
     "top3_sat_unlisted": {
-     "n": 1845,
-     "share": 0.0298,
-     "se": 0.004
+     "n": 1930,
+     "share": 0.0285,
+     "se": 0.0038
     },
     "official_agreement": {
-     "n": 3394,
-     "share": 0.6061,
-     "se": 0.0084
+     "n": 3514,
+     "share": 0.5916,
+     "se": 0.0083
     }
    },
    {
     "when": "last before tip",
-    "team_games": 252,
+    "team_games": 260,
     "median_minutes_to_tip": 84.0,
     "out_played": {
-     "n": 635,
-     "share": 0.0425,
-     "se": 0.008
+     "n": 653,
+     "share": 0.0413,
+     "se": 0.0078
     },
     "rotation_sat_unlisted": {
-     "n": 1632,
-     "share": 0.0429,
-     "se": 0.005
+     "n": 1685,
+     "share": 0.0421,
+     "se": 0.0049
     },
     "top3_sat_unlisted": {
-     "n": 624,
-     "share": 0.0192,
-     "se": 0.0055
+     "n": 644,
+     "share": 0.0186,
+     "se": 0.0053
     },
     "official_agreement": {
-     "n": 1130,
-     "share": 0.5832,
-     "se": 0.0147
+     "n": 1157,
+     "share": 0.5739,
+     "se": 0.0145
     }
    }
   ],
@@ -2873,20 +2974,20 @@
    }
   ],
   "stars": {
-   "graded": 672,
-   "played_share": 0.665,
+   "graded": 696,
+   "played_share": 0.667,
    "first_date": "2026-12-13",
-   "last_date": "2026-12-27",
+   "last_date": "2026-12-28",
    "arms": [
     {
      "arm": "report",
      "label": "Report-based",
-     "log_loss": 0.369,
-     "brier": 0.0926,
+     "log_loss": 0.3779,
+     "brier": 0.0948,
      "calibration": [
       {
        "bucket": "0-20%",
-       "n": 155,
+       "n": 158,
        "predicted": 0.01,
        "played": 0.032
       },
@@ -2898,9 +2999,9 @@
       },
       {
        "bucket": "40-60%",
-       "n": 15,
-       "predicted": 0.511,
-       "played": 0.533
+       "n": 16,
+       "predicted": 0.514,
+       "played": 0.562
       },
       {
        "bucket": "60-80%",
@@ -2910,29 +3011,29 @@
       },
       {
        "bucket": "80-100%",
-       "n": 459,
+       "n": 479,
        "predicted": 0.984,
-       "played": 0.9
+       "played": 0.896
       }
      ]
     },
     {
      "arm": "history",
      "label": "History only",
-     "log_loss": 0.311,
-     "brier": 0.0907,
+     "log_loss": 0.307,
+     "brier": 0.0893,
      "calibration": [
       {
        "bucket": "0-20%",
-       "n": 140,
-       "predicted": 0.083,
-       "played": 0.043
+       "n": 146,
+       "predicted": 0.082,
+       "played": 0.048
       },
       {
        "bucket": "20-40%",
-       "n": 30,
-       "predicted": 0.28,
-       "played": 0.233
+       "n": 31,
+       "predicted": 0.279,
+       "played": 0.226
       },
       {
        "bucket": "40-60%",
@@ -2942,35 +3043,35 @@
       },
       {
        "bucket": "60-80%",
-       "n": 41,
-       "predicted": 0.699,
-       "played": 0.634
+       "n": 42,
+       "predicted": 0.697,
+       "played": 0.619
       },
       {
        "bucket": "80-100%",
-       "n": 424,
+       "n": 440,
        "predicted": 0.922,
-       "played": 0.92
+       "played": 0.923
       }
      ]
     },
     {
      "arm": "blend",
      "label": "Blend",
-     "log_loss": 0.3243,
-     "brier": 0.0805,
+     "log_loss": 0.3198,
+     "brier": 0.0795,
      "calibration": [
       {
        "bucket": "0-20%",
-       "n": 160,
+       "n": 166,
        "predicted": 0.046,
-       "played": 0.031
+       "played": 0.036
       },
       {
        "bucket": "20-40%",
-       "n": 21,
-       "predicted": 0.301,
-       "played": 0.286
+       "n": 22,
+       "predicted": 0.298,
+       "played": 0.273
       },
       {
        "bucket": "40-60%",
@@ -2980,135 +3081,111 @@
       },
       {
        "bucket": "60-80%",
-       "n": 31,
-       "predicted": 0.703,
-       "played": 0.677
+       "n": 32,
+       "predicted": 0.7,
+       "played": 0.656
       },
       {
        "bucket": "80-100%",
-       "n": 437,
-       "predicted": 0.961,
-       "played": 0.92
+       "n": 453,
+       "predicted": 0.96,
+       "played": 0.923
       }
      ]
     }
    ],
    "last_night": {
-    "date": "2026-12-27",
-    "stars": 72,
-    "played": 47,
+    "date": "2026-12-28",
+    "stars": 24,
+    "played": 17,
     "arms": [
      {
       "arm": "report",
       "label": "Report-based",
-      "log_loss": 0.757,
-      "brier": 0.2083,
+      "log_loss": 0.6285,
+      "brier": 0.1575,
       "calibration": [
        {
         "bucket": "0-20%",
-        "n": 13,
-        "predicted": 0.037,
-        "played": 0.154
-       },
-       {
-        "bucket": "20-40%",
-        "n": 1,
-        "predicted": 0.383,
-        "played": 1.0
-       },
-       {
-        "bucket": "40-60%",
-        "n": 2,
-        "predicted": 0.473,
-        "played": 1.0
-       },
-       {
-        "bucket": "60-80%",
-        "n": 2,
-        "predicted": 0.781,
+        "n": 3,
+        "predicted": 0.001,
         "played": 0.0
        },
        {
+        "bucket": "40-60%",
+        "n": 1,
+        "predicted": 0.562,
+        "played": 1.0
+       },
+       {
         "bucket": "80-100%",
-        "n": 54,
-        "predicted": 0.981,
-        "played": 0.778
+        "n": 20,
+        "predicted": 0.982,
+        "played": 0.8
        }
       ]
      },
      {
       "arm": "history",
       "label": "History only",
-      "log_loss": 0.3714,
-      "brier": 0.1148,
+      "log_loss": 0.1945,
+      "brier": 0.0525,
       "calibration": [
        {
         "bucket": "0-20%",
-        "n": 19,
-        "predicted": 0.09,
-        "played": 0.105
+        "n": 6,
+        "predicted": 0.07,
+        "played": 0.167
        },
        {
         "bucket": "20-40%",
-        "n": 3,
-        "predicted": 0.25,
-        "played": 0.667
-       },
-       {
-        "bucket": "40-60%",
-        "n": 5,
-        "predicted": 0.529,
-        "played": 0.6
+        "n": 1,
+        "predicted": 0.232,
+        "played": 0.0
        },
        {
         "bucket": "60-80%",
-        "n": 4,
-        "predicted": 0.76,
-        "played": 0.75
+        "n": 1,
+        "predicted": 0.606,
+        "played": 0.0
        },
        {
         "bucket": "80-100%",
-        "n": 41,
-        "predicted": 0.924,
-        "played": 0.902
+        "n": 16,
+        "predicted": 0.912,
+        "played": 1.0
        }
       ]
      },
      {
       "arm": "blend",
       "label": "Blend",
-      "log_loss": 0.3714,
-      "brier": 0.1148,
+      "log_loss": 0.1945,
+      "brier": 0.0525,
       "calibration": [
        {
         "bucket": "0-20%",
-        "n": 19,
-        "predicted": 0.09,
-        "played": 0.105
+        "n": 6,
+        "predicted": 0.07,
+        "played": 0.167
        },
        {
         "bucket": "20-40%",
-        "n": 3,
-        "predicted": 0.25,
-        "played": 0.667
-       },
-       {
-        "bucket": "40-60%",
-        "n": 5,
-        "predicted": 0.529,
-        "played": 0.6
+        "n": 1,
+        "predicted": 0.232,
+        "played": 0.0
        },
        {
         "bucket": "60-80%",
-        "n": 4,
-        "predicted": 0.76,
-        "played": 0.75
+        "n": 1,
+        "predicted": 0.606,
+        "played": 0.0
        },
        {
         "bucket": "80-100%",
-        "n": 41,
-        "predicted": 0.924,
-        "played": 0.902
+        "n": 16,
+        "predicted": 0.912,
+        "played": 1.0
        }
       ]
      }
@@ -3117,28 +3194,16 @@
    "blend_weight_on_report": 0.5
   },
   "switch": {
-   "games": 112,
+   "games": 116,
    "needed": 150,
    "ready": false,
    "verdict": "waiting",
-   "sub_minus_last": -0.0255,
-   "sub_minus_last_se": 0.0144,
-   "text": "Switch rule: 112 of 150 live games graded with both the last pick before tip and the sub-model. Not read yet."
+   "sub_minus_last": -0.0251,
+   "sub_minus_last_se": 0.0139,
+   "text": "Switch rule: 116 of 150 live games graded with both the last pick before tip and the sub-model. Not read yet."
   },
   "runs": {
    "recent": [
-    {
-     "started_utc": "2026-12-26T19:43:47Z",
-     "started_et": "2026-12-26 14:43",
-     "event": "schedule",
-     "cron": "43 15 * * *",
-     "scheduled_utc": "2026-12-26T15:43:00Z",
-     "delay_min": 240.8,
-     "slate_date": "2026-12-26",
-     "label": "pm",
-     "games": 7,
-     "email": "already sent today"
-    },
     {
      "started_utc": "2026-12-26T23:35:11Z",
      "started_et": "2026-12-26 18:35",
@@ -3270,18 +3335,30 @@
      "label": "pm",
      "games": 1,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-29T15:24:49Z",
+     "started_et": "2026-12-29 10:24",
+     "event": "schedule",
+     "cron": "37 6 * * *",
+     "scheduled_utc": "2026-12-29T06:37:00Z",
+     "delay_min": 527.8,
+     "slate_date": "2026-12-29",
+     "label": "am",
+     "games": 9,
+     "email": "morning run: held for an afternoon run"
     }
    ],
-   "scheduled_runs": 91,
-   "median_delay_min": 342.0,
+   "scheduled_runs": 93,
+   "median_delay_min": 358.0,
    "max_delay_min": 1295.0
   }
  },
  "futures": {
   "season": 2027,
   "sims": 100000,
-  "played_games": 477,
-  "remaining_games": 753,
+  "played_games": 481,
+  "remaining_games": 749,
   "teams": [
    {
     "team": "San Antonio Spurs",
@@ -3297,27 +3374,27 @@
     "p_top6": 0.9957,
     "p_playin": 0.0043,
     "p_playoffs": 0.9987,
-    "p_one_seed": 0.7138,
-    "p_conf": 0.3313,
-    "p_title": 0.212
+    "p_one_seed": 0.7158,
+    "p_conf": 0.3318,
+    "p_title": 0.2083
    },
    {
     "team": "Boston Celtics",
     "abbr": "BOS",
     "conference": "East",
-    "wins": 23,
+    "wins": 24,
     "losses": 8,
-    "elo": 1684.0,
-    "exp_wins": 58.9,
-    "wins_p10": 52,
-    "wins_p90": 65,
-    "avg_seed": 1.4,
-    "p_top6": 0.9959,
-    "p_playin": 0.0041,
-    "p_playoffs": 0.9986,
-    "p_one_seed": 0.7841,
-    "p_conf": 0.3463,
-    "p_title": 0.1818
+    "elo": 1687.6,
+    "exp_wins": 59.4,
+    "wins_p10": 53,
+    "wins_p90": 66,
+    "avg_seed": 1.3,
+    "p_top6": 0.9972,
+    "p_playin": 0.0028,
+    "p_playoffs": 0.999,
+    "p_one_seed": 0.8088,
+    "p_conf": 0.3582,
+    "p_title": 0.1887
    },
    {
     "team": "Houston Rockets",
@@ -3330,12 +3407,12 @@
     "wins_p10": 48,
     "wins_p90": 62,
     "avg_seed": 3.3,
-    "p_top6": 0.9196,
-    "p_playin": 0.0784,
-    "p_playoffs": 0.9692,
-    "p_one_seed": 0.1373,
-    "p_conf": 0.1497,
-    "p_title": 0.0834
+    "p_top6": 0.92,
+    "p_playin": 0.0781,
+    "p_playoffs": 0.9703,
+    "p_one_seed": 0.1381,
+    "p_conf": 0.1503,
+    "p_title": 0.084
    },
    {
     "team": "Detroit Pistons",
@@ -3348,12 +3425,12 @@
     "wins_p10": 43,
     "wins_p90": 57,
     "avg_seed": 3.7,
-    "p_top6": 0.8898,
-    "p_playin": 0.101,
-    "p_playoffs": 0.9513,
-    "p_one_seed": 0.0782,
-    "p_conf": 0.1412,
-    "p_title": 0.0617
+    "p_top6": 0.8887,
+    "p_playin": 0.102,
+    "p_playoffs": 0.9492,
+    "p_one_seed": 0.0709,
+    "p_conf": 0.1401,
+    "p_title": 0.0608
    },
    {
     "team": "Los Angeles Lakers",
@@ -3362,16 +3439,34 @@
     "wins": 24,
     "losses": 8,
     "elo": 1589.3,
-    "exp_wins": 53.5,
+    "exp_wins": 53.6,
     "wins_p10": 46,
-    "wins_p90": 60,
+    "wins_p90": 61,
     "avg_seed": 3.8,
-    "p_top6": 0.8835,
-    "p_playin": 0.1132,
-    "p_playoffs": 0.9524,
-    "p_one_seed": 0.0862,
-    "p_conf": 0.1038,
-    "p_title": 0.0554
+    "p_top6": 0.8829,
+    "p_playin": 0.1138,
+    "p_playoffs": 0.9521,
+    "p_one_seed": 0.0859,
+    "p_conf": 0.104,
+    "p_title": 0.0552
+   },
+   {
+    "team": "Minnesota Timberwolves",
+    "abbr": "MIN",
+    "conference": "West",
+    "wins": 22,
+    "losses": 12,
+    "elo": 1583.9,
+    "exp_wins": 49.6,
+    "wins_p10": 43,
+    "wins_p90": 56,
+    "avg_seed": 5.3,
+    "p_top6": 0.7038,
+    "p_playin": 0.2827,
+    "p_playoffs": 0.8781,
+    "p_one_seed": 0.0212,
+    "p_conf": 0.0951,
+    "p_title": 0.0505
    },
    {
     "team": "Oklahoma City Thunder",
@@ -3380,52 +3475,16 @@
     "wins": 18,
     "losses": 14,
     "elo": 1594.8,
-    "exp_wins": 48.5,
-    "wins_p10": 41,
+    "exp_wins": 48.6,
+    "wins_p10": 42,
     "wins_p90": 55,
     "avg_seed": 5.7,
-    "p_top6": 0.6341,
-    "p_playin": 0.3396,
-    "p_playoffs": 0.8386,
-    "p_one_seed": 0.0139,
-    "p_conf": 0.0934,
-    "p_title": 0.0506
-   },
-   {
-    "team": "Denver Nuggets",
-    "abbr": "DEN",
-    "conference": "West",
-    "wins": 18,
-    "losses": 12,
-    "elo": 1585.9,
-    "exp_wins": 49.4,
-    "wins_p10": 42,
-    "wins_p90": 56,
-    "avg_seed": 5.4,
-    "p_top6": 0.6793,
-    "p_playin": 0.301,
-    "p_playoffs": 0.8577,
-    "p_one_seed": 0.0228,
-    "p_conf": 0.0885,
-    "p_title": 0.0464
-   },
-   {
-    "team": "Minnesota Timberwolves",
-    "abbr": "MIN",
-    "conference": "West",
-    "wins": 21,
-    "losses": 12,
-    "elo": 1572.1,
-    "exp_wins": 48.4,
-    "wins_p10": 41,
-    "wins_p90": 55,
-    "avg_seed": 5.8,
-    "p_top6": 0.6126,
-    "p_playin": 0.3634,
-    "p_playoffs": 0.8298,
-    "p_one_seed": 0.0141,
-    "p_conf": 0.0802,
-    "p_title": 0.0431
+    "p_top6": 0.6342,
+    "p_playin": 0.3393,
+    "p_playoffs": 0.8393,
+    "p_one_seed": 0.0143,
+    "p_conf": 0.0948,
+    "p_title": 0.0505
    },
    {
     "team": "Atlanta Hawks",
@@ -3434,16 +3493,34 @@
     "wins": 18,
     "losses": 13,
     "elo": 1561.9,
-    "exp_wins": 48.1,
+    "exp_wins": 48.0,
     "wins_p10": 41,
     "wins_p90": 55,
     "avg_seed": 4.4,
-    "p_top6": 0.8056,
-    "p_playin": 0.1732,
-    "p_playoffs": 0.9037,
-    "p_one_seed": 0.0547,
-    "p_conf": 0.098,
-    "p_title": 0.0392
+    "p_top6": 0.8048,
+    "p_playin": 0.1724,
+    "p_playoffs": 0.9028,
+    "p_one_seed": 0.0481,
+    "p_conf": 0.0973,
+    "p_title": 0.0393
+   },
+   {
+    "team": "Denver Nuggets",
+    "abbr": "DEN",
+    "conference": "West",
+    "wins": 18,
+    "losses": 13,
+    "elo": 1574.1,
+    "exp_wins": 48.2,
+    "wins_p10": 41,
+    "wins_p90": 55,
+    "avg_seed": 5.9,
+    "p_top6": 0.5947,
+    "p_playin": 0.3749,
+    "p_playoffs": 0.8134,
+    "p_one_seed": 0.0125,
+    "p_conf": 0.075,
+    "p_title": 0.0375
    },
    {
     "team": "New York Knicks",
@@ -3456,12 +3533,30 @@
     "wins_p10": 35,
     "wins_p90": 50,
     "avg_seed": 7.1,
-    "p_top6": 0.4362,
-    "p_playin": 0.4444,
-    "p_playoffs": 0.6818,
-    "p_one_seed": 0.0062,
-    "p_conf": 0.0655,
-    "p_title": 0.0248
+    "p_top6": 0.436,
+    "p_playin": 0.442,
+    "p_playoffs": 0.6798,
+    "p_one_seed": 0.0054,
+    "p_conf": 0.0649,
+    "p_title": 0.0267
+   },
+   {
+    "team": "Philadelphia 76ers",
+    "abbr": "PHI",
+    "conference": "East",
+    "wins": 21,
+    "losses": 11,
+    "elo": 1516.6,
+    "exp_wins": 47.2,
+    "wins_p10": 40,
+    "wins_p90": 54,
+    "avg_seed": 4.8,
+    "p_top6": 0.7645,
+    "p_playin": 0.2096,
+    "p_playoffs": 0.8792,
+    "p_one_seed": 0.0335,
+    "p_conf": 0.0621,
+    "p_title": 0.0234
    },
    {
     "team": "Orlando Magic",
@@ -3474,30 +3569,12 @@
     "wins_p10": 36,
     "wins_p90": 51,
     "avg_seed": 6.6,
-    "p_top6": 0.5132,
-    "p_playin": 0.3817,
-    "p_playoffs": 0.7158,
-    "p_one_seed": 0.0094,
-    "p_conf": 0.0621,
-    "p_title": 0.0235
-   },
-   {
-    "team": "Philadelphia 76ers",
-    "abbr": "PHI",
-    "conference": "East",
-    "wins": 21,
-    "losses": 11,
-    "elo": 1516.6,
-    "exp_wins": 47.2,
-    "wins_p10": 40,
-    "wins_p90": 54,
-    "avg_seed": 4.9,
-    "p_top6": 0.7598,
-    "p_playin": 0.2141,
-    "p_playoffs": 0.8756,
-    "p_one_seed": 0.0377,
-    "p_conf": 0.0648,
-    "p_title": 0.0231
+    "p_top6": 0.5153,
+    "p_playin": 0.3799,
+    "p_playoffs": 0.7177,
+    "p_one_seed": 0.0091,
+    "p_conf": 0.0607,
+    "p_title": 0.0232
    },
    {
     "team": "Miami Heat",
@@ -3510,12 +3587,12 @@
     "wins_p10": 39,
     "wins_p90": 53,
     "avg_seed": 5.4,
-    "p_top6": 0.6816,
-    "p_playin": 0.2749,
-    "p_playoffs": 0.829,
-    "p_one_seed": 0.0242,
-    "p_conf": 0.0617,
-    "p_title": 0.0228
+    "p_top6": 0.6814,
+    "p_playin": 0.2729,
+    "p_playoffs": 0.8277,
+    "p_one_seed": 0.0203,
+    "p_conf": 0.0614,
+    "p_title": 0.0229
    },
    {
     "team": "Memphis Grizzlies",
@@ -3528,12 +3605,12 @@
     "wins_p10": 39,
     "wins_p90": 53,
     "avg_seed": 6.9,
-    "p_top6": 0.4216,
-    "p_playin": 0.5245,
-    "p_playoffs": 0.699,
+    "p_top6": 0.4189,
+    "p_playin": 0.5281,
+    "p_playoffs": 0.6963,
     "p_one_seed": 0.0052,
-    "p_conf": 0.0465,
-    "p_title": 0.0223
+    "p_conf": 0.0449,
+    "p_title": 0.0215
    },
    {
     "team": "Dallas Mavericks",
@@ -3542,16 +3619,16 @@
     "wins": 19,
     "losses": 11,
     "elo": 1518.7,
-    "exp_wins": 46.0,
+    "exp_wins": 45.9,
     "wins_p10": 39,
     "wins_p90": 53,
     "avg_seed": 6.8,
-    "p_top6": 0.4445,
-    "p_playin": 0.4933,
-    "p_playoffs": 0.6933,
-    "p_one_seed": 0.0055,
-    "p_conf": 0.0406,
-    "p_title": 0.0193
+    "p_top6": 0.4375,
+    "p_playin": 0.5004,
+    "p_playoffs": 0.6908,
+    "p_one_seed": 0.0058,
+    "p_conf": 0.0393,
+    "p_title": 0.0184
    },
    {
     "team": "Charlotte Hornets",
@@ -3560,34 +3637,34 @@
     "wins": 13,
     "losses": 18,
     "elo": 1514.5,
-    "exp_wins": 39.0,
+    "exp_wins": 38.9,
     "wins_p10": 32,
     "wins_p90": 46,
     "avg_seed": 8.8,
-    "p_top6": 0.2278,
-    "p_playin": 0.4658,
-    "p_playoffs": 0.4677,
-    "p_one_seed": 0.0012,
-    "p_conf": 0.0453,
-    "p_title": 0.018
+    "p_top6": 0.2284,
+    "p_playin": 0.4624,
+    "p_playoffs": 0.4666,
+    "p_one_seed": 0.0008,
+    "p_conf": 0.0441,
+    "p_title": 0.0179
    },
    {
     "team": "Cleveland Cavaliers",
     "abbr": "CLE",
     "conference": "East",
     "wins": 15,
-    "losses": 17,
-    "elo": 1509.0,
-    "exp_wins": 40.5,
+    "losses": 18,
+    "elo": 1505.4,
+    "exp_wins": 40.0,
     "wins_p10": 33,
-    "wins_p90": 48,
-    "avg_seed": 8.1,
-    "p_top6": 0.297,
-    "p_playin": 0.4901,
-    "p_playoffs": 0.55,
-    "p_one_seed": 0.0028,
-    "p_conf": 0.0468,
-    "p_title": 0.0173
+    "wins_p90": 47,
+    "avg_seed": 8.3,
+    "p_top6": 0.2674,
+    "p_playin": 0.4933,
+    "p_playoffs": 0.5196,
+    "p_one_seed": 0.0015,
+    "p_conf": 0.0414,
+    "p_title": 0.0153
    },
    {
     "team": "Portland Trail Blazers",
@@ -3597,33 +3674,33 @@
     "losses": 15,
     "elo": 1507.3,
     "exp_wins": 42.6,
-    "wins_p10": 35,
+    "wins_p10": 36,
     "wins_p90": 50,
     "avg_seed": 8.3,
-    "p_top6": 0.2153,
-    "p_playin": 0.6235,
-    "p_playoffs": 0.5028,
+    "p_top6": 0.2164,
+    "p_playin": 0.624,
+    "p_playoffs": 0.5006,
     "p_one_seed": 0.0008,
-    "p_conf": 0.0293,
-    "p_title": 0.0141
+    "p_conf": 0.0284,
+    "p_title": 0.0134
    },
    {
     "team": "Phoenix Suns",
     "abbr": "PHX",
     "conference": "West",
-    "wins": 15,
+    "wins": 16,
     "losses": 16,
-    "elo": 1501.5,
-    "exp_wins": 40.5,
-    "wins_p10": 33,
+    "elo": 1504.6,
+    "exp_wins": 41.1,
+    "wins_p10": 34,
     "wins_p90": 48,
-    "avg_seed": 9.1,
-    "p_top6": 0.1195,
-    "p_playin": 0.5936,
-    "p_playoffs": 0.3735,
-    "p_one_seed": 0.0002,
-    "p_conf": 0.0228,
-    "p_title": 0.0111
+    "avg_seed": 8.9,
+    "p_top6": 0.1384,
+    "p_playin": 0.6225,
+    "p_playoffs": 0.4093,
+    "p_one_seed": 0.0004,
+    "p_conf": 0.0247,
+    "p_title": 0.0121
    },
    {
     "team": "Indiana Pacers",
@@ -3636,30 +3713,30 @@
     "wins_p10": 31,
     "wins_p90": 45,
     "avg_seed": 9.4,
-    "p_top6": 0.1644,
-    "p_playin": 0.4522,
-    "p_playoffs": 0.3741,
-    "p_one_seed": 0.0009,
-    "p_conf": 0.0261,
-    "p_title": 0.0092
+    "p_top6": 0.163,
+    "p_playin": 0.4505,
+    "p_playoffs": 0.3716,
+    "p_one_seed": 0.0008,
+    "p_conf": 0.0255,
+    "p_title": 0.0091
    },
    {
     "team": "Toronto Raptors",
     "abbr": "TOR",
     "conference": "East",
-    "wins": 12,
+    "wins": 13,
     "losses": 19,
-    "elo": 1466.2,
-    "exp_wins": 35.9,
+    "elo": 1470.8,
+    "exp_wins": 36.5,
     "wins_p10": 29,
-    "wins_p90": 43,
-    "avg_seed": 10.2,
-    "p_top6": 0.1026,
-    "p_playin": 0.375,
-    "p_playoffs": 0.2714,
-    "p_one_seed": 0.0003,
-    "p_conf": 0.0201,
-    "p_title": 0.0072
+    "wins_p90": 44,
+    "avg_seed": 10.0,
+    "p_top6": 0.1221,
+    "p_playin": 0.3934,
+    "p_playoffs": 0.3012,
+    "p_one_seed": 0.0004,
+    "p_conf": 0.0223,
+    "p_title": 0.008
    },
    {
     "team": "Chicago Bulls",
@@ -3672,11 +3749,11 @@
     "wins_p10": 29,
     "wins_p90": 44,
     "avg_seed": 10.1,
-    "p_top6": 0.1065,
-    "p_playin": 0.3978,
-    "p_playoffs": 0.2798,
+    "p_top6": 0.11,
+    "p_playin": 0.396,
+    "p_playoffs": 0.284,
     "p_one_seed": 0.0003,
-    "p_conf": 0.0176,
+    "p_conf": 0.0171,
     "p_title": 0.0061
    },
    {
@@ -3684,18 +3761,18 @@
     "abbr": "GSW",
     "conference": "West",
     "wins": 16,
-    "losses": 16,
-    "elo": 1464.3,
-    "exp_wins": 38.9,
-    "wins_p10": 32,
-    "wins_p90": 46,
-    "avg_seed": 9.7,
-    "p_top6": 0.0741,
-    "p_playin": 0.5153,
-    "p_playoffs": 0.2694,
-    "p_one_seed": 0.0001,
-    "p_conf": 0.0129,
-    "p_title": 0.0056
+    "losses": 17,
+    "elo": 1461.2,
+    "exp_wins": 38.3,
+    "wins_p10": 31,
+    "wins_p90": 45,
+    "avg_seed": 9.9,
+    "p_top6": 0.0571,
+    "p_playin": 0.4825,
+    "p_playoffs": 0.2357,
+    "p_one_seed": 0.0,
+    "p_conf": 0.011,
+    "p_title": 0.0051
    },
    {
     "team": "Brooklyn Nets",
@@ -3708,12 +3785,12 @@
     "wins_p10": 24,
     "wins_p90": 38,
     "avg_seed": 12.3,
-    "p_top6": 0.0148,
+    "p_top6": 0.0157,
     "p_playin": 0.1442,
-    "p_playoffs": 0.069,
+    "p_playoffs": 0.0699,
     "p_one_seed": 0.0,
-    "p_conf": 0.0033,
-    "p_title": 0.0012
+    "p_conf": 0.0035,
+    "p_title": 0.0011
    },
    {
     "team": "Washington Wizards",
@@ -3726,12 +3803,12 @@
     "wins_p10": 22,
     "wins_p90": 36,
     "avg_seed": 13.0,
-    "p_top6": 0.005,
-    "p_playin": 0.0778,
-    "p_playoffs": 0.0308,
+    "p_top6": 0.0053,
+    "p_playin": 0.075,
+    "p_playoffs": 0.0304,
     "p_one_seed": 0.0,
     "p_conf": 0.0013,
-    "p_title": 0.0004
+    "p_title": 0.0005
    },
    {
     "team": "Utah Jazz",
@@ -3744,11 +3821,11 @@
     "wins_p10": 21,
     "wins_p90": 34,
     "avg_seed": 12.6,
-    "p_top6": 0.0002,
-    "p_playin": 0.0281,
+    "p_top6": 0.0003,
+    "p_playin": 0.0279,
     "p_playoffs": 0.0085,
     "p_one_seed": 0.0,
-    "p_conf": 0.0005,
+    "p_conf": 0.0004,
     "p_title": 0.0002
    },
    {
@@ -3758,16 +3835,34 @@
     "wins": 6,
     "losses": 25,
     "elo": 1388.5,
-    "exp_wins": 25.2,
+    "exp_wins": 25.1,
     "wins_p10": 18,
     "wins_p90": 32,
-    "avg_seed": 13.1,
+    "avg_seed": 13.0,
     "p_top6": 0.0001,
-    "p_playin": 0.0167,
+    "p_playin": 0.0171,
     "p_playoffs": 0.0056,
     "p_one_seed": 0.0,
     "p_conf": 0.0003,
-    "p_title": 0.0002
+    "p_title": 0.0001
+   },
+   {
+    "team": "New Orleans Pelicans",
+    "abbr": "NOP",
+    "conference": "West",
+    "wins": 8,
+    "losses": 26,
+    "elo": 1342.6,
+    "exp_wins": 22.4,
+    "wins_p10": 16,
+    "wins_p90": 29,
+    "avg_seed": 13.6,
+    "p_top6": 0.0,
+    "p_playin": 0.0038,
+    "p_playoffs": 0.0013,
+    "p_one_seed": 0.0,
+    "p_conf": 0.0001,
+    "p_title": 0.0
    },
    {
     "team": "Milwaukee Bucks",
@@ -3780,27 +3875,9 @@
     "wins_p10": 14,
     "wins_p90": 27,
     "avg_seed": 14.7,
-    "p_top6": 0.0,
-    "p_playin": 0.0038,
-    "p_playoffs": 0.0013,
-    "p_one_seed": 0.0,
-    "p_conf": 0.0001,
-    "p_title": 0.0001
-   },
-   {
-    "team": "New Orleans Pelicans",
-    "abbr": "NOP",
-    "conference": "West",
-    "wins": 8,
-    "losses": 25,
-    "elo": 1347.2,
-    "exp_wins": 22.9,
-    "wins_p10": 17,
-    "wins_p90": 29,
-    "avg_seed": 13.5,
-    "p_top6": 0.0,
-    "p_playin": 0.0045,
-    "p_playoffs": 0.0014,
+    "p_top6": 0.0001,
+    "p_playin": 0.0036,
+    "p_playoffs": 0.0015,
     "p_one_seed": 0.0,
     "p_conf": 0.0001,
     "p_title": 0.0
@@ -3812,12 +3889,12 @@
     "wins": 4,
     "losses": 26,
     "elo": 1299.3,
-    "exp_wins": 18.3,
+    "exp_wins": 18.2,
     "wins_p10": 12,
     "wins_p90": 25,
     "avg_seed": 14.5,
     "p_top6": 0.0,
-    "p_playin": 0.0006,
+    "p_playin": 0.0007,
     "p_playoffs": 0.0001,
     "p_one_seed": 0.0,
     "p_conf": 0.0,
@@ -3836,7 +3913,7 @@
     "abbr": "BOS",
     "conference": "East",
     "seed": 4,
-    "elo": 1684.0,
+    "elo": 1687.6,
     "p_semis": 1.0,
     "p_final": 1.0,
     "p_title": 1.0
@@ -4006,18 +4083,18 @@
  "feeds": {
   "box_scores": {
    "source": "box scores (finals missing one)",
-   "newest": "2026-12-27",
-   "age_days": 0,
-   "tolerance_days": 0,
-   "rows": 79,
-   "fresh": true
-  },
-  "injuries": {
-   "source": "injuries (official report)",
    "newest": "2026-12-28",
    "age_days": 0,
    "tolerance_days": 0,
-   "rows": 171,
+   "rows": 71,
+   "fresh": true
+  },
+  "injuries": {
+   "source": "injuries (ESPN injuries feed)",
+   "newest": "2026-12-29",
+   "age_days": 0,
+   "tolerance_days": 1,
+   "rows": 113,
    "fresh": true
   }
  },
@@ -4148,7 +4225,7 @@
     1571.3
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1561.9
    ]
   ],
@@ -4280,6 +4357,10 @@
    [
     "2026-12-28",
     1684.0
+   ],
+   [
+    "2026-12-29",
+    1687.6
    ]
   ],
   "BKN": [
@@ -4412,7 +4493,7 @@
     1391.4
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1388.1
    ]
   ],
@@ -4542,7 +4623,7 @@
     1506.6
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1514.5
    ]
   ],
@@ -4672,7 +4753,7 @@
     1460.1
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1454.2
    ]
   ],
@@ -4808,6 +4889,10 @@
    [
     "2026-12-28",
     1509.0
+   ],
+   [
+    "2026-12-29",
+    1505.4
    ]
   ],
   "DAL": [
@@ -4932,7 +5017,7 @@
     1513.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1518.7
    ]
   ],
@@ -5060,6 +5145,10 @@
    [
     "2026-12-28",
     1585.9
+   ],
+   [
+    "2026-12-29",
+    1574.1
    ]
   ],
   "DET": [
@@ -5192,7 +5281,7 @@
     1591.3
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1595.1
    ]
   ],
@@ -5328,6 +5417,10 @@
    [
     "2026-12-28",
     1464.3
+   ],
+   [
+    "2026-12-29",
+    1461.2
    ]
   ],
   "HOU": [
@@ -5456,7 +5549,7 @@
     1643.8
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1626.5
    ]
   ],
@@ -5590,7 +5683,7 @@
     1484.5
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1476.8
    ]
   ],
@@ -5720,7 +5813,7 @@
     1391.4
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1388.5
    ]
   ],
@@ -5854,7 +5947,7 @@
     1583.3
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1589.3
    ]
   ],
@@ -5996,7 +6089,7 @@
     1529.7
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1523.7
    ]
   ],
@@ -6130,7 +6223,7 @@
     1522.7
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1514.8
    ]
   ],
@@ -6268,7 +6361,7 @@
     1323.2
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1318.9
    ]
   ],
@@ -6408,6 +6501,10 @@
    [
     "2026-12-28",
     1572.1
+   ],
+   [
+    "2026-12-29",
+    1583.9
    ]
   ],
   "NOP": [
@@ -6546,6 +6643,10 @@
    [
     "2026-12-28",
     1347.2
+   ],
+   [
+    "2026-12-29",
+    1342.6
    ]
   ],
   "NYK": [
@@ -6678,7 +6779,7 @@
     1527.9
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1531.2
    ]
   ],
@@ -6812,7 +6913,7 @@
     1577.5
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1594.8
    ]
   ],
@@ -6942,7 +7043,7 @@
     1516.7
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1521.0
    ]
   ],
@@ -7076,7 +7177,7 @@
     1513.7
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1516.6
    ]
   ],
@@ -7208,6 +7309,10 @@
    [
     "2026-12-28",
     1501.5
+   ],
+   [
+    "2026-12-29",
+    1504.6
    ]
   ],
   "POR": [
@@ -7340,7 +7445,7 @@
     1511.1
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1507.3
    ]
   ],
@@ -7466,7 +7571,7 @@
     1304.8
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1299.3
    ]
   ],
@@ -7608,7 +7713,7 @@
     1691.7
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1701.1
    ]
   ],
@@ -7740,6 +7845,10 @@
    [
     "2026-12-28",
     1466.2
+   ],
+   [
+    "2026-12-29",
+    1470.8
    ]
   ],
   "UTA": [
@@ -7876,7 +7985,7 @@
     1369.9
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1375.3
    ]
   ],
@@ -8014,7 +8123,7 @@
     1357.1
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1351.9
    ]
   ]
@@ -8022,1686 +8131,1686 @@
  "elo_projection": {
   "season": 2027,
   "sims": 100000,
-  "from_date": "2026-12-28",
+  "from_date": "2026-12-29",
   "teams": {
    "ATL": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1561.9,
      1561.9,
      1561.9
     ],
     [
-     "2026-12-29",
-     1568.2,
+     "2026-12-30",
+     1567.8,
      1544.9,
      1569.1
     ],
     [
-     "2027-01-12",
-     1557.8,
-     1520.5,
-     1593.7
+     "2027-01-13",
+     1581.1,
+     1517.2,
+     1595.2
     ],
     [
-     "2027-01-25",
-     1572.3,
-     1506.1,
-     1601.6
+     "2027-01-26",
+     1561.9,
+     1504.6,
+     1603.9
     ],
     [
-     "2027-02-08",
-     1582.8,
-     1493.4,
-     1610.9
+     "2027-02-09",
+     1574.7,
+     1492.1,
+     1610.7
     ],
     [
      "2027-02-28",
-     1600.3,
-     1479.8,
-     1614.5
+     1569.4,
+     1479.3,
+     1614.8
     ],
     [
      "2027-03-14",
-     1559.7,
-     1471.9,
-     1618.5
+     1565.6,
+     1471.3,
+     1618.9
     ],
     [
      "2027-03-27",
-     1534.0,
-     1464.0,
-     1621.5
+     1549.1,
+     1463.2,
+     1622.0
     ],
     [
      "2027-04-11",
-     1542.7,
-     1458.5,
-     1624.7
+     1542.8,
+     1458.2,
+     1625.4
     ]
    ],
    "BOS": [
     [
-     "2026-12-28",
-     1684.0,
-     1684.0,
-     1684.0
-    ],
-    [
      "2026-12-29",
-     1685.6,
-     1666.9,
-     1689.3
+     1687.6,
+     1687.6,
+     1687.6
     ],
     [
-     "2027-01-12",
-     1642.6,
-     1638.9,
-     1711.7
+     "2026-12-30",
+     1689.6,
+     1670.6,
+     1694.5
     ],
     [
-     "2027-01-25",
-     1631.5,
-     1617.5,
-     1715.0
+     "2027-01-13",
+     1703.3,
+     1642.2,
+     1715.2
     ],
     [
-     "2027-02-08",
-     1631.3,
-     1602.7,
-     1719.0
+     "2027-01-26",
+     1668.1,
+     1624.2,
+     1718.2
+    ],
+    [
+     "2027-02-09",
+     1667.9,
+     1606.4,
+     1722.6
     ],
     [
      "2027-02-28",
-     1659.1,
-     1588.3,
-     1721.5
+     1688.6,
+     1593.6,
+     1725.3
     ],
     [
      "2027-03-14",
-     1658.8,
-     1577.1,
-     1723.1
+     1667.6,
+     1582.1,
+     1727.3
     ],
     [
      "2027-03-27",
-     1676.3,
-     1566.8,
-     1723.0
+     1653.8,
+     1571.8,
+     1727.3
     ],
     [
      "2027-04-11",
-     1643.4,
-     1555.7,
-     1723.3
+     1647.9,
+     1560.9,
+     1727.3
     ]
    ],
    "BKN": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1388.1,
      1388.1,
      1388.1
     ],
     [
-     "2026-12-29",
-     1383.2,
+     "2026-12-30",
+     1384.7,
      1381.1,
-     1405.6
+     1404.7
     ],
     [
-     "2027-01-12",
-     1365.1,
-     1354.8,
+     "2027-01-13",
+     1379.8,
+     1354.7,
      1433.5
     ],
     [
-     "2027-01-25",
-     1417.0,
-     1347.6,
-     1446.9
+     "2027-01-26",
+     1362.0,
+     1347.7,
+     1447.0
     ],
     [
-     "2027-02-08",
-     1392.3,
-     1340.5,
-     1458.7
+     "2027-02-09",
+     1375.8,
+     1340.6,
+     1461.2
     ],
     [
      "2027-02-28",
-     1401.7,
-     1337.5,
-     1468.5
+     1420.6,
+     1338.3,
+     1469.3
     ],
     [
      "2027-03-14",
-     1402.8,
-     1335.8,
-     1480.1
+     1399.8,
+     1336.6,
+     1480.9
     ],
     [
      "2027-03-27",
-     1386.8,
-     1334.0,
-     1488.6
+     1411.9,
+     1334.5,
+     1489.2
     ],
     [
      "2027-04-11",
-     1412.4,
-     1331.5,
-     1497.5
+     1412.8,
+     1331.6,
+     1498.4
     ]
    ],
    "CHA": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1514.5,
      1514.5,
      1514.5
     ],
     [
-     "2026-12-29",
-     1521.8,
-     1499.5,
+     "2026-12-30",
+     1493.8,
+     1500.1,
      1525.8
     ],
     [
-     "2027-01-12",
-     1530.4,
-     1475.5,
-     1550.1
+     "2027-01-13",
+     1525.0,
+     1473.3,
+     1552.1
     ],
     [
-     "2027-01-25",
-     1548.7,
-     1465.3,
-     1565.3
+     "2027-01-26",
+     1536.5,
+     1465.0,
+     1564.6
     ],
     [
-     "2027-02-08",
-     1534.9,
-     1458.9,
-     1576.8
+     "2027-02-09",
+     1546.6,
+     1457.4,
+     1578.0
     ],
     [
      "2027-02-28",
-     1529.4,
-     1448.4,
-     1583.7
+     1515.8,
+     1447.9,
+     1583.1
     ],
     [
      "2027-03-14",
-     1533.6,
-     1441.5,
-     1587.2
+     1540.3,
+     1440.9,
+     1586.6
     ],
     [
      "2027-03-27",
-     1551.4,
-     1438.0,
-     1592.7
+     1526.7,
+     1437.5,
+     1592.4
     ],
     [
      "2027-04-11",
-     1513.2,
-     1429.7,
-     1596.3
+     1512.6,
+     1429.3,
+     1596.0
     ]
    ],
    "CHI": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1454.2,
      1454.2,
      1454.2
     ],
     [
-     "2026-12-29",
-     1459.6,
-     1447.0,
-     1471.2
+     "2026-12-30",
+     1447.9,
+     1442.6,
+     1476.8
     ],
     [
-     "2027-01-12",
-     1406.3,
-     1417.8,
-     1495.8
+     "2027-01-13",
+     1490.3,
+     1418.1,
+     1496.2
     ],
     [
-     "2027-01-25",
-     1359.4,
-     1407.8,
-     1506.6
+     "2027-01-26",
+     1485.4,
+     1406.9,
+     1509.4
     ],
     [
-     "2027-02-08",
-     1385.7,
-     1400.8,
-     1518.4
+     "2027-02-09",
+     1491.8,
+     1399.5,
+     1520.0
     ],
     [
      "2027-02-28",
-     1351.5,
-     1394.6,
-     1527.9
+     1470.8,
+     1395.4,
+     1528.6
     ],
     [
      "2027-03-14",
-     1391.1,
-     1390.9,
-     1536.5
+     1467.4,
+     1391.9,
+     1537.2
     ],
     [
      "2027-03-27",
-     1388.0,
-     1385.9,
-     1542.0
+     1436.1,
+     1386.2,
+     1542.6
     ],
     [
      "2027-04-11",
-     1463.0,
-     1380.3,
-     1546.6
+     1463.2,
+     1380.6,
+     1547.3
     ]
    ],
    "CLE": [
     [
-     "2026-12-28",
-     1509.0,
-     1509.0,
-     1509.0
-    ],
-    [
      "2026-12-29",
-     1504.0,
-     1503.7,
-     1526.1
+     1505.4,
+     1505.4,
+     1505.4
     ],
     [
-     "2027-01-12",
-     1511.0,
-     1475.1,
-     1548.5
+     "2026-12-30",
+     1505.4,
+     1505.4,
+     1505.4
     ],
     [
-     "2027-01-25",
-     1481.9,
-     1461.8,
-     1560.7
+     "2027-01-13",
+     1498.6,
+     1470.9,
+     1544.9
     ],
     [
-     "2027-02-08",
-     1503.9,
-     1451.4,
-     1569.3
+     "2027-01-26",
+     1495.2,
+     1458.6,
+     1555.3
+    ],
+    [
+     "2027-02-09",
+     1524.6,
+     1446.4,
+     1564.6
     ],
     [
      "2027-02-28",
-     1506.6,
-     1439.4,
-     1574.3
+     1507.4,
+     1436.1,
+     1569.8
     ],
     [
      "2027-03-14",
-     1503.4,
-     1433.1,
-     1580.1
+     1528.6,
+     1429.7,
+     1575.5
     ],
     [
      "2027-03-27",
-     1513.0,
-     1430.5,
-     1584.1
+     1533.4,
+     1426.5,
+     1580.5
     ],
     [
      "2027-04-11",
-     1507.0,
-     1424.8,
-     1589.5
+     1503.9,
+     1420.8,
+     1585.6
     ]
    ],
    "DAL": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1518.7,
      1518.7,
      1518.7
     ],
     [
-     "2026-12-29",
-     1522.3,
+     "2026-12-30",
+     1499.9,
      1503.8,
      1529.5
     ],
     [
-     "2027-01-12",
-     1515.6,
-     1482.1,
-     1556.6
+     "2027-01-13",
+     1561.5,
+     1481.8,
+     1555.9
     ],
     [
-     "2027-01-25",
-     1482.7,
-     1469.0,
-     1569.3
+     "2027-01-26",
+     1532.4,
+     1468.6,
+     1568.1
     ],
     [
-     "2027-02-08",
-     1469.1,
-     1457.8,
-     1576.6
+     "2027-02-09",
+     1536.2,
+     1457.2,
+     1577.4
     ],
     [
      "2027-02-28",
-     1507.9,
-     1451.1,
-     1586.0
+     1521.1,
+     1450.4,
+     1585.3
     ],
     [
      "2027-03-14",
-     1530.0,
-     1442.9,
-     1588.7
+     1500.0,
+     1442.3,
+     1587.6
     ],
     [
      "2027-03-27",
-     1524.8,
+     1510.8,
      1438.5,
-     1595.5
+     1594.7
     ],
     [
      "2027-04-11",
-     1515.5,
-     1430.5,
-     1598.8
+     1514.7,
+     1430.1,
+     1597.9
     ]
    ],
    "DEN": [
     [
-     "2026-12-28",
-     1585.9,
-     1585.9,
-     1585.9
-    ],
-    [
      "2026-12-29",
-     1591.0,
-     1570.5,
-     1596.2
+     1574.1,
+     1574.1,
+     1574.1
     ],
     [
-     "2027-01-12",
-     1572.1,
-     1542.2,
-     1621.1
+     "2026-12-30",
+     1574.1,
+     1574.1,
+     1574.1
     ],
     [
-     "2027-01-25",
-     1524.4,
-     1523.0,
-     1624.7
+     "2027-01-13",
+     1581.4,
+     1533.7,
+     1608.2
     ],
     [
-     "2027-02-08",
-     1523.9,
-     1512.4,
-     1632.3
+     "2027-01-26",
+     1566.2,
+     1513.6,
+     1612.8
+    ],
+    [
+     "2027-02-09",
+     1511.0,
+     1503.1,
+     1623.7
     ],
     [
      "2027-02-28",
-     1536.1,
-     1505.5,
-     1640.5
+     1517.9,
+     1496.6,
+     1630.3
     ],
     [
      "2027-03-14",
-     1558.0,
-     1495.0,
-     1642.8
+     1538.6,
+     1487.0,
+     1632.9
     ],
     [
      "2027-03-27",
-     1591.3,
-     1487.8,
-     1644.3
+     1573.0,
+     1479.7,
+     1634.9
     ],
     [
      "2027-04-11",
-     1564.5,
-     1478.0,
-     1646.6
+     1555.4,
+     1470.2,
+     1637.9
     ]
    ],
    "DET": [
     [
-     "2026-12-28",
-     1595.1,
-     1595.1,
-     1595.1
-    ],
-    [
      "2026-12-29",
      1595.1,
      1595.1,
      1595.1
     ],
     [
-     "2027-01-12",
-     1627.2,
-     1553.1,
-     1625.2
+     "2026-12-30",
+     1576.3,
+     1579.9,
+     1598.7
     ],
     [
-     "2027-01-25",
-     1628.5,
-     1541.7,
-     1633.6
+     "2027-01-13",
+     1601.3,
+     1552.9,
+     1625.1
     ],
     [
-     "2027-02-08",
-     1607.0,
-     1525.1,
-     1640.0
+     "2027-01-26",
+     1549.9,
+     1539.3,
+     1634.6
+    ],
+    [
+     "2027-02-09",
+     1565.9,
+     1522.9,
+     1640.2
     ],
     [
      "2027-02-28",
-     1615.7,
-     1513.4,
+     1580.4,
+     1513.5,
      1644.0
     ],
     [
      "2027-03-14",
-     1611.5,
+     1546.4,
      1501.5,
-     1645.7
+     1645.3
     ],
     [
      "2027-03-27",
-     1606.3,
-     1495.0,
-     1649.4
+     1549.4,
+     1494.9,
+     1649.8
     ],
     [
      "2027-04-11",
-     1570.3,
-     1485.2,
-     1650.2
+     1569.8,
+     1484.7,
+     1651.1
     ]
    ],
    "GSW": [
     [
-     "2026-12-28",
-     1464.3,
-     1464.3,
-     1464.3
-    ],
-    [
      "2026-12-29",
-     1461.6,
-     1454.6,
-     1480.2
+     1461.2,
+     1461.2,
+     1461.2
     ],
     [
-     "2027-01-12",
-     1438.4,
-     1428.8,
-     1498.4
+     "2026-12-30",
+     1456.1,
+     1452.2,
+     1477.5
     ],
     [
-     "2027-01-25",
-     1459.6,
-     1417.8,
-     1514.0
+     "2027-01-13",
+     1462.9,
+     1425.2,
+     1494.9
     ],
     [
-     "2027-02-08",
-     1450.9,
-     1412.3,
-     1528.2
+     "2027-01-26",
+     1428.1,
+     1416.3,
+     1509.4
+    ],
+    [
+     "2027-02-09",
+     1383.8,
+     1409.8,
+     1525.6
     ],
     [
      "2027-02-28",
-     1435.5,
-     1406.3,
-     1535.4
+     1394.4,
+     1404.5,
+     1531.7
     ],
     [
      "2027-03-14",
-     1439.5,
-     1401.3,
-     1545.2
+     1385.2,
+     1399.5,
+     1541.9
     ],
     [
      "2027-03-27",
-     1488.2,
-     1394.9,
-     1549.9
+     1433.3,
+     1393.2,
+     1546.1
     ],
     [
      "2027-04-11",
-     1473.7,
-     1391.3,
-     1557.0
+     1470.6,
+     1389.6,
+     1554.0
     ]
    ],
    "HOU": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1626.5,
      1626.5,
      1626.5
     ],
     [
-     "2026-12-29",
-     1637.5,
-     1614.2,
-     1640.0
+     "2026-12-30",
+     1616.8,
+     1605.5,
+     1644.4
     ],
     [
-     "2027-01-12",
-     1655.4,
-     1583.9,
-     1657.6
+     "2027-01-13",
+     1620.9,
+     1582.0,
+     1660.5
     ],
     [
-     "2027-01-25",
-     1663.4,
-     1568.9,
-     1667.8
+     "2027-01-26",
+     1587.8,
+     1568.5,
+     1670.8
     ],
     [
-     "2027-02-08",
-     1675.7,
-     1555.0,
-     1672.8
+     "2027-02-09",
+     1565.4,
+     1552.9,
+     1673.3
     ],
     [
      "2027-02-28",
-     1674.1,
-     1540.3,
-     1675.2
+     1544.6,
+     1540.2,
+     1675.1
     ],
     [
      "2027-03-14",
-     1651.8,
-     1528.5,
-     1676.0
+     1559.1,
+     1528.2,
+     1676.3
     ],
     [
      "2027-03-27",
-     1657.7,
-     1521.8,
+     1560.3,
+     1521.4,
      1678.7
     ],
     [
      "2027-04-11",
-     1597.9,
-     1511.4,
-     1679.2
+     1598.2,
+     1511.5,
+     1679.8
     ]
    ],
    "IND": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1476.8,
      1476.8,
      1476.8
     ],
     [
-     "2026-12-29",
-     1481.1,
+     "2026-12-30",
+     1489.5,
      1459.9,
      1484.7
     ],
     [
-     "2027-01-12",
-     1472.4,
-     1438.9,
-     1511.7
+     "2027-01-13",
+     1464.7,
+     1435.5,
+     1512.7
     ],
     [
-     "2027-01-25",
-     1500.1,
-     1429.0,
-     1524.5
+     "2027-01-26",
+     1524.3,
+     1427.0,
+     1525.6
     ],
     [
-     "2027-02-08",
-     1511.2,
-     1417.8,
-     1533.1
+     "2027-02-09",
+     1528.5,
+     1417.9,
+     1533.3
     ],
     [
      "2027-02-28",
-     1485.0,
-     1407.4,
-     1540.4
+     1504.2,
+     1407.7,
+     1541.2
     ],
     [
      "2027-03-14",
-     1499.2,
-     1405.8,
-     1549.2
+     1489.8,
+     1405.9,
+     1550.0
     ],
     [
      "2027-03-27",
-     1466.9,
-     1401.5,
-     1555.9
+     1496.4,
+     1401.8,
+     1556.3
     ],
     [
      "2027-04-11",
-     1480.9,
-     1399.1,
-     1564.1
+     1481.5,
+     1399.5,
+     1564.3
     ]
    ],
    "LAC": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1388.5,
      1388.5,
      1388.5
     ],
     [
-     "2026-12-29",
-     1407.6,
+     "2026-12-30",
+     1383.7,
      1380.6,
      1405.4
     ],
     [
-     "2027-01-12",
-     1423.1,
-     1359.0,
-     1432.8
+     "2027-01-13",
+     1403.4,
+     1359.2,
+     1432.4
     ],
     [
-     "2027-01-25",
-     1405.9,
-     1348.1,
+     "2027-01-26",
+     1414.2,
+     1348.2,
      1447.4
     ],
     [
-     "2027-02-08",
-     1383.1,
-     1345.4,
-     1460.9
+     "2027-02-09",
+     1449.2,
+     1344.9,
+     1463.0
     ],
     [
      "2027-02-28",
-     1377.3,
-     1340.9,
-     1473.2
+     1450.9,
+     1339.7,
+     1473.0
     ],
     [
      "2027-03-14",
-     1381.0,
-     1337.1,
-     1482.0
+     1453.2,
+     1335.8,
+     1481.7
     ],
     [
      "2027-03-27",
-     1406.6,
-     1334.8,
-     1490.7
+     1456.1,
+     1333.1,
+     1489.8
     ],
     [
      "2027-04-11",
-     1414.9,
-     1333.3,
-     1500.5
+     1414.1,
+     1331.9,
+     1499.7
     ]
    ],
    "LAL": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1589.3,
      1589.3,
      1589.3
     ],
     [
-     "2026-12-29",
-     1564.9,
+     "2026-12-30",
+     1593.5,
      1575.8,
-     1601.5
+     1602.0
     ],
     [
-     "2027-01-12",
-     1558.0,
-     1546.8,
-     1621.2
+     "2027-01-13",
+     1626.8,
+     1544.6,
+     1623.5
     ],
     [
-     "2027-01-25",
-     1561.3,
-     1527.8,
-     1626.6
+     "2027-01-26",
+     1582.2,
+     1526.4,
+     1628.2
     ],
     [
-     "2027-02-08",
-     1551.1,
-     1517.9,
-     1638.0
+     "2027-02-09",
+     1586.1,
+     1518.2,
+     1638.4
     ],
     [
      "2027-02-28",
-     1557.8,
-     1509.2,
-     1642.0
+     1590.6,
+     1509.4,
+     1642.4
     ],
     [
      "2027-03-14",
-     1552.1,
-     1499.2,
-     1644.3
+     1601.8,
+     1499.1,
+     1644.9
     ],
     [
      "2027-03-27",
-     1563.0,
-     1492.5,
-     1646.8
+     1586.4,
+     1492.7,
+     1647.5
     ],
     [
      "2027-04-11",
-     1570.5,
-     1486.7,
-     1650.9
+     1570.9,
+     1486.9,
+     1651.8
     ]
    ],
    "MEM": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1523.7,
      1523.7,
      1523.7
     ],
     [
-     "2026-12-29",
-     1530.3,
+     "2026-12-30",
+     1535.3,
      1515.0,
      1540.4
     ],
     [
-     "2027-01-12",
-     1543.3,
+     "2027-01-13",
+     1523.9,
      1492.4,
      1561.6
     ],
     [
-     "2027-01-25",
-     1578.0,
-     1482.0,
-     1575.0
+     "2027-01-26",
+     1518.9,
+     1481.7,
+     1574.9
     ],
     [
-     "2027-02-08",
-     1562.0,
-     1470.5,
-     1581.3
+     "2027-02-09",
+     1514.6,
+     1470.1,
+     1581.2
     ],
     [
      "2027-02-28",
-     1523.7,
-     1461.6,
-     1588.9
+     1513.8,
+     1461.3,
+     1588.6
     ],
     [
      "2027-03-14",
-     1510.6,
-     1455.7,
-     1596.0
+     1550.2,
+     1455.5,
+     1595.9
     ],
     [
      "2027-03-27",
-     1522.3,
-     1448.1,
-     1599.6
+     1574.9,
+     1448.2,
+     1599.2
     ],
     [
      "2027-04-11",
-     1524.3,
-     1443.1,
-     1605.5
+     1524.2,
+     1442.9,
+     1605.8
     ]
    ],
    "MIA": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1514.8,
      1514.8,
      1514.8
     ],
     [
-     "2026-12-29",
-     1507.4,
+     "2026-12-30",
+     1502.6,
      1504.1,
      1529.8
     ],
     [
-     "2027-01-12",
-     1490.2,
-     1475.4,
-     1549.1
+     "2027-01-13",
+     1504.7,
+     1475.2,
+     1549.2
     ],
     [
-     "2027-01-25",
-     1542.1,
-     1463.1,
-     1562.3
+     "2027-01-26",
+     1498.0,
+     1462.9,
+     1562.2
     ],
     [
-     "2027-02-08",
-     1557.8,
-     1452.5,
-     1570.3
+     "2027-02-09",
+     1482.8,
+     1452.1,
+     1570.4
     ],
     [
      "2027-02-28",
-     1580.6,
-     1445.7,
-     1578.7
+     1517.5,
+     1445.0,
+     1578.8
     ],
     [
      "2027-03-14",
-     1614.0,
+     1499.7,
      1436.9,
-     1582.2
+     1582.4
     ],
     [
      "2027-03-27",
-     1550.5,
-     1433.0,
-     1587.0
+     1493.4,
+     1432.6,
+     1587.5
     ],
     [
      "2027-04-11",
-     1511.6,
-     1428.6,
-     1593.9
+     1511.4,
+     1428.5,
+     1593.7
     ]
    ],
    "MIL": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1318.9,
      1318.9,
      1318.9
     ],
     [
-     "2026-12-29",
-     1351.0,
+     "2026-12-30",
+     1316.8,
      1315.7,
      1332.2
     ],
     [
-     "2027-01-12",
-     1347.2,
-     1292.5,
-     1364.2
+     "2027-01-13",
+     1377.5,
+     1291.7,
+     1367.6
     ],
     [
-     "2027-01-25",
-     1373.5,
-     1287.3,
-     1380.8
+     "2027-01-26",
+     1412.5,
+     1286.5,
+     1383.3
     ],
     [
-     "2027-02-08",
-     1404.6,
-     1283.6,
-     1397.1
+     "2027-02-09",
+     1354.3,
+     1281.8,
+     1397.7
     ],
     [
      "2027-02-28",
-     1369.8,
-     1279.7,
-     1409.3
+     1335.7,
+     1280.0,
+     1409.4
     ],
     [
      "2027-03-14",
-     1379.7,
+     1351.4,
      1278.0,
      1419.0
     ],
     [
      "2027-03-27",
-     1379.1,
-     1276.6,
-     1429.6
+     1356.9,
+     1276.8,
+     1429.7
     ],
     [
      "2027-04-11",
      1353.7,
-     1275.2,
-     1439.2
+     1275.0,
+     1439.1
     ]
    ],
    "MIN": [
     [
-     "2026-12-28",
-     1572.1,
-     1572.1,
-     1572.1
-    ],
-    [
      "2026-12-29",
-     1564.3,
-     1561.8,
-     1587.6
+     1583.9,
+     1583.9,
+     1583.9
     ],
     [
-     "2027-01-12",
-     1524.4,
-     1533.6,
-     1608.4
+     "2026-12-30",
+     1583.9,
+     1583.9,
+     1583.9
     ],
     [
-     "2027-01-25",
-     1514.3,
-     1522.5,
-     1622.1
+     "2027-01-13",
+     1571.0,
+     1546.4,
+     1616.3
     ],
     [
-     "2027-02-08",
-     1495.8,
-     1507.6,
-     1625.9
+     "2027-01-26",
+     1559.6,
+     1533.9,
+     1630.7
+    ],
+    [
+     "2027-02-09",
+     1578.9,
+     1516.3,
+     1635.0
     ],
     [
      "2027-02-28",
-     1506.6,
-     1501.0,
-     1632.2
+     1594.1,
+     1511.4,
+     1641.2
     ],
     [
      "2027-03-14",
-     1487.7,
-     1491.6,
-     1636.1
+     1576.4,
+     1501.5,
+     1645.0
     ],
     [
      "2027-03-27",
-     1517.4,
-     1484.4,
-     1637.1
+     1571.9,
+     1493.8,
+     1646.2
     ],
     [
      "2027-04-11",
-     1560.3,
-     1476.9,
-     1641.6
+     1569.3,
+     1485.7,
+     1650.3
     ]
    ],
    "NOP": [
     [
-     "2026-12-28",
-     1347.2,
-     1347.2,
-     1347.2
-    ],
-    [
      "2026-12-29",
-     1358.6,
-     1340.4,
-     1364.7
+     1342.6,
+     1342.6,
+     1342.6
     ],
     [
-     "2027-01-12",
-     1416.2,
-     1319.8,
-     1392.8
+     "2026-12-30",
+     1340.9,
+     1339.0,
+     1357.8
     ],
     [
-     "2027-01-25",
-     1415.6,
-     1315.8,
-     1406.7
+     "2027-01-13",
+     1356.1,
+     1316.4,
+     1384.9
     ],
     [
-     "2027-02-08",
-     1462.2,
-     1311.8,
-     1425.7
+     "2027-01-26",
+     1354.2,
+     1312.3,
+     1399.4
+    ],
+    [
+     "2027-02-09",
+     1355.5,
+     1308.1,
+     1418.9
     ],
     [
      "2027-02-28",
-     1453.8,
-     1308.8,
-     1438.8
+     1369.3,
+     1305.4,
+     1432.7
     ],
     [
      "2027-03-14",
-     1453.0,
-     1306.2,
-     1451.6
+     1368.8,
+     1302.5,
+     1445.9
     ],
     [
      "2027-03-27",
-     1424.7,
-     1306.4,
-     1462.3
+     1335.4,
+     1303.1,
+     1456.3
     ],
     [
      "2027-04-11",
-     1383.8,
-     1305.0,
-     1470.9
+     1379.3,
+     1301.3,
+     1465.0
     ]
    ],
    "NYK": [
     [
-     "2026-12-28",
-     1531.2,
-     1531.2,
-     1531.2
-    ],
-    [
      "2026-12-29",
      1531.2,
      1531.2,
      1531.2
     ],
     [
-     "2027-01-12",
-     1542.5,
-     1495.4,
-     1565.2
+     "2026-12-30",
+     1544.2,
+     1514.9,
+     1540.5
     ],
     [
-     "2027-01-25",
-     1509.5,
-     1480.3,
-     1577.4
+     "2027-01-13",
+     1563.5,
+     1494.5,
+     1568.7
     ],
     [
-     "2027-02-08",
-     1518.0,
-     1470.4,
-     1586.8
+     "2027-01-26",
+     1562.1,
+     1478.6,
+     1578.3
+    ],
+    [
+     "2027-02-09",
+     1596.6,
+     1468.4,
+     1587.1
     ],
     [
      "2027-02-28",
-     1519.5,
-     1460.4,
-     1593.6
+     1571.7,
+     1459.9,
+     1593.2
     ],
     [
      "2027-03-14",
-     1561.3,
-     1456.6,
-     1601.1
+     1548.1,
+     1456.3,
+     1600.4
     ],
     [
      "2027-03-27",
-     1542.6,
-     1448.4,
-     1602.3
+     1544.7,
+     1448.0,
+     1602.1
     ],
     [
      "2027-04-11",
      1524.9,
-     1441.9,
-     1607.3
+     1440.7,
+     1607.6
     ]
    ],
    "OKC": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1594.8,
      1594.8,
      1594.8
     ],
     [
-     "2026-12-29",
-     1595.7,
+     "2026-12-30",
+     1587.2,
      1581.5,
      1597.9
     ],
     [
-     "2027-01-12",
-     1589.2,
-     1554.2,
-     1620.7
+     "2027-01-13",
+     1576.6,
+     1552.4,
+     1622.8
     ],
     [
-     "2027-01-25",
-     1578.7,
-     1536.0,
-     1629.8
+     "2027-01-26",
+     1551.3,
+     1534.9,
+     1632.0
     ],
     [
-     "2027-02-08",
-     1567.0,
-     1521.4,
-     1638.1
+     "2027-02-09",
+     1532.4,
+     1519.3,
+     1638.3
     ],
     [
      "2027-02-28",
-     1558.5,
-     1513.0,
-     1644.4
+     1559.1,
+     1512.7,
+     1644.2
     ],
     [
      "2027-03-14",
-     1568.3,
-     1505.6,
-     1650.2
+     1559.1,
+     1505.5,
+     1649.6
     ],
     [
      "2027-03-27",
-     1552.1,
-     1498.5,
-     1651.8
+     1568.6,
+     1498.2,
+     1651.9
     ],
     [
      "2027-04-11",
      1572.7,
-     1488.1,
+     1488.4,
      1653.3
     ]
    ],
    "ORL": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1521.0,
      1521.0,
      1521.0
     ],
     [
-     "2026-12-29",
+     "2026-12-30",
+     1533.2,
      1509.8,
-     1509.8,
-     1536.0
+     1535.5
     ],
     [
-     "2027-01-12",
-     1507.0,
-     1480.1,
+     "2027-01-13",
+     1551.7,
+     1480.6,
      1559.3
     ],
     [
-     "2027-01-25",
-     1549.6,
-     1469.2,
-     1571.7
+     "2027-01-26",
+     1532.4,
+     1469.0,
+     1571.9
     ],
     [
-     "2027-02-08",
-     1569.8,
-     1458.4,
-     1579.4
+     "2027-02-09",
+     1489.8,
+     1458.6,
+     1579.8
     ],
     [
      "2027-02-28",
-     1535.9,
-     1452.1,
-     1587.1
+     1488.0,
+     1452.0,
+     1587.2
     ],
     [
      "2027-03-14",
-     1538.7,
-     1445.2,
-     1591.1
+     1469.4,
+     1445.6,
+     1591.0
     ],
     [
      "2027-03-27",
-     1522.0,
-     1440.4,
+     1495.9,
+     1440.6,
      1596.9
     ],
     [
      "2027-04-11",
-     1517.8,
-     1434.1,
-     1600.4
+     1517.2,
+     1434.0,
+     1600.0
     ]
    ],
    "PHI": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1516.6,
      1516.6,
      1516.6
     ],
     [
-     "2026-12-29",
-     1520.0,
-     1499.7,
-     1523.9
+     "2026-12-30",
+     1541.7,
+     1496.2,
+     1534.3
     ],
     [
-     "2027-01-12",
-     1448.9,
-     1475.9,
+     "2027-01-13",
+     1550.7,
+     1476.0,
      1550.3
     ],
     [
-     "2027-01-25",
-     1422.7,
-     1462.3,
+     "2027-01-26",
+     1542.7,
+     1463.0,
      1562.1
     ],
     [
-     "2027-02-08",
-     1450.9,
-     1450.3,
-     1569.9
+     "2027-02-09",
+     1538.5,
+     1450.2,
+     1570.7
     ],
     [
      "2027-02-28",
-     1484.1,
-     1444.4,
-     1577.2
+     1549.9,
+     1444.8,
+     1577.3
     ],
     [
      "2027-03-14",
-     1481.2,
-     1440.0,
+     1548.9,
+     1440.4,
      1586.2
     ],
     [
      "2027-03-27",
-     1486.7,
-     1433.8,
-     1590.2
+     1512.3,
+     1434.3,
+     1590.4
     ],
     [
      "2027-04-11",
-     1511.7,
-     1428.8,
-     1593.9
+     1512.3,
+     1429.4,
+     1594.5
     ]
    ],
    "PHX": [
     [
-     "2026-12-28",
-     1501.5,
-     1501.5,
-     1501.5
-    ],
-    [
      "2026-12-29",
      1504.6,
-     1485.6,
-     1511.2
+     1504.6,
+     1504.6
     ],
     [
-     "2027-01-12",
-     1462.0,
-     1463.7,
-     1537.4
+     "2026-12-30",
+     1495.3,
+     1490.2,
+     1516.1
     ],
     [
-     "2027-01-25",
-     1497.2,
-     1450.3,
-     1546.3
+     "2027-01-13",
+     1501.5,
+     1467.7,
+     1541.6
     ],
     [
-     "2027-02-08",
-     1544.5,
-     1441.1,
-     1559.2
+     "2027-01-26",
+     1487.5,
+     1454.4,
+     1550.5
+    ],
+    [
+     "2027-02-09",
+     1519.7,
+     1445.8,
+     1561.2
     ],
     [
      "2027-02-28",
-     1530.0,
-     1433.8,
-     1566.8
+     1522.3,
+     1438.0,
+     1568.5
     ],
     [
      "2027-03-14",
-     1527.8,
-     1426.9,
-     1572.4
+     1501.6,
+     1431.2,
+     1574.5
     ],
     [
      "2027-03-27",
-     1502.7,
-     1421.7,
-     1577.5
+     1519.0,
+     1425.7,
+     1579.8
     ],
     [
      "2027-04-11",
-     1502.0,
-     1418.9,
-     1585.1
+     1504.7,
+     1422.0,
+     1587.8
     ]
    ],
    "POR": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1507.3,
      1507.3,
      1507.3
     ],
     [
-     "2026-12-29",
-     1510.0,
-     1489.8,
+     "2026-12-30",
+     1509.7,
+     1490.6,
      1514.3
     ],
     [
-     "2027-01-12",
-     1531.9,
-     1470.8,
-     1540.6
+     "2027-01-13",
+     1499.0,
+     1468.8,
+     1543.1
     ],
     [
-     "2027-01-25",
-     1476.5,
-     1461.0,
-     1557.2
+     "2027-01-26",
+     1484.4,
+     1458.2,
+     1556.9
     ],
     [
-     "2027-02-08",
-     1426.9,
-     1451.0,
-     1566.4
+     "2027-02-09",
+     1452.0,
+     1450.3,
+     1568.2
     ],
     [
      "2027-02-28",
-     1451.2,
-     1440.5,
-     1573.2
+     1486.0,
+     1440.2,
+     1572.9
     ],
     [
      "2027-03-14",
-     1469.2,
-     1433.6,
-     1578.5
+     1470.3,
+     1433.0,
+     1578.3
     ],
     [
      "2027-03-27",
-     1476.1,
-     1426.1,
-     1581.6
+     1512.8,
+     1426.2,
+     1581.4
     ],
     [
      "2027-04-11",
-     1505.3,
-     1422.7,
-     1587.5
+     1505.1,
+     1422.2,
+     1587.7
     ]
    ],
    "SAC": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1299.3,
      1299.3,
      1299.3
     ],
     [
-     "2026-12-29",
-     1296.5,
+     "2026-12-30",
+     1316.3,
      1292.1,
      1316.3
     ],
     [
-     "2027-01-12",
-     1287.6,
-     1271.6,
-     1348.2
+     "2027-01-13",
+     1318.7,
+     1271.8,
+     1347.8
     ],
     [
-     "2027-01-25",
-     1281.9,
-     1265.3,
-     1365.6
+     "2027-01-26",
+     1323.4,
+     1265.1,
+     1365.1
     ],
     [
-     "2027-02-08",
-     1278.1,
-     1263.3,
-     1379.6
+     "2027-02-09",
+     1372.0,
+     1262.3,
+     1381.1
     ],
     [
      "2027-02-28",
-     1285.1,
-     1262.4,
-     1397.2
+     1399.4,
+     1262.2,
+     1396.8
     ],
     [
      "2027-03-14",
-     1298.6,
-     1260.0,
-     1407.4
+     1348.0,
+     1259.5,
+     1407.0
     ],
     [
      "2027-03-27",
-     1315.0,
-     1260.4,
-     1419.3
+     1369.1,
+     1260.3,
+     1418.9
     ],
     [
      "2027-04-11",
-     1342.5,
-     1261.6,
-     1432.6
+     1342.2,
+     1261.4,
+     1432.3
     ]
    ],
    "SAS": [
     [
-     "2026-12-28",
+     "2026-12-29",
      1701.1,
      1701.1,
      1701.1
     ],
     [
-     "2026-12-29",
-     1690.3,
+     "2026-12-30",
+     1704.8,
      1684.4,
      1709.8
     ],
     [
-     "2027-01-12",
-     1666.0,
-     1659.2,
-     1727.2
+     "2027-01-13",
+     1705.7,
+     1659.7,
+     1727.4
     ],
     [
-     "2027-01-25",
-     1646.5,
-     1643.2,
-     1730.1
+     "2027-01-26",
+     1715.1,
+     1641.3,
+     1731.2
     ],
     [
-     "2027-02-08",
-     1655.6,
-     1625.8,
-     1733.6
+     "2027-02-09",
+     1628.5,
+     1623.9,
+     1734.8
     ],
     [
      "2027-02-28",
-     1675.9,
-     1611.0,
-     1738.1
+     1658.7,
+     1611.6,
+     1738.5
     ],
     [
      "2027-03-14",
-     1657.6,
-     1601.3,
-     1740.1
+     1654.6,
+     1601.6,
+     1740.4
     ],
     [
      "2027-03-27",
-     1647.0,
-     1591.7,
+     1694.6,
+     1591.9,
      1742.4
     ],
     [
      "2027-04-11",
-     1663.8,
-     1578.1,
+     1663.7,
+     1577.8,
      1741.5
     ]
    ],
    "TOR": [
     [
-     "2026-12-28",
-     1466.2,
-     1466.2,
-     1466.2
-    ],
-    [
      "2026-12-29",
-     1470.4,
-     1448.7,
-     1473.0
+     1470.8,
+     1470.8,
+     1470.8
     ],
     [
-     "2027-01-12",
-     1435.3,
-     1425.1,
-     1503.5
+     "2026-12-30",
+     1474.8,
+     1454.2,
+     1477.7
     ],
     [
-     "2027-01-25",
-     1470.4,
-     1414.9,
-     1517.6
+     "2027-01-13",
+     1445.5,
+     1430.5,
+     1508.7
     ],
     [
-     "2027-02-08",
-     1465.2,
-     1407.1,
-     1527.7
+     "2027-01-26",
+     1446.1,
+     1422.0,
+     1521.2
+    ],
+    [
+     "2027-02-09",
+     1460.1,
+     1413.0,
+     1533.5
     ],
     [
      "2027-02-28",
-     1472.0,
-     1404.0,
-     1539.0
+     1412.1,
+     1410.1,
+     1542.8
     ],
     [
      "2027-03-14",
-     1492.7,
-     1399.8,
-     1545.5
+     1432.4,
+     1405.7,
+     1549.5
     ],
     [
      "2027-03-27",
-     1460.6,
-     1394.9,
-     1550.9
+     1432.4,
+     1399.9,
+     1555.0
     ],
     [
      "2027-04-11",
-     1473.3,
-     1390.7,
-     1557.0
+     1477.6,
+     1395.8,
+     1561.0
     ]
    ],
    "UTA": [
     [
-     "2026-12-28",
-     1375.3,
-     1375.3,
-     1375.3
-    ],
-    [
      "2026-12-29",
      1375.3,
      1375.3,
      1375.3
     ],
     [
-     "2027-01-12",
-     1418.8,
+     "2026-12-30",
+     1367.8,
+     1366.0,
+     1391.7
+    ],
+    [
+     "2027-01-13",
+     1399.6,
      1346.1,
-     1418.4
+     1418.5
     ],
     [
-     "2027-01-25",
-     1464.5,
-     1336.9,
-     1434.6
+     "2027-01-26",
+     1349.0,
+     1334.5,
+     1435.7
     ],
     [
-     "2027-02-08",
-     1447.8,
-     1331.5,
-     1448.1
+     "2027-02-09",
+     1345.1,
+     1331.3,
+     1450.8
     ],
     [
      "2027-02-28",
-     1456.7,
+     1366.3,
      1328.4,
-     1458.4
+     1458.8
     ],
     [
      "2027-03-14",
-     1423.3,
-     1324.2,
-     1467.6
+     1392.9,
+     1324.6,
+     1467.4
     ],
     [
      "2027-03-27",
-     1429.9,
+     1390.3,
      1323.4,
-     1476.0
+     1476.4
     ],
     [
      "2027-04-11",
-     1400.8,
-     1321.4,
-     1484.9
+     1401.2,
+     1321.3,
+     1485.3
     ]
    ],
    "WAS": [
     [
-     "2026-12-28",
-     1351.9,
-     1351.9,
-     1351.9
-    ],
-    [
      "2026-12-29",
      1351.9,
      1351.9,
      1351.9
     ],
     [
-     "2027-01-12",
-     1342.8,
-     1324.9,
-     1397.1
+     "2026-12-30",
+     1347.7,
+     1345.1,
+     1368.5
     ],
     [
-     "2027-01-25",
-     1324.1,
-     1320.1,
-     1413.9
+     "2027-01-13",
+     1331.9,
+     1325.0,
+     1396.9
     ],
     [
-     "2027-02-08",
-     1298.0,
-     1312.7,
-     1426.3
+     "2027-01-26",
+     1321.7,
+     1319.4,
+     1416.6
+    ],
+    [
+     "2027-02-09",
+     1357.5,
+     1312.0,
+     1426.2
     ],
     [
      "2027-02-28",
-     1316.8,
-     1306.1,
-     1435.8
+     1363.9,
+     1305.8,
+     1435.6
     ],
     [
      "2027-03-14",
-     1317.0,
+     1377.2,
      1304.3,
-     1447.6
+     1447.8
     ],
     [
      "2027-03-27",
-     1365.5,
-     1302.8,
-     1455.5
+     1388.6,
+     1302.7,
+     1455.4
     ],
     [
      "2027-04-11",
-     1381.9,
-     1302.5,
-     1467.1
+     1381.4,
+     1302.1,
+     1466.6
     ]
    ]
   },
@@ -9709,4021 +9818,4021 @@
    "ATL": [
     [
      1561.9,
-     1564.2,
-     1554.0,
-     1564.2,
-     1561.0,
-     1542.1,
-     1556.6,
-     1570.7,
-     1578.1
+     1568.5,
+     1535.5,
+     1488.9,
+     1500.6,
+     1536.5,
+     1505.1,
+     1531.6,
+     1514.7
     ],
     [
      1561.9,
      1567.5,
-     1549.7,
-     1549.3,
-     1567.5,
-     1573.6,
-     1566.0,
-     1552.9,
-     1557.5
+     1580.4,
+     1564.0,
+     1535.7,
+     1592.6,
+     1587.4,
+     1626.1,
+     1621.3
+    ],
+    [
+     1561.9,
+     1548.2,
+     1569.6,
+     1555.1,
+     1555.5,
+     1504.8,
+     1479.5,
+     1470.1,
+     1476.6
+    ],
+    [
+     1561.9,
+     1563.9,
+     1607.4,
+     1572.6,
+     1569.0,
+     1583.1,
+     1600.9,
+     1602.3,
+     1650.8
     ],
     [
      1561.9,
      1565.6,
-     1548.0,
-     1563.3,
-     1573.4,
-     1537.1,
-     1539.8,
-     1530.5,
-     1496.6
+     1585.2,
+     1614.2,
+     1630.3,
+     1644.9,
+     1687.9,
+     1629.6,
+     1596.1
+    ],
+    [
+     1561.9,
+     1567.8,
+     1618.8,
+     1573.2,
+     1592.9,
+     1612.6,
+     1634.5,
+     1642.2,
+     1614.6
+    ],
+    [
+     1561.9,
+     1565.6,
+     1617.4,
+     1636.4,
+     1588.7,
+     1596.6,
+     1554.6,
+     1543.8,
+     1574.7
     ],
     [
      1561.9,
      1563.5,
-     1562.8,
-     1564.2,
-     1533.3,
-     1534.0,
-     1514.5,
-     1497.8,
-     1510.3
-    ],
-    [
-     1561.9,
-     1568.7,
-     1582.6,
-     1567.4,
-     1532.2,
-     1563.4,
-     1567.0,
-     1544.3,
-     1545.2
-    ],
-    [
-     1561.9,
-     1564.7,
-     1574.7,
-     1561.8,
-     1534.7,
-     1566.4,
-     1568.4,
-     1615.6,
-     1612.8
-    ],
-    [
-     1561.9,
-     1569.6,
-     1586.7,
-     1580.7,
-     1593.4,
-     1595.3,
-     1631.9,
-     1657.8,
-     1675.2
-    ],
-    [
-     1561.9,
-     1564.7,
-     1596.6,
-     1625.3,
-     1637.0,
-     1628.3,
-     1639.0,
-     1636.0,
-     1653.2
-    ],
-    [
-     1561.9,
-     1551.7,
-     1561.0,
-     1570.3,
-     1556.6,
-     1588.3,
-     1615.6,
-     1652.8,
-     1667.9
-    ],
-    [
-     1561.9,
-     1527.6,
-     1547.6,
-     1574.0,
-     1580.4,
-     1592.2,
-     1606.4,
-     1593.7,
-     1559.3
-    ],
-    [
-     1561.9,
-     1564.5,
-     1575.7,
-     1542.0,
-     1539.4,
-     1509.6,
+     1506.9,
+     1536.4,
+     1539.3,
      1538.0,
-     1539.5,
-     1601.9
+     1528.2,
+     1529.7,
+     1521.3
     ],
     [
      1561.9,
-     1552.6,
-     1515.4,
-     1463.6,
-     1438.5,
-     1434.5,
-     1469.7,
-     1514.0,
-     1529.1
+     1564.2,
+     1549.3,
+     1542.4,
+     1561.0,
+     1566.3,
+     1599.3,
+     1520.6,
+     1511.2
+    ],
+    [
+     1561.9,
+     1564.7,
+     1525.5,
+     1562.4,
+     1524.3,
+     1514.8,
+     1466.3,
+     1438.1,
+     1401.2
+    ],
+    [
+     1561.9,
+     1568.9,
+     1536.9,
+     1505.7,
+     1492.0,
+     1522.1,
+     1499.0,
+     1455.3,
+     1448.4
+    ],
+    [
+     1561.9,
+     1569.1,
+     1572.6,
+     1580.2,
+     1599.2,
+     1607.6,
+     1604.5,
+     1645.0,
+     1659.5
     ]
    ],
    "BOS": [
     [
-     1684.0,
-     1650.1,
-     1656.4,
-     1659.2,
-     1669.5,
-     1681.6,
-     1703.7,
-     1719.0,
-     1734.3
-    ],
-    [
-     1684.0,
-     1688.8,
-     1716.1,
-     1707.7,
-     1705.9,
-     1685.5,
-     1649.5,
-     1609.6,
-     1623.9
-    ],
-    [
-     1684.0,
-     1686.9,
-     1715.2,
-     1698.6,
-     1706.3,
-     1708.3,
-     1737.1,
-     1742.7,
-     1727.1
-    ],
-    [
-     1684.0,
-     1685.4,
-     1691.8,
-     1710.4,
-     1713.0,
-     1649.9,
-     1622.6,
-     1600.1,
-     1587.6
-    ],
-    [
-     1684.0,
-     1685.4,
-     1687.2,
-     1709.4,
-     1716.5,
-     1708.7,
-     1698.6,
-     1692.8,
-     1652.8
-    ],
-    [
-     1684.0,
-     1686.6,
-     1688.1,
-     1706.4,
-     1728.7,
-     1716.1,
-     1737.0,
-     1755.2,
-     1698.9
-    ],
-    [
-     1684.0,
-     1687.3,
-     1699.2,
-     1706.7,
-     1695.3,
-     1676.3,
-     1672.8,
-     1658.4,
-     1691.0
-    ],
-    [
-     1684.0,
-     1685.6,
-     1682.0,
-     1668.7,
-     1670.8,
-     1601.7,
-     1598.3,
-     1576.7,
-     1572.2
-    ],
-    [
-     1684.0,
-     1686.2,
-     1639.1,
-     1612.9,
-     1604.9,
-     1573.5,
-     1561.8,
-     1569.0,
-     1579.2
-    ],
-    [
-     1684.0,
-     1686.6,
-     1665.6,
-     1684.0,
-     1721.4,
-     1736.3,
-     1746.3,
-     1738.3,
-     1750.1
-    ],
-    [
-     1684.0,
-     1689.1,
-     1644.5,
-     1649.9,
-     1632.7,
-     1649.0,
-     1624.7,
-     1633.8,
-     1627.4
-    ],
-    [
-     1684.0,
-     1666.9,
+     1687.6,
+     1694.5,
+     1704.3,
      1701.2,
-     1723.3,
-     1717.2,
-     1724.5,
-     1741.9,
-     1732.8,
-     1737.8
+     1686.6,
+     1706.6,
+     1722.3,
+     1674.9,
+     1680.3
+    ],
+    [
+     1687.6,
+     1690.4,
+     1701.1,
+     1686.8,
+     1661.3,
+     1633.3,
+     1635.6,
+     1626.6,
+     1586.4
+    ],
+    [
+     1687.6,
+     1692.7,
+     1658.5,
+     1650.4,
+     1611.9,
+     1648.4,
+     1612.5,
+     1649.9,
+     1640.7
+    ],
+    [
+     1687.6,
+     1695.6,
+     1689.2,
+     1692.5,
+     1646.6,
+     1604.7,
+     1578.5,
+     1566.7,
+     1557.2
+    ],
+    [
+     1687.6,
+     1694.2,
+     1706.3,
+     1721.3,
+     1711.1,
+     1748.9,
+     1746.3,
+     1744.8,
+     1761.4
+    ],
+    [
+     1687.6,
+     1679.8,
+     1684.7,
+     1686.1,
+     1620.0,
+     1554.2,
+     1551.8,
+     1571.2,
+     1597.9
+    ],
+    [
+     1687.6,
+     1692.1,
+     1722.6,
+     1648.4,
+     1647.9,
+     1663.2,
+     1633.7,
+     1629.8,
+     1599.5
+    ],
+    [
+     1687.6,
+     1672.4,
+     1609.1,
+     1603.5,
+     1604.0,
+     1604.7,
+     1619.5,
+     1606.8,
+     1596.1
+    ],
+    [
+     1687.6,
+     1690.7,
+     1666.7,
+     1683.1,
+     1694.4,
+     1673.4,
+     1687.8,
+     1695.7,
+     1707.0
+    ],
+    [
+     1687.6,
+     1665.0,
+     1649.9,
+     1652.0,
+     1635.4,
+     1637.4,
+     1652.9,
+     1637.8,
+     1616.9
+    ],
+    [
+     1687.6,
+     1692.4,
+     1665.6,
+     1645.4,
+     1645.0,
+     1669.0,
+     1698.7,
+     1713.4,
+     1690.1
+    ],
+    [
+     1687.6,
+     1668.0,
+     1649.2,
+     1663.8,
+     1674.0,
+     1663.5,
+     1639.8,
+     1654.0,
+     1602.1
     ]
    ],
    "BKN": [
     [
      1388.1,
-     1407.2,
-     1418.2,
-     1428.7,
-     1401.2,
-     1385.4,
-     1420.2,
-     1396.7,
-     1382.0
+     1384.7,
+     1405.6,
+     1415.7,
+     1376.4,
+     1393.1,
+     1422.1,
+     1416.9,
+     1427.1
     ],
     [
      1388.1,
-     1386.6,
-     1382.9,
-     1364.9,
-     1365.8,
-     1366.4,
-     1348.7,
-     1344.8,
-     1354.5
+     1384.9,
+     1361.0,
+     1384.8,
+     1396.2,
+     1393.6,
+     1401.7,
+     1355.3,
+     1365.9
     ],
     [
      1388.1,
-     1385.4,
-     1397.2,
-     1386.1,
-     1349.8,
-     1371.5,
-     1374.2,
-     1364.2,
-     1338.6
+     1403.9,
+     1453.2,
+     1443.7,
+     1443.8,
+     1475.2,
+     1450.3,
+     1437.4,
+     1400.5
+    ],
+    [
+     1388.1,
+     1412.7,
+     1487.7,
+     1494.9,
+     1468.9,
+     1439.9,
+     1454.5,
+     1453.8,
+     1461.9
+    ],
+    [
+     1388.1,
+     1386.3,
+     1411.8,
+     1377.3,
+     1355.2,
+     1345.7,
+     1340.5,
+     1346.3,
+     1340.2
     ],
     [
      1388.1,
      1383.9,
-     1401.1,
-     1388.5,
-     1377.5,
-     1396.8,
-     1398.3,
-     1429.8,
-     1400.7
+     1390.9,
+     1425.8,
+     1437.0,
+     1465.0,
+     1460.5,
+     1465.2,
+     1461.1
     ],
     [
      1388.1,
-     1383.0,
-     1409.8,
-     1451.4,
-     1412.0,
-     1469.7,
-     1474.1,
-     1450.5,
-     1412.3
+     1382.8,
+     1462.1,
+     1521.0,
+     1563.4,
+     1585.8,
+     1583.3,
+     1589.5,
+     1567.9
     ],
     [
      1388.1,
-     1386.3,
-     1369.8,
-     1392.0,
-     1393.0,
-     1429.0,
-     1435.1,
-     1453.3,
-     1451.2
+     1415.6,
+     1447.2,
+     1462.9,
+     1484.9,
+     1497.7,
+     1512.1,
+     1518.0,
+     1502.9
     ],
     [
      1388.1,
-     1414.2,
-     1398.0,
-     1390.6,
-     1443.4,
-     1467.4,
-     1439.5,
-     1439.2,
-     1441.0
+     1380.2,
+     1418.6,
+     1472.1,
+     1465.8,
+     1488.6,
+     1493.5,
+     1475.4,
+     1482.6
     ],
     [
      1388.1,
-     1386.6,
-     1430.2,
-     1471.9,
-     1510.5,
-     1526.9,
-     1513.4,
-     1517.7,
-     1518.3
+     1379.6,
+     1375.2,
+     1399.7,
+     1442.3,
+     1420.4,
+     1386.1,
+     1384.6,
+     1387.3
     ],
     [
      1388.1,
-     1385.2,
-     1359.4,
-     1379.7,
-     1400.5,
-     1374.5,
-     1388.8,
+     1399.5,
+     1394.8,
+     1382.4,
+     1388.7,
+     1398.1,
+     1403.9,
+     1383.9,
+     1450.8
+    ],
+    [
+     1388.1,
+     1384.9,
+     1319.2,
+     1345.9,
+     1303.6,
+     1359.7,
      1351.6,
-     1384.7
-    ],
-    [
-     1388.1,
-     1386.3,
-     1410.2,
-     1454.5,
-     1448.3,
-     1483.0,
-     1548.1,
-     1526.0,
-     1524.7
-    ],
-    [
-     1388.1,
-     1393.6,
-     1446.9,
-     1404.1,
-     1400.1,
-     1406.3,
-     1422.6,
-     1412.4,
-     1402.7
-    ],
-    [
-     1388.1,
-     1384.7,
-     1398.6,
-     1377.2,
-     1409.6,
-     1393.9,
-     1388.2,
-     1371.1,
-     1344.9
+     1356.0,
+     1394.1
     ]
    ],
    "CHA": [
     [
      1514.5,
-     1517.2,
-     1498.6,
-     1495.3,
-     1485.1,
-     1489.8,
-     1501.5,
-     1481.2,
-     1500.9
-    ],
-    [
-     1514.5,
-     1523.0,
-     1502.0,
-     1506.0,
-     1528.4,
-     1554.2,
-     1577.6,
-     1551.8,
-     1521.1
-    ],
-    [
-     1514.5,
-     1520.5,
-     1499.7,
-     1511.0,
-     1507.9,
-     1477.3,
-     1490.1,
-     1501.5,
-     1464.6
-    ],
-    [
-     1514.5,
-     1529.0,
-     1547.1,
-     1553.4,
-     1541.8,
-     1513.9,
-     1498.0,
-     1475.2,
-     1472.7
-    ],
-    [
-     1514.5,
      1505.3,
-     1521.8,
-     1509.2,
-     1516.3,
-     1474.6,
-     1454.2,
-     1453.3,
-     1446.4
+     1534.1,
+     1565.0,
+     1581.7,
+     1590.8,
+     1607.8,
+     1632.3,
+     1607.8
+    ],
+    [
+     1514.5,
+     1523.4,
+     1474.4,
+     1496.3,
+     1489.7,
+     1507.3,
+     1484.2,
+     1436.0,
+     1482.6
+    ],
+    [
+     1514.5,
+     1518.7,
+     1492.9,
+     1463.7,
+     1424.6,
+     1424.5,
+     1401.7,
+     1384.5,
+     1397.4
+    ],
+    [
+     1514.5,
+     1517.7,
+     1496.9,
+     1529.7,
+     1485.7,
+     1494.8,
+     1510.4,
+     1480.3,
+     1465.1
+    ],
+    [
+     1514.5,
+     1504.7,
+     1470.9,
+     1445.4,
+     1419.5,
+     1439.9,
+     1479.5,
+     1479.4,
+     1495.3
     ],
     [
      1514.5,
      1507.2,
-     1501.3,
-     1514.9,
-     1539.0,
-     1582.2,
-     1601.7,
-     1569.7,
-     1545.1
-    ],
-    [
-     1514.5,
-     1499.5,
-     1503.2,
-     1503.1,
-     1540.8,
-     1533.1,
-     1529.2,
-     1498.9,
-     1508.6
-    ],
-    [
-     1514.5,
-     1522.6,
-     1456.1,
-     1455.4,
-     1451.6,
-     1480.8,
-     1480.7,
-     1477.1,
-     1466.0
-    ],
-    [
-     1514.5,
-     1502.3,
-     1492.9,
-     1496.1,
-     1537.2,
-     1512.4,
-     1502.4,
-     1532.1,
-     1491.5
-    ],
-    [
-     1514.5,
-     1528.3,
-     1500.8,
-     1449.5,
-     1437.9,
-     1435.8,
+     1458.7,
+     1446.9,
      1468.2,
-     1471.4,
-     1505.7
+     1473.0,
+     1473.4,
+     1461.4,
+     1453.8
     ],
     [
      1514.5,
-     1502.3,
-     1472.4,
-     1457.9,
-     1461.8,
-     1464.9,
-     1473.1,
-     1478.6,
-     1549.9
+     1504.7,
+     1459.3,
+     1531.8,
+     1554.9,
+     1565.9,
+     1565.0,
+     1578.2,
+     1563.2
     ],
     [
      1514.5,
-     1502.3,
-     1543.6,
-     1495.7,
-     1504.3,
-     1419.5,
-     1439.7,
-     1452.9,
-     1475.1
+     1518.2,
+     1541.1,
+     1546.8,
+     1535.7,
+     1540.2,
+     1558.5,
+     1550.3,
+     1565.9
+    ],
+    [
+     1514.5,
+     1501.2,
+     1497.2,
+     1474.5,
+     1421.8,
+     1392.4,
+     1405.9,
+     1408.4,
+     1466.8
+    ],
+    [
+     1514.5,
+     1498.5,
+     1501.2,
+     1510.3,
+     1516.4,
+     1522.0,
+     1502.4,
+     1503.8,
+     1496.9
+    ],
+    [
+     1514.5,
+     1521.0,
+     1510.4,
+     1556.0,
+     1581.6,
+     1583.6,
+     1603.7,
+     1592.8,
+     1499.3
+    ],
+    [
+     1514.5,
+     1505.3,
+     1504.8,
+     1512.9,
+     1517.4,
+     1494.5,
+     1489.8,
+     1508.8,
+     1531.6
     ]
    ],
    "CHI": [
     [
      1454.2,
-     1452.0,
-     1454.3,
-     1448.4,
-     1534.8,
-     1561.4,
-     1529.9,
-     1545.4,
-     1519.1
+     1440.8,
+     1451.8,
+     1422.7,
+     1406.0,
+     1389.9,
+     1357.0,
+     1350.9,
+     1335.3
     ],
     [
      1454.2,
-     1448.6,
-     1475.3,
-     1479.0,
-     1504.3,
-     1535.2,
-     1557.9,
-     1559.9,
-     1582.5
+     1445.8,
+     1445.6,
+     1438.8,
+     1396.3,
+     1402.2,
+     1460.3,
+     1462.9,
+     1467.8
     ],
     [
      1454.2,
-     1450.6,
-     1429.2,
-     1429.0,
-     1411.3,
-     1488.9,
-     1469.2,
-     1434.0,
-     1409.7
-    ],
-    [
-     1454.2,
-     1452.6,
-     1488.0,
-     1457.3,
-     1473.6,
-     1453.6,
-     1458.6,
-     1435.8,
-     1451.3
-    ],
-    [
-     1454.2,
-     1447.5,
-     1441.1,
-     1431.7,
-     1465.5,
-     1423.6,
-     1444.3,
-     1434.7,
-     1415.7
-    ],
-    [
-     1454.2,
-     1451.4,
-     1406.4,
-     1425.8,
-     1399.7,
-     1372.1,
-     1360.6,
-     1390.9,
-     1440.8
-    ],
-    [
-     1454.2,
-     1446.6,
-     1428.5,
-     1446.9,
-     1434.5,
-     1456.5,
-     1432.0,
-     1485.2,
-     1474.4
-    ],
-    [
-     1454.2,
-     1451.4,
-     1489.7,
-     1490.4,
+     1462.9,
+     1455.0,
      1466.1,
-     1499.0,
-     1503.3,
-     1535.0,
-     1575.5
+     1425.9,
+     1403.5,
+     1446.5,
+     1440.7,
+     1414.9
     ],
     [
      1454.2,
-     1464.4,
-     1482.9,
-     1513.9,
-     1474.2,
-     1453.7,
-     1437.6,
-     1424.3,
-     1424.2
+     1444.3,
+     1431.4,
+     1400.5,
+     1384.4,
+     1406.0,
+     1438.7,
+     1523.5,
+     1571.4
     ],
     [
      1454.2,
-     1488.6,
-     1504.6,
-     1467.2,
-     1429.1,
-     1425.1,
-     1420.3,
-     1388.8,
-     1389.3
+     1444.0,
+     1447.1,
+     1442.6,
+     1413.8,
+     1452.5,
+     1421.4,
+     1500.6,
+     1505.4
     ],
     [
      1454.2,
-     1451.7,
-     1456.4,
-     1529.2,
-     1528.2,
-     1573.6,
-     1556.5,
-     1521.5,
-     1541.5
-    ],
-    [
-     1454.2,
-     1463.5,
-     1467.7,
-     1499.7,
+     1456.2,
+     1488.8,
+     1486.6,
+     1497.0,
      1493.6,
-     1515.4,
-     1477.0,
-     1479.6,
-     1427.5
+     1522.8,
+     1514.3,
+     1540.8
+    ],
+    [
+     1454.2,
+     1446.2,
+     1461.2,
+     1398.1,
+     1410.9,
+     1404.4,
+     1406.5,
+     1424.7,
+     1486.7
+    ],
+    [
+     1454.2,
+     1467.8,
+     1476.4,
+     1437.0,
+     1443.7,
+     1448.3,
+     1457.3,
+     1487.8,
+     1453.3
+    ],
+    [
+     1454.2,
+     1448.9,
+     1428.0,
+     1412.5,
+     1387.1,
+     1382.5,
+     1336.6,
+     1340.9,
+     1328.8
+    ],
+    [
+     1454.2,
+     1474.1,
+     1434.1,
+     1394.7,
+     1434.7,
+     1437.5,
+     1496.8,
+     1491.1,
+     1481.3
+    ],
+    [
+     1454.2,
+     1442.4,
+     1465.9,
+     1410.2,
+     1427.1,
+     1421.4,
+     1414.8,
+     1365.1,
+     1425.0
+    ],
+    [
+     1454.2,
+     1466.7,
+     1403.4,
+     1383.7,
+     1398.2,
+     1430.3,
+     1407.2,
+     1414.2,
+     1410.5
     ]
    ],
    "CLE": [
     [
-     1509.0,
-     1542.9,
-     1527.0,
-     1545.3,
-     1541.0,
-     1501.8,
-     1502.3,
-     1502.7,
-     1488.5
+     1505.4,
+     1505.4,
+     1505.2,
+     1514.4,
+     1502.5,
+     1514.3,
+     1510.0,
+     1489.1,
+     1439.8
     ],
     [
-     1509.0,
-     1504.2,
-     1511.7,
-     1523.4,
-     1538.3,
-     1568.3,
-     1571.7,
-     1584.9,
-     1537.7
+     1505.4,
+     1505.4,
+     1528.6,
+     1521.7,
+     1554.8,
+     1516.7,
+     1474.9,
+     1446.4,
+     1428.9
     ],
     [
-     1509.0,
-     1506.1,
-     1505.0,
-     1465.0,
-     1470.8,
-     1424.6,
-     1438.0,
-     1455.2,
-     1462.0
+     1505.4,
+     1505.4,
+     1485.0,
+     1495.1,
+     1441.2,
+     1418.6,
+     1471.4,
+     1508.5,
+     1533.7
     ],
     [
-     1509.0,
-     1507.6,
-     1528.1,
-     1527.5,
-     1492.9,
-     1470.3,
-     1468.4,
-     1490.1,
-     1505.2
+     1505.4,
+     1505.4,
+     1467.8,
+     1482.5,
+     1429.5,
+     1445.8,
+     1447.8,
+     1466.6,
+     1421.1
     ],
     [
-     1509.0,
-     1507.6,
-     1525.4,
-     1517.5,
-     1545.1,
-     1539.1,
-     1559.4,
-     1552.0,
-     1573.8
+     1505.4,
+     1505.4,
+     1536.6,
+     1537.1,
+     1537.2,
+     1554.9,
+     1570.3,
+     1538.7,
+     1563.9
     ],
     [
-     1509.0,
-     1506.4,
-     1499.3,
-     1485.6,
-     1539.8,
-     1547.6,
-     1533.3,
-     1540.6,
-     1506.9
+     1505.4,
+     1505.4,
+     1502.2,
+     1493.7,
+     1477.4,
+     1458.1,
+     1499.7,
+     1519.4,
+     1518.8
     ],
     [
-     1509.0,
-     1505.7,
-     1464.5,
-     1480.8,
-     1518.0,
-     1499.1,
-     1514.1,
-     1523.6,
-     1532.3
+     1505.4,
+     1505.4,
+     1509.4,
+     1485.0,
+     1523.3,
+     1532.4,
+     1539.3,
+     1486.1,
+     1504.0
     ],
     [
-     1509.0,
-     1507.4,
+     1505.4,
+     1505.4,
+     1501.0,
+     1467.9,
+     1474.7,
+     1504.5,
+     1513.7,
+     1512.9,
+     1559.3
+    ],
+    [
+     1505.4,
+     1505.4,
      1501.5,
+     1505.1,
      1458.4,
-     1484.8,
-     1476.8,
-     1495.9,
-     1530.5,
-     1532.8
+     1421.8,
+     1446.1,
+     1453.3,
+     1466.6
     ],
     [
-     1509.0,
-     1506.8,
-     1534.1,
-     1489.8,
-     1471.2,
-     1491.1,
-     1505.7,
-     1526.0,
-     1580.4
-    ],
-    [
-     1509.0,
-     1506.4,
-     1501.6,
-     1520.2,
-     1570.2,
-     1557.5,
-     1555.7,
-     1591.3,
-     1636.9
-    ],
-    [
-     1509.0,
+     1505.4,
+     1505.4,
+     1498.3,
+     1478.9,
+     1503.3,
+     1503.3,
      1503.9,
-     1537.9,
-     1561.0,
-     1534.8,
-     1536.9,
-     1549.7,
-     1585.7,
-     1544.4
+     1493.0,
+     1496.2
     ],
     [
-     1509.0,
-     1526.1,
-     1517.5,
-     1546.6,
-     1549.5,
-     1520.4,
-     1532.9,
-     1490.0,
-     1456.5
+     1505.4,
+     1505.4,
+     1536.8,
+     1546.3,
+     1513.8,
+     1511.9,
+     1571.5,
+     1545.8,
+     1525.3
+    ],
+    [
+     1505.4,
+     1505.4,
+     1455.0,
+     1416.7,
+     1409.5,
+     1405.2,
+     1414.0,
+     1431.0,
+     1452.4
     ]
    ],
    "DAL": [
     [
      1518.7,
-     1529.1,
-     1515.2,
-     1521.4,
-     1518.9,
-     1490.7,
-     1420.3,
-     1440.7,
-     1451.3
-    ],
-    [
-     1518.7,
-     1528.8,
-     1530.4,
-     1542.0,
-     1584.2,
-     1539.5,
-     1518.8,
-     1473.3,
-     1469.2
-    ],
-    [
-     1518.7,
-     1503.8,
-     1511.7,
-     1514.6,
-     1505.3,
-     1491.0,
-     1472.5,
-     1436.7,
-     1452.7
-    ],
-    [
-     1518.7,
-     1514.8,
-     1523.8,
-     1576.8,
-     1555.5,
-     1538.4,
-     1534.1,
-     1537.7,
-     1543.5
-    ],
-    [
-     1518.7,
-     1514.0,
-     1532.4,
-     1536.9,
-     1531.3,
-     1484.3,
-     1469.4,
-     1437.3,
-     1474.5
-    ],
-    [
-     1518.7,
-     1522.7,
-     1535.4,
-     1594.3,
-     1577.1,
-     1574.5,
-     1573.2,
-     1573.7,
-     1516.6
-    ],
-    [
-     1518.7,
-     1530.2,
-     1502.1,
-     1475.3,
-     1472.2,
-     1505.5,
-     1560.0,
-     1557.8,
-     1570.7
-    ],
-    [
-     1518.7,
-     1514.8,
-     1519.4,
-     1558.8,
-     1560.0,
-     1575.1,
-     1540.2,
-     1546.7,
-     1501.2
+     1526.1,
+     1530.8,
+     1487.8,
+     1471.8,
+     1507.6,
+     1504.6,
+     1494.2,
+     1463.9
     ],
     [
      1518.7,
      1529.5,
-     1570.8,
-     1572.9,
-     1556.5,
-     1549.2,
-     1521.1,
-     1542.5,
-     1535.0
+     1493.0,
+     1455.5,
+     1484.2,
+     1465.9,
+     1468.7,
+     1467.1,
+     1478.5
     ],
     [
      1518.7,
-     1528.4,
-     1510.7,
-     1514.2,
-     1545.7,
-     1554.7,
-     1526.7,
-     1549.1,
-     1551.7
+     1514.8,
+     1564.8,
+     1563.0,
+     1532.3,
+     1527.1,
+     1548.2,
+     1551.4,
+     1583.1
     ],
     [
      1518.7,
-     1526.9,
-     1550.5,
-     1562.7,
-     1559.6,
-     1511.1,
-     1536.8,
-     1552.6,
-     1555.3
+     1506.1,
+     1505.9,
+     1489.1,
+     1487.8,
+     1505.4,
+     1561.3,
+     1574.8,
+     1563.0
     ],
     [
      1518.7,
-     1526.9,
-     1585.2,
-     1545.5,
-     1569.0,
-     1542.0,
-     1512.7,
-     1526.9,
-     1548.2
+     1528.8,
+     1525.2,
+     1551.2,
+     1586.1,
+     1584.8,
+     1595.6,
+     1566.0,
+     1539.1
+    ],
+    [
+     1518.7,
+     1514.0,
+     1531.1,
+     1498.4,
+     1507.9,
+     1544.1,
+     1564.7,
+     1604.2,
+     1558.0
+    ],
+    [
+     1518.7,
+     1524.9,
+     1511.7,
+     1553.0,
+     1494.4,
+     1473.9,
+     1468.0,
+     1499.4,
+     1526.3
+    ],
+    [
+     1518.7,
+     1529.5,
+     1541.4,
+     1532.4,
+     1526.6,
+     1539.4,
+     1566.2,
+     1552.3,
+     1563.3
+    ],
+    [
+     1518.7,
+     1510.5,
+     1521.5,
+     1541.9,
+     1481.1,
+     1509.4,
+     1506.4,
+     1540.4,
+     1539.6
+    ],
+    [
+     1518.7,
+     1521.3,
+     1528.6,
+     1544.1,
+     1546.3,
+     1532.7,
+     1473.7,
+     1462.2,
+     1458.2
+    ],
+    [
+     1518.7,
+     1508.6,
+     1511.9,
+     1486.4,
+     1521.9,
+     1527.7,
+     1489.9,
+     1467.9,
+     1479.5
+    ],
+    [
+     1518.7,
+     1501.0,
+     1477.4,
+     1451.8,
+     1482.9,
+     1452.8,
+     1437.9,
+     1419.1,
+     1466.8
     ]
    ],
    "DEN": [
     [
-     1585.9,
-     1595.9,
-     1647.1,
-     1649.8,
-     1652.4,
-     1586.1,
-     1559.0,
-     1563.7,
-     1545.3
-    ],
-    [
-     1585.9,
-     1593.7,
-     1619.8,
-     1600.8,
-     1587.7,
      1574.1,
+     1574.1,
+     1567.7,
+     1536.6,
+     1489.7,
+     1466.5,
+     1441.7,
+     1422.4,
+     1454.2
+    ],
+    [
+     1574.1,
+     1574.1,
+     1525.5,
+     1540.0,
+     1584.2,
+     1570.2,
+     1590.8,
+     1589.3,
+     1564.9
+    ],
+    [
+     1574.1,
+     1574.1,
+     1595.9,
+     1601.8,
+     1576.1,
+     1576.1,
+     1556.8,
+     1513.5,
+     1534.9
+    ],
+    [
+     1574.1,
+     1574.1,
+     1632.8,
+     1580.9,
      1612.4,
-     1588.0,
-     1581.0
+     1602.7,
+     1579.5,
+     1575.0,
+     1557.5
     ],
     [
-     1585.9,
-     1581.8,
-     1601.0,
-     1601.9,
-     1602.8,
-     1612.0,
-     1609.9,
-     1597.2,
-     1605.4
+     1574.1,
+     1574.1,
+     1563.9,
+     1564.1,
+     1533.5,
+     1522.6,
+     1506.0,
+     1504.2,
+     1467.2
     ],
     [
-     1585.9,
-     1559.0,
-     1574.9,
-     1586.2,
-     1664.1,
-     1677.5,
-     1700.9,
-     1702.1,
-     1708.9
+     1574.1,
+     1574.1,
+     1630.3,
+     1635.8,
+     1632.2,
+     1659.3,
+     1690.0,
+     1651.7,
+     1630.3
     ],
     [
-     1585.9,
-     1600.2,
-     1580.3,
-     1609.1,
-     1553.1,
-     1594.7,
-     1616.9,
-     1635.2,
-     1642.9
-    ],
-    [
-     1585.9,
-     1578.8,
-     1568.2,
-     1591.5,
-     1606.6,
-     1576.7,
-     1534.7,
-     1533.4,
-     1494.6
-    ],
-    [
-     1585.9,
-     1591.8,
-     1597.6,
-     1572.2,
-     1575.3,
-     1549.9,
-     1556.0,
-     1549.2,
-     1596.5
-    ],
-    [
-     1585.9,
-     1590.6,
-     1604.8,
-     1623.3,
-     1573.2,
-     1548.7,
-     1547.3,
-     1551.4,
-     1578.0
-    ],
-    [
-     1585.9,
-     1581.0,
-     1613.6,
-     1629.6,
-     1639.3,
-     1639.3,
-     1656.3,
-     1683.8,
-     1698.4
-    ],
-    [
-     1585.9,
-     1588.3,
-     1542.0,
-     1491.1,
-     1518.9,
-     1494.0,
-     1499.5,
-     1494.3,
-     1489.0
-    ],
-    [
-     1585.9,
-     1576.7,
+     1574.1,
+     1574.1,
+     1571.7,
      1558.1,
-     1521.8,
-     1554.8,
-     1523.4,
-     1542.2,
-     1524.2,
-     1490.3
+     1606.2,
+     1632.7,
+     1594.1,
+     1631.5,
+     1638.7
     ],
     [
-     1585.9,
-     1572.9,
-     1570.2,
-     1546.5,
-     1570.8,
-     1562.6,
-     1570.2,
-     1578.6,
-     1610.5
+     1574.1,
+     1574.1,
+     1598.7,
+     1607.3,
+     1594.1,
+     1589.8,
+     1582.8,
+     1609.8,
+     1549.7
+    ],
+    [
+     1574.1,
+     1574.1,
+     1547.4,
+     1530.4,
+     1555.4,
+     1571.0,
+     1559.3,
+     1568.5,
+     1579.6
+    ],
+    [
+     1574.1,
+     1574.1,
+     1553.5,
+     1550.4,
+     1548.2,
+     1526.9,
+     1513.3,
+     1539.3,
+     1530.5
+    ],
+    [
+     1574.1,
+     1574.1,
+     1585.4,
+     1549.0,
+     1496.2,
+     1449.8,
+     1388.4,
+     1403.7,
+     1387.5
+    ],
+    [
+     1574.1,
+     1574.1,
+     1617.0,
+     1558.8,
+     1524.2,
+     1551.7,
+     1576.8,
+     1596.7,
+     1590.4
     ]
    ],
    "DET": [
     [
      1595.1,
-     1595.1,
-     1574.9,
-     1612.0,
-     1577.1,
-     1601.8,
-     1594.5,
-     1631.2,
-     1621.3
-    ],
-    [
-     1595.1,
-     1595.1,
-     1633.0,
-     1622.7,
-     1626.5,
-     1628.8,
-     1643.6,
-     1648.5,
-     1589.8
-    ],
-    [
-     1595.1,
-     1595.1,
-     1572.6,
-     1566.2,
-     1580.7,
-     1601.0,
-     1543.5,
-     1542.0,
-     1548.7
-    ],
-    [
-     1595.1,
-     1595.1,
-     1561.9,
-     1519.9,
-     1566.1,
-     1528.2,
-     1557.6,
-     1550.4,
-     1518.3
-    ],
-    [
-     1595.1,
-     1595.1,
-     1600.2,
-     1604.1,
-     1615.5,
-     1608.8,
+     1598.7,
+     1640.0,
+     1593.5,
      1606.5,
-     1624.5,
-     1613.2
+     1586.1,
+     1586.1,
+     1572.3,
+     1560.3
     ],
     [
      1595.1,
-     1595.1,
-     1546.2,
-     1563.2,
-     1565.4,
-     1498.4,
-     1510.8,
-     1519.5,
-     1516.8
+     1597.8,
+     1603.2,
+     1597.7,
+     1604.7,
+     1607.2,
+     1614.8,
+     1632.3,
+     1613.5
     ],
     [
      1595.1,
-     1595.1,
-     1635.5,
-     1664.7,
-     1630.8,
-     1602.8,
-     1583.6,
-     1545.3,
-     1560.5
-    ],
-    [
-     1595.1,
-     1595.1,
-     1530.1,
-     1562.6,
-     1530.6,
-     1540.6,
-     1539.9,
-     1534.5,
-     1553.6
-    ],
-    [
-     1595.1,
-     1595.1,
-     1537.2,
-     1515.1,
-     1547.7,
-     1544.1,
-     1516.1,
-     1534.5,
-     1510.9
-    ],
-    [
-     1595.1,
-     1595.1,
-     1588.5,
-     1568.8,
+     1596.2,
+     1534.9,
+     1557.6,
      1572.5,
-     1509.7,
-     1516.3,
-     1492.5,
-     1501.9
+     1581.2,
+     1573.8,
+     1567.1,
+     1592.4
     ],
     [
      1595.1,
-     1595.1,
-     1582.2,
-     1595.7,
-     1569.0,
-     1576.0,
-     1565.2,
-     1574.0,
-     1547.8
+     1569.7,
+     1529.4,
+     1571.6,
+     1593.3,
+     1591.2,
+     1571.3,
+     1636.7,
+     1582.8
     ],
     [
      1595.1,
+     1596.3,
+     1598.0,
+     1606.8,
+     1621.1,
+     1625.1,
+     1653.1,
+     1677.6,
+     1657.1
+    ],
+    [
      1595.1,
-     1607.1,
-     1622.1,
-     1633.5,
-     1669.7,
-     1662.5,
-     1633.6,
-     1636.5
+     1598.7,
+     1571.0,
+     1593.3,
+     1610.0,
+     1611.7,
+     1591.3,
+     1555.8,
+     1530.5
+    ],
+    [
+     1595.1,
+     1600.1,
+     1527.4,
+     1532.8,
+     1546.4,
+     1580.4,
+     1609.6,
+     1595.5,
+     1579.4
+    ],
+    [
+     1595.1,
+     1597.7,
+     1590.9,
+     1570.6,
+     1548.9,
+     1557.4,
+     1550.7,
+     1567.2,
+     1587.6
+    ],
+    [
+     1595.1,
+     1596.6,
+     1614.4,
+     1605.9,
+     1555.7,
+     1552.5,
+     1562.0,
+     1589.4,
+     1629.2
+    ],
+    [
+     1595.1,
+     1597.3,
+     1566.6,
+     1564.6,
+     1545.6,
+     1562.2,
+     1510.9,
+     1504.1,
+     1450.7
+    ],
+    [
+     1595.1,
+     1598.1,
+     1544.9,
+     1521.2,
+     1469.8,
+     1414.4,
+     1397.7,
+     1440.2,
+     1430.1
+    ],
+    [
+     1595.1,
+     1601.0,
+     1582.0,
+     1570.5,
+     1607.9,
+     1621.3,
+     1651.3,
+     1574.1,
+     1578.2
     ]
    ],
    "GSW": [
     [
-     1464.3,
-     1457.5,
-     1424.8,
-     1435.4,
-     1426.0,
-     1443.1,
-     1464.3,
-     1435.7,
-     1386.5
-    ],
-    [
-     1464.3,
-     1458.6,
-     1453.3,
-     1530.5,
-     1513.7,
-     1534.1,
-     1577.9,
-     1599.1,
-     1615.8
-    ],
-    [
-     1464.3,
-     1457.2,
-     1451.7,
-     1436.5,
-     1410.6,
-     1425.4,
-     1417.7,
-     1428.7,
-     1393.9
-    ],
-    [
-     1464.3,
-     1480.9,
-     1481.2,
-     1447.2,
-     1439.6,
-     1467.0,
-     1465.3,
-     1450.1,
-     1445.0
-    ],
-    [
-     1464.3,
-     1460.0,
-     1369.6,
-     1379.7,
-     1368.9,
-     1414.7,
-     1374.8,
-     1358.0,
-     1335.5
-    ],
-    [
-     1464.3,
-     1452.8,
-     1468.0,
-     1502.7,
-     1492.8,
-     1479.2,
-     1452.2,
-     1392.0,
-     1346.3
-    ],
-    [
-     1464.3,
-     1500.6,
-     1476.3,
-     1444.8,
-     1468.1,
+     1461.2,
+     1451.9,
+     1472.8,
+     1474.5,
+     1454.1,
+     1451.9,
      1444.2,
-     1433.8,
-     1411.5,
-     1430.7
+     1477.2,
+     1463.1
     ],
     [
-     1464.3,
-     1470.4,
-     1430.7,
-     1392.2,
-     1432.2,
-     1455.9,
-     1452.9,
-     1451.1,
-     1414.8
+     1461.2,
+     1453.2,
+     1468.3,
+     1457.6,
+     1503.4,
+     1494.2,
+     1533.7,
+     1560.4,
+     1548.0
     ],
     [
-     1464.3,
+     1461.2,
+     1453.4,
+     1495.3,
+     1493.3,
+     1556.1,
+     1574.8,
+     1600.8,
+     1614.3,
+     1607.4
+    ],
+    [
+     1461.2,
+     1448.4,
+     1489.7,
+     1502.2,
+     1468.3,
+     1464.1,
+     1443.7,
+     1490.7,
+     1562.3
+    ],
+    [
+     1461.2,
+     1471.7,
+     1459.2,
+     1489.7,
+     1490.2,
+     1478.6,
+     1473.2,
+     1477.2,
+     1424.3
+    ],
+    [
+     1461.2,
+     1500.1,
+     1464.8,
+     1447.2,
+     1428.1,
+     1409.5,
+     1370.5,
+     1360.3,
+     1369.7
+    ],
+    [
+     1461.2,
+     1457.8,
+     1450.3,
+     1445.4,
+     1442.0,
+     1447.6,
+     1469.5,
+     1495.7,
+     1481.7
+    ],
+    [
+     1461.2,
+     1454.0,
+     1500.5,
+     1491.8,
+     1513.1,
+     1494.4,
+     1528.8,
+     1573.0,
+     1579.5
+    ],
+    [
+     1461.2,
+     1457.1,
+     1463.1,
+     1486.0,
+     1515.2,
+     1553.8,
+     1568.2,
+     1558.7,
+     1550.0
+    ],
+    [
+     1461.2,
+     1454.9,
+     1420.0,
+     1446.3,
+     1426.1,
+     1424.1,
+     1394.9,
+     1404.0,
+     1350.4
+    ],
+    [
+     1461.2,
+     1451.3,
+     1430.1,
+     1453.9,
+     1492.7,
+     1475.5,
+     1487.5,
+     1482.3,
+     1486.0
+    ],
+    [
+     1461.2,
+     1455.7,
+     1479.3,
+     1477.1,
+     1459.1,
      1459.3,
-     1455.3,
-     1470.5,
-     1476.6,
-     1450.6,
-     1453.8,
-     1465.5,
-     1482.7
-    ],
-    [
-     1464.3,
-     1483.9,
-     1509.5,
-     1489.0,
-     1539.6,
-     1541.7,
-     1566.9,
-     1518.3,
-     1545.8
-    ],
-    [
-     1464.3,
-     1475.6,
-     1489.4,
-     1469.3,
-     1520.6,
-     1570.0,
-     1522.1,
-     1531.6,
-     1535.7
-    ],
-    [
-     1464.3,
-     1461.6,
-     1473.3,
-     1477.4,
-     1501.7,
-     1510.1,
-     1461.7,
-     1447.0,
-     1493.6
+     1420.3,
+     1411.7,
+     1415.8
     ]
    ],
    "HOU": [
     [
      1626.5,
-     1635.9,
+     1639.3,
+     1660.4,
+     1639.5,
+     1655.7,
+     1670.5,
+     1632.7,
+     1605.9,
+     1618.4
+    ],
+    [
+     1626.5,
+     1628.2,
+     1645.5,
      1669.8,
-     1661.9,
-     1680.7,
-     1590.2,
-     1562.9,
-     1560.3,
-     1552.2
+     1621.3,
+     1625.9,
+     1587.0,
+     1600.6,
+     1579.6
     ],
     [
      1626.5,
-     1631.3,
-     1647.3,
-     1690.5,
-     1702.1,
-     1689.6,
-     1648.7,
-     1664.6,
-     1693.8
+     1625.1,
+     1621.5,
+     1632.1,
+     1643.5,
+     1673.0,
+     1671.0,
+     1653.5,
+     1652.7
     ],
     [
      1626.5,
-     1633.7,
-     1629.6,
-     1575.9,
-     1571.2,
-     1605.6,
-     1550.0,
-     1555.1,
-     1534.1
+     1628.8,
+     1607.5,
+     1574.0,
+     1578.1,
+     1602.5,
+     1591.2,
+     1576.2,
+     1559.4
     ],
     [
      1626.5,
-     1607.8,
-     1565.1,
-     1544.3,
-     1524.6,
-     1527.4,
-     1521.8,
-     1470.5,
-     1519.4
+     1620.1,
+     1626.2,
+     1605.1,
+     1592.1,
+     1590.7,
+     1614.8,
+     1605.5,
+     1643.1
     ],
     [
      1626.5,
-     1615.1,
-     1606.3,
-     1574.3,
-     1584.4,
-     1610.4,
-     1617.5,
-     1646.1,
-     1648.4
+     1598.5,
+     1590.9,
+     1612.7,
+     1598.1,
+     1620.5,
+     1629.1,
+     1654.1,
+     1676.9
     ],
     [
      1626.5,
-     1636.4,
-     1632.8,
-     1588.1,
-     1571.2,
-     1564.3,
-     1596.0,
-     1631.3,
-     1638.7
+     1620.7,
+     1571.0,
+     1564.7,
+     1579.9,
+     1597.1,
+     1590.8,
+     1585.7,
+     1604.0
     ],
     [
      1626.5,
-     1606.7,
-     1638.3,
-     1596.2,
-     1625.7,
-     1615.6,
-     1610.3,
-     1628.7,
-     1606.8
-    ],
-    [
-     1626.5,
-     1631.9,
-     1645.7,
-     1643.2,
-     1643.3,
-     1644.8,
-     1675.6,
-     1665.0,
-     1698.9
-    ],
-    [
-     1626.5,
-     1637.0,
-     1648.4,
-     1644.2,
-     1652.4,
-     1657.0,
-     1631.6,
-     1616.3,
-     1625.0
-    ],
-    [
-     1626.5,
-     1616.9,
-     1631.7,
+     1621.5,
      1635.0,
-     1574.4,
-     1560.7,
-     1521.9,
-     1501.9,
-     1512.3
+     1675.5,
+     1653.8,
+     1678.1,
+     1678.9,
+     1652.4,
+     1639.2
     ],
     [
      1626.5,
-     1632.5,
-     1622.8,
-     1606.8,
-     1625.2,
-     1627.5,
-     1649.7,
-     1615.2,
-     1580.5
+     1641.5,
+     1600.1,
+     1590.8,
+     1635.6,
+     1601.9,
+     1624.8,
+     1631.4,
+     1649.6
     ],
     [
      1626.5,
-     1621.2,
-     1637.2,
-     1642.5,
-     1670.1,
-     1607.2,
-     1608.1,
-     1630.8,
-     1639.4
+     1629.8,
+     1608.6,
+     1622.3,
+     1573.6,
+     1561.4,
+     1554.3,
+     1587.6,
+     1565.4
+    ],
+    [
+     1626.5,
+     1633.4,
+     1625.5,
+     1605.9,
+     1568.3,
+     1580.8,
+     1583.0,
+     1622.5,
+     1550.5
+    ],
+    [
+     1626.5,
+     1623.7,
+     1664.7,
+     1652.0,
+     1633.8,
+     1634.9,
+     1644.8,
+     1644.3,
+     1671.4
     ]
    ],
    "IND": [
     [
      1476.8,
-     1487.7,
+     1482.2,
+     1484.9,
+     1520.9,
+     1516.2,
+     1521.3,
+     1493.8,
+     1458.2,
+     1464.8
+    ],
+    [
+     1476.8,
+     1485.0,
+     1513.2,
+     1490.0,
+     1487.8,
+     1470.3,
      1496.6,
-     1525.6,
-     1458.5,
-     1469.4,
-     1471.5,
-     1490.4,
-     1491.4
+     1552.3,
+     1550.0
     ],
     [
-     1476.8,
-     1480.5,
-     1487.6,
-     1507.0,
-     1496.9,
-     1515.9,
-     1507.5,
-     1506.6,
-     1455.5
-    ],
-    [
-     1476.8,
-     1461.4,
      1476.8,
      1480.2,
-     1481.7,
-     1511.4,
-     1512.1,
-     1532.9,
-     1546.5
+     1468.3,
+     1424.8,
+     1428.0,
+     1428.5,
+     1421.9,
+     1420.4,
+     1437.0
     ],
     [
      1476.8,
-     1443.5,
-     1431.5,
-     1396.0,
-     1446.2,
-     1446.7,
-     1446.7,
-     1460.8,
-     1500.3
+     1468.0,
+     1451.7,
+     1464.0,
+     1458.7,
+     1418.8,
+     1422.5,
+     1424.0,
+     1445.4
     ],
     [
      1476.8,
-     1454.1,
-     1458.8,
-     1437.2,
-     1398.9,
-     1388.4,
-     1420.8,
-     1430.9,
-     1451.4
+     1480.2,
+     1498.1,
+     1509.3,
+     1497.3,
+     1456.0,
+     1445.1,
+     1453.2,
+     1390.0
     ],
     [
      1476.8,
-     1486.6,
-     1473.5,
-     1416.0,
-     1442.9,
-     1432.4,
-     1406.7,
-     1377.1,
-     1410.9
+     1484.7,
+     1456.0,
+     1450.8,
+     1431.4,
+     1456.0,
+     1498.6,
+     1540.0,
+     1496.9
     ],
     [
      1476.8,
-     1480.5,
-     1515.9,
-     1496.4,
-     1497.0,
-     1522.3,
-     1518.5,
-     1501.7,
-     1466.6
-    ],
-    [
-     1476.8,
-     1448.7,
-     1406.9,
-     1448.3,
-     1464.2,
-     1501.9,
-     1485.1,
-     1486.6,
-     1477.7
-    ],
-    [
-     1476.8,
-     1484.5,
-     1488.2,
+     1470.7,
+     1431.7,
+     1421.4,
+     1418.0,
+     1390.1,
+     1428.7,
      1435.3,
-     1440.7,
-     1489.7,
-     1533.9,
-     1574.0,
-     1552.4
+     1474.0
     ],
     [
      1476.8,
-     1484.5,
-     1506.1,
-     1466.3,
-     1478.7,
-     1463.9,
-     1483.0,
-     1492.7,
-     1463.0
+     1469.8,
+     1477.3,
+     1558.9,
+     1542.8,
+     1594.0,
+     1589.2,
+     1576.6,
+     1637.3
     ],
     [
      1476.8,
-     1457.7,
-     1431.1,
-     1454.4,
-     1515.8,
-     1521.7,
-     1537.9,
-     1542.1,
-     1512.1
+     1479.9,
+     1472.9,
+     1510.7,
+     1534.7,
+     1561.3,
+     1593.0,
+     1598.6,
+     1535.2
     ],
     [
      1476.8,
-     1480.2,
-     1522.7,
-     1493.3,
-     1530.4,
-     1552.2,
-     1562.8,
-     1552.4,
-     1553.4
+     1463.8,
+     1463.3,
+     1437.8,
+     1443.3,
+     1455.6,
+     1468.5,
+     1429.4,
+     1499.6
+    ],
+    [
+     1476.8,
+     1458.4,
+     1468.6,
+     1506.4,
+     1486.6,
+     1494.5,
+     1497.4,
+     1491.5,
+     1491.7
+    ],
+    [
+     1476.8,
+     1481.6,
+     1483.2,
+     1490.1,
+     1467.0,
+     1418.4,
+     1392.9,
+     1389.6,
+     1366.5
     ]
    ],
    "LAC": [
     [
      1388.5,
-     1377.5,
-     1369.6,
-     1360.3,
-     1364.1,
-     1397.3,
-     1374.4,
-     1376.9,
-     1399.7
-    ],
-    [
-     1388.5,
-     1384.8,
-     1354.5,
-     1354.0,
-     1356.9,
-     1358.1,
-     1399.2,
-     1439.4,
-     1478.2
-    ],
-    [
-     1388.5,
-     1403.9,
-     1389.7,
-     1407.5,
-     1410.1,
-     1382.2,
-     1420.1,
-     1470.0,
-     1398.0
-    ],
-    [
-     1388.5,
-     1421.8,
-     1427.2,
-     1450.7,
-     1427.2,
-     1432.1,
-     1469.1,
-     1539.0,
-     1577.7
-    ],
-    [
-     1388.5,
+     1383.1,
      1411.2,
-     1383.6,
-     1367.0,
-     1347.6,
-     1411.8,
-     1425.5,
-     1442.7,
-     1474.0
-    ],
-    [
-     1388.5,
-     1378.7,
-     1401.2,
-     1417.1,
-     1395.7,
-     1415.0,
-     1390.7,
-     1363.6,
-     1360.1
-    ],
-    [
-     1388.5,
-     1384.8,
-     1401.9,
-     1384.1,
-     1347.4,
-     1336.1,
-     1313.6,
-     1326.1,
-     1303.5
-    ],
-    [
-     1388.5,
-     1416.6,
-     1402.1,
-     1411.9,
-     1417.2,
-     1392.6,
-     1448.3,
-     1437.9,
-     1470.6
-    ],
-    [
-     1388.5,
-     1380.8,
-     1415.8,
-     1399.5,
-     1378.6,
-     1427.9,
-     1463.1,
-     1449.3,
-     1425.5
-    ],
-    [
-     1388.5,
-     1380.8,
-     1377.9,
-     1357.4,
+     1379.9,
+     1403.3,
      1358.0,
-     1405.7,
-     1417.1,
-     1379.5,
-     1352.3
+     1387.9,
+     1359.5,
+     1373.8
     ],
     [
      1388.5,
-     1407.6,
-     1414.5,
-     1414.8,
-     1430.2,
-     1403.1,
-     1422.6,
-     1400.0,
-     1403.5
+     1380.3,
+     1389.2,
+     1355.2,
+     1345.3,
+     1310.2,
+     1289.5,
+     1294.0,
+     1332.5
     ],
     [
      1388.5,
      1385.1,
-     1361.3,
-     1406.3,
-     1372.1,
-     1373.9,
-     1378.6,
-     1366.0,
-     1405.0
+     1366.4,
+     1415.7,
+     1474.2,
+     1508.6,
+     1535.4,
+     1568.7,
+     1545.6
+    ],
+    [
+     1388.5,
+     1397.3,
+     1415.1,
+     1406.5,
+     1406.8,
+     1427.1,
+     1465.6,
+     1422.3,
+     1396.4
+    ],
+    [
+     1388.5,
+     1385.1,
+     1361.1,
+     1367.0,
+     1353.0,
+     1337.2,
+     1334.6,
+     1350.7,
+     1385.4
+    ],
+    [
+     1388.5,
+     1380.6,
+     1420.1,
+     1415.8,
+     1400.2,
+     1392.4,
+     1384.7,
+     1365.3,
+     1352.8
+    ],
+    [
+     1388.5,
+     1394.5,
+     1393.5,
+     1341.5,
+     1315.1,
+     1321.8,
+     1310.8,
+     1312.3,
+     1296.8
+    ],
+    [
+     1388.5,
+     1395.5,
+     1370.5,
+     1389.1,
+     1391.0,
+     1357.6,
+     1337.5,
+     1304.7,
+     1280.8
+    ],
+    [
+     1388.5,
+     1385.4,
+     1413.4,
+     1390.4,
+     1403.6,
+     1365.2,
+     1339.4,
+     1318.0,
+     1306.5
+    ],
+    [
+     1388.5,
+     1401.5,
+     1403.8,
+     1412.3,
+     1402.6,
+     1406.2,
+     1468.5,
+     1463.9,
+     1454.9
+    ],
+    [
+     1388.5,
+     1406.9,
+     1452.0,
+     1402.7,
+     1486.3,
+     1518.1,
+     1522.5,
+     1537.9,
+     1563.1
+    ],
+    [
+     1388.5,
+     1383.7,
+     1457.2,
+     1427.2,
+     1450.5,
+     1430.3,
+     1410.9,
+     1406.7,
+     1455.6
     ]
    ],
    "LAL": [
     [
      1589.3,
-     1579.9,
-     1612.3,
-     1596.3,
-     1620.6,
-     1627.6,
-     1646.7,
-     1634.9,
-     1677.7
+     1585.8,
+     1594.8,
+     1486.7,
+     1478.4,
+     1481.6,
+     1471.4,
+     1451.5,
+     1460.4
     ],
     [
      1589.3,
-     1584.5,
-     1561.5,
-     1559.8,
-     1535.2,
-     1541.6,
-     1572.0,
-     1589.2,
-     1542.6
+     1595.6,
+     1588.5,
+     1573.3,
+     1544.7,
+     1525.9,
+     1555.0,
+     1508.8,
+     1470.5
     ],
     [
      1589.3,
-     1582.1,
-     1589.6,
-     1567.9,
-     1557.0,
-     1556.6,
-     1583.9,
-     1588.3,
-     1628.0
+     1598.4,
+     1623.1,
+     1630.5,
+     1629.6,
+     1611.5,
+     1555.5,
+     1527.0,
+     1515.9
     ],
     [
      1589.3,
-     1608.0,
-     1607.8,
-     1607.6,
-     1537.7,
-     1542.4,
-     1546.6,
-     1551.8,
-     1573.5
+     1599.8,
+     1596.6,
+     1596.8,
+     1624.9,
+     1598.3,
+     1620.1,
+     1606.9,
+     1645.3
     ],
     [
      1589.3,
-     1600.7,
-     1556.3,
-     1521.2,
-     1499.9,
-     1476.4,
-     1466.1,
-     1511.4,
-     1486.7
+     1585.2,
+     1575.3,
+     1563.7,
+     1600.9,
+     1558.7,
+     1538.3,
+     1553.1,
+     1579.1
     ],
     [
      1589.3,
-     1579.3,
-     1592.2,
-     1565.0,
-     1587.0,
-     1604.5,
-     1605.8,
-     1591.6,
-     1569.2
-    ],
-    [
-     1589.3,
-     1609.1,
-     1603.7,
-     1598.0,
-     1566.6,
-     1581.2,
-     1570.0,
-     1561.0,
-     1580.1
-    ],
-    [
-     1589.3,
-     1583.9,
-     1565.4,
-     1580.8,
-     1565.4,
-     1597.4,
-     1613.5,
-     1592.1,
-     1511.1
-    ],
-    [
-     1589.3,
-     1578.8,
-     1566.3,
-     1564.4,
-     1566.9,
-     1547.2,
-     1580.4,
-     1564.2,
-     1569.5
-    ],
-    [
-     1589.3,
-     1598.9,
-     1595.3,
-     1603.2,
-     1604.3,
-     1574.6,
-     1571.4,
+     1578.3,
+     1587.3,
+     1594.8,
+     1605.0,
      1590.4,
-     1637.9
+     1556.6,
+     1549.0,
+     1526.2
     ],
     [
      1589.3,
-     1583.3,
-     1571.9,
-     1537.6,
-     1539.8,
-     1537.9,
-     1510.3,
-     1527.6,
-     1549.9
+     1598.4,
+     1557.8,
+     1593.3,
+     1600.2,
+     1598.0,
+     1565.8,
+     1550.5,
+     1542.2
     ],
     [
      1589.3,
-     1594.5,
-     1536.2,
-     1541.7,
-     1532.6,
-     1533.2,
-     1559.1,
-     1568.0,
-     1593.4
+     1601.5,
+     1587.0,
+     1609.7,
+     1632.5,
+     1599.5,
+     1516.0,
+     1535.8,
+     1527.6
+    ],
+    [
+     1589.3,
+     1578.3,
+     1604.3,
+     1646.0,
+     1646.4,
+     1651.2,
+     1666.2,
+     1687.6,
+     1635.1
+    ],
+    [
+     1589.3,
+     1592.3,
+     1628.8,
+     1643.7,
+     1638.0,
+     1633.4,
+     1635.1,
+     1641.5,
+     1620.6
+    ],
+    [
+     1589.3,
+     1592.3,
+     1603.1,
+     1558.4,
+     1577.3,
+     1579.9,
+     1557.0,
+     1585.2,
+     1619.8
+    ],
+    [
+     1589.3,
+     1597.5,
+     1619.4,
+     1556.4,
+     1564.0,
+     1532.9,
+     1540.3,
+     1510.6,
+     1516.4
     ]
    ],
    "MEM": [
     [
      1523.7,
-     1520.0,
-     1502.8,
-     1527.5,
-     1500.4,
-     1490.6,
-     1481.0,
-     1463.6,
-     1425.9
+     1515.0,
+     1510.0,
+     1551.4,
+     1555.7,
+     1543.8,
+     1569.8,
+     1547.3,
+     1555.5
     ],
     [
      1523.7,
-     1532.1,
-     1502.8,
-     1479.9,
-     1475.3,
-     1475.7,
-     1521.0,
-     1559.9,
-     1567.2
+     1516.9,
+     1522.5,
+     1539.6,
+     1491.0,
+     1466.7,
+     1399.4,
+     1416.9,
+     1423.0
     ],
     [
      1523.7,
-     1536.8,
-     1530.1,
-     1554.1,
-     1540.1,
-     1559.3,
-     1552.5,
-     1566.4,
-     1558.1
+     1532.9,
+     1541.4,
+     1552.4,
+     1513.8,
+     1509.0,
+     1505.3,
+     1540.2,
+     1566.1
     ],
     [
      1523.7,
-     1516.1,
-     1552.5,
-     1576.4,
-     1566.1,
-     1597.5,
-     1637.9,
-     1617.5,
-     1612.0
-    ],
-    [
-     1523.7,
-     1521.0,
-     1507.5,
-     1513.7,
-     1538.3,
-     1553.3,
-     1537.2,
-     1552.5,
-     1535.9
-    ],
-    [
-     1523.7,
-     1517.5,
-     1494.6,
-     1485.8,
-     1506.9,
-     1482.3,
-     1476.2,
-     1457.9,
-     1501.2
-    ],
-    [
-     1523.7,
-     1541.8,
-     1551.1,
-     1531.2,
+     1539.0,
      1526.2,
-     1499.8,
-     1515.5,
-     1535.1,
-     1539.6
+     1528.5,
+     1514.8,
+     1522.2,
+     1493.3,
+     1516.9,
+     1506.1
+    ],
+    [
+     1523.7,
+     1539.7,
+     1529.6,
+     1523.0,
+     1509.6,
+     1527.9,
+     1531.1,
+     1540.4,
+     1570.6
+    ],
+    [
+     1523.7,
+     1540.4,
+     1546.8,
+     1552.1,
+     1501.9,
+     1527.4,
+     1486.2,
+     1508.4,
+     1506.3
+    ],
+    [
+     1523.7,
+     1518.1,
+     1553.2,
+     1554.9,
+     1538.5,
+     1564.4,
+     1553.9,
+     1568.3,
+     1561.4
     ],
     [
      1523.7,
      1533.7,
-     1516.9,
-     1487.5,
-     1482.3,
-     1520.6,
-     1516.1,
-     1482.7,
-     1498.1
+     1523.3,
+     1491.5,
+     1462.3,
+     1472.1,
+     1478.9,
+     1428.2,
+     1483.8
     ],
     [
      1523.7,
-     1515.5,
-     1512.0,
-     1509.7,
-     1537.7,
-     1524.5,
-     1515.6,
-     1440.9,
-     1451.0
-    ],
-    [
+     1519.0,
      1523.7,
-     1532.1,
-     1522.1,
-     1540.8,
-     1573.3,
-     1589.9,
-     1595.0,
-     1589.3,
-     1548.3
-    ],
-    [
-     1523.7,
-     1513.2,
-     1472.5,
-     1504.7,
-     1499.5,
-     1496.8,
-     1496.8,
-     1538.2,
-     1567.5
-    ],
-    [
-     1523.7,
-     1531.2,
-     1500.0,
-     1478.6,
-     1500.6,
-     1482.7,
+     1499.7,
      1508.5,
-     1543.8,
-     1536.3
+     1536.7,
+     1538.4,
+     1567.1,
+     1565.7
+    ],
+    [
+     1523.7,
+     1519.6,
+     1549.9,
+     1575.9,
+     1535.6,
+     1521.6,
+     1535.6,
+     1555.8,
+     1541.4
+    ],
+    [
+     1523.7,
+     1534.5,
+     1503.3,
+     1530.5,
+     1569.2,
+     1588.6,
+     1602.1,
+     1621.0,
+     1602.1
+    ],
+    [
+     1523.7,
+     1516.6,
+     1551.0,
+     1556.8,
+     1564.8,
+     1603.8,
+     1593.4,
+     1596.4,
+     1538.9
     ]
    ],
    "MIA": [
     [
      1514.8,
-     1504.4,
-     1515.8,
-     1443.8,
-     1487.6,
-     1461.1,
-     1437.3,
-     1461.6,
-     1467.7
-    ],
-    [
-     1514.8,
-     1504.8,
-     1517.2,
-     1497.0,
-     1486.1,
-     1530.7,
-     1519.3,
-     1523.6,
-     1531.2
-    ],
-    [
-     1514.8,
-     1529.8,
-     1566.2,
-     1582.8,
-     1621.2,
-     1635.5,
-     1593.7,
-     1588.2,
-     1620.9
-    ],
-    [
-     1514.8,
-     1518.8,
-     1512.7,
-     1541.4,
-     1539.8,
-     1535.2,
-     1510.7,
-     1534.1,
-     1545.2
-    ],
-    [
-     1514.8,
-     1519.6,
-     1483.7,
-     1438.4,
-     1487.4,
-     1484.4,
-     1468.8,
-     1465.0,
-     1457.7
-    ],
-    [
-     1514.8,
-     1510.8,
-     1536.1,
-     1499.7,
-     1491.5,
-     1507.0,
-     1471.1,
-     1480.2,
-     1496.8
-    ],
-    [
-     1514.8,
-     1503.4,
-     1522.4,
-     1547.1,
-     1543.7,
-     1564.9,
-     1576.7,
-     1568.8,
-     1598.3
-    ],
-    [
-     1514.8,
-     1518.8,
-     1464.5,
-     1425.4,
-     1428.3,
-     1405.9,
-     1422.5,
-     1417.5,
-     1462.4
+     1507.4,
+     1492.4,
+     1491.1,
+     1487.8,
+     1516.4,
+     1488.1,
+     1492.5,
+     1521.3
     ],
     [
      1514.8,
      1504.1,
-     1498.5,
-     1489.4,
-     1444.1,
-     1462.1,
-     1425.2,
-     1372.7,
-     1383.2
+     1517.2,
+     1496.7,
+     1477.5,
+     1459.4,
+     1439.9,
+     1423.3,
+     1419.4
     ],
     [
      1514.8,
-     1505.2,
-     1527.2,
-     1518.5,
-     1519.1,
-     1549.5,
-     1532.5,
-     1511.1,
-     1508.4
+     1518.8,
+     1506.3,
+     1454.3,
+     1424.2,
+     1400.4,
+     1417.7,
+     1460.2,
+     1468.3
     ],
     [
      1514.8,
-     1506.7,
-     1519.5,
-     1509.9,
-     1485.2,
-     1453.2,
-     1451.4,
-     1455.9,
-     1421.1
+     1527.4,
+     1511.3,
+     1534.3,
+     1545.2,
+     1528.5,
+     1551.0,
+     1540.8,
+     1531.3
     ],
     [
      1514.8,
-     1506.7,
-     1529.2,
-     1533.8,
-     1466.7,
-     1509.8,
-     1482.8,
-     1501.6,
-     1505.2
+     1504.8,
+     1461.4,
+     1465.7,
+     1399.9,
+     1409.9,
+     1411.8,
+     1405.2,
+     1396.5
+    ],
+    [
+     1514.8,
+     1519.6,
+     1547.7,
+     1607.8,
+     1528.6,
+     1542.7,
+     1474.1,
+     1422.3,
+     1405.7
+    ],
+    [
+     1514.8,
+     1508.6,
+     1474.1,
+     1492.1,
+     1486.0,
+     1463.5,
+     1489.2,
+     1501.1,
+     1490.0
+    ],
+    [
+     1514.8,
+     1504.1,
+     1481.9,
+     1466.5,
+     1462.7,
+     1427.5,
+     1460.6,
+     1496.2,
+     1472.8
+    ],
+    [
+     1514.8,
+     1523.1,
+     1460.1,
+     1452.5,
+     1461.2,
+     1458.2,
+     1477.8,
+     1446.6,
+     1416.8
+    ],
+    [
+     1514.8,
+     1512.3,
+     1450.7,
+     1416.6,
+     1414.8,
+     1367.1,
+     1385.5,
+     1411.8,
+     1434.1
+    ],
+    [
+     1514.8,
+     1525.0,
+     1510.4,
+     1508.4,
+     1481.6,
+     1537.4,
+     1540.1,
+     1543.9,
+     1532.9
+    ],
+    [
+     1514.8,
+     1532.6,
+     1530.1,
+     1494.6,
+     1480.1,
+     1437.5,
+     1455.3,
+     1453.3,
+     1451.0
     ]
    ],
    "MIL": [
     [
      1318.9,
+     1317.3,
+     1317.7,
+     1335.5,
+     1340.4,
+     1334.1,
+     1319.9,
+     1317.9,
+     1354.7
+    ],
+    [
+     1318.9,
+     1316.5,
+     1315.8,
+     1292.2,
+     1290.6,
+     1304.8,
+     1290.1,
+     1291.1,
+     1296.8
+    ],
+    [
+     1318.9,
+     1315.7,
+     1319.9,
+     1308.2,
+     1308.2,
+     1289.2,
+     1292.4,
+     1287.9,
+     1348.7
+    ],
+    [
+     1318.9,
      1318.1,
-     1318.4,
-     1292.9,
-     1297.9,
-     1301.7,
-     1303.4,
-     1268.6,
-     1258.5
+     1330.9,
+     1349.5,
+     1341.1,
+     1355.8,
+     1313.0,
+     1309.8,
+     1298.0
     ],
     [
      1318.9,
-     1316.9,
-     1368.6,
-     1370.5,
-     1396.5,
-     1378.0,
-     1348.8,
-     1355.0,
-     1334.6
-    ],
-    [
-     1318.9,
-     1316.1,
-     1287.8,
-     1267.4,
-     1292.0,
-     1318.2,
-     1316.1,
-     1329.1,
-     1389.1
-    ],
-    [
-     1318.9,
-     1336.1,
-     1301.0,
-     1342.7,
-     1322.0,
-     1346.0,
-     1352.0,
+     1317.3,
+     1369.9,
+     1329.2,
+     1321.3,
      1325.3,
-     1301.9
-    ],
-    [
-     1318.9,
-     1317.2,
-     1355.5,
-     1333.7,
-     1324.9,
-     1353.1,
-     1377.5,
-     1373.5,
-     1371.5
-    ],
-    [
-     1318.9,
-     1318.1,
-     1288.5,
-     1305.5,
-     1298.5,
-     1312.7,
-     1332.3,
-     1348.4,
-     1344.2
-    ],
-    [
-     1318.9,
-     1318.2,
-     1302.1,
-     1329.6,
-     1325.2,
-     1322.6,
-     1313.4,
-     1358.9,
-     1360.1
-    ],
-    [
-     1318.9,
-     1316.7,
-     1354.2,
-     1368.5,
-     1352.3,
-     1406.9,
-     1443.4,
-     1455.9,
-     1430.6
+     1312.2,
+     1324.4,
+     1300.8
     ],
     [
      1318.9,
      1317.6,
-     1285.4,
-     1314.0,
-     1321.4,
-     1340.8,
-     1391.7,
-     1381.7,
-     1419.5
+     1302.8,
+     1334.5,
+     1330.7,
+     1351.1,
+     1377.4,
+     1388.6,
+     1411.1
     ],
     [
      1318.9,
-     1317.2,
-     1291.7,
-     1356.6,
-     1340.8,
-     1383.1,
-     1396.6,
-     1418.0,
-     1407.6
-    ],
-    [
-     1318.9,
-     1316.7,
-     1358.7,
-     1366.6,
-     1322.3,
-     1355.5,
-     1319.8,
-     1331.0,
-     1307.6
+     1317.5,
+     1359.3,
+     1345.9,
+     1375.2,
+     1336.8,
+     1314.6,
+     1294.0,
+     1258.9
     ],
     [
      1318.9,
      1317.4,
-     1327.1,
-     1325.8,
-     1341.8,
-     1369.3,
-     1331.0,
-     1359.0,
-     1361.5
+     1330.6,
+     1333.5,
+     1348.3,
+     1345.1,
+     1334.3,
+     1380.8,
+     1418.8
+    ],
+    [
+     1318.9,
+     1316.6,
+     1321.3,
+     1321.3,
+     1359.4,
+     1376.1,
+     1356.9,
+     1348.2,
+     1336.6
+    ],
+    [
+     1318.9,
+     1315.5,
+     1390.4,
+     1399.2,
+     1493.0,
+     1488.7,
+     1467.9,
+     1434.5,
+     1455.4
+    ],
+    [
+     1318.9,
+     1338.5,
+     1363.6,
+     1375.0,
+     1399.9,
+     1414.2,
+     1455.1,
+     1462.0,
+     1512.5
+    ],
+    [
+     1318.9,
+     1342.1,
+     1322.9,
+     1343.3,
+     1323.8,
+     1347.0,
+     1365.4,
+     1362.3,
+     1319.0
     ]
    ],
    "MIN": [
     [
-     1572.1,
-     1562.1,
-     1569.0,
-     1530.5,
-     1542.0,
-     1519.7,
-     1537.8,
-     1530.8,
-     1520.0
+     1583.9,
+     1583.9,
+     1574.0,
+     1600.6,
+     1527.0,
+     1522.5,
+     1518.8,
+     1492.6,
+     1481.0
     ],
     [
-     1572.1,
-     1564.3,
-     1561.5,
-     1530.9,
-     1508.5,
-     1510.1,
-     1502.3,
-     1464.9,
-     1454.0
+     1583.9,
+     1583.9,
+     1602.2,
+     1591.5,
+     1583.8,
+     1629.9,
+     1636.1,
+     1644.9,
+     1673.9
     ],
     [
-     1572.1,
-     1576.2,
-     1553.8,
-     1519.6,
-     1525.8,
-     1500.7,
-     1515.4,
-     1517.6,
-     1544.6
+     1583.9,
+     1583.9,
+     1561.7,
+     1569.2,
+     1586.7,
+     1588.3,
+     1620.4,
+     1645.0,
+     1623.5
     ],
     [
+     1583.9,
+     1583.9,
+     1580.4,
+     1545.2,
+     1562.0,
+     1577.1,
      1572.1,
-     1599.0,
-     1578.2,
-     1595.6,
-     1606.5,
-     1662.0,
-     1615.0,
-     1646.8,
-     1594.0
+     1532.5,
+     1550.8
     ],
     [
-     1572.1,
-     1557.8,
-     1567.7,
-     1581.0,
-     1570.8,
-     1584.8,
-     1602.9,
-     1586.8,
-     1553.7
+     1583.9,
+     1583.9,
+     1574.1,
+     1554.4,
+     1553.6,
+     1558.3,
+     1513.9,
+     1527.8,
+     1513.1
     ],
     [
-     1572.1,
-     1579.3,
-     1602.3,
-     1529.6,
-     1515.8,
-     1502.9,
-     1480.1,
-     1447.0,
-     1472.7
+     1583.9,
+     1583.9,
+     1569.2,
+     1564.6,
+     1523.2,
+     1572.3,
+     1533.9,
+     1538.9,
+     1595.3
     ],
     [
-     1572.1,
-     1566.2,
-     1533.1,
-     1566.2,
-     1594.7,
-     1562.6,
-     1556.9,
-     1569.1,
-     1572.9
+     1583.9,
+     1583.9,
+     1568.2,
+     1551.1,
+     1551.7,
+     1527.2,
+     1548.1,
+     1541.6,
+     1487.0
     ],
     [
-     1572.1,
-     1567.4,
-     1610.0,
-     1594.0,
-     1556.9,
-     1525.4,
-     1514.9,
-     1516.4,
-     1567.6
+     1583.9,
+     1583.9,
+     1594.3,
+     1618.9,
+     1648.5,
+     1637.7,
+     1630.2,
+     1582.5,
+     1568.5
     ],
     [
-     1572.1,
-     1577.0,
-     1566.9,
-     1587.1,
-     1557.9,
-     1505.9,
-     1456.6,
-     1493.9,
-     1530.1
+     1583.9,
+     1583.9,
+     1588.2,
+     1583.8,
+     1622.0,
+     1626.0,
+     1612.9,
+     1610.4,
+     1603.0
     ],
     [
-     1572.1,
-     1569.7,
-     1573.3,
-     1599.7,
-     1559.6,
-     1556.9,
-     1524.9,
-     1558.0,
-     1556.1
+     1583.9,
+     1583.9,
+     1561.4,
+     1570.4,
+     1531.3,
+     1552.5,
+     1559.5,
+     1570.1,
+     1595.8
     ],
     [
-     1572.1,
-     1581.3,
-     1593.2,
-     1532.8,
-     1507.2,
-     1499.0,
-     1495.5,
-     1511.1,
-     1475.1
+     1583.9,
+     1583.9,
+     1577.5,
+     1603.3,
+     1639.0,
+     1616.3,
+     1602.8,
+     1599.3,
+     1583.7
     ],
     [
-     1572.1,
-     1585.2,
-     1558.7,
-     1572.9,
-     1584.3,
-     1567.5,
-     1530.6,
-     1565.7,
-     1522.4
+     1583.9,
+     1583.9,
+     1545.0,
+     1553.6,
+     1553.1,
+     1568.6,
+     1532.3,
+     1536.3,
+     1475.5
     ]
    ],
    "NOP": [
     [
-     1347.2,
-     1343.5,
-     1379.3,
-     1395.4,
-     1412.1,
-     1429.4,
-     1403.8,
-     1366.4,
-     1378.1
+     1342.6,
+     1339.0,
+     1327.0,
+     1358.9,
+     1331.9,
+     1326.9,
+     1338.7,
+     1363.9,
+     1382.0
     ],
     [
-     1347.2,
-     1344.5,
-     1348.7,
-     1346.0,
-     1340.2,
-     1368.3,
-     1339.6,
-     1358.6,
-     1340.7
-    ],
-    [
-     1347.2,
-     1361.3,
-     1315.1,
-     1312.5,
-     1298.7,
-     1300.9,
-     1334.7,
-     1322.4,
-     1312.7
-    ],
-    [
-     1347.2,
-     1342.8,
-     1347.8,
-     1371.5,
-     1407.7,
-     1450.3,
-     1510.3,
-     1524.9,
-     1545.8
-    ],
-    [
-     1347.2,
-     1344.8,
-     1344.9,
-     1360.4,
-     1348.3,
-     1331.1,
-     1379.3,
-     1353.6,
-     1360.6
-    ],
-    [
-     1347.2,
-     1344.5,
-     1323.7,
-     1324.0,
-     1313.3,
-     1310.9,
-     1276.1,
-     1300.1,
-     1299.3
-    ],
-    [
-     1347.2,
-     1342.3,
-     1336.8,
-     1349.3,
-     1349.8,
-     1336.2,
-     1376.3,
-     1349.0,
-     1356.0
-    ],
-    [
-     1347.2,
-     1345.4,
-     1354.2,
-     1377.2,
-     1356.5,
-     1374.1,
-     1361.4,
-     1362.4,
-     1338.0
-    ],
-    [
-     1347.2,
-     1341.2,
-     1401.0,
-     1409.7,
-     1404.3,
+     1342.6,
+     1339.9,
+     1353.3,
+     1433.2,
+     1431.3,
+     1424.3,
      1456.4,
-     1426.7,
-     1402.4,
-     1376.0
+     1451.3,
+     1519.3
     ],
     [
-     1347.2,
-     1344.5,
-     1309.2,
-     1320.4,
-     1371.5,
-     1423.3,
-     1416.4,
-     1400.8,
-     1354.2
+     1342.6,
+     1341.5,
+     1312.8,
+     1293.7,
+     1290.8,
+     1270.9,
+     1283.3,
+     1265.7,
+     1252.4
     ],
     [
-     1347.2,
-     1343.8,
-     1364.9,
-     1362.6,
-     1335.2,
-     1369.2,
-     1406.9,
-     1422.0,
-     1428.1
+     1342.6,
+     1368.0,
+     1347.3,
+     1339.0,
+     1342.9,
+     1333.0,
+     1360.7,
+     1381.8,
+     1391.2
     ],
     [
-     1347.2,
+     1342.6,
      1341.4,
-     1312.0,
-     1292.4,
-     1281.9,
-     1330.5,
-     1305.4,
-     1274.7,
-     1281.3
+     1356.3,
+     1333.6,
+     1344.1,
+     1317.4,
+     1373.1,
+     1350.9,
+     1355.6
+    ],
+    [
+     1342.6,
+     1339.0,
+     1302.4,
+     1320.4,
+     1311.8,
+     1285.4,
+     1309.1,
+     1291.1,
+     1289.4
+    ],
+    [
+     1342.6,
+     1337.6,
+     1363.1,
+     1342.2,
+     1313.7,
+     1317.5,
+     1299.0,
+     1299.6,
+     1294.1
+    ],
+    [
+     1342.6,
+     1340.0,
+     1378.1,
+     1388.5,
+     1341.9,
+     1419.4,
+     1371.2,
+     1389.1,
+     1392.8
+    ],
+    [
+     1342.6,
+     1341.1,
+     1377.7,
+     1405.9,
+     1415.5,
+     1435.0,
+     1476.4,
+     1468.6,
+     1492.2
+    ],
+    [
+     1342.6,
+     1340.4,
+     1353.6,
+     1353.3,
+     1370.0,
+     1413.1,
+     1461.6,
+     1480.1,
+     1463.9
+    ],
+    [
+     1342.6,
+     1339.6,
+     1374.9,
+     1374.4,
+     1379.3,
+     1374.1,
+     1397.1,
+     1393.0,
+     1406.0
+    ],
+    [
+     1342.6,
+     1336.7,
+     1353.5,
+     1364.8,
+     1410.0,
+     1400.2,
+     1442.6,
+     1436.0,
+     1455.9
     ]
    ],
    "NYK": [
     [
      1531.2,
-     1531.2,
-     1534.1,
-     1524.4,
-     1518.2,
-     1582.7,
-     1613.8,
-     1636.2,
-     1619.7
-    ],
-    [
-     1531.2,
-     1531.2,
-     1533.8,
-     1483.3,
-     1504.2,
-     1444.5,
-     1448.0,
-     1434.0,
-     1483.6
-    ],
-    [
-     1531.2,
-     1531.2,
-     1519.6,
-     1481.9,
-     1485.5,
-     1482.6,
-     1462.0,
-     1480.9,
-     1496.7
-    ],
-    [
-     1531.2,
-     1531.2,
-     1534.1,
-     1522.8,
-     1528.6,
-     1473.2,
-     1470.6,
-     1493.0,
-     1494.2
-    ],
-    [
-     1531.2,
-     1531.2,
-     1514.7,
-     1510.4,
-     1542.9,
-     1543.1,
-     1522.7,
-     1539.2,
-     1554.4
-    ],
-    [
-     1531.2,
-     1531.2,
-     1537.9,
-     1553.8,
-     1544.0,
-     1557.8,
-     1531.2,
-     1534.1,
-     1533.7
-    ],
-    [
-     1531.2,
-     1531.2,
-     1488.8,
-     1463.7,
-     1473.8,
-     1486.4,
-     1497.7,
-     1486.8,
-     1569.4
-    ],
-    [
-     1531.2,
-     1531.2,
-     1523.3,
-     1528.3,
-     1548.5,
-     1513.7,
-     1506.0,
-     1474.2,
-     1490.5
-    ],
-    [
-     1531.2,
-     1531.2,
-     1463.7,
-     1493.7,
-     1517.2,
-     1526.3,
-     1552.5,
-     1537.2,
-     1544.1
-    ],
-    [
-     1531.2,
-     1531.2,
-     1509.1,
-     1519.2,
-     1520.7,
-     1508.2,
-     1509.9,
-     1497.9,
-     1454.1
-    ],
-    [
-     1531.2,
-     1531.2,
-     1549.7,
-     1530.9,
-     1543.0,
-     1556.9,
-     1544.8,
-     1515.8,
-     1526.6
-    ],
-    [
-     1531.2,
-     1531.2,
-     1552.1,
-     1581.7,
+     1522.6,
+     1488.9,
+     1510.5,
+     1557.4,
      1559.0,
-     1550.0,
-     1559.4,
-     1557.6,
-     1596.4
+     1523.0,
+     1539.9,
+     1585.5
+    ],
+    [
+     1531.2,
+     1535.3,
+     1536.1,
+     1520.4,
+     1547.8,
+     1553.0,
+     1576.3,
+     1579.9,
+     1587.8
+    ],
+    [
+     1531.2,
+     1523.4,
+     1514.1,
+     1509.3,
+     1515.5,
+     1521.6,
+     1530.3,
+     1551.9,
+     1545.0
+    ],
+    [
+     1531.2,
+     1538.4,
+     1503.5,
+     1567.6,
+     1550.5,
+     1515.7,
+     1496.2,
+     1459.1,
+     1409.8
+    ],
+    [
+     1531.2,
+     1543.7,
+     1528.2,
+     1485.6,
+     1474.1,
+     1496.1,
+     1474.9,
+     1490.7,
+     1547.6
+    ],
+    [
+     1531.2,
+     1537.7,
+     1526.8,
+     1471.4,
+     1496.7,
+     1519.3,
+     1526.9,
+     1550.5,
+     1559.8
+    ],
+    [
+     1531.2,
+     1543.1,
+     1590.2,
+     1577.3,
+     1588.5,
+     1578.4,
+     1597.3,
+     1610.3,
+     1571.4
+    ],
+    [
+     1531.2,
+     1525.8,
+     1519.9,
+     1513.4,
+     1521.8,
+     1549.5,
+     1543.6,
+     1542.7,
+     1513.2
+    ],
+    [
+     1531.2,
+     1537.1,
+     1554.0,
+     1504.7,
+     1539.1,
+     1543.5,
+     1501.6,
+     1506.2,
+     1471.3
+    ],
+    [
+     1531.2,
+     1525.8,
+     1549.1,
+     1529.8,
+     1518.8,
+     1551.1,
+     1591.3,
+     1592.0,
+     1607.4
+    ],
+    [
+     1531.2,
+     1538.7,
+     1516.1,
+     1574.2,
+     1590.2,
+     1586.3,
+     1541.6,
+     1503.0,
+     1512.8
+    ],
+    [
+     1531.2,
+     1543.1,
+     1536.2,
+     1533.3,
+     1552.9,
+     1565.4,
+     1555.2,
+     1598.9,
+     1598.5
     ]
    ],
    "OKC": [
     [
      1594.8,
-     1595.6,
-     1558.5,
-     1566.4,
-     1536.5,
-     1548.2,
-     1567.8,
-     1566.3,
-     1557.8
+     1596.4,
+     1579.1,
+     1572.0,
+     1545.9,
+     1535.0,
+     1536.6,
+     1561.0,
+     1530.6
     ],
     [
      1594.8,
-     1596.8,
-     1573.3,
-     1529.6,
-     1551.2,
-     1545.0,
-     1528.7,
-     1522.7,
-     1541.1
+     1597.2,
+     1556.3,
+     1565.3,
+     1579.5,
+     1564.4,
+     1598.3,
+     1578.9,
+     1581.9
     ],
     [
      1594.8,
-     1597.6,
-     1593.4,
-     1637.6,
-     1609.7,
-     1549.7,
-     1585.2,
+     1597.9,
+     1615.4,
      1552.4,
-     1542.6
-    ],
-    [
-     1594.8,
-     1577.6,
-     1613.3,
-     1620.1,
-     1620.6,
-     1655.2,
-     1660.2,
-     1621.1,
-     1613.9
-    ],
-    [
-     1594.8,
-     1596.5,
-     1587.8,
-     1578.2,
-     1542.4,
-     1557.1,
-     1518.5,
-     1544.1,
-     1571.9
+     1578.3,
+     1561.2,
+     1555.8,
+     1567.7,
+     1519.6
     ],
     [
      1594.8,
      1595.6,
-     1607.5,
-     1605.4,
-     1628.1,
-     1632.2,
-     1644.7,
-     1625.7,
-     1633.7
+     1624.6,
+     1578.5,
+     1594.9,
+     1575.2,
+     1558.6,
+     1575.3,
+     1536.2
     ],
     [
      1594.8,
-     1595.5,
-     1573.4,
-     1612.8,
-     1640.2,
-     1604.0,
-     1568.8,
-     1572.2,
-     1525.0
-    ],
-    [
-     1594.8,
-     1597.0,
-     1618.5,
-     1605.3,
-     1610.9,
-     1622.6,
-     1630.3,
-     1645.0,
-     1659.6
+     1596.4,
+     1615.8,
+     1618.9,
+     1623.0,
+     1603.4,
+     1617.4,
+     1608.9,
+     1608.2
     ],
     [
      1594.8,
      1596.1,
-     1575.1,
-     1600.2,
-     1606.0,
-     1565.1,
-     1546.6,
-     1578.8,
-     1546.9
+     1518.0,
+     1504.8,
+     1542.9,
+     1558.8,
+     1607.0,
+     1614.3,
+     1614.3
     ],
     [
      1594.8,
-     1596.5,
-     1605.7,
-     1589.1,
-     1595.1,
-     1606.8,
-     1582.3,
-     1576.6,
-     1565.1
-    ],
-    [
-     1594.8,
-     1597.0,
-     1606.2,
-     1599.4,
-     1577.5,
-     1625.6,
-     1630.5,
-     1632.9,
-     1679.3
+     1596.2,
+     1584.2,
+     1581.3,
+     1570.7,
+     1606.3,
+     1624.9,
+     1602.1,
+     1605.6
     ],
     [
      1594.8,
      1596.3,
-     1583.8,
-     1609.4,
-     1571.8,
-     1541.8,
-     1586.1,
-     1596.2,
-     1598.4
+     1625.4,
+     1634.8,
+     1688.5,
+     1625.5,
+     1681.7,
+     1694.3,
+     1686.8
+    ],
+    [
+     1594.8,
+     1597.1,
+     1607.2,
+     1577.7,
+     1522.6,
+     1489.9,
+     1510.0,
+     1511.1,
+     1516.2
+    ],
+    [
+     1594.8,
+     1598.2,
+     1633.1,
+     1607.1,
+     1594.1,
+     1594.9,
+     1587.7,
+     1558.3,
+     1584.8
+    ],
+    [
+     1594.8,
+     1575.1,
+     1555.7,
+     1558.6,
+     1522.3,
+     1520.6,
+     1534.8,
+     1566.3,
+     1572.3
+    ],
+    [
+     1594.8,
+     1571.6,
+     1564.3,
+     1603.0,
+     1622.8,
+     1588.6,
+     1643.8,
+     1637.6,
+     1679.4
     ]
    ],
    "ORL": [
     [
      1521.0,
-     1518.4,
-     1512.4,
-     1513.1,
-     1487.1,
-     1498.8,
-     1499.7,
-     1521.1,
-     1546.0
-    ],
-    [
-     1521.0,
-     1512.5,
-     1552.3,
-     1535.8,
-     1476.5,
-     1516.4,
-     1522.2,
-     1558.6,
-     1566.9
-    ],
-    [
-     1521.0,
-     1515.0,
-     1540.5,
-     1559.3,
-     1562.9,
-     1578.1,
-     1607.3,
-     1604.1,
-     1621.3
-    ],
-    [
-     1521.0,
-     1506.5,
-     1493.5,
-     1477.4,
-     1517.1,
-     1583.2,
-     1620.5,
-     1611.0,
-     1610.5
-    ],
-    [
-     1521.0,
      1530.3,
-     1508.3,
-     1557.6,
-     1585.6,
-     1546.5,
-     1563.3,
-     1557.6,
-     1598.3
+     1489.1,
+     1505.2,
+     1503.1,
+     1475.3,
+     1497.6,
+     1580.5,
+     1516.0
+    ],
+    [
+     1521.0,
+     1512.1,
+     1533.3,
+     1541.0,
+     1596.4,
+     1606.7,
+     1610.4,
+     1603.5,
+     1624.2
+    ],
+    [
+     1521.0,
+     1516.9,
+     1499.1,
+     1516.4,
+     1592.3,
+     1567.3,
+     1603.1,
+     1563.7,
+     1533.8
+    ],
+    [
+     1521.0,
+     1517.8,
+     1558.2,
+     1629.3,
+     1677.1,
+     1685.8,
+     1650.1,
+     1592.8,
+     1581.6
+    ],
+    [
+     1521.0,
+     1530.9,
+     1495.7,
+     1515.2,
+     1502.2,
+     1469.4,
+     1476.9,
+     1436.4,
+     1487.5
     ],
     [
      1521.0,
      1528.4,
-     1576.5,
-     1519.6,
-     1527.2,
-     1505.3,
-     1553.4,
-     1563.2,
-     1578.1
+     1556.2,
+     1542.3,
+     1521.9,
+     1470.8,
+     1498.0,
+     1495.8,
+     1495.1
     ],
     [
      1521.0,
-     1536.0,
-     1568.3,
-     1574.5,
-     1526.2,
-     1594.5,
-     1609.0,
-     1596.3,
-     1527.5
-    ],
-    [
-     1521.0,
-     1512.9,
-     1582.4,
-     1562.2,
-     1546.0,
-     1558.4,
-     1558.5,
-     1555.5,
-     1486.9
-    ],
-    [
-     1521.0,
-     1533.2,
-     1511.0,
-     1505.5,
-     1472.3,
-     1498.4,
-     1480.1,
-     1489.1,
-     1411.4
-    ],
-    [
-     1521.0,
-     1507.2,
-     1499.3,
-     1524.7,
-     1502.7,
      1530.9,
-     1454.5,
-     1451.5,
-     1459.5
+     1569.9,
+     1577.7,
+     1566.9,
+     1559.4,
+     1572.8,
+     1601.8,
+     1654.3
     ],
     [
      1521.0,
-     1533.2,
-     1514.8,
-     1536.8,
-     1561.7,
-     1593.5,
-     1587.5,
-     1587.1,
-     1583.0
+     1517.3,
+     1481.6,
+     1506.1,
+     1494.1,
+     1508.8,
+     1481.1,
+     1455.3,
+     1472.5
     ],
     [
      1521.0,
-     1533.2,
+     1534.4,
+     1546.3,
+     1537.5,
+     1524.8,
+     1522.7,
+     1496.4,
+     1472.4,
+     1546.2
+    ],
+    [
      1521.0,
-     1493.9,
-     1494.9,
-     1482.1,
-     1423.1,
-     1405.3,
-     1376.7
+     1537.1,
+     1552.1,
+     1522.4,
+     1522.1,
+     1506.5,
+     1497.6,
+     1550.5,
+     1503.3
+    ],
+    [
+     1521.0,
+     1514.6,
+     1550.2,
+     1571.8,
+     1575.8,
+     1567.5,
+     1607.2,
+     1616.7,
+     1596.7
+    ],
+    [
+     1521.0,
+     1530.3,
+     1541.5,
+     1547.1,
+     1519.7,
+     1487.0,
+     1470.0,
+     1447.4,
+     1422.5
     ]
    ],
    "PHI": [
     [
      1516.6,
-     1526.8,
-     1508.2,
-     1492.6,
-     1510.9,
-     1490.1,
-     1489.1,
-     1501.7,
-     1556.6
+     1512.8,
+     1534.9,
+     1554.2,
+     1577.8,
+     1624.9,
+     1650.0,
+     1609.4,
+     1623.7
+    ],
+    [
+     1516.6,
+     1524.6,
+     1536.4,
+     1532.7,
+     1564.8,
+     1574.0,
+     1535.1,
+     1508.5,
+     1453.6
+    ],
+    [
+     1516.6,
+     1536.4,
+     1553.6,
+     1535.8,
+     1549.6,
+     1605.1,
+     1644.1,
+     1625.4,
+     1627.2
+    ],
+    [
+     1516.6,
+     1514.2,
+     1476.7,
+     1451.4,
+     1493.2,
+     1526.4,
+     1516.5,
+     1460.4,
+     1440.5
+    ],
+    [
+     1516.6,
+     1512.8,
+     1457.7,
+     1445.0,
+     1443.9,
+     1442.6,
+     1437.1,
+     1440.3,
+     1417.7
+    ],
+    [
+     1516.6,
+     1517.6,
+     1512.4,
+     1553.8,
+     1543.2,
+     1559.3,
+     1561.2,
+     1554.8,
+     1555.5
+    ],
+    [
+     1516.6,
+     1500.2,
+     1507.7,
+     1520.6,
+     1492.3,
+     1479.8,
+     1498.6,
+     1441.9,
+     1420.2
+    ],
+    [
+     1516.6,
+     1529.2,
+     1520.7,
+     1487.3,
+     1500.6,
+     1506.8,
+     1485.6,
+     1442.8,
+     1423.5
     ],
     [
      1516.6,
      1518.3,
-     1529.1,
-     1551.3,
-     1552.7,
-     1592.1,
-     1581.1,
-     1606.1,
-     1601.7
+     1544.4,
+     1543.2,
+     1490.2,
+     1500.0,
+     1471.6,
+     1566.8,
+     1597.3
     ],
     [
      1516.6,
-     1524.1,
-     1546.0,
-     1571.2,
-     1579.3,
-     1595.0,
-     1579.3,
-     1607.7,
-     1632.0
+     1506.8,
+     1452.1,
+     1496.2,
+     1528.0,
+     1540.5,
+     1553.1,
+     1528.1,
+     1535.4
     ],
     [
      1516.6,
-     1523.2,
+     1518.0,
+     1525.2,
      1570.2,
-     1517.9,
-     1518.5,
-     1495.1,
-     1501.7,
-     1483.3,
-     1462.5
+     1568.9,
+     1587.3,
+     1536.8,
+     1561.2,
+     1574.4
     ],
     [
      1516.6,
-     1524.5,
-     1488.1,
-     1500.4,
-     1516.4,
-     1493.8,
-     1505.9,
-     1498.5,
-     1529.2
-    ],
-    [
-     1516.6,
-     1506.4,
-     1465.3,
-     1463.5,
-     1443.8,
-     1420.9,
-     1423.8,
-     1461.1,
-     1510.6
-    ],
-    [
-     1516.6,
-     1520.0,
-     1542.9,
-     1548.2,
-     1530.3,
-     1548.3,
-     1561.6,
-     1536.7,
-     1525.7
-    ],
-    [
-     1516.6,
-     1473.2,
-     1467.6,
-     1412.0,
-     1382.1,
-     1354.1,
-     1345.0,
-     1341.2,
-     1322.6
-    ],
-    [
-     1516.6,
-     1520.8,
-     1513.7,
-     1531.4,
-     1548.9,
-     1556.6,
-     1526.1,
-     1545.6,
-     1537.3
-    ],
-    [
-     1516.6,
-     1483.7,
-     1534.4,
-     1508.0,
-     1469.7,
-     1461.5,
-     1456.1,
-     1526.6,
-     1530.8
-    ],
-    [
-     1516.6,
-     1520.3,
-     1548.2,
-     1578.3,
-     1545.3,
-     1535.9,
-     1524.3,
-     1459.5,
-     1442.9
-    ],
-    [
-     1516.6,
-     1504.7,
-     1509.1,
-     1512.6,
-     1558.9,
-     1612.1,
-     1595.5,
-     1572.9,
-     1592.8
+     1503.3,
+     1510.1,
+     1518.9,
+     1489.6,
+     1522.4,
+     1515.1,
+     1476.2,
+     1456.9
     ]
    ],
    "PHX": [
     [
-     1501.5,
-     1508.3,
-     1494.3,
-     1481.6,
-     1488.9,
-     1497.9,
-     1495.5,
-     1470.6,
-     1502.6
+     1504.6,
+     1496.5,
+     1494.6,
+     1493.8,
+     1527.3,
+     1501.0,
+     1555.9,
+     1560.4,
+     1595.2
     ],
     [
-     1501.5,
-     1507.3,
-     1500.1,
-     1481.7,
-     1522.4,
-     1487.0,
-     1474.2,
-     1494.8,
-     1499.3
+     1504.6,
+     1499.5,
+     1524.7,
+     1535.7,
+     1507.2,
+     1541.9,
+     1508.4,
+     1551.4,
+     1541.2
     ],
     [
-     1501.5,
-     1508.6,
-     1514.8,
+     1504.6,
+     1488.0,
+     1452.3,
+     1466.5,
+     1474.4,
+     1515.9,
+     1505.9,
+     1507.6,
+     1524.0
+    ],
+    [
+     1504.6,
+     1513.1,
+     1527.0,
+     1509.1,
+     1486.5,
+     1531.3,
+     1553.7,
+     1559.6,
+     1578.6
+    ],
+    [
+     1504.6,
+     1515.2,
+     1513.4,
+     1511.0,
      1535.2,
-     1524.4,
-     1561.4,
-     1590.9,
-     1626.8,
-     1639.6
+     1546.6,
+     1521.9,
+     1524.1,
+     1508.9
     ],
     [
-     1501.5,
-     1485.0,
-     1457.8,
-     1452.2,
-     1431.3,
+     1504.6,
+     1493.4,
+     1518.3,
+     1528.7,
+     1581.7,
+     1606.9,
+     1572.4,
+     1542.9,
+     1537.4
+    ],
+    [
+     1504.6,
+     1522.7,
+     1468.9,
+     1473.5,
+     1428.2,
+     1421.4,
+     1423.8,
+     1457.1,
+     1460.9
+    ],
+    [
+     1504.6,
+     1499.6,
+     1555.6,
+     1534.4,
+     1522.6,
+     1489.1,
+     1448.1,
      1416.1,
-     1389.2,
-     1392.8,
-     1356.4
+     1443.9
     ],
     [
-     1501.5,
-     1505.8,
-     1535.4,
-     1523.6,
-     1523.4,
+     1504.6,
+     1496.6,
+     1490.8,
+     1485.9,
+     1455.4,
+     1459.5,
+     1473.4,
+     1499.0,
+     1527.8
+    ],
+    [
+     1504.6,
+     1517.0,
+     1528.2,
+     1538.5,
      1538.8,
-     1514.6,
-     1467.7,
-     1449.0
+     1507.4,
+     1530.1,
+     1535.6,
+     1550.6
     ],
     [
-     1501.5,
-     1513.0,
-     1541.7,
-     1556.2,
-     1576.8,
-     1594.4,
-     1601.7,
-     1610.2,
-     1628.2
+     1504.6,
+     1486.3,
+     1497.6,
+     1495.8,
+     1494.8,
+     1480.9,
+     1470.3,
+     1448.6,
+     1452.2
     ],
     [
-     1501.5,
-     1465.2,
-     1448.9,
-     1432.6,
-     1427.8,
-     1434.6,
-     1425.0,
-     1425.1,
-     1391.3
-    ],
-    [
-     1501.5,
-     1495.5,
-     1434.4,
-     1412.6,
-     1450.8,
-     1442.0,
-     1446.3,
-     1475.3,
-     1451.3
-    ],
-    [
-     1501.5,
-     1506.6,
-     1524.3,
-     1506.6,
-     1450.6,
-     1466.7,
-     1480.1,
-     1456.4,
-     1452.9
-    ],
-    [
-     1501.5,
-     1481.9,
-     1488.7,
-     1458.7,
-     1425.2,
-     1406.0,
-     1380.5,
-     1388.2,
-     1397.9
-    ],
-    [
-     1501.5,
-     1490.3,
-     1496.4,
-     1465.9,
-     1440.4,
-     1396.9,
-     1333.8,
-     1303.2,
-     1292.5
-    ],
-    [
-     1501.5,
-     1504.2,
-     1473.7,
-     1472.5,
-     1512.1,
-     1446.4,
-     1472.0,
-     1451.7,
-     1406.5
+     1504.6,
+     1510.6,
+     1510.0,
+     1511.7,
+     1552.8,
+     1582.8,
+     1607.8,
+     1603.5,
+     1642.3
     ]
    ],
    "POR": [
     [
      1507.3,
-     1488.2,
-     1493.5,
-     1525.0,
-     1564.3,
-     1543.2,
-     1577.7,
-     1562.6,
-     1585.0
+     1510.7,
+     1503.4,
+     1486.8,
+     1553.1,
+     1536.6,
+     1532.2,
+     1573.2,
+     1546.3
     ],
     [
      1507.3,
-     1508.8,
-     1464.3,
-     1521.2,
-     1495.5,
-     1467.5,
-     1462.1,
-     1415.2,
-     1416.6
+     1510.5,
+     1517.9,
+     1490.7,
+     1532.6,
+     1558.5,
+     1569.6,
+     1576.9,
+     1582.0
     ],
     [
      1507.3,
-     1510.0,
-     1531.9,
-     1534.2,
-     1556.6,
-     1526.4,
-     1521.0,
-     1496.9,
-     1527.3
+     1491.5,
+     1536.6,
+     1552.7,
+     1547.2,
+     1539.4,
+     1529.3,
+     1522.8,
+     1518.0
+    ],
+    [
+     1507.3,
+     1482.7,
+     1520.1,
+     1540.8,
+     1538.8,
+     1531.1,
+     1531.8,
+     1515.8,
+     1491.9
+    ],
+    [
+     1507.3,
+     1509.1,
+     1504.2,
+     1492.3,
+     1532.0,
+     1536.6,
+     1549.4,
+     1526.0,
+     1557.9
     ],
     [
      1507.3,
      1511.5,
-     1480.5,
-     1481.4,
-     1459.2,
-     1473.9,
-     1432.0,
-     1403.7,
-     1368.6
+     1504.7,
+     1494.9,
+     1567.4,
+     1524.3,
+     1478.5,
+     1495.6,
+     1511.7
     ],
     [
      1507.3,
-     1512.4,
-     1534.4,
-     1541.7,
-     1551.2,
-     1538.5,
-     1514.1,
-     1511.2,
-     1520.4
+     1512.6,
+     1455.2,
+     1460.4,
+     1510.0,
+     1526.9,
+     1554.4,
+     1547.7,
+     1523.0
     ],
     [
      1507.3,
-     1509.1,
-     1526.8,
-     1604.4,
-     1582.9,
-     1583.5,
-     1623.2,
-     1636.0,
-     1609.3
+     1479.8,
+     1447.2,
+     1419.3,
+     1396.1,
+     1377.4,
+     1397.3,
+     1377.2,
+     1402.5
     ],
     [
      1507.3,
-     1481.2,
-     1492.6,
-     1518.3,
-     1472.0,
-     1445.8,
-     1476.0,
-     1468.3,
-     1459.9
-    ],
-    [
-     1507.3,
+     1515.2,
+     1515.5,
+     1504.5,
      1508.8,
-     1517.0,
-     1568.6,
-     1557.9,
-     1504.4,
-     1489.3,
-     1475.9,
-     1457.5
+     1489.9,
+     1511.6,
+     1474.1,
+     1449.4
     ],
     [
      1507.3,
-     1510.2,
-     1487.1,
-     1491.7,
-     1448.6,
-     1432.0,
-     1439.6,
-     1422.6,
-     1423.1
+     1515.8,
+     1548.0,
+     1561.9,
+     1558.0,
+     1551.0,
+     1533.7,
+     1506.0,
+     1501.9
     ],
     [
      1507.3,
-     1509.1,
-     1517.4,
-     1507.1,
-     1500.0,
-     1486.8,
-     1437.9,
-     1459.6,
-     1440.5
+     1495.9,
+     1507.4,
+     1502.2,
+     1480.9,
+     1502.5,
+     1479.2,
+     1472.2,
+     1491.6
     ],
     [
      1507.3,
-     1501.8,
-     1487.2,
-     1526.5,
-     1546.3,
-     1532.2,
-     1556.5,
-     1590.3,
-     1614.7
-    ],
-    [
-     1507.3,
-     1510.7,
-     1468.8,
-     1469.4,
-     1474.3,
-     1447.9,
-     1451.0,
-     1420.1,
-     1407.3
+     1510.5,
+     1522.0,
+     1526.1,
+     1488.4,
+     1562.0,
+     1604.6,
+     1623.7,
+     1618.8
     ]
    ],
    "SAC": [
     [
      1299.3,
-     1289.2,
-     1295.2,
-     1274.6,
-     1256.3,
-     1296.6,
-     1304.0,
-     1318.6,
-     1319.2
+     1311.3,
+     1313.1,
+     1375.3,
+     1372.2,
+     1373.8,
+     1407.8,
+     1429.8,
+     1432.1
     ],
     [
      1299.3,
-     1297.7,
-     1295.7,
-     1308.3,
-     1293.2,
-     1304.0,
-     1318.8,
-     1348.3,
-     1378.8
+     1296.5,
+     1301.2,
+     1328.2,
+     1364.8,
+     1353.3,
+     1330.6,
+     1378.5,
+     1407.4
     ],
     [
      1299.3,
-     1291.9,
-     1301.3,
-     1315.0,
-     1290.1,
-     1314.9,
-     1312.9,
-     1349.3,
-     1342.8
+     1296.3,
+     1318.9,
+     1352.4,
+     1347.4,
+     1331.3,
+     1290.7,
+     1293.8,
+     1292.3
     ],
     [
      1299.3,
-     1292.8,
-     1269.7,
-     1254.9,
-     1266.1,
-     1295.3,
-     1300.7,
-     1334.7,
-     1341.6
+     1293.3,
+     1270.5,
+     1247.7,
+     1228.4,
+     1226.5,
+     1213.6,
+     1214.3,
+     1203.1
     ],
     [
      1299.3,
-     1291.5,
-     1321.7,
-     1356.9,
-     1373.5,
-     1361.2,
-     1367.8,
-     1410.6,
-     1456.8
+     1292.6,
+     1271.5,
+     1320.8,
+     1320.5,
+     1332.9,
+     1306.7,
+     1353.2,
+     1374.6
     ],
     [
      1299.3,
      1309.5,
-     1300.4,
-     1284.7,
-     1264.3,
-     1293.9,
-     1303.6,
-     1284.4,
-     1300.9
+     1358.2,
+     1315.4,
+     1358.1,
+     1327.4,
+     1339.9,
+     1361.7,
+     1339.4
     ],
     [
      1299.3,
-     1296.0,
-     1330.0,
-     1307.6,
-     1294.4,
-     1281.4,
-     1312.0,
-     1298.8,
-     1280.9
-    ],
-    [
-     1299.3,
-     1342.8,
-     1423.0,
-     1396.3,
-     1428.3,
-     1426.3,
-     1408.7,
-     1404.3,
-     1415.5
-    ],
-    [
-     1299.3,
-     1295.2,
-     1321.5,
-     1327.1,
-     1333.6,
-     1302.1,
-     1272.1,
-     1292.6,
-     1282.9
-    ],
-    [
-     1299.3,
-     1332.3,
-     1341.2,
-     1363.7,
+     1297.7,
+     1336.1,
+     1349.3,
+     1381.4,
+     1395.0,
      1381.8,
-     1375.2,
-     1365.8,
-     1400.0,
-     1375.4
+     1380.8,
+     1420.5
     ],
     [
      1299.3,
-     1295.7,
-     1260.3,
-     1266.0,
-     1316.0,
-     1273.6,
-     1285.8,
-     1278.0,
-     1284.6
+     1291.9,
+     1270.2,
+     1276.6,
+     1255.4,
+     1236.5,
+     1273.7,
+     1259.8,
+     1254.4
     ],
     [
      1299.3,
-     1311.3,
-     1308.2,
-     1356.8,
-     1318.9,
-     1352.8,
-     1415.9,
-     1418.0,
-     1396.1
+     1305.7,
+     1332.3,
+     1342.8,
+     1367.8,
+     1377.4,
+     1379.1,
+     1372.7,
+     1332.7
+    ],
+    [
+     1299.3,
+     1296.8,
+     1306.6,
+     1319.2,
+     1341.3,
+     1344.7,
+     1377.6,
+     1382.9,
+     1412.1
+    ],
+    [
+     1299.3,
+     1316.3,
+     1367.9,
+     1348.6,
+     1353.5,
+     1346.4,
+     1382.9,
+     1384.7,
+     1384.4
+    ],
+    [
+     1299.3,
+     1306.7,
+     1321.5,
+     1414.4,
+     1427.8,
+     1408.6,
+     1376.9,
+     1354.0,
+     1346.9
     ]
    ],
    "SAS": [
     [
      1701.1,
-     1704.8,
-     1720.1,
-     1732.1,
-     1730.4,
-     1738.9,
-     1722.7,
-     1739.7,
-     1713.9
+     1709.8,
+     1707.5,
+     1719.9,
+     1704.0,
+     1711.7,
+     1711.4,
+     1766.7,
+     1758.5
     ],
     [
      1701.1,
-     1692.7,
-     1669.5,
-     1648.3,
-     1633.8,
-     1641.5,
-     1608.6,
-     1585.8,
-     1614.4
+     1707.9,
+     1675.7,
+     1671.1,
+     1624.8,
+     1624.6,
+     1648.2,
+     1628.6,
+     1619.5
     ],
     [
      1701.1,
-     1688.0,
-     1696.6,
-     1712.1,
-     1709.0,
-     1661.6,
-     1648.6,
-     1645.9,
+     1691.9,
+     1677.5,
+     1666.8,
+     1648.4,
+     1623.6,
+     1613.5,
+     1648.7,
+     1613.3
+    ],
+    [
+     1701.1,
+     1685.8,
+     1661.0,
+     1649.8,
+     1636.1,
+     1658.2,
+     1676.7,
+     1622.3,
      1642.9
     ],
     [
      1701.1,
-     1708.7,
-     1707.8,
-     1714.8,
-     1712.9,
-     1654.0,
-     1651.2,
-     1605.9,
-     1586.6
+     1685.1,
+     1721.5,
+     1739.6,
+     1766.7,
+     1763.2,
+     1776.2,
+     1758.4,
+     1749.1
     ],
     [
      1701.1,
-     1703.8,
-     1691.0,
-     1662.7,
-     1669.2,
-     1622.7,
-     1613.9,
-     1606.7,
-     1610.8
+     1684.4,
+     1668.4,
+     1668.7,
+     1663.3,
+     1608.9,
+     1595.9,
+     1606.5,
+     1626.5
     ],
     [
      1701.1,
-     1707.3,
-     1728.3,
-     1706.4,
-     1705.3,
-     1731.7,
-     1718.6,
-     1693.0,
-     1717.6
-    ],
-    [
-     1701.1,
-     1683.0,
-     1671.7,
-     1637.9,
-     1650.1,
-     1686.9,
-     1620.5,
-     1641.9,
-     1603.5
+     1706.7,
+     1696.0,
+     1701.8,
+     1654.1,
+     1633.0,
+     1644.2,
+     1596.2,
+     1623.8
     ],
     [
      1701.1,
      1691.1,
-     1687.2,
-     1671.0,
-     1660.4,
-     1672.7,
-     1676.1,
-     1674.2,
-     1683.9
+     1676.3,
+     1670.4,
+     1658.8,
+     1670.9,
+     1687.1,
+     1705.5,
+     1703.5
     ],
     [
      1701.1,
-     1709.3,
-     1702.5,
-     1702.6,
-     1724.7,
-     1733.9,
-     1743.0,
-     1725.6,
-     1717.3
+     1705.8,
+     1712.2,
+     1727.6,
+     1755.7,
+     1785.1,
+     1758.0,
+     1735.6,
+     1746.9
     ],
     [
      1701.1,
-     1692.7,
-     1686.8,
-     1658.6,
-     1652.2,
-     1593.3,
-     1629.9,
-     1652.4,
-     1659.6
+     1705.2,
+     1713.6,
+     1695.1,
+     1646.4,
+     1597.4,
+     1601.7,
+     1631.0,
+     1664.3
     ],
     [
      1701.1,
-     1711.6,
-     1724.4,
-     1721.7,
-     1709.8,
-     1698.6,
-     1665.0,
-     1663.0,
-     1656.4
+     1690.3,
+     1642.8,
+     1606.9,
+     1580.8,
+     1567.3,
+     1563.5,
+     1520.8,
+     1534.2
     ],
     [
      1701.1,
-     1693.6,
-     1720.0,
-     1708.1,
-     1673.2,
-     1705.1,
-     1688.3,
-     1717.4,
-     1737.3
+     1708.2,
+     1696.7,
+     1692.8,
+     1688.7,
+     1663.9,
+     1651.6,
+     1664.5,
+     1645.4
     ]
    ],
    "TOR": [
     [
-     1466.2,
-     1469.9,
-     1452.6,
-     1462.8,
-     1429.6,
-     1427.3,
-     1434.0,
-     1450.6,
-     1434.8
-    ],
-    [
-     1466.2,
-     1468.9,
-     1465.5,
-     1507.1,
-     1476.3,
-     1462.8,
-     1459.3,
-     1417.6,
-     1417.0
-    ],
-    [
-     1466.2,
-     1452.1,
-     1471.6,
-     1464.5,
-     1436.7,
-     1444.4,
-     1443.4,
-     1397.4,
-     1383.0
-    ],
-    [
-     1466.2,
-     1470.6,
-     1474.2,
-     1505.9,
-     1544.6,
-     1556.7,
-     1569.8,
-     1595.7,
-     1601.3
-    ],
-    [
-     1466.2,
-     1468.6,
-     1478.6,
-     1468.9,
-     1472.8,
-     1476.6,
-     1440.8,
-     1440.2,
-     1442.7
-    ],
-    [
-     1466.2,
-     1468.9,
-     1455.3,
-     1454.1,
-     1478.3,
-     1482.6,
-     1487.0,
-     1519.0,
-     1497.4
-    ],
-    [
-     1466.2,
-     1471.1,
-     1424.8,
-     1428.6,
-     1380.5,
-     1378.6,
-     1406.4,
-     1417.3,
-     1447.7
-    ],
-    [
-     1466.2,
-     1468.0,
-     1477.0,
-     1482.4,
-     1499.0,
-     1491.2,
-     1460.3,
-     1487.4,
-     1498.5
-    ],
-    [
-     1466.2,
-     1472.2,
-     1505.6,
-     1463.7,
+     1470.8,
+     1459.4,
+     1417.7,
+     1445.8,
+     1503.5,
+     1474.7,
      1485.4,
-     1464.1,
-     1470.4,
-     1470.3,
-     1459.6
+     1435.5,
+     1415.3
     ],
     [
-     1466.2,
-     1468.9,
-     1450.5,
-     1476.6,
-     1430.3,
-     1425.1,
+     1470.8,
+     1472.4,
+     1481.2,
+     1496.4,
+     1448.0,
+     1431.1,
+     1416.7,
+     1433.0,
+     1409.1
+    ],
+    [
+     1470.8,
+     1476.1,
+     1445.8,
+     1472.6,
+     1534.3,
+     1536.9,
+     1496.8,
+     1469.5,
+     1477.3
+    ],
+    [
+     1470.8,
      1478.7,
-     1451.8,
-     1492.0
+     1465.5,
+     1454.4,
+     1532.3,
+     1533.5,
+     1527.5,
+     1550.4,
+     1564.4
     ],
     [
-     1466.2,
-     1469.6,
-     1457.9,
+     1470.8,
+     1476.1,
+     1451.0,
+     1478.4,
+     1520.8,
+     1499.3,
+     1460.1,
+     1374.6,
+     1415.9
+    ],
+    [
+     1470.8,
+     1472.7,
+     1476.3,
+     1448.7,
+     1455.8,
+     1474.8,
+     1498.3,
+     1450.9,
+     1485.0
+    ],
+    [
+     1470.8,
+     1460.3,
+     1505.3,
+     1488.0,
+     1497.3,
+     1478.9,
+     1456.1,
+     1480.1,
+     1515.9
+    ],
+    [
+     1470.8,
+     1472.4,
+     1454.6,
+     1469.2,
+     1500.0,
+     1486.0,
+     1462.4,
+     1487.5,
+     1461.5
+    ],
+    [
+     1470.8,
+     1473.8,
+     1448.7,
+     1483.9,
+     1503.2,
+     1494.2,
+     1470.5,
+     1469.1,
+     1436.8
+    ],
+    [
+     1470.8,
+     1475.9,
+     1497.3,
+     1507.5,
+     1441.6,
+     1454.3,
+     1417.3,
+     1468.2,
+     1467.4
+    ],
+    [
+     1470.8,
      1442.6,
-     1441.3,
-     1433.8,
-     1437.2,
-     1453.6,
-     1517.0
+     1384.6,
+     1438.8,
+     1407.7,
+     1414.4,
+     1406.1,
+     1395.8,
+     1364.2
     ],
     [
-     1466.2,
-     1472.0,
-     1493.9,
-     1515.7,
-     1501.5,
-     1570.0,
-     1597.3,
-     1615.6,
-     1606.9
+     1470.8,
+     1474.0,
+     1415.0,
+     1427.8,
+     1388.6,
+     1429.5,
+     1392.2,
+     1445.1,
+     1426.9
     ]
    ],
    "UTA": [
     [
      1375.3,
-     1375.3,
-     1373.7,
-     1382.0,
-     1417.3,
-     1470.2,
-     1461.3,
-     1420.9,
-     1450.5
+     1383.9,
+     1393.2,
+     1411.8,
+     1429.0,
+     1432.5,
+     1460.0,
+     1484.2,
+     1514.8
     ],
     [
      1375.3,
-     1375.3,
-     1337.3,
-     1336.1,
-     1338.1,
-     1311.9,
-     1332.7,
-     1360.2,
-     1339.9
-    ],
-    [
-     1375.3,
-     1375.3,
-     1372.3,
-     1379.6,
-     1448.0,
-     1410.7,
-     1411.4,
-     1388.3,
-     1396.1
-    ],
-    [
-     1375.3,
-     1375.3,
-     1388.3,
-     1370.4,
-     1356.4,
-     1351.3,
-     1302.6,
-     1288.9,
-     1316.4
-    ],
-    [
-     1375.3,
-     1375.3,
-     1440.5,
-     1456.4,
-     1433.2,
-     1431.6,
-     1407.9,
-     1411.2,
-     1365.8
-    ],
-    [
-     1375.3,
-     1375.3,
-     1383.4,
-     1376.8,
-     1354.0,
-     1355.8,
-     1363.0,
-     1321.6,
-     1358.1
-    ],
-    [
-     1375.3,
-     1375.3,
-     1379.1,
-     1444.2,
-     1473.9,
-     1514.7,
-     1462.1,
-     1456.6,
-     1457.0
-    ],
-    [
-     1375.3,
-     1375.3,
-     1364.0,
-     1377.2,
-     1404.9,
-     1410.3,
-     1387.8,
-     1369.9,
-     1344.1
-    ],
-    [
-     1375.3,
-     1375.3,
-     1403.2,
-     1401.6,
-     1421.0,
-     1387.3,
-     1386.4,
-     1374.7,
-     1353.4
-    ],
-    [
-     1375.3,
-     1375.3,
-     1397.5,
-     1414.1,
-     1390.9,
-     1374.5,
-     1398.3,
-     1402.9,
-     1411.8
-    ],
-    [
-     1375.3,
-     1375.3,
-     1362.4,
-     1359.9,
+     1371.2,
+     1383.7,
      1372.8,
-     1399.7,
-     1405.6,
-     1400.5,
-     1359.5
+     1386.6,
+     1428.1,
+     1442.1,
+     1422.3,
+     1421.5
     ],
     [
      1375.3,
+     1383.2,
+     1378.0,
+     1407.3,
+     1382.6,
+     1387.2,
+     1384.9,
+     1376.0,
+     1371.1
+    ],
+    [
      1375.3,
-     1334.3,
-     1330.4,
-     1313.6,
-     1321.0,
-     1352.4,
-     1327.2,
-     1298.4
+     1368.2,
+     1351.2,
+     1396.2,
+     1415.0,
+     1391.3,
+     1388.6,
+     1444.2,
+     1501.7
+    ],
+    [
+     1375.3,
+     1362.9,
+     1397.1,
+     1424.5,
+     1415.3,
+     1437.8,
+     1412.1,
+     1468.5,
+     1462.0
+    ],
+    [
+     1375.3,
+     1368.8,
+     1358.1,
+     1365.6,
+     1363.7,
+     1339.5,
+     1318.7,
+     1334.5,
+     1340.7
+    ],
+    [
+     1375.3,
+     1363.4,
+     1377.0,
+     1394.7,
+     1405.8,
+     1380.1,
+     1375.2,
+     1374.8,
+     1359.3
+    ],
+    [
+     1375.3,
+     1380.7,
+     1386.0,
+     1349.8,
+     1362.0,
+     1349.3,
+     1381.2,
+     1428.5,
+     1418.3
+    ],
+    [
+     1375.3,
+     1369.5,
+     1337.5,
+     1305.3,
+     1350.5,
+     1358.0,
+     1343.0,
+     1354.5,
+     1364.7
+    ],
+    [
+     1375.3,
+     1380.7,
+     1397.6,
+     1353.3,
+     1415.1,
+     1430.8,
+     1397.9,
+     1362.5,
+     1399.6
+    ],
+    [
+     1375.3,
+     1367.8,
+     1381.5,
+     1368.3,
+     1329.5,
+     1312.2,
+     1294.7,
+     1340.2,
+     1331.5
+    ],
+    [
+     1375.3,
+     1363.4,
+     1419.3,
+     1427.9,
+     1454.8,
+     1440.3,
+     1478.4,
+     1502.2,
+     1486.0
     ]
    ],
    "WAS": [
     [
      1351.9,
-     1351.9,
-     1353.3,
-     1351.6,
-     1329.3,
-     1335.2,
-     1363.4,
-     1371.1,
-     1335.4
-    ],
-    [
-     1351.9,
-     1351.9,
-     1355.2,
-     1335.1,
-     1336.1,
-     1299.6,
-     1281.9,
-     1282.4,
-     1310.1
-    ],
-    [
-     1351.9,
-     1351.9,
-     1342.0,
-     1369.2,
-     1381.1,
-     1367.9,
-     1367.4,
-     1347.8,
-     1344.2
-    ],
-    [
-     1351.9,
-     1351.9,
-     1325.8,
-     1324.9,
-     1310.0,
-     1276.8,
-     1273.1,
-     1330.0,
-     1334.6
-    ],
-    [
-     1351.9,
-     1351.9,
-     1384.8,
-     1399.8,
-     1432.5,
-     1414.7,
-     1469.8,
-     1468.3,
-     1448.6
-    ],
-    [
-     1351.9,
-     1351.9,
-     1374.6,
-     1406.1,
-     1395.7,
-     1367.4,
-     1407.9,
-     1410.6,
-     1409.3
-    ],
-    [
-     1351.9,
-     1351.9,
-     1382.6,
-     1367.5,
-     1382.7,
-     1353.4,
+     1363.3,
+     1358.3,
+     1360.0,
+     1354.2,
      1357.2,
-     1374.7,
-     1347.1
+     1318.2,
+     1308.3,
+     1323.3
     ],
     [
      1351.9,
-     1351.9,
-     1344.5,
-     1340.2,
-     1328.0,
-     1300.8,
-     1300.1,
-     1323.9,
-     1368.9
-    ],
-    [
-     1351.9,
-     1351.9,
+     1350.3,
+     1325.2,
+     1360.9,
      1363.8,
-     1371.7,
-     1422.8,
-     1479.3,
-     1519.1,
-     1529.4,
-     1584.0
+     1363.7,
+     1362.2,
+     1352.8,
+     1349.1
     ],
     [
      1351.9,
+     1346.6,
+     1382.1,
+     1397.3,
+     1391.0,
+     1396.9,
+     1400.9,
+     1367.0,
+     1386.7
+    ],
+    [
      1351.9,
-     1353.8,
-     1370.0,
+     1344.0,
+     1336.5,
+     1321.0,
+     1326.6,
+     1324.0,
+     1310.5,
+     1324.1,
+     1332.5
+    ],
+    [
+     1351.9,
+     1346.6,
      1387.9,
-     1393.7,
-     1392.9,
-     1386.9,
-     1418.8
+     1367.9,
+     1396.5,
+     1393.1,
+     1418.7,
+     1443.3,
+     1386.5
     ],
     [
      1351.9,
-     1351.9,
-     1329.1,
-     1387.9,
-     1384.2,
-     1368.6,
-     1407.4,
-     1419.1,
-     1401.3
+     1350.0,
+     1338.1,
+     1364.9,
+     1403.8,
+     1390.6,
+     1394.1,
+     1389.3,
+     1398.6
     ],
     [
      1351.9,
+     1362.4,
+     1344.4,
+     1358.5,
+     1348.4,
+     1341.3,
+     1346.6,
+     1344.4,
+     1314.6
+    ],
+    [
      1351.9,
-     1370.8,
-     1364.3,
-     1353.4,
-     1352.0,
-     1335.5,
-     1329.3,
-     1325.7
+     1350.3,
+     1371.2,
+     1350.1,
+     1351.4,
+     1354.6,
+     1343.6,
+     1336.1,
+     1319.4
+    ],
+    [
+     1351.9,
+     1349.0,
+     1342.0,
+     1331.7,
+     1299.2,
+     1256.4,
+     1234.0,
+     1210.5,
+     1208.6
+    ],
+    [
+     1351.9,
+     1346.8,
+     1358.9,
+     1334.0,
+     1371.1,
+     1440.5,
+     1474.2,
+     1452.2,
+     1472.3
+    ],
+    [
+     1351.9,
+     1380.1,
+     1409.7,
+     1442.7,
+     1479.4,
+     1437.2,
+     1471.1,
+     1484.0,
+     1501.6
+    ],
+    [
+     1351.9,
+     1348.7,
+     1376.6,
+     1396.8,
+     1390.9,
+     1330.2,
+     1333.1,
+     1300.8,
+     1324.8
     ]
    ]
   }
