@@ -122,6 +122,19 @@ jobs:
         shell: bash
         run: python -m NFL.players.export
 
+      # Roster tracker: linemen and best players out, rookie roles, and the
+      # shadow ledger. After the forecast on purpose, and never fatal: the
+      # slate, site and email above are already written, and each command
+      # leaves its committed files alone when a feed is down.
+      - name: Refresh roster tracker
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          python -m NFL.data.availability || echo "::warning::NFL roster tracker not refreshed"
+          python -m NFL.daily.shadow || echo "::warning::NFL shadow ledger not updated"
+          python -m common.roster_report || echo "::warning::roster report not written"
+
       - name: Commit and push outputs
         shell: bash
         run: |
@@ -129,7 +142,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/nfl/ data/schedules/nflverse_games.csv web/public/data/nfl/ \
-                  web/public/data/summary.json reports/nfl/ web/public/emails/
+                  web/public/data/summary.json reports/nfl/ web/public/emails/ reports/roster_tracker/
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "NFL daily: ${{ steps.pipeline.outputs.date }}"
             bash .github/scripts/git-push-retry.sh main

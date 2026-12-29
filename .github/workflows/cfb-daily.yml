@@ -117,6 +117,17 @@ jobs:
         shell: bash
         run: python -m CFB.players.export
 
+      # Roster tracker and shadow ledger, after the forecast and never fatal
+      # (see nfl-daily.yml, which also writes the shared weekly report: two
+      # workflows committing one file minutes apart would collide).
+      - name: Refresh roster tracker
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          python -m CFB.data.availability || echo "::warning::CFB roster tracker not refreshed"
+          python -m CFB.daily.shadow || echo "::warning::CFB shadow ledger not updated"
+
       - name: Commit and push outputs
         shell: bash
         run: |

@@ -15,6 +15,9 @@ pipelines gave the other sports and a few the NFL specifically wants:
 - **Playoff K.** Postseason updates are scaled by `playoff_k_mult`.
 - **Capped margin.** |margin| is clipped at `margin_cap` before the
   ln-damped multiplier, so a 50-point blowout is a 35-point one.
+- **Missing linemen.** `ol_out_penalty` Elo per regular lineman ruled out
+  before kickoff (`NFL/data/availability.py`). Default 0.0, which switches
+  it off: no tuned file sets it, and the counts have to be passed in.
 - **Ties.** The NFL still plays them: actual = 0.5, plain K, and the log
   loss scores both halves.
 
@@ -54,6 +57,7 @@ DEFAULTS = {
     "playoff_k_mult": 1.2,
     "margin_cap": 35.0,
     "rest_bonus": 0.0,           # Elo for the side coming off a bye
+    "ol_out_penalty": 0.0,       # Elo lost per regular lineman out; 0 = off
 }
 
 
@@ -83,6 +87,7 @@ class NflEloEngine:
     playoff_k_mult: float = DEFAULTS["playoff_k_mult"]
     margin_cap: float = DEFAULTS["margin_cap"]
     rest_bonus: float = DEFAULTS["rest_bonus"]
+    ol_out_penalty: float = DEFAULTS["ol_out_penalty"]
     base: float = BASE_RATING
     ratings: Dict[str, float] = field(default_factory=dict)
     games_played: Dict[str, int] = field(default_factory=dict)
@@ -106,33 +111,44 @@ class NflEloEngine:
         self.current_season = season
 
     def edges(self, neutral: bool, home_rest: float | None,
-              away_rest: float | None) -> tuple[float, float]:
+              away_rest: float | None, home_ol_out: float | None = None,
+              away_ol_out: float | None = None) -> tuple[float, float]:
         """(home_adj, away_adj): the situational Elo each side carries into
-        the game — home advantage and the bye-week rest bonus."""
+        the game — home advantage, the bye-week rest bonus, and the penalty
+        for missing linemen (an unknown count moves nothing)."""
         home_adj = 0.0 if neutral else self.home_advantage
         if home_rest is not None and home_rest == home_rest and home_rest >= REST_BONUS_DAYS:
             home_adj += self.rest_bonus
         away_adj = 0.0
         if away_rest is not None and away_rest == away_rest and away_rest >= REST_BONUS_DAYS:
             away_adj += self.rest_bonus
+        if home_ol_out is not None and home_ol_out == home_ol_out:
+            home_adj -= self.ol_out_penalty * home_ol_out
+        if away_ol_out is not None and away_ol_out == away_ol_out:
+            away_adj -= self.ol_out_penalty * away_ol_out
         return home_adj, away_adj
 
     def pregame(self, home: str, away: str, neutral: bool = False,
                 home_rest: float | None = None,
-                away_rest: float | None = None) -> tuple[float, float, float]:
+                away_rest: float | None = None,
+                home_ol_out: float | None = None,
+                away_ol_out: float | None = None) -> tuple[float, float, float]:
         """(home_elo, away_elo, p_home) before the game — the raw ratings
         plus the probability with every situational edge applied."""
         r_home, r_away = self.rating_for(home), self.rating_for(away)
-        h_adj, a_adj = self.edges(neutral, home_rest, away_rest)
+        h_adj, a_adj = self.edges(neutral, home_rest, away_rest, home_ol_out, away_ol_out)
         return r_home, r_away, expected_score(r_home + h_adj, r_away + a_adj)
 
     def update(self, home: str, away: str, home_score: float, away_score: float,
                neutral: bool = False, playoff: bool = False,
                home_rest: float | None = None,
-               away_rest: float | None = None) -> dict:
+               away_rest: float | None = None,
+               home_ol_out: float | None = None,
+               away_ol_out: float | None = None) -> dict:
         """Process one played game; returns the pre-game feature record."""
-        r_home, r_away, p_home = self.pregame(home, away, neutral, home_rest, away_rest)
-        h_adj, a_adj = self.edges(neutral, home_rest, away_rest)
+        r_home, r_away, p_home = self.pregame(home, away, neutral, home_rest, away_rest,
+                                              home_ol_out, away_ol_out)
+        h_adj, a_adj = self.edges(neutral, home_rest, away_rest, home_ol_out, away_ol_out)
         eff_home, eff_away = r_home + h_adj, r_away + a_adj
         margin = float(home_score) - float(away_score)
         actual = 1.0 if margin > 0 else (0.0 if margin < 0 else 0.5)
@@ -189,11 +205,13 @@ def _rest(v) -> float | None:
 
 def replay(games: pd.DataFrame | None = None,
            engine: NflEloEngine | None = None,
-           end: str | None = None) -> tuple[NflEloEngine, pd.DataFrame]:
+           end: str | None = None,
+           ol_out: dict[tuple[str, str], float] | None = None) -> tuple[NflEloEngine, pd.DataFrame]:
     """Replay every played game chronologically. `end` (ISO date, exclusive)
     stops early for walk-forward checks. Returns the engine plus the
     per-game pre-rating history the daily pipeline calibrates and grades
-    from — the same shape the CFB, MLB and club engines return."""
+    from — the same shape the CFB, MLB and club engines return. `ol_out` is
+    {(game_id, team): linemen out}; it only matters with a nonzero penalty."""
     if games is None:
         games = load_games()
     played = games[games["completed"].astype(bool)]
@@ -202,6 +220,7 @@ def replay(games: pd.DataFrame | None = None,
     played = played.sort_values(["date", "gametime", "game_id"])
     engine = engine or NflEloEngine.tuned()
 
+    ol_out = ol_out or {}
     records = []
     for row in played.itertuples(index=False):
         season = int(row.season)
@@ -211,6 +230,8 @@ def replay(games: pd.DataFrame | None = None,
             row.home_team, row.away_team, row.home_score, row.away_score,
             neutral=bool(row.neutral), playoff=bool(row.playoff),
             home_rest=_rest(row.home_rest), away_rest=_rest(row.away_rest),
+            home_ol_out=ol_out.get((row.game_id, row.home_team)),
+            away_ol_out=ol_out.get((row.game_id, row.away_team)),
         )
         rec.update({
             "game_id": row.game_id, "date": row.date, "season": season,
