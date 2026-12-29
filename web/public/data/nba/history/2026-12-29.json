@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-29T20:31:24+00:00",
+ "generated_at": "2026-12-29T21:16:05+00:00",
  "run_date": "2026-12-29",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-29T20:29:35Z",
+  "started_utc": "2026-12-29T21:12:16Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "47 12 * * *",
-  "delay_min": 462.6,
+  "cron": "17 14 * * *",
+  "delay_min": 415.3,
   "live": true,
-  "scheduled_utc": "2026-12-29T12:47:00Z"
+  "scheduled_utc": "2026-12-29T14:17:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -3064,18 +3064,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-27T13:55:48Z",
-     "started_et": "2026-12-27 08:55",
-     "event": "schedule",
-     "cron": "37 6 * * *",
-     "scheduled_utc": "2026-12-27T06:37:00Z",
-     "delay_min": 438.8,
-     "slate_date": "2026-12-27",
-     "label": "am",
-     "games": 12,
-     "email": "morning run: held for an afternoon run"
-    },
-    {
      "started_utc": "2026-12-27T18:15:34Z",
      "started_et": "2026-12-27 13:15",
      "event": "schedule",
@@ -3206,9 +3194,21 @@
      "label": "pm",
      "games": 9,
      "email": "send"
+    },
+    {
+     "started_utc": "2026-12-29T21:12:16Z",
+     "started_et": "2026-12-29 16:12",
+     "event": "schedule",
+     "cron": "17 14 * * *",
+     "scheduled_utc": "2026-12-29T14:17:00Z",
+     "delay_min": 415.3,
+     "slate_date": "2026-12-29",
+     "label": "pm",
+     "games": 9,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 94,
+   "scheduled_runs": 95,
    "median_delay_min": 358.0,
    "max_delay_min": 1295.0
   }
@@ -8225,43 +8225,43 @@
     ],
     [
      "2026-12-30",
-     1447.9,
+     1444.9,
      1442.6,
      1476.8
     ],
     [
      "2027-01-13",
-     1490.3,
+     1434.8,
      1418.1,
      1496.2
     ],
     [
      "2027-01-26",
-     1485.4,
+     1420.1,
      1406.9,
      1509.4
     ],
     [
      "2027-02-09",
-     1491.8,
+     1438.4,
      1399.5,
      1520.0
     ],
     [
      "2027-02-28",
-     1470.8,
+     1449.9,
      1395.4,
      1528.6
     ],
     [
      "2027-03-14",
-     1467.4,
+     1430.3,
      1391.9,
      1537.2
     ],
     [
      "2027-03-27",
-     1436.1,
+     1463.6,
      1386.2,
      1542.6
     ],
