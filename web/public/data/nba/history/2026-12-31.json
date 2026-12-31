@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-31T20:58:16+00:00",
+ "generated_at": "2026-12-31T21:36:03+00:00",
  "run_date": "2026-12-31",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-31T20:55:38Z",
+  "started_utc": "2026-12-31T21:33:24Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "17 14 * * *",
-  "delay_min": 398.6,
+  "cron": "43 15 * * *",
+  "delay_min": 350.4,
   "live": true,
-  "scheduled_utc": "2026-12-31T14:17:00Z"
+  "scheduled_utc": "2026-12-31T15:43:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -570,7 +570,7 @@
    "home_abbr": "MIN",
    "away_abbr": "DEN",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -2965,18 +2965,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-29T20:29:35Z",
-     "started_et": "2026-12-29 15:29",
-     "event": "schedule",
-     "cron": "47 12 * * *",
-     "scheduled_utc": "2026-12-29T12:47:00Z",
-     "delay_min": 462.6,
-     "slate_date": "2026-12-29",
-     "label": "pm",
-     "games": 9,
-     "email": "send"
-    },
-    {
      "started_utc": "2026-12-29T21:12:16Z",
      "started_et": "2026-12-29 16:12",
      "event": "schedule",
@@ -3107,10 +3095,22 @@
      "label": "pm",
      "games": 5,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2026-12-31T21:33:24Z",
+     "started_et": "2026-12-31 16:33",
+     "event": "schedule",
+     "cron": "43 15 * * *",
+     "scheduled_utc": "2026-12-31T15:43:00Z",
+     "delay_min": 350.4,
+     "slate_date": "2026-12-31",
+     "label": "pm",
+     "games": 4,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 107,
-   "median_delay_min": 367.0,
+   "scheduled_runs": 108,
+   "median_delay_min": 363.0,
    "max_delay_min": 1295.0
   }
  },
