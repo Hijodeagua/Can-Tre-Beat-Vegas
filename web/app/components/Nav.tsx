@@ -19,6 +19,7 @@ interface NavLink {
 }
 
 const HOME: NavLink = { href: '/', label: 'Home' };
+const RATINGS: NavLink = { href: '/ratings', label: 'Ratings' };
 const SOURCES: NavLink = { href: '/methodology', label: 'Data sources' };
 const EMAILS: NavLink = { href: '/emails', label: 'Emails' };
 const PLAYERS: NavLink = { href: PLAYERS_HREF, label: PLAYERS_LABEL };
@@ -84,6 +85,7 @@ export default function Nav() {
         ))
       )}
 
+      <Pill link={RATINGS} active={isActive(RATINGS.href)} />
       <Pill link={PLAYERS} active={isActive(PLAYERS_INDEX)} />
       <Pill link={MODELS} active={isActive(MODELS.href)} />
       <Pill link={EMAILS} active={isActive(EMAILS.href)} />
