@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-31T21:36:03+00:00",
+ "generated_at": "2027-01-01T01:24:19+00:00",
  "run_date": "2026-12-31",
  "run": "pm",
  "season": 2027,
  "run_info": {
-  "started_utc": "2026-12-31T21:33:24Z",
+  "started_utc": "2027-01-01T01:21:34Z",
   "label": "pm",
   "event": "schedule",
-  "cron": "43 15 * * *",
-  "delay_min": 350.4,
+  "cron": "7 20 * * *",
+  "delay_min": 314.6,
   "live": true,
-  "scheduled_utc": "2026-12-31T15:43:00Z"
+  "scheduled_utc": "2026-12-31T20:07:00Z"
  },
  "season_label": "2026-27",
  "model": {
@@ -604,7 +604,7 @@
    "home_abbr": "SAC",
    "away_abbr": "BKN",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -638,7 +638,7 @@
    "home_abbr": "NOP",
    "away_abbr": "LAL",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -672,7 +672,7 @@
    "home_abbr": "OKC",
    "away_abbr": "MIA",
    "neutral": false,
-   "cup_round": "",
+   "cup_round": null,
    "run": "pm",
    "model": "forest",
    "injury_source": "official report",
@@ -2965,18 +2965,6 @@
   "runs": {
    "recent": [
     {
-     "started_utc": "2026-12-29T21:12:16Z",
-     "started_et": "2026-12-29 16:12",
-     "event": "schedule",
-     "cron": "17 14 * * *",
-     "scheduled_utc": "2026-12-29T14:17:00Z",
-     "delay_min": 415.3,
-     "slate_date": "2026-12-29",
-     "label": "pm",
-     "games": 9,
-     "email": "already sent today"
-    },
-    {
      "started_utc": "2026-12-29T21:56:52Z",
      "started_et": "2026-12-29 16:56",
      "event": "schedule",
@@ -3107,10 +3095,22 @@
      "label": "pm",
      "games": 4,
      "email": "already sent today"
+    },
+    {
+     "started_utc": "2027-01-01T01:21:34Z",
+     "started_et": "2026-12-31 20:21",
+     "event": "schedule",
+     "cron": "7 20 * * *",
+     "scheduled_utc": "2026-12-31T20:07:00Z",
+     "delay_min": 314.6,
+     "slate_date": "2026-12-31",
+     "label": "pm",
+     "games": 1,
+     "email": "already sent today"
     }
    ],
-   "scheduled_runs": 108,
-   "median_delay_min": 363.0,
+   "scheduled_runs": 109,
+   "median_delay_min": 359.0,
    "max_delay_min": 1295.0
   }
  },
