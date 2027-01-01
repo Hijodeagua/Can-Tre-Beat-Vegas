@@ -4,9 +4,9 @@ Tracking only. No live pick uses these numbers.
 
 ## NFL week 17
 
-16 games. Data as of 2027-01-01T01:17:51Z.
+16 games. Data as of 2027-01-01T17:53:12Z.
 
-Incomplete, so treat as unknown and not as healthy: ARI, ATL, BUF, CAR, CHI, CLE, DAL, DEN, DET, GB, HOU, IND, JAX, KC, LA, LAC, LV, MIA, MIN, NE, NO, NYG, NYJ, PHI, PIT, SEA, SF, TB, TEN, WAS.
+Incomplete, so treat as unknown and not as healthy: ARI, ATL, BUF, CAR, CHI, CLE, DAL, DEN, DET, GB, HOU, IND, LA, LV, MIA, MIN, NE, NO, NYG, NYJ, PHI, PIT, SEA, SF, TB, TEN.
 
 ### Regular linemen out
 
@@ -14,6 +14,7 @@ Out, Doubtful or on a reserve list, from the five who played most over the last 
 
 | Team |  | Opponent |  | Gap | Who |
 |---|---|---|---|---|---|
+| JAX | 1 | WAS | 0 | 1 | JAX: Cole Van Lanen |
 | BAL | 1 | CIN | 1 | 0 | BAL: Ronnie Stanley<br>CIN: Dalton Risner |
 
 ### Best players out
@@ -23,6 +24,8 @@ From each team's top five.
 | Team |  | Opponent |  | Gap | Who |
 |---|---|---|---|---|---|
 | BAL | 3 | CIN | 0 | 3 | BAL: Kyle Hamilton; Lamar Jackson; Trey Hendrickson |
+| LAC | 1 | KC | 0 | 1 | LAC: Rashawn Slater |
+| WAS | 2 | JAX | 1 | 1 | WAS: Laremy Tunsil; Terry McLaurin<br>JAX: Brian Thomas Jr. |
 
 ### Rookie snap share
 
@@ -39,7 +42,7 @@ Share of offensive and defensive snaps, last three games.
 | TB | 15% | LA | 5% | 10% |
 | PIT | 18% | TEN | 10% | 8% |
 | ATL | 13% | NO | 5% | 8% |
-| NYG | 16% | DAL | 8% | 8% |
+| NYG | 16% | DAL | 9% | 7% |
 | PHI | 13% | SF | 6% | 7% |
 | LV | 19% | ARI | 14% | 6% |
 | NE | 6% | DEN | 2% | 4% |
@@ -70,10 +73,8 @@ These teams have not filed a final report yet.
 - CAR: Jaycee Horn
 - DAL: DaRon Bland
 - DET: Penei Sewell, Aidan Hutchinson
-- IND: Sauce Gardner
-- JAX: Cole Van Lanen
+- IND: Bernhard Raimann, Sauce Gardner
 - LA: Puka Nacua
-- LAC: Rashawn Slater
 - LV: Tyler Linderbaum
 - MIA: De'Von Achane, Malik Willis
 - MIN: Andrew Van Ginkel
@@ -83,11 +84,10 @@ These teams have not filed a final report yet.
 - PHI: Zack Baun, Jalen Hurts
 - TB: Tristan Wirfs, Antoine Winfield Jr., Vita Vea
 - TEN: Chimere Dike
-- WAS: Laremy Tunsil, Terry McLaurin
 
 ## College football
 
-7 games. Data as of 2026-12-29T00:43:39Z.
+6 games. Data as of 2027-01-01T01:19:23Z.
 
 ### Regular linemen who missed the last game
 
@@ -97,7 +97,6 @@ There is no public college injury report in the data. Starter lists are missing 
 |---|---|---|---|---|---|
 | Ohio | 2 | North Dakota State | 0 | 2 | Ohio: Jarian Shelby; CJ Dawson II |
 | BYU | unknown | Georgia | 1 | unknown | Georgia: Cortez Smith |
-| Iowa | unknown | Notre Dame | 1 | unknown | Notre Dame: Will Black |
 | Iowa State | unknown | LSU | 1 | unknown | LSU: Aliou Bah |
 | Texas | 1 | Wake Forest | unknown | unknown | Texas: Andre Cojoe |
 
@@ -108,7 +107,6 @@ Quarterbacks, runners and receivers with no touch last game. Could be injury, be
 | Team |  | Opponent |  | Gap | Who |
 |---|---|---|---|---|---|
 | Georgia | 1 | BYU | 0 | 1 | Georgia: Nate Frazier |
-| Iowa | 1 | Notre Dame | 0 | 1 | Iowa: Kamari Moulton |
 | LSU | 1 | Iowa State | 0 | 1 | LSU: Landen Clark |
 | Oklahoma | 1 | Wisconsin | 0 | 1 | Oklahoma: Trell Harris |
 | Wake Forest | 1 | Texas | 0 | 1 | Wake Forest: Ty Clark III |
@@ -125,7 +123,6 @@ In the last game, redshirt freshmen included.
 | Louisiana Tech | 1 | Memphis | 0 | 1 |
 | North Dakota State | 5 | Ohio | 4 | 1 |
 | BYU | 1 | Georgia | 1 | 0 |
-| Iowa | unknown | Notre Dame | 0 | unknown |
 | Oklahoma | unknown | Wisconsin | 1 | unknown |
 
 ### True freshman share of touches
@@ -135,7 +132,6 @@ Last three games.
 | Team |  | Opponent |  | Gap |
 |---|---|---|---|---|
 | Ohio | 19% | North Dakota State | 1% | 18% |
-| Notre Dame | 18% | Iowa | 0% | 18% |
 | Louisiana Tech | 7% | Memphis | 1% | 6% |
 | Wake Forest | 22% | Texas | 16% | 6% |
 | Wisconsin | 13% | Oklahoma | 7% | 6% |
