@@ -63,7 +63,7 @@ export const SOCCER_FEATURES: ForecastModel = {
       detail: 'wage-bill differential',
       dormant: 'no wage uploads yet, so the column is constant',
     },
-    { name: 'xG form', detail: 'rolling xG net over 10 league matches, home − away — Understat, live again since 2026-09-17' },
+    { name: 'xG form', detail: 'rolling xG net over 10 league matches, home − away — Understat, with football-data.co.uk since Understat went down in November 2026' },
     { name: 'Shot form', detail: 'rolling shots-on-target net (football-data.co.uk)' },
     {
       name: 'xG / npxG form, both flavours',
