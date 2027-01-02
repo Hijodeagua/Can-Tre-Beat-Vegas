@@ -153,6 +153,16 @@ class TestFetcher:
         kept, unknown, mismatched = fetch_shots.align(wrong, index)
         assert kept == [] and mismatched == 1
 
+    def test_redate_follows_a_corrected_results_date(self):
+        index = {("epl", "2019-20", "A", "B"): ("2020-07-26", 1, 3)}
+        rows = [{"league": "epl", "season": "2019-20", "date": "2019-07-26",
+                 "home_team": "A", "away_team": "B"},
+                {"league": "epl", "season": "2019-20", "date": "2019-08-10",
+                 "home_team": "B", "away_team": "A"}]
+        assert fetch_shots.redate(rows, index) == 1
+        assert [r["date"] for r in rows] == ["2020-07-26", "2019-08-10"]
+        assert fetch_shots.redate(rows, index) == 0
+
     def test_merge_replaces_a_league_season_wholesale(self):
         import tempfile
         from pathlib import Path

@@ -402,6 +402,22 @@ def align(rows: list[dict], index: dict[tuple, tuple[str, int, int]]) -> tuple[l
     return kept, unknown, mismatched
 
 
+def redate(rows: list[dict], index: dict[tuple, tuple[str, int, int]]) -> int:
+    """Move committed rows onto their match's current results.csv date and
+    return how many moved. `align` snaps a season when it is fetched, but
+    only the current season is refetched; openfootball still corrects dates
+    in old ones (on 2026-12-15 it moved 66 July 2020 Premier League matches
+    out of July 2019), and the join in `shots.py` is exact on the date."""
+    moved = 0
+    for row in rows:
+        hit = index.get((row["league"], row["season"],
+                         row["home_team"], row["away_team"]))
+        if hit and row["date"] != hit[0]:
+            row["date"] = hit[0]
+            moved += 1
+    return moved
+
+
 def fetch_league_season(league: str, season: str, source: str,
                         timeout: int = 30) -> tuple[list[dict], set[str]] | None:
     """One league-season's shot rows, or None if no layer served it."""
@@ -481,6 +497,10 @@ def main() -> None:
         print("Nothing fetched; keeping the committed shots_matches.csv untouched.")
         sys.exit(1)
     combined = merge(all_rows)
+    moved = redate(combined, index)
+    if moved:
+        print(f"  + {moved} committed rows moved to their results.csv date")
+        combined.sort(key=lambda r: (r["date"], r["league"], r["home_team"]))
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
