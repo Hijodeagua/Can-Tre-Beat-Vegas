@@ -113,13 +113,14 @@ function Chart({ groups, mode }: { groups: RatedGroup[]; mode: Mode }) {
                 ))}
                 {groups.map((g, i) => {
                   const v = g.teams.map(value);
+                  const ink = g.color ?? 'var(--th-ink)';
                   const mid = LEFT + col * (i + 0.5);
                   const [a, b] = [LEFT + col * i + 6, LEFT + col * (i + 1) - 6];
                   return (
                     <g key={g.name}>
-                      <line x1={a} x2={b} y1={y(mean(v))} y2={y(mean(v))} stroke="var(--th-ink)" strokeWidth="2" opacity=".45" />
-                      <line x1={a} x2={b} y1={y(median(v))} y2={y(median(v))} stroke="var(--th-ink)" strokeWidth="2" strokeDasharray="5 4" opacity=".45" />
-                      <text x={mid} y={TOP + PLOT + 26} textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--th-ink)">{g.name}</text>
+                      <line x1={a} x2={b} y1={y(mean(v))} y2={y(mean(v))} stroke={ink} strokeWidth="2.5" opacity=".55" />
+                      <line x1={a} x2={b} y1={y(median(v))} y2={y(median(v))} stroke={ink} strokeWidth="2.5" strokeDasharray="5 4" opacity=".55" />
+                      <text x={mid} y={TOP + PLOT + 26} textAnchor="middle" fontSize="14" fontWeight="700" fill={ink}>{g.name}</text>
                       <text x={mid} y={TOP + PLOT + 45} textAnchor="middle" fontSize="12" fill="var(--th-muted)">Avg {fmt(mean(v))}</text>
                       <text x={mid} y={TOP + PLOT + 61} textAnchor="middle" fontSize="12" fill="var(--th-muted)">Med {fmt(median(v))}</text>
                     </g>

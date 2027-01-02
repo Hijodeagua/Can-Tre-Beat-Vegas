@@ -108,8 +108,7 @@ def main(argv=None) -> int:
             if row is not None:
                 rows.append(row)
                 keep.append({"home": g.home_team, "away": g.away_team, "week": int(g.week)})
-        live = [g for g in GROUPS if g not in ("qb", "rest")]
-        out["mixes"] = mx.combinations(t, GROUPS, live, *args, upcoming=pd.DataFrame(rows).reindex(columns=FEATURES))
+        out["mixes"] = mx.combinations(t, GROUPS, list(GROUPS), *args, upcoming=pd.DataFrame(rows).reindex(columns=FEATURES))
         out["upcoming"] = keep
     OUT.write_text(json.dumps(out) + "\n")
     print(f"wrote {OUT} ({OUT.stat().st_size // 1024} KB)")

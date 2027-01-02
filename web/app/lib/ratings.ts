@@ -18,7 +18,7 @@ export interface RatedTeam {
   /** Season average; null where the site keeps no rating history. */
   avg: number | null;
 }
-export interface RatedGroup { name: string; teams: RatedTeam[] }
+export interface RatedGroup { name: string; teams: RatedTeam[]; color?: string }
 export interface RatedView { slug: string; label: string; groups: RatedGroup[] }
 export interface RatedSport {
   slug: string;
@@ -32,6 +32,11 @@ export interface RatedSport {
 type Point = [string, number];
 type Logo = { abbr: string; logo: string };
 const DAY = 86_400_000;
+const COLORS: Record<string, string> = {
+  epl: '#1f6f8b', la_liga: '#8e3bb5', bundesliga: '#2f7d32', serie_a: '#1b7fb0', ligue_1: '#c2601f',
+};
+/** ESPN resizes on request: about 5 KB a logo instead of 40. */
+const small = (url: string) => url.replace('.com/i/', '.com/combiner/i?img=/i/') + '&w=80&h=80';
 
 /**
  * Average over days, not over games: each rating counts for as long as it
@@ -57,7 +62,7 @@ function team(sport: keyof typeof logos, name: string, now: number, points?: Poi
   return {
     name,
     abbr: found?.abbr ?? name.replace(/[^A-Za-z ]/g, '').trim().slice(0, 3).toUpperCase(),
-    logo: found?.logo ?? null,
+    logo: found ? small(found.logo) : null,
     now: Math.round(now),
     avg: avg === null ? null : Math.round(avg),
   };
@@ -84,6 +89,7 @@ export function getRatings(): RatedSport[] {
   const s = soccer as unknown as SoccerFile;
   const league = (key: string): RatedGroup => ({
     name: s.ratings[key].name,
+    color: COLORS[key],
     teams: s.ratings[key].clubs.map((c) => team('soccer', c.team, c.elo, s.elo_history[key]?.clubs[c.team], s.run_date)),
   });
   const top5 = ['epl', 'la_liga', 'bundesliga', 'serie_a', 'ligue_1'].filter((k) => s.ratings[k]).map(league);
