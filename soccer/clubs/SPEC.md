@@ -105,6 +105,10 @@ sane (spend → home wins). Not a rating replacement; carried as features.
 
 ## xG form (Understat layer)
 
+**Since November 2026** Understat is down and xG, npxG, xPts and
+PPDA for newer matches come from PitchAPI (`data/pitch_xg.py`); see "xG while Understat
+is down" in `daily/README.md`.
+
 `data/xg_matches.csv` holds per-match xG for both sides — the five top
 flights back to 2014-15, backfilled from the archived worldfootballR_data
 Understat mirror and refreshed by `data/fetch_xg.py` (understat.com's
