@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     'leagues plus their second divisions, and MLS.',
 };
 
+const STALE_BOX_STYLE: React.CSSProperties = {
+  borderColor: '#f0a000',
+  background: 'color-mix(in srgb, #f0a000 14%, var(--th-card))',
+  color: 'var(--th-text)',
+};
+
 /**
  * "Results as of" line plus a warning per stale league. The pipeline
  * decides staleness (`results_freshness` in latest.json, thresholds in
@@ -19,6 +25,9 @@ export const metadata: Metadata = {
  * the email and the workflow gate always agree on which leagues are
  * frozen. Rendered above the tabs because a six-week-old table looks
  * exactly like a current one without it.
+ *
+ * Several stale leagues get a box each from `sm` up, and share one
+ * compact box on phones, where stacked boxes push the tabs off screen.
  */
 function ResultsFreshness({ fresh }: { fresh: SoccerResultsFreshness | undefined }) {
   if (!fresh || !fresh.leagues) return null;
@@ -32,18 +41,33 @@ function ResultsFreshness({ fresh }: { fresh: SoccerResultsFreshness | undefined
         <b>Results as of {fresh.as_of ?? '—'}</b>
         {bits.length ? ` · newest final per league: ${bits.join(' · ')}` : ''}
       </p>
+      {stale.length > 1 && (
+        <div className="mt-2 rounded-md border px-3 py-2 text-[13px] sm:hidden" style={STALE_BOX_STYLE}>
+          <p className="m-0">
+            ⚠ <b>{stale.length} leagues have stale results.</b> Games missing and newest result:
+          </p>
+          <ul className="my-1 list-none p-0">
+            {stale.map((e) => (
+              <li key={e.name}>
+                <b>{e.name}:</b> {e.overdue} missing, newest{' '}
+                <span className="whitespace-nowrap">{e.newest_played ?? 'unknown'}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="m-0">
+            Their ratings, grades and forecasts on this page stop at those dates and are not current.
+          </p>
+        </div>
+      )}
       {stale.map((e) => (
         <p
           key={e.name}
-          className="mt-2 rounded-md border px-3 py-2 text-[13px]"
-          style={{
-            borderColor: '#f0a000',
-            background: 'color-mix(in srgb, #f0a000 14%, var(--th-card))',
-            color: 'var(--th-text)',
-          }}
+          className={`mt-2 rounded-md border px-3 py-2 text-[13px]${stale.length > 1 ? ' hidden sm:block' : ''}`}
+          style={STALE_BOX_STYLE}
         >
-          ⚠ <b>{e.name} results are stale.</b> {e.reason} The {e.name} ratings, grades and
-          forecasts on this page stop at {e.newest_played ?? 'that date'} and are not current.
+          ⚠ <b>{e.name} results are stale.</b> {e.reason ? `${e.reason}. ` : ''}The {e.name}{' '}
+          ratings, grades and forecasts on this page stop at {e.newest_played ?? 'that date'} and
+          are not current.
         </p>
       ))}
     </div>
