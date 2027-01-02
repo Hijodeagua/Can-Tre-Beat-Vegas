@@ -44,6 +44,14 @@ OUT_CSV = DATA_DIR / "results.csv"
 RAW_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master"
 TXT_BASE = "https://raw.githubusercontent.com/openfootball"
 
+# The france repo is laid out as france/<season>_fr1.txt; the
+# <season>/1-ligue1.txt path used for the other countries does not exist
+# there, so Ligue 1 has had no txt layer. Read from 2026-27 on only: the
+# same files hold older results the json layer lacks (three Ligue 2 seasons
+# and one Ligue 1 match), and adding those would change the Elo history.
+FRANCE_TXT = {"ligue_1": "fr1", "ligue_2": "fr2"}
+FRANCE_TXT_FROM = "2026-27"
+
 COLUMNS = [
     "date", "season", "league", "home_team", "away_team",
     "home_score", "away_score",
@@ -101,10 +109,16 @@ def fetch_season_json(league_key: str, season: str, timeout: int = 30) -> list[d
     return rows
 
 
+def txt_url(league_key: str, season: str) -> str:
+    lg = LEAGUES[league_key]
+    if league_key in FRANCE_TXT and season >= FRANCE_TXT_FROM:
+        return f"{TXT_BASE}/france/master/france/{season}_{FRANCE_TXT[league_key]}.txt"
+    return f"{TXT_BASE}/{lg.txt_repo}/master/{season}/{lg.txt_file}.txt"
+
+
 def fetch_season_txt(league_key: str, season: str, timeout: int = 30) -> list[dict] | None:
     """One league-season from the country Football.TXT repo, or None."""
-    lg = LEAGUES[league_key]
-    url = f"{TXT_BASE}/{lg.txt_repo}/master/{season}/{lg.txt_file}.txt"
+    url = txt_url(league_key, season)
     try:
         resp = requests.get(url, timeout=timeout)
         if resp.status_code == 404:
